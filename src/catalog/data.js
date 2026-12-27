@@ -76,7 +76,7 @@ export const domains = [
       ['isr4000','ISR 4000 Series','Recognize a router family you may still encounter in branches. Verify model lifecycle before choosing it for a new design.'],
       ['asr1000','ASR 1000 Series','Recognize an established WAN aggregation platform in installed networks. In a refresh, compare requirements against modern edge platforms.','aggregation'],
     ]),
-    family('secure-routers','Cisco 8000 Series Secure Routers','Secure branch-to-cloud routing','router','routing',branch,cisco+'/c/en/us/products/collateral/networking/sdwan-routers/8000-secure-routers-aag.html',[
+    family('secure-routers','Cisco 8000 Series Secure Routers','Secure branch-to-cloud routing','router','routing',branch,'/networking/sdwan-routers/secure-routers/index.html',[
       ['secure8100','8100 Series Secure Routers','Connect smaller sites and apply integrated edge protection with a suitable operating and management mode.','compact'],
       ['secure8200','8200 Series Secure Routers','Provide branch WAN connectivity and security policy on an integrated platform.'],
       ['secure8300','8300 Series Secure Routers','Support larger branch designs that need more interfaces or throughput.'],
@@ -134,7 +134,7 @@ export const domains = [
       ['nexus-dashboard','Nexus Dashboard','Use a common operational platform for supported fabric management and visibility functions.'],
       ['nxos','Nexus NX-OS','Recognize the network operating system on Nexus switches. Its interfaces, commands, and operational patterns differ from IOS XE.'],
     ]),
-    family('ucs','UCS servers & fabrics','Compute, chassis, and server connectivity','server','server',['Application','UCS host','Fabric Interconnect or leaf','Network'],'/compute/index.html',[
+    family('ucs','UCS servers & fabrics','Compute, chassis, and server connectivity','server','server',['Application','UCS host','Fabric Interconnect or leaf','Network'],'/computing/servers-unified-computing-systems/index.html',[
       ['ucs-c220','UCS C220 Rack Server','Deploy a compact rack server for workloads. A server runs applications and depends on its network adapters and management path.'],
       ['ucs-c240','UCS C240 Rack Server','Deploy a larger rack server when local storage and expansion requirements call for it.'],
       ['ucs-x9508','UCS X9508 Chassis','Host modular compute nodes. Chassis fabric modules and upstream fabric design determine the node connectivity.','serverChassis'],
@@ -143,7 +143,7 @@ export const domains = [
     family('compute-management','Intersight & hyperconverged infrastructure','Compute operations','service',[
       service('Management identity','HTTPS and API','Operators manage inventory, server policies, and workflows in a management platform.'),
       service('Managed endpoint','Connector session','Supported systems report inventory and receive management changes using a connector or management endpoint.'),
-    ],['Compute operator','Management platform','UCS endpoint'],'/compute/index.html',[
+    ],['Compute operator','Management platform','UCS endpoint'],'/computing/index.html',[
       ['intersight','Cisco Intersight','Operate supported compute infrastructure from a common management platform.'],
       ['flexpod','FlexPod','Recognize an integrated infrastructure design combining Cisco networking and compute with NetApp storage.'],
     ]),
@@ -229,7 +229,7 @@ export const domains = [
     family('room','Cisco room devices','Room video, audio, and presentation','room',[
       service('Conference connection','IP network','The room device reaches its calling or meeting services over the network.'),
       service('Room peripherals','Display, camera, or audio','Connect compatible room equipment and verify local signal paths separately from network reachability.'),
-    ],['Meeting room','Access network','Meeting service','Remote room'],'https://www.webex.com/devices.html',[
+    ],['Meeting room','Access network','Meeting service','Remote room'],'https://www.webex.com/us/en/devices/room-devices.html',[
       ['room-bar','Cisco Room Bar','Add video and audio to a meeting room using a compact room device.','camera'],
       ['room-kit','Cisco Room Kit','Build a meeting room with a room collaboration system and supported peripherals.'],
       ['board-pro','Cisco Board Pro','Equip a collaboration space with an integrated room display and meeting device.'],

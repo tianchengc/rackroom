@@ -8,6 +8,10 @@ Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](output
 
 The [Cisco device guide](outputs/device-guide.html) groups the portfolio by network domain, product family, and product. Select an interface or trace an example traffic path to see how a device fits into a network. The 3D figures illustrate the major connections and form factors. Use the linked Cisco references for exact port layouts, SKUs, and lifecycle details.
 
+The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. The original VLAN 20 lab has a rack close-up and command interpreter. The other labs use scenario settings and simulated protocol outcomes.
+
+### VLAN 20 rack controls
+
 - Walk with **WASD** or the on-screen arrows. Drag to look around.
 - Press **E** near Rack A01 or select **Inspect rack** to get a close-up.
 - Unplug the amber lead from SW1 Gi0/2 and reconnect it to Gi0/6.

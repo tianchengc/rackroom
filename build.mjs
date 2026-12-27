@@ -5,6 +5,7 @@ const pages = [
   { output: 'index.html', entry: 'src/home/index.js', template: 'src/home/shell.html', styles: 'src/home/styles.css' },
   { output: 'rackroom.html', entry: 'src/lab.js', template: 'src/shell.html' },
   { output: 'device-guide.html', entry: 'src/catalog/index.js', template: 'src/catalog/shell.html' },
+  { output: 'labs.html', entry: 'src/practice/index.js', template: 'src/practice/shell.html', styles: 'src/practice/styles.css' },
 ];
 
 async function assetUrl(path, type) {

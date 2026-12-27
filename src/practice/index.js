@@ -1,0 +1,338 @@
+import { scenarios, createRun } from './engine.js';
+import { createTopology } from './topology.js';
+
+const main = document.querySelector('main');
+const lessons = Array.from(scenarios);
+const scenarioById = new Map(lessons.map(scenario => [scenario.id,scenario]));
+const filters = {query:'',area:'',level:'',kind:''};
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+})[char]);
+const hashFor = id => '#lab/' + encodeURIComponent(id);
+const distinctValues = key => Array.from(new Set(lessons.map(scenario => scenario[key]).filter(Boolean)));
+let topology;
+
+function tags(scenario) {
+  return [
+    ['kind',scenario.kind],
+    ['',scenario.level],
+    ['',scenario.minutes && scenario.minutes + ' min'],
+  ].filter(([,value]) => value).map(([className,value]) =>
+    '<span class="tag ' + className + '">' + escape(value) + '</span>').join('');
+}
+
+function filterMarkup(key,label) {
+  const options = distinctValues(key).map(value =>
+    '<option value="' + escape(value) + '">' + escape(value) + '</option>').join('');
+  return '<label>' + label + '<select name="' + key + '"><option value="">All</option>' + options + '</select></label>';
+}
+
+function showLibrary() {
+  document.title = 'Practice labs · Rackroom';
+  main.classList.remove('scenario-page');
+  main.innerHTML = `
+    <section class="library-hero" aria-labelledby="library-title">
+      <div><h1 id="library-title">Practice labs</h1>
+        <p>Work through change tickets, diagnose outages, and make design decisions. Inspect the network, apply a change, then verify the outcome.</p>
+      </div>
+      <article class="feature">
+        <div class="feature-tag">First-person rack lab</div>
+        <h2>Move a workstation to VLAN 20</h2>
+        <p>Walk up to the rack, move a patch lead, configure a switch port, and check reachability.</p>
+        <a class="primary-link" href="./rackroom.html">Open VLAN 20 lab</a>
+      </article>
+    </section>
+    <div class="filterbar" role="search" aria-label="Filter practice labs">
+      <label>Search labs<input type="search" name="query" placeholder="OSPF, fiber, failover…"></label>
+      ${filterMarkup('area','Network area')}
+      ${filterMarkup('level','Difficulty')}
+      ${filterMarkup('kind','Ticket type')}
+    </div>
+    <p class="results-count" role="status" id="results-count"></p>
+    <div id="lab-results"></div>`;
+  const filterbar = main.querySelector('.filterbar');
+  for (const input of filterbar.querySelectorAll('input,select')) input.value = filters[input.name];
+  function update() {
+    const query = filters.query.toLocaleLowerCase().trim();
+    const matches = lessons.filter(scenario =>
+      ['area','level','kind'].every(key => !filters[key] || filters[key] === scenario[key]) &&
+      (!query || [scenario.title,scenario.area,scenario.summary,scenario.ticket].join(' ').toLocaleLowerCase().includes(query))
+    );
+    const groups = new Map();
+    for (const scenario of matches) {
+      if (!groups.has(scenario.area)) groups.set(scenario.area,[]);
+      groups.get(scenario.area).push(scenario);
+    }
+    main.querySelector('#results-count').textContent = matches.length + ' of ' + lessons.length + ' scenario labs';
+    main.querySelector('#lab-results').innerHTML = groups.size
+      ? Array.from(groups,([area,group]) => `<section class="lab-group"><h2>${escape(area)} <span class="group-count">${group.length}</span></h2>
+          <div class="lab-cards">${group.map(scenario => `<a class="lab-card" href="${hashFor(scenario.id)}">
+            <span class="meta">${tags(scenario)}</span><h3>${escape(scenario.title)}</h3><p>${escape(scenario.summary)}</p>
+            <span class="start-link" aria-hidden="true">Open lab →</span></a>`).join('')}</div></section>`).join('')
+      : '<p class="library-empty">No labs match these filters. Try a different search or select All.</p>';
+  }
+  filterbar.addEventListener('input',event => {
+    filters[event.target.name] = event.target.value;
+    update();
+  });
+  update();
+}
+
+function linkMarkup(link,scenario,run) {
+  const status = run.linkState(link);
+  const labelFor = id => scenario.nodes.find(node => node.id === id)?.label ?? id;
+  const stateClass = ['up','down','degraded'].includes(status) ? status : '';
+  return `<li><span class="path">${escape(labelFor(link.from))} → ${escape(labelFor(link.to))}</span>
+    <span class="link-state ${stateClass}">${link.label ? escape(link.label) + ' · ' : ''}${escape(status)}</span></li>`;
+}
+
+function resourcesMarkup(resources = []) {
+  const links = resources.filter(resource => /^https?:\/\//i.test(resource.url));
+  return links.length ? '<details class="box box-inner resources"><summary>Reference material</summary><ul class="resource-list">' +
+    links.map(resource => '<li><a href="' + escape(resource.url) + '" target="_blank" rel="noopener">' + escape(resource.label) + '</a></li>').join('') +
+    '</ul></details>' : '';
+}
+
+function showScenario(scenario) {
+  document.title = scenario.title + ' · Rackroom';
+  main.classList.add('scenario-page');
+  const run = createRun(scenario.id);
+  let selected = scenario.nodes[0]?.id;
+  let panel = 'inspect';
+  let use3d = true;
+  let evidence = [];
+  const constraints = (scenario.constraints ?? []).map(item => '<li>' + escape(item) + '</li>').join('');
+
+  main.innerHTML = `
+    <a class="breadcrumb" href="#library">← Practice labs</a>
+    <div class="lab-title">
+      <h1>${escape(scenario.title)}</h1>
+      <div class="lab-heading-meta"><span class="tag">${escape(scenario.area)}</span>${tags(scenario)}<button id="reset-lab" class="button" type="button">Reset lab</button></div>
+    </div>
+    <div class="player">
+      <div class="player-left">
+        <section class="box box-inner ticket" aria-labelledby="ticket-title">
+          <h2 id="ticket-title">Your ticket</h2><p>${escape(scenario.ticket)}</p>
+          ${constraints ? '<ul class="constraints" aria-label="Ticket constraints">' + constraints + '</ul>' : ''}
+        </section>
+        <section class="box topology" aria-labelledby="network-title">
+          <div class="topology-head"><h2 id="network-title">Network topology</h2>
+            <div class="layers" aria-label="Topology view"><button id="show-scene" class="button" type="button" aria-pressed="true">3D view</button>
+              <button id="show-walk" class="button" type="button" aria-pressed="false">Walk</button>
+              <button id="show-map" class="button" type="button" aria-pressed="false">Device list</button></div>
+          </div>
+          <div id="topology-scene" class="scene"></div>
+          <div id="topology-map" class="map" hidden></div>
+          <div class="topology-legend" aria-label="Link status legend">
+            <span class="topology-selected" id="topology-selected"></span>
+            <span><i class="legend-marker"></i>Up</span><span><i class="legend-marker degraded"></i>Degraded</span><span><i class="legend-marker down"></i>Down</span>
+          </div>
+        </section>
+        <section class="box box-inner criteria" aria-labelledby="goals-title">
+          <div class="completion"><h2 id="goals-title">Acceptance criteria</h2><span id="lab-completion" class="completion-status" role="status"></span></div>
+          <ul id="lab-progress" class="progress"></ul>
+        </section>
+        ${resourcesMarkup(scenario.resources)}
+      </div>
+      <div class="player-right">
+        <section class="box lab-console" aria-label="Lab console">
+          <div id="panel-nav" class="panel-nav" aria-label="Lab tools">
+            <button data-panel="inspect" type="button">Inspect</button><button data-panel="change" type="button">Change</button><button data-panel="verify" type="button">Verify</button>
+          </div>
+          <div class="box-inner" id="action-panel"></div>
+        </section>
+        <section class="box box-inner activity" aria-labelledby="activity-title">
+          <div class="evidence-head"><h2 id="activity-title">Activity log</h2></div>
+          <div id="activity" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        </section>
+      </div>
+    </div>`;
+  const el = id => document.getElementById(id);
+  const lookup = id => scenario.nodes.find(node => node.id === id);
+  const resultStatus = id => run.results[id] ? (run.results[id].pass ? 'Passed' : 'Failed') : 'Pending';
+
+  function renderMap() {
+    el('topology-map').innerHTML = `<div class="map-nodes"><h3>Devices</h3>
+      ${scenario.nodes.map(node => `<button class="node-button" type="button" data-node="${escape(node.id)}" aria-pressed="${node.id === selected}">
+        <strong>${escape(node.label)}</strong><span>${escape(node.role)}</span></button>`).join('')}</div>
+      <div class="map-links"><h3>Links</h3><ul class="link-list">${scenario.links.map(link => linkMarkup(link,scenario,run)).join('')}</ul></div>`;
+  }
+
+  function renderEvidence() {
+    if (!evidence.length) {
+      el('activity').innerHTML = '<p class="section-note">Device readings, changes, and verification results appear here.</p>';
+      return;
+    }
+    el('activity').innerHTML = '<ul class="evidence-rows">' + evidence.map(entry =>
+      '<li><span>' + escape(entry.label) + '</span><pre>' + escape(entry.text) + '</pre>' +
+      (entry.stale ? '<span class="stale">From an earlier configuration</span>' : '') + '</li>').join('') + '</ul>';
+  }
+
+  function renderProgress() {
+    el('lab-progress').innerHTML = run.progress.map(goal =>
+      '<li class="' + (goal.pass ? 'pass' : '') + '"><span class="progress-mark" aria-label="' +
+      (goal.pass ? 'Complete">✓' : 'Pending">·') + '</span><span>' + escape(goal.label) + '</span></li>').join('');
+    el('lab-completion').classList.toggle('pass',run.complete);
+    el('lab-completion').textContent = run.complete ? 'Ticket complete' : 'In progress';
+  }
+
+  function renderPanels() {
+    for (const button of el('panel-nav').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed',String(button.dataset.panel === panel));
+    }
+    const node = lookup(selected);
+    const heading = '<h2>' + escape(node?.label ?? 'Network') + '</h2>' +
+      '<p class="device-caption">' + escape(node?.role) + '</p>';
+    const box = el('action-panel');
+    if (panel === 'verify') {
+      box.innerHTML = '<h2>Verify the change</h2><p class="section-note">Run the checks against the current network state.</p><div class="action-list">' +
+        scenario.checks.map(check => {
+          const status = resultStatus(check.id);
+          return `<div class="action-row"><button class="button" type="button" data-check="${escape(check.id)}">
+            ${escape(check.label)}<span class="check-status ${status.toLowerCase() === 'passed' ? 'pass' : status.toLowerCase() === 'failed' ? 'fail' : ''}">${status}</span></button></div>`;
+        }).join('') + '</div>';
+    } else if (panel === 'inspect') {
+      const diagnostics = scenario.diagnostics.filter(diagnostic => diagnostic.node === selected || !diagnostic.node);
+      box.innerHTML = heading + (diagnostics.length ? '<div class="action-list">' + diagnostics.map(diagnostic =>
+        '<div class="action-row"><button class="button" type="button" data-inspect="' + escape(diagnostic.id) + '">' + escape(diagnostic.label) + '</button></div>'
+      ).join('') + '</div>' : '<p class="section-note">Select a device with diagnostic readings.</p>');
+    } else {
+      const controls = scenario.controls.filter(control => control.node === selected || !control.node);
+      box.innerHTML = heading + (controls.length ? '<div class="action-list">' + controls.map(control =>
+        `<form class="control-field" data-control="${escape(control.id)}">
+          <label>${escape(control.label)}<select name="setting">${control.options.map(option =>
+            '<option value="' + escape(option.value) + '"' + (String(option.value) === String(run.state[control.id]) ? ' selected' : '') +
+            '>' + escape(option.label) + '</option>').join('')}</select></label><button class="button" type="submit">Apply</button></form>`
+      ).join('') + '</div>' : '<p class="section-note">Select a device you can change.</p>');
+    }
+  }
+
+  function updateSelected() {
+    const node = lookup(selected);
+    el('topology-selected').textContent = node ? 'Selected · ' + node.label : '';
+    topology?.update(selected);
+  }
+
+  function redraw() {
+    updateSelected();
+    renderMap();
+    renderPanels();
+    renderProgress();
+    renderEvidence();
+  }
+
+  function selectNode(id) {
+    selected = id;
+    if (panel === 'verify') panel = 'inspect';
+    updateSelected();
+    for (const button of el('topology-map').querySelectorAll('[data-node]')) {
+      button.setAttribute('aria-pressed',String(button.dataset.node === selected));
+    }
+    renderPanels();
+  }
+
+  function setLayout(view) {
+    const sceneActive = view !== 'map' && use3d;
+    el('topology-scene').hidden = !sceneActive;
+    el('topology-map').hidden = sceneActive;
+    topology?.setWalking(sceneActive && view === 'walk');
+    el('show-scene').setAttribute('aria-pressed',String(sceneActive && view === 'scene'));
+    el('show-walk').setAttribute('aria-pressed',String(sceneActive && view === 'walk'));
+    el('show-map').setAttribute('aria-pressed',String(!sceneActive));
+    if (sceneActive) topology?.update(selected);
+  }
+
+  try {
+    topology = createTopology(el('topology-scene'),scenario,run,selectNode);
+  } catch (error) {
+    use3d = false;
+    el('show-scene').disabled = true;
+    el('show-walk').disabled = true;
+    el('show-scene').title = 'WebGL is unavailable in this browser';
+    console.info('The lab is using its device-list view.',error.message);
+  }
+  el('show-scene').addEventListener('click',() => setLayout('scene'));
+  el('show-walk').addEventListener('click',() => setLayout('walk'));
+  el('show-map').addEventListener('click',() => setLayout('map'));
+  el('topology-map').addEventListener('click',event => {
+    const button = event.target.closest('[data-node]');
+    if (button) selectNode(button.dataset.node);
+  });
+  el('panel-nav').addEventListener('click',event => {
+    const button = event.target.closest('[data-panel]');
+    if (!button) return;
+    panel = button.dataset.panel;
+    renderPanels();
+  });
+
+  function record(result,label,kind) {
+    if (!result) return;
+    evidence = [{
+      label: result.label ?? label, text: result.text, kind, stale:false,
+    },...evidence].slice(0,30);
+  }
+  el('action-panel').addEventListener('click',event => {
+    const button = event.target.closest('[data-inspect], [data-check]');
+    if (!button) return;
+    const diagnostic = button.dataset.inspect;
+    const check = button.dataset.check;
+    record(diagnostic ? run.inspect(diagnostic) : run.verify(check),button.textContent.trim(),'observation');
+    if (check) {
+      renderProgress();
+      const status = button.querySelector('.check-status');
+      status.textContent = resultStatus(check);
+      status.className = 'check-status ' + (run.results[check]?.pass ? 'pass' : 'fail');
+    }
+    renderEvidence();
+  });
+  el('action-panel').addEventListener('submit',event => {
+    const form = event.target.closest('[data-control]');
+    if (!form) return;
+    event.preventDefault();
+    const id = form.dataset.control;
+    const control = scenario.controls.find(entry => entry.id === id);
+    const selectedOption = new FormData(form).get('setting');
+    const value = control.options.find(option => String(option.value) === selectedOption)?.value;
+    if (value === undefined) return;
+    const result = run.apply(id,value);
+    if (result.changed) {
+      evidence = evidence.map(entry => entry.kind === 'observation' ? {...entry,stale:true} : entry);
+      topology?.update(selected);
+      renderMap();
+      renderProgress();
+    }
+    record(result,control.label,'change');
+    renderEvidence();
+  });
+  el('reset-lab').addEventListener('click',() => {
+    run.reset();
+    evidence = [];
+    selected = scenario.nodes[0]?.id;
+    panel = 'inspect';
+    redraw();
+  });
+  setLayout('scene');
+  redraw();
+}
+
+function navigate(focus) {
+  topology?.dispose();
+  topology = undefined;
+  const match = /^#lab\/(.+)$/.exec(location.hash);
+  let scenario;
+  if (match) {
+    try { scenario = scenarioById.get(decodeURIComponent(match[1])); }
+    catch { /* Show the lab library for invalid links. */ }
+  }
+  if (scenario) showScenario(scenario);
+  else showLibrary();
+  if (focus) {
+    main.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+
+window.addEventListener('hashchange',() => {
+  if (location.hash !== '#main') navigate(true);
+});
+navigate(false);

@@ -2,6 +2,27 @@ import { catalog, domains, officialCatalog, officialSeriesIndex } from './data.j
 import { createDeviceModel } from './model.js';
 
 const initialDevice = 'c9300';
+const relatedPractice = {
+  'catalyst-switching': 'trunk-allow-list',
+  'meraki-switching': 'poe-budget',
+  'catalyst-edge': 'static-branch-route',
+  'secure-routers': 'vpn-routing',
+  'meraki-edge': 'wan-failover',
+  'wan-policy': 'sdwan-sla',
+  'campus-aps': 'ap-join',
+  'wireless-control': 'ssid-vlan',
+  nexus: 'vxlan-vni',
+  mds: 'san-fabric-failover',
+  ucs: 'server-redundancy',
+  'provider-routing': 'bgp-import-policy',
+  optical: 'fiber-link-budget',
+  ie: 'industrial-cell-segmentation',
+  'secure-firewall': 'acl-segmentation',
+  identity: 'dot1x-onboarding',
+  'desk-phone': 'phone-registration',
+  'campus-ops': 'safe-config-rollout',
+  observability: 'ntp-syslog',
+};
 
 function elements(root) {
   return Object.fromEntries([...root.querySelectorAll('[data-ui]')].map(node => [node.dataset.ui,node]));
@@ -62,7 +83,7 @@ export function mountCatalog(root) {
         </section>
         <footer class="article-links">
           <a data-ui="source" target="_blank" rel="noopener"></a>
-          <a href="rackroom.html">Try the VLAN 20 lab</a>
+          <a data-ui="practice" href="labs.html">Find a practice lab</a>
         </footer>
       </article>
     </div>
@@ -160,6 +181,9 @@ export function mountCatalog(root) {
     ui.purpose.textContent=current.product.purpose;
     ui.source.textContent='Cisco reference for ' + current.family.name + ' ↗';
     ui.source.href=current.family.link;
+    const practiceId = relatedPractice[current.family.id];
+    ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
+    ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.modelLabel.textContent=['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
       : 'Illustrative model · Drag to rotate';

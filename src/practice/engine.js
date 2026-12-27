@@ -1,0 +1,98 @@
+import { accessLabs, routingLabs, servicesLabs } from './network-labs.js';
+import { wirelessLabs, securityLabs } from './secure-access-labs.js';
+import { wanLabs, dataCenterLabs } from './infrastructure-labs.js';
+import { operationsLabs, designLabs } from './operations-labs.js';
+import { specialtyLabs } from './specialty-labs.js';
+
+export const scenarios = [
+  ...accessLabs,
+  ...routingLabs,
+  ...servicesLabs,
+  ...wirelessLabs,
+  ...securityLabs,
+  ...wanLabs,
+  ...dataCenterLabs,
+  ...operationsLabs,
+  ...designLabs,
+  ...specialtyLabs,
+];
+
+function diagnosticResult(definition, state, history) {
+  return {
+    id: definition.id,
+    label: definition.label,
+    text: definition.observe(state, history),
+  };
+}
+
+function verificationResult(definition, state, history) {
+  const pass = definition.passes(state, history);
+  const message = pass ? definition.passed : definition.failed;
+  return {
+    id: definition.id,
+    label: definition.label,
+    text: typeof message === 'function' ? message(state, history) : message,
+    pass,
+  };
+}
+
+export function createRun(scenarioId) {
+  const scenario = scenarios.find(({ id }) => id === scenarioId);
+  if (!scenario) throw new RangeError('Unknown lab: ' + scenarioId);
+
+  let state;
+  let results;
+  let history;
+
+  function reset() {
+    state = Object.fromEntries(scenario.controls.map(({ id, initial }) => [id, initial]));
+    results = {};
+    history = [];
+  }
+
+  function apply(controlId, value) {
+    const setting = scenario.controls.find(({ id }) => id === controlId);
+    const option = setting?.options.find(candidate => candidate.value === value);
+    if (!option) throw new RangeError('Unknown setting or value.');
+    const before = state[controlId];
+    if (before === option.value) return { changed: false, text: setting.label + ' is already ' + option.label + '.' };
+    state[controlId] = option.value;
+    history.push({ controlId, before, value: option.value });
+    results = {};
+    return { changed: true, text: setting.label + ' set to ' + option.label + '.' };
+  }
+
+  function inspect(diagnosticId) {
+    const definition = scenario.diagnostics.find(({ id }) => id === diagnosticId);
+    if (!definition) throw new RangeError('Unknown diagnostic.');
+    const result = diagnosticResult(definition, state, history);
+    history.push({ diagnosticId, state: { ...state } });
+    results[diagnosticId] = result;
+    return result;
+  }
+
+  function verify(checkId) {
+    const definition = scenario.checks.find(({ id }) => id === checkId);
+    if (!definition) throw new RangeError('Unknown acceptance check.');
+    const result = verificationResult(definition, state, history);
+    results[checkId] = result;
+    return result;
+  }
+
+  function progress() {
+    return scenario.checks.map(({ id, label }) => ({ id, label, pass: results[id]?.pass === true }));
+  }
+
+  reset();
+  return {
+    get state() { return { ...state }; },
+    get results() { return { ...results }; },
+    get progress() { return progress(); },
+    get complete() { return progress().every(criterion => criterion.pass); },
+    apply,
+    inspect,
+    verify,
+    reset,
+    linkState(connection) { return connection.status(state, history); },
+  };
+}
