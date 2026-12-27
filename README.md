@@ -6,6 +6,8 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
+The [Cisco device guide](outputs/device-guide.html) groups the portfolio by network domain, product family, and product. Select an interface or trace an example traffic path to see how a device fits into a network. The 3D figures illustrate the major connections and form factors. Use the linked Cisco references for exact port layouts, SKUs, and lifecycle details.
+
 - Walk with **WASD** or the on-screen arrows. Drag to look around.
 - Press **E** near Rack A01 or select **Inspect rack** to get a close-up.
 - Unplug the amber lead from SW1 Gi0/2 and reconnect it to Gi0/6.

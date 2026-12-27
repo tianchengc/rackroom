@@ -1,0 +1,306 @@
+import * as T from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const colors = {
+  body: 0x475d68, face: 0x657986, frame: 0x293e4c,
+  dark: 0x121d25, tray: 0x344b59, metal: 0x97a6ad,
+  light: 0xcadadd, sky: 0x9be3ff, amber: 0xf7ba6f,
+};
+
+function piece(parent, size, position, color, segments = null) {
+  const geometry = segments
+    ? new T.CylinderGeometry(size[0], size[0], size[1], segments)
+    : new T.BoxGeometry(...size);
+  const material = new T.MeshStandardMaterial({ color, roughness: .73, metalness: .14 });
+  const mesh = new T.Mesh(geometry, material);
+  mesh.position.set(...position);
+  parent.add(mesh);
+  return mesh;
+}
+
+function frontPort(device, x, y, z, width = .24, height = .145) {
+  piece(device, [width, height, .067], [x, y, z], colors.dark);
+  piece(device, [width * .74, .018, .009], [x, y + height * .26, z+.04], colors.metal);
+  piece(device, [.029,.014,.014], [x - width*.36, y + height*.78,z+.018], colors.sky);
+}
+
+function strip(device, x, y, z, width, count) {
+  for (let n = 0; n < count; n++) piece(device,[width,.026,.04],[x,y+n*.047,z],colors.dark);
+}
+
+function rackDevice(device, form) {
+  const tall = ['chassis','coreChassis','serverChassis'].includes(form);
+  const isServer = ['server','serverChassis'].includes(form);
+  const dense = ['switch','aggregation','coreChassis','chassis'].includes(form);
+  const width = form === 'compact' || form === 'gateway' ? 2.5 : 4.2;
+  const height = tall ? 1.62 : isServer || form === 'firewall' ? .72 : .57;
+  const depth = isServer ? 1.67 : 1.19;
+  const front = depth / 2;
+  piece(device,[width,height,depth],[0,0,0],colors.body);
+  piece(device,[width*.98,height*.91,.07],[0,0,front],colors.face);
+  piece(device,[width*.95,height*.85,.055],[0,0,-front],colors.frame);
+  for (const side of [-1,1]) {
+    piece(device,[.108,height,.25],[side*(width+.13)/2,0,front-.07],colors.frame);
+    piece(device,[.042,.06,.014],[side*(width+.13)/2,height*.27,front+.065],colors.dark);
+  }
+  const points = [];
+  if (isServer) {
+    for (const y of tall ? [-.39,.26] : [-.15,.13]) {
+      for (let n=0;n<8;n++) {
+        const x = -1.78+n*.4;
+        piece(device,[.34,tall?.46:.21,.05],[x,y,front+.048],colors.tray);
+        piece(device,[.265,.06,.014],[x,y-.037,front+.08],colors.dark);
+      }
+    }
+  } else if (dense && tall) {
+    for (const y of [-.48,-.16,.16,.48]) {
+      piece(device,[3.49,.268,.075],[-.13,y,front],colors.tray);
+      for(let n=0;n<12;n++) frontPort(device,-1.64+n*.222,y,front+.062,.187,.128);
+      for(let n=0;n<2;n++) frontPort(device,1.1+n*.36,y,front+.062,.26,.125);
+    }
+    points[0] = [-.84,.16,front+.13];
+    points[1] = [1.46,.16,front+.13];
+  } else if (dense) {
+    const optics = form === 'aggregation';
+    for (const y of [-.10,.10]) {
+      for (let n=0;n<12;n++) frontPort(device,-1.76+n*.215,y,front+.05,optics?.175:.186,.116);
+    }
+    for (let n=0;n<4;n++) frontPort(device,1.05+n*.235,0,front+.05,.18,.152);
+    points[0] = [-1.33,.10,front+.12];
+    points[1] = [1.285,0,front+.12];
+  } else {
+    const ports = width < 3 ? 5 : 8;
+    const origin = width < 3 ? -.96 : -1.76;
+    for (let n=0;n<ports;n++) frontPort(device,origin+n*.28,.03,front+.05);
+    strip(device,width*.33,-.138,front+.035,.73,6);
+    points[0] = [origin+.28,.03,front+.12];
+    points[1] = [origin+(ports-2)*.28,.03,front+.12];
+  }
+
+  if (isServer) {
+    for (let n=0;n<6;n++) frontPort(device,-1.4+n*.29,-.04,-front-.068);
+    points[0] = [-1.4,-.04,-front-.14];
+    points[1] = [-.53,-.04,-front-.14];
+  } else {
+    frontPort(device,-width*.4,-height*.34,-front-.057,.18,.12);
+  }
+  frontPort(device,isServer ? .65 : -width*.4,height*.22,-front-.065,.195,.128);
+  points[2] = [isServer?.65:-width*.4,height*.22,-front-.137];
+  for (let n=0;n<2;n++) {
+    const x = width*.21+n*.46;
+    piece(device,[.405,height*.72,.065],[x,0,-front-.035],colors.tray);
+    frontPort(device,x,-height*.13,-front-.078,.22,.16);
+  }
+  points[3] = [width*.21,-height*.13,-front-.16];
+  return points;
+}
+
+function appliance(device, form) {
+  if (form === 'ap' || form === 'outdoorAp' || form === 'sensor') {
+    const outdoor = form === 'outdoorAp';
+    const width = form === 'sensor' ? 1.65 : 2.27;
+    piece(device,[width,.19,1.91],[0,-.08,0],colors.frame);
+    piece(device,[width+.13,.25,2.03],[0,.105,0],colors.light);
+    if (outdoor) for (let n=0;n<10;n++) piece(device,[.058,.09,1.78],[-.98+n*.215,.25,0],colors.metal);
+    for (const x of [-.44,-.22,0,.22,.44]) {
+      piece(device,[.115,.011,.034],[x,.238,.2],colors.sky);
+    }
+    frontPort(device,-.37,-.095,1,.30,.16);
+    return [[-.37,-.095,1.10],[0,.26,.25]];
+  }
+  if (form === 'rugged') {
+    piece(device,[1.57,1.91,.74],[0,0,0],colors.frame);
+    for (let n=0;n<9;n++) piece(device,[1.56,.036,.8],[0,-.83+n*.206,0],colors.tray);
+    piece(device,[1.27,1.78,.12],[0,0,.423],colors.face);
+    for (const x of [-.25,.25]) for (const y of [-.56,-.26,.06,.36]) frontPort(device,x,y,.49,.32,.19);
+    frontPort(device,-.25,.67,.49,.28,.14);
+    frontPort(device,.28,.67,.49,.28,.14);
+    return [[-.25,.06,.56],[.25,.36,.56],[-.25,.67,.56],[.28,.67,.56]];
+  }
+  if (form === 'transceiver') {
+    piece(device,[2.52,.35,.68],[0,0,0],colors.metal);
+    piece(device,[1.77,.05,.53],[-.29,.175,0],colors.face);
+    piece(device,[.21,.34,.57],[1.27,0,0],colors.frame);
+    piece(device,[.16,.127,.49],[-1.33,0,0],colors.amber);
+    for (const z of [-.115,.115]) piece(device,[.06,.13,.13],[1.397,0,z],colors.dark);
+    piece(device,[.065,.4,.65],[1.44,0,0],colors.sky);
+    return [[-1.43,.026,0],[1.48,.02,0]];
+  }
+  if (form === 'camera') {
+    piece(device,[2.76,.67,.63],[0,0,0],colors.light);
+    piece(device,[2.63,.47,.09],[0,0,.35],colors.frame);
+    const lens = piece(device,[.19,.08],[0,0,.41],colors.dark,24);
+    lens.rotation.x=Math.PI/2;
+    const glass = piece(device,[.112,.036],[0,0,.469],colors.sky,24);
+    glass.rotation.x=Math.PI/2;
+    frontPort(device,-.73,-.10,.38,.27,.14);
+    return [[-.73,-.10,.47],[0,0,.50]];
+  }
+  if (form === 'room') {
+    piece(device,[3.6,1.98,.19],[0,0,0],colors.frame);
+    piece(device,[3.47,1.83,.074],[0,0,.12],colors.dark);
+    piece(device,[3.33,1.69,.014],[0,0,.166],colors.tray);
+    for (const x of [-1.26,0,1.26]) {
+      piece(device,[.77,.55,.02],[x,.115,.18],colors.face);
+      piece(device,[.24,.11,.021],[x,.014,.196],colors.sky);
+    }
+    piece(device,[2.89,.12,.44],[0,-1,0],colors.frame);
+    return [[1.32,-.75,.19],[-1.32,-.75,.19]];
+  }
+  if (form === 'phone') {
+    const body = piece(device,[2.12,.30,1.76],[0,0,0],colors.frame);
+    body.rotation.x=.12;
+    piece(device,[1.15,.07,.65],[.35,.16,-.40],colors.face);
+    piece(device,[1.02,.018,.51],[.35,.20,-.40],colors.sky);
+    piece(device,[.36,.27,1.52],[-.74,.22,0],colors.body);
+    for (let x=0;x<3;x++) for(let z=0;z<4;z++) piece(device,[.15,.043,.124],[.06+x*.24,.17,.05+z*.16],colors.metal);
+    frontPort(device,.73,-.026,.91,.30,.14);
+    return [[.73,-.026,1],[.35,.26,-.4]];
+  }
+  for (let n=0;n<3;n++) {
+    const y=-.63+n*.53;
+    piece(device,[2.61,.37,.98],[0,y,0],colors.frame);
+    piece(device,[2.37,.06,.80],[0,y+.21,0],colors.body);
+    for(let i=0;i<4;i++) piece(device,[.10,.026,.025],[-.93+i*.17,y,.52],colors.sky);
+    piece(device,[.68,.049,.03],[.63,y,.508],colors.metal);
+  }
+  piece(device,[.06,1.25,.061],[-1.04,-.01,.56],colors.metal);
+  piece(device,[.06,1.25,.061],[1.04,-.01,.56],colors.metal);
+  return [[-.75,.43,.59],[.74,-.10,.59]];
+}
+
+const rackForms = new Set(['switch','router','chassis','coreChassis','aggregation','firewall','server','serverChassis','optical','compact','gateway']);
+const logicalForms = new Set(['service','virtualRouter']);
+const passiveForms = new Set(['service','virtualRouter','sensor']);
+
+export function createDeviceModel(container, onInspect, onView) {
+  const renderer = new T.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+  renderer.domElement.setAttribute('aria-label','Interactive device illustration');
+  container.prepend(renderer.domElement);
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(37,1,.1,50);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enablePan = false;
+  controls.minDistance = 2.7;
+  controls.maxDistance = 13;
+  controls.minPolarAngle = .20;
+  controls.maxPolarAngle = 2.1;
+  const render = () => renderer.render(scene,camera);
+  controls.addEventListener('change',render);
+
+  scene.add(new T.HemisphereLight(0xdaf1ff,0x4b5969,2.25));
+  const light = new T.DirectionalLight(0xd1e8ff,3.4);
+  light.position.set(2,5,5);
+  scene.add(light);
+  const fill = new T.DirectionalLight(0xa8c5fa,1.9);
+  fill.position.set(-3,2,-4);
+  scene.add(fill);
+
+  const model = new T.Group();
+  const markerLayer = new T.Group();
+  scene.add(model,markerLayer);
+  const grid = new T.GridHelper(7,18,0x3b5c6c,0x253e4d);
+  grid.position.y = -1.23;
+  scene.add(grid);
+  const markerGeometry = new T.SphereGeometry(.092,16,12);
+  const normal = new T.MeshBasicMaterial({color:colors.sky});
+  const selected = new T.MeshBasicMaterial({color:colors.amber});
+  const cableMaterial = new T.MeshStandardMaterial({color:colors.amber,roughness:.48});
+  const markers = [];
+  let layout;
+  let cable;
+  let face = 'front';
+  const caster = new T.Raycaster();
+  const pointer = new T.Vector2();
+  let dragStart;
+
+  function resize() {
+    const {clientWidth:w,clientHeight:h} = container;
+    if (!w || !h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    pose(face);
+  }
+  function pose(side) {
+    face=side;
+    onView(side);
+    const distance=Math.max(1,1.32/camera.aspect);
+    const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
+    const front = [3,lowProfile?2.4:2.45,5.8];
+    const rear = [-2.7,1.35,-5.9];
+    const profile = [1.85,4.75,4.65];
+    camera.position.fromArray({front,rear,profile}[side]).multiplyScalar(distance);
+    controls.target.set(0,-.10,0);
+    controls.update();
+    render();
+  }
+  function set(entry) {
+    for (const mesh of model.children) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+    model.clear();
+    markerLayer.remove(...markers);
+    markers.length=0;
+    layout=entry.layout;
+    const positions = rackForms.has(layout) ? rackDevice(model,layout) : appliance(model,layout);
+    positions.slice(0,entry.interfaces.length).forEach((position,index) => {
+      const marker = new T.Mesh(markerGeometry,normal);
+      marker.position.fromArray(position);
+      marker.userData.index = index;
+      markers.push(marker);
+      markerLayer.add(marker);
+    });
+    grid.visible = !logicalForms.has(layout);
+    pose('front');
+  }
+  function select(index, reframe = false) {
+    for (const [markerIndex, marker] of markers.entries()) marker.material = markerIndex === index ? selected : normal;
+    if (cable) {
+      scene.remove(cable);
+      cable.geometry.dispose();
+      cable = null;
+    }
+    const marker = markers[index];
+    if (!marker) return;
+    if (!passiveForms.has(layout) && !['phone','room','camera','ap','outdoorAp'].includes(layout) ||
+        ['ap','outdoorAp','phone','room','camera'].includes(layout) && index === 0) {
+      const start = marker.position.clone();
+      const direction = start.z < 0 ? -1 : 1;
+      const end = start.clone().add(new T.Vector3(layout === 'transceiver' ? .68 : .51,-.93,.64*direction));
+      const curve = new T.CatmullRomCurve3([
+        start, start.clone().add(new T.Vector3(.03,-.02,.30*direction)),
+        end.clone().add(new T.Vector3(-.05,.32,0)), end,
+      ]);
+      cable = new T.Mesh(new T.TubeGeometry(curve,26,.031,8,false),cableMaterial);
+      scene.add(cable);
+    }
+    if (reframe) pose(marker.position.z < -.2 ? 'rear' : marker.position.y>.18 && layout==='ap' ? 'profile' : 'front');
+    else render();
+  }
+
+  function pick(event) {
+    const rect=renderer.domElement.getBoundingClientRect();
+    pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2);
+    caster.setFromCamera(pointer,camera);
+    const candidate = caster.intersectObjects(markers)[0];
+    if (!candidate) return null;
+    const occluder = caster.intersectObjects(model.children)[0];
+    return occluder && occluder.distance+.05 < candidate.distance ? null : candidate;
+  }
+  const canvas=renderer.domElement;
+  canvas.addEventListener('pointerdown',event=>{dragStart=[event.clientX,event.clientY]});
+  canvas.addEventListener('pointerup',event=>{
+    if (!dragStart || Math.hypot(event.clientX-dragStart[0],event.clientY-dragStart[1])>6) return;
+    const hit=pick(event);
+    if (hit) onInspect(hit.object.userData.index);
+  });
+  canvas.addEventListener('pointermove',event=>{canvas.style.cursor=pick(event)?'pointer':'';});
+  new ResizeObserver(resize).observe(container);
+  resize();
+  return {set,select,pose};
+}

@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 const pages = [
   { output: 'index.html', entry: 'src/home/index.js', template: 'src/home/shell.html', styles: 'src/home/styles.css' },
   { output: 'rackroom.html', entry: 'src/lab.js', template: 'src/shell.html' },
+  { output: 'device-guide.html', entry: 'src/catalog/index.js', template: 'src/catalog/shell.html' },
 ];
 
 async function assetUrl(path, type) {

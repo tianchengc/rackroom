@@ -1,0 +1,199 @@
+import { catalog, domains, officialCatalog, officialSeriesIndex } from './data.js';
+import { createDeviceModel } from './model.js';
+
+const initialDevice = 'c9300';
+
+function elements(root) {
+  return Object.fromEntries([...root.querySelectorAll('[data-ui]')].map(node => [node.dataset.ui,node]));
+}
+
+export function mountCatalog(root) {
+  root.innerHTML = `
+    <div class="intro">
+      <div>
+        <h1>Cisco device guide</h1>
+        <p>Start with a network role, then explore product families, inspect their interfaces, and trace where traffic goes. The interactive guide covers ${catalog.length} selected product entries.</p>
+      </div>
+      <div class="official-links">
+        <a class="official" href="${officialCatalog}" target="_blank" rel="noopener">Cisco product catalog ↗</a>
+        <a class="official" href="${officialSeriesIndex}" target="_blank" rel="noopener">Cisco A–Z series index ↗</a>
+      </div>
+    </div>
+    <div class="columns">
+      <aside class="library" aria-labelledby="search-label">
+        <div class="library-header">
+          <h2 id="search-label">Browse the portfolio</h2>
+          <input class="search" data-ui="search" type="search" aria-labelledby="search-label" placeholder="Search by series, role, or model">
+        </div>
+        <div class="tree" data-ui="tree"></div>
+      </aside>
+      <article class="article" aria-labelledby="product-title">
+        <div class="article-head">
+          <div class="crumbs" data-ui="crumbs"></div>
+          <h2 id="product-title" data-ui="title"></h2>
+          <p data-ui="purpose"></p>
+        </div>
+        <div class="exhibit">
+          <div class="stage" data-ui="stage">
+            <div class="stage-tools" data-ui="view" aria-label="Model views">
+              <button type="button" data-side="front" aria-pressed="true">Front</button>
+              <button type="button" data-side="rear" aria-pressed="false">Rear</button>
+              <button type="button" data-side="profile" aria-pressed="false">Top</button>
+            </div>
+            <div class="model-label" data-ui="modelLabel">Training model · Drag to rotate</div>
+            <div class="model-fallback" data-ui="fallback">Open this page in a WebGL-capable browser to rotate the illustration. The interface guide and traffic path are available below.</div>
+          </div>
+          <section class="connections" aria-labelledby="connections-title">
+            <h3 id="connections-title">Inspect connections</h3>
+            <div class="interface-list" data-ui="interfaces"></div>
+            <div aria-live="polite">
+              <p class="interface-meta" data-ui="interfaceType"></p>
+              <p class="interface-note" data-ui="interfaceNote"></p>
+            </div>
+          </section>
+        </div>
+        <section class="topology" aria-labelledby="topology-title">
+          <div class="topology-head">
+            <h3 id="topology-title">Where it connects</h3>
+            <button class="trace" data-ui="trace" type="button">Trace next hop</button>
+          </div>
+          <ol class="path" data-ui="path"></ol>
+          <p class="path-note" data-ui="pathNote" aria-live="polite"></p>
+        </section>
+        <footer class="article-links">
+          <a data-ui="source" target="_blank" rel="noopener"></a>
+          <a href="rackroom.html">Try the VLAN 20 lab</a>
+        </footer>
+      </article>
+    </div>
+  `;
+  const ui = elements(root);
+  let current;
+  let activeInterface=0;
+  let activeHop=0;
+  let model;
+  function setViewStatus(side) {
+    for (const button of ui.view.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.side===side));
+  }
+  try {
+    model=createDeviceModel(ui.stage,index=>inspect(index,false),setViewStatus);
+  } catch {
+    ui.view.hidden=true;
+    ui.modelLabel.hidden=true;
+    ui.fallback.classList.add('active');
+  }
+
+  function renderTree() {
+    const terms=ui.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const found=catalog.filter(({domain,family,product}) => {
+      const text=[domain.name,domain.problem,family.name,family.role,product.id,product.name,product.purpose].join(' ').toLowerCase();
+      return terms.every(term=>text.includes(term));
+    });
+    ui.tree.replaceChildren();
+    for (const domain of domains) {
+      const matches=found.filter(entry=>entry.domain===domain);
+      if (!matches.length) continue;
+      const group=document.createElement('details');
+      group.className='domain';
+      group.open=Boolean(terms.length || domain===current.domain);
+      const caption=document.createElement('summary');
+      caption.textContent=domain.name;
+      caption.title=domain.problem;
+      group.append(caption);
+      for(const family of domain.families) {
+        const entries=matches.filter(entry=>entry.family===family);
+        if (!entries.length) continue;
+        const subgroup=document.createElement('details');
+        subgroup.className='family';
+        subgroup.open=Boolean(terms.length || family===current.family);
+        const label=document.createElement('summary');
+        label.textContent=family.name;
+        subgroup.append(label);
+        for(const {product} of entries) {
+          const link=document.createElement('a');
+          link.className='product';
+          link.href='#'+product.id;
+          link.textContent=product.name;
+          if(current.product===product) link.setAttribute('aria-current','page');
+          subgroup.append(link);
+        }
+        group.append(subgroup);
+      }
+      ui.tree.append(group);
+    }
+    if (!found.length) {
+      const note=document.createElement('p');
+      note.textContent='No matching products. Try “router”, “VLAN”, or a model such as “9300”.';
+      ui.tree.append(note);
+    }
+  }
+
+  function inspect(index,reframe) {
+    activeInterface=index;
+    const [,type,note]=current.interfaces[index];
+    ui.interfaceType.textContent=type;
+    ui.interfaceNote.textContent=note;
+    for (const [i,button] of [...ui.interfaces.children].entries()) {
+      button.setAttribute('aria-pressed',String(i===activeInterface));
+    }
+    model?.select(index,reframe);
+  }
+
+  function trace(index) {
+    activeHop=index;
+    for (const [i,step] of [...ui.path.children].entries()) step.firstChild.setAttribute('aria-pressed',String(i===index));
+    const path=current.path;
+    const subject = path[index];
+    const previous=path[index-1];
+    const next=path[index+1];
+    if (!previous) ui.pathNote.textContent=subject + ' starts the example path. The next hop is ' + next + '.';
+    else if (!next) ui.pathNote.textContent=subject + ' is the destination in this example.';
+    else ui.pathNote.textContent=subject + ' connects ' + previous + ' to ' + next + ' on this path.';
+    ui.trace.textContent=next ? 'Trace next hop' : 'Restart trace';
+  }
+
+  function show(productId) {
+    const matched=catalog.find(entry=>entry.product.id===productId);
+    current=matched ?? catalog.find(entry=>entry.product.id===initialDevice);
+    ui.crumbs.textContent=current.domain.name + ' / ' + current.family.name;
+    ui.title.textContent=current.product.name;
+    ui.purpose.textContent=current.product.purpose;
+    ui.source.textContent='Cisco reference for ' + current.family.name + ' ↗';
+    ui.source.href=current.family.link;
+    ui.modelLabel.textContent=['virtualRouter','service'].includes(current.layout)
+      ? 'Logical illustration · Drag to rotate'
+      : 'Illustrative model · Drag to rotate';
+    ui.interfaces.replaceChildren(...current.interfaces.map(([name],index)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=name;
+      button.addEventListener('click',()=>inspect(index,true));
+      return button;
+    }));
+    ui.path.replaceChildren(...current.path.map((name,index)=>{
+      const li=document.createElement('li');
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=name;
+      button.addEventListener('click',()=>trace(index));
+      li.append(button);
+      return li;
+    }));
+    model?.set(current);
+    inspect(0,true);
+    trace(0);
+    renderTree();
+  }
+
+  ui.search.addEventListener('input',renderTree);
+  ui.trace.addEventListener('click',()=>trace((activeHop+1)%current.path.length));
+  ui.view.addEventListener('click',event=>{
+    const side=event.target.dataset.side;
+    if (!side) return;
+    model?.pose(side);
+  });
+  show(location.hash.slice(1));
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+}
+const root=document.getElementById('catalog');
+if (root) mountCatalog(root);
