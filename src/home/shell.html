@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rackroom | Learn Cisco networking by doing</title>
+  <meta name="description" content="See how Cisco devices fit together and practice real network changes in browser based training labs.">
+  <meta property="og:title" content="Rackroom | Learn Cisco networking by doing">
+  <meta property="og:description" content="Explore devices, trace traffic, and practice network changes in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/*RACK_PREVIEW*/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181818'/%3E%3Cpath d='M7 8h18v4H7zm0 6h18v4H7zm0 6h18v4H7z' fill='%23a8d9ff'/%3E%3C/svg%3E">
+  <style>/*STYLES*/</style>
+</head>
+<body>
+  <a class="skip button-sm" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand title-1" href="./index.html" aria-current="page"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Rackroom</a>
+      <div class="nav-links title-4">
+        <a href="#devices">Devices</a>
+        <a href="./rackroom.html">Practice labs</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow caption-1"><span aria-hidden="true"></span>Cisco networking practice</p>
+        <h1 class="heading-1" id="hero-title">Learn Cisco networking by doing.</h1>
+        <p class="body-3 hero-description">See what each device does, follow its connections, and work through network changes in your browser.</p>
+        <a class="button button-md primary" href="./rackroom.html">Start the VLAN 20 lab <span aria-hidden="true">↗</span></a>
+        <p class="caption-2 access-note">Runs in your browser. No account required.</p>
+      </div>
+      <figure class="preview">
+        <div class="preview-header">
+          <span class="preview-title title-4"><span aria-hidden="true"></span>Rack A01</span>
+          <div class="view-options" aria-label="Preview view">
+            <button class="button-xsm" type="button" data-preview="floor" aria-pressed="true">Lab floor</button>
+            <button class="button-xsm" type="button" data-preview="ports" aria-pressed="false">Switch ports</button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <img class="preview-image" data-image="floor" src="/*RACK_PREVIEW*/" alt="Three rows of equipment in the 3D lab, with an amber workstation cable and a blue uplink on the center rack." width="900" height="620">
+          <img class="preview-image" data-image="ports" src="/*PORT_PREVIEW*/" alt="A close-up of SW1 front ports showing the amber patch cable connected to Gi0/6." width="875" height="568" hidden>
+        </div>
+        <figcaption class="caption-2"><strong>Inside the VLAN 20 lab</strong> <span id="preview-caption">Walk up to the rack and inspect the switch.</span></figcaption>
+      </figure>
+    </section>
+    <section class="tracks frame" aria-labelledby="tracks-title">
+      <h2 class="heading-2" id="tracks-title">Where do you want to start?</h2>
+      <div class="track-grid">
+        <article class="track" id="devices">
+          <div class="track-diagram" aria-label="A workstation connects to an access switch, which connects to a firewall.">
+            <span>Workstation</span><i aria-hidden="true"></i><span class="blue-node">Access switch</span><i aria-hidden="true"></i><span>Firewall</span>
+          </div>
+          <div class="track-copy">
+            <h3 class="heading-5">Explore Cisco devices</h3>
+            <p class="body-3">Start with switches, routers, and firewalls. Learn what connects to each one and why it belongs in the network.</p>
+            <a class="text-link button-md" href="https://www.cisco.com/site/us/en/products/index.html">Browse Cisco products <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="track">
+          <div class="track-diagram ticket-demo" aria-label="An example change ticket for VLAN 20.">
+            <span>Change ticket</span><span class="ticket-code">VLAN 20</span><span class="ticket-state">Ready to start</span>
+          </div>
+          <div class="track-copy">
+            <h3 class="heading-5">Practice a network change</h3>
+            <p class="body-3">Pick up a change ticket, inspect the starting state, and verify that the network behaves as expected after your change.</p>
+            <a class="text-link button-md" href="./rackroom.html">Open the practice lab <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="workflow frame" aria-labelledby="workflow-title">
+      <h2 class="heading-2" id="workflow-title" data-reveal>Trace the path.<br>Make the change.<br>Prove it worked.</h2>
+      <div>
+        <ol class="steps">
+          <li><strong class="title-2">Inspect the network</strong><p class="body-3">Follow the cable, identify the port, and check the starting configuration.</p></li>
+          <li><strong class="title-2">Apply the change</strong><p class="body-3">Use the rack, console, or device settings to complete the ticket.</p></li>
+          <li><strong class="title-2">Run the checks</strong><p class="body-3">Confirm the service works and the rest of the network stayed healthy.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="faq frame" aria-labelledby="faq-title">
+      <h2 class="heading-3" id="faq-title">Before you start</h2>
+      <div class="questions">
+        <details><summary class="title-2">Do I need networking experience?</summary><p class="body-3">Start with device roles if you’re new to networking. The VLAN 20 lab gives you a ticket and on-screen controls.</p></details>
+        <details><summary class="title-2">Do the labs connect to real switches?</summary><p class="body-3">The labs run on simulated networks. You can reset a scenario and try a different approach.</p></details>
+        <details><summary class="title-2">Can I play offline?</summary><p class="body-3">Yes. Keep the HTML files together and open the homepage in your browser. The 3D views need WebGL.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer frame"><a class="brand title-1" href="./index.html">Rackroom</a><a class="caption-1 text-link" href="./rackroom.html">Start the VLAN 20 lab <span aria-hidden="true">↗</span></a></footer>
+  <script>/*BUNDLE*/</script>
+</body>
+</html>

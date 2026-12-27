@@ -4,7 +4,7 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 ## Play
 
-Open [outputs/rackroom.html](outputs/rackroom.html) in a WebGL-capable browser. The standalone file works offline.
+Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.
 - Press **E** near Rack A01 or select **Inspect rack** to get a close-up.
@@ -22,4 +22,6 @@ npm ci
 npm run build
 ```
 
-The build bundles the scene and training logic in `src/` into `outputs/rackroom.html`.
+The build bundles the site and training logic in `src/` into standalone pages under `outputs/`. Keep these pages in the same directory so navigation works offline.
+
+The homepage uses Elaya’s [landing-page-design skill](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design), installed at `.agents/skills/landing-page-design`. It embeds the Geist typeface and screenshots from the playable VLAN 20 lab.

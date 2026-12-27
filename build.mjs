@@ -1,14 +1,36 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 
-const template = await readFile('src/shell.html', 'utf8');
-const { outputFiles } = await build({
-  entryPoints: ['src/lab.js'],
-  bundle: true,
-  minify: true,
-  legalComments: 'inline',
-  write: false,
-});
+const pages = [
+  { output: 'index.html', entry: 'src/home/index.js', template: 'src/home/shell.html', styles: 'src/home/styles.css' },
+  { output: 'rackroom.html', entry: 'src/lab.js', template: 'src/shell.html' },
+];
+
+async function assetUrl(path, type) {
+  return 'data:' + type + ';base64,' + (await readFile(path)).toString('base64');
+}
+
+async function renderPage({ output, entry, template, styles }) {
+  const [shell, scripts, stylesheet] = await Promise.all([
+    readFile(template, 'utf8'),
+    build({ entryPoints: [entry], bundle: true, minify: true, legalComments: 'inline', write: false }),
+    styles ? readFile(styles, 'utf8') : '',
+  ]);
+  let html = shell.replace('/*STYLES*/', () => stylesheet);
+  if (output === 'index.html') {
+    const assets = await Promise.all([
+      assetUrl('src/home/geist.woff2', 'font/woff2'),
+      assetUrl('src/home/rack-preview.jpg', 'image/jpeg'),
+      assetUrl('src/home/ports-preview.jpg', 'image/jpeg'),
+    ]);
+    html = html.replace('/*GEIST*/', () => assets[0])
+      .replaceAll('/*RACK_PREVIEW*/', () => assets[1])
+      .replace('/*PORT_PREVIEW*/', () => assets[2]);
+  }
+  return html.replace('/*BUNDLE*/', () => scripts.outputFiles[0].text);
+}
 
 await mkdir('outputs', { recursive: true });
-await writeFile('outputs/rackroom.html', template.replace('/*BUNDLE*/', () => outputFiles[0].text));
+await Promise.all(pages.map(async page => {
+  await writeFile('outputs/' + page.output, await renderPage(page));
+}));
