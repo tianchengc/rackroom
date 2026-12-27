@@ -46,7 +46,7 @@ function family(id, name, role, layout, interfaces, path, link, entries) {
   return {
     id, name, role, layout, interfaces: Array.isArray(interfaces) ? interfaces : rackProfiles[interfaces],
     path, link: source(link),
-    products: entries.map(([id, name, purpose, variant]) => ({id, name, purpose, variant})),
+    products: entries.map(([id, name, purpose, variant, interfaces]) => ({id, name, purpose, variant, interfaces})),
   };
 }
 function domain(id, name, problem, families) {
@@ -62,6 +62,11 @@ export const domains = [
       ['c9400','Catalyst 9400 Series','Consolidate campus access links into a modular chassis. Line cards, supervisors, and power feed design matter for resilience.','chassis'],
       ['c9500','Catalyst 9500 Series','Aggregate access switches or form a campus core using a fixed platform. Expect more fiber-facing links than desk-facing copper.','aggregation'],
       ['c9600','Catalyst 9600 Series','Aggregate large campus networks in a modular core chassis. This is where many distribution or building uplinks converge.','coreChassis'],
+    ]),
+    family('c9000-smart','Cisco C9000 Smart Switches','Unified campus access, aggregation, and core','switch','access',access,cisco+'/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-faq.html',[
+      ['c9350','C9350 Series Smart Switches','Use a stackable campus access switch for demanding wired and PoE deployments. Check which copper speeds, PoE budget, and modular uplinks the selected model offers.'],
+      ['c9550','C9550 Series Smart Switches','Consolidate building uplinks into a fixed aggregation or core switch. Size high-speed uplinks for normal traffic and failure conditions.','aggregation'],
+      ['c9610','C9610 Series Smart Switches','Build a campus core from a modular chassis. Distribute uplinks across line cards and design around supervisor and power redundancy.','coreChassis'],
     ]),
     family('meraki-switching','Meraki switching','Cloud-managed LAN access','switch','access',access,meraki+'/switches/',[
       ['ms130','Meraki MS130','Use cloud-managed access switching for small sites and branches. Policy and monitoring are administered through Meraki Dashboard.'],
@@ -80,6 +85,7 @@ export const domains = [
       ['secure8100','8100 Series Secure Routers','Connect smaller sites and apply integrated edge protection with a suitable operating and management mode.','compact'],
       ['secure8200','8200 Series Secure Routers','Provide branch WAN connectivity and security policy on an integrated platform.'],
       ['secure8300','8300 Series Secure Routers','Support larger branch designs that need more interfaces or throughput.'],
+      ['secure8400','8400 Series Secure Routers','Connect high-demand sites with modular WAN connectivity and integrated security. Check the selected network modules, software mode, and service throughput.'],
       ['secure8500','8500 Series Secure Routers','Terminate high-capacity secure site connectivity at aggregation or hub locations.'],
     ]),
     family('meraki-edge','Meraki MX & MG','Cloud-managed WAN and cellular access','router','routing',branch,meraki+'/',[
@@ -92,6 +98,39 @@ export const domains = [
     ],['Branch edge','SD-WAN overlay','Hub edge','Application'],'/networking/sdwan-routers/index.html',[
       ['sdwan','Catalyst SD-WAN','Separate WAN underlay circuits from overlay reachability. Diagnose transport health before assuming a policy failure.'],
       ['sdwan-manager','Catalyst SD-WAN Manager','Use the management interface to monitor edges and apply centrally defined configurations.'],
+    ]),
+  ]),
+  domain('small-business','Small business','Connect a smaller site with a right-sized switch, AP, and gateway.',[
+    family('smb-catalyst','Catalyst 1200 & 1300','Small-site managed switching','switch',[
+      copper, optic,
+      service('Management interface','HTTPS or supported management tools','Configure VLANs, inspect link status, and confirm the management path reaches the switch. Do not assume the platform uses the same interface or features as enterprise Catalyst.'),
+      power,
+    ],['Endpoint','Small-site switch','Site gateway','Internet'],cisco+'/c/en/us/products/collateral/switches/catalyst-1200-series-switches/nb-06-cat1200-1300-ser-aag-cte-en.html',[
+      ['c1200','Catalyst 1200 Series','Use smart switching for a smaller office. Configure required VLANs and confirm whether the selected switch can power phones or APs.','compact'],
+      ['c1300','Catalyst 1300 Series','Use managed switching for a growing office. Plan access, uplinks, and remote administration with the specific model and supported features in mind.'],
+      ['c1300x','Catalyst 1300X Series','Use managed switching where more uplink capacity or supported stack options are needed. Verify which ports can serve the stack or uplink role.'],
+    ]),
+    family('business-switching','Cisco Business switches','Unmanaged to managed small-site switching','switch',[copper,optic,localConsole,power],['Endpoint','Office switch','Site gateway','Internet'],cisco+'/c/en/us/support/smb/product-support/small-business.html',[
+      ['business110','Cisco Business 110 Series','Add unmanaged wired ports to a simple network. If you need to configure VLAN membership or gain visibility from a managed switch, choose a managed model.','compact',[
+        ['Device connection','Ethernet port','Connect a host or supported PoE endpoint directly to an available switch port.'],
+        ['Upstream connection','Ethernet link','Connect one port to the existing LAN. Avoid redundant connections that could form a loop.'],
+      ]],
+      ['business220','Cisco Business 220 Series','Use smart switching for basic segmentation and managed access at a small site. Check management and PoE support on the selected model.','compact'],
+      ['business350','Cisco Business 350 Series','Recognize a managed access switch in installed small-business networks. Inspect VLANs and uplinks when a user loses access.'],
+    ]),
+    family('business-wireless','Cisco Business wireless','Small-site wireless access and mesh','ap',[poe,radio],wireless,cisco+'/c/en/us/support/smb/product-support/small-business.html',[
+      ['business-ap100','Cisco Business 100 Series APs','Serve a small office or shop. Verify Wi-Fi association, SSID policy, and wired uplink separately.'],
+      ['business-ap200','Cisco Business 200 Series APs','Deploy managed wireless for a small site and verify AP placement and Ethernet backhaul.'],
+      ['business-mesh','Cisco Business 100 Series Mesh Extenders','Extend coverage using a wireless connection to an upstream AP. Check backhaul signal as well as client signal.','ap',[
+        ['Mesh backhaul','Wireless uplink','The extender relays traffic to an upstream AP over the air. Place it where the upstream link is healthy.'],
+        ['Client access','Wi-Fi radio','Clients join the extended WLAN. Compare their experience near the extender and the upstream AP.'],
+      ]],
+    ]),
+    family('business-ops','Cisco Business Dashboard','Small-site device management','service',[
+      ['Device discovery','Dashboard probe','Identify supported endpoints and infrastructure on the managed site.'],
+      ['Administration','HTTPS interface','Read inventory and apply supported configuration or firmware changes.'],
+    ],['Site administrator','Cisco Business Dashboard','Supported small-site device'],cisco+'/c/en/us/support/smb/product-support/small-business.html',[
+      ['business-dashboard','Cisco Business Dashboard','Monitor and manage supported Cisco Business equipment across small sites.'],
     ]),
   ]),
   domain('wireless','Wireless','Connect people and mobile devices over the air.', [
@@ -118,10 +157,22 @@ export const domains = [
     family('nexus','Nexus Ethernet fabrics','Data-center leaf, spine, and fabric switching','switch','fabric',fabric,'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nb-06-nexus-9000-series-switches-so-cte-en.pdf',[
       ['nexus9300','Nexus 9300 Series','Use fixed switches as leaf or spine roles when the selected model and design fit. Learn which ports face servers and which face the fabric.','aggregation'],
       ['nexus9500','Nexus 9500 Series','Use a modular switching platform in designs that need chassis scale. Verify role and capabilities for the installed line cards.','coreChassis'],
+      ['nexus9100','N9100 Series','Connect data-center workloads with a fixed switching platform. Check the specific model’s network operating system, port capabilities, and management workflow.','aggregation'],
+      ['nexus9400','N9400 Series','Use a modular data-center switch with replaceable expansion modules. Plan host-facing and fabric-facing connectivity around those modules.','chassis'],
+      ['nexus9800','Nexus 9800 Series','Use a modular switch in high-scale data-center fabric designs. Verify fabric capacity and power planning under normal and failure conditions.','coreChassis'],
       ['nexus3000','Nexus 3000 Series','Recognize fixed data-center switching in installed low-latency or top-of-rack designs. Confirm lifecycle by model.','aggregation'],
+    ]),
+    family('advanced-dc','Nexus smart switching & accelerated networking','Workload security, ultra-low latency, and host offload','switch','fabric',fabric,'/networking/cloud-networking-switches/index.html',[
+      ['n9300-smart','N9300 Series Smart Switches','Place supported security and telemetry functions at the data-center access layer. Compare enforcement at the switch with controls managed at the workload boundary.','aggregation'],
+      ['nexus3550','Nexus 3550 Series','Use different ultra-low-latency switching and timing capabilities depending on the model. Measure the complete path when validating latency-sensitive designs.','aggregation'],
+      ['nexus-smartnic','Nexus SmartNIC','Offload supported functions at the server attachment point. Identify the physical network link as distinct from the host-side bus.','embedded',[
+        ['Host connection','PCIe interface','Seat the adapter in a supported server system and verify driver or application support.'],
+        ['Network connection','Ethernet interface','Connect the adapter to the appropriate fabric port and match speed and optical or copper media.'],
+      ]],
     ]),
     family('mds','MDS storage networking','Fibre Channel storage fabric','switch','storage',storage,'/networking/switches/index.html',[
       ['mds9100','MDS 9100 Series','Connect hosts and storage in a fixed Fibre Channel SAN switch. Trace application I/O through a host bus adapter and an independent storage fabric.'],
+      ['mds9200','MDS 9200 Series','Recognize multiservice storage switching used where a design integrates or extends storage fabric services. Confirm the installed ports and software feature set.'],
       ['mds9300','MDS 9300 Series','Aggregate host and storage Fibre Channel ports with a fixed SAN switching platform.'],
       ['mds9700','MDS 9700 Series','Scale the SAN fabric using modular Fibre Channel directors.','coreChassis'],
     ]),
@@ -131,6 +182,9 @@ export const domains = [
     ],['Network engineer','Fabric platform','Nexus leaf or spine'],'/software/index.html',[
       ['apic','ACI APIC','Apply policy to an ACI fabric. An endpoint group represents a set of endpoints with common policy. APIC manages the fabric.'],
       ['ndfc','Nexus Dashboard Fabric Controller','Build and operate supported data-center fabrics, including NX-OS VXLAN EVPN deployments.'],
+      ['nexus-hyperfabric','Nexus Hyperfabric','Use a managed fabric workflow to design, deploy, and operate supported distributed Nexus fabrics.'],
+      ['nexus-nd-insights','Nexus Dashboard Insights','Use network telemetry to identify operational anomalies and fabric issues in supported deployments.'],
+      ['nexus-data-broker','Nexus Dashboard Data Broker','Direct mirrored network traffic to appropriate monitoring tools. Verify the copy path without assuming it follows the application’s live path.'],
       ['nexus-dashboard','Nexus Dashboard','Use a common operational platform for supported fabric management and visibility functions.'],
       ['nxos','Nexus NX-OS','Recognize the network operating system on Nexus switches. Its interfaces, commands, and operational patterns differ from IOS XE.'],
     ]),
@@ -138,6 +192,8 @@ export const domains = [
       ['ucs-c220','UCS C220 Rack Server','Deploy a compact rack server for workloads. A server runs applications and depends on its network adapters and management path.'],
       ['ucs-c240','UCS C240 Rack Server','Deploy a larger rack server when local storage and expansion requirements call for it.'],
       ['ucs-x9508','UCS X9508 Chassis','Host modular compute nodes. Chassis fabric modules and upstream fabric design determine the node connectivity.','serverChassis'],
+      ['ucs-x410c','UCS X410c Compute Node','Slot a modular compute node into a supported X-Series chassis. Match its network and storage fabrics to the workload requirements.','serverChassis'],
+      ['ucs-c845a','UCS C845A M8 AI Server','Use GPU-capable rack compute for demanding AI workloads. Consider cluster fabric, storage bandwidth, and management alongside compute capacity.','serverChassis'],
       ['ucs-fi','UCS Fabric Interconnect','Aggregate UCS server connectivity and management at the fabric edge. Trace host traffic through the interconnect to the upstream Ethernet or storage network.','aggregation'],
     ]),
     family('compute-management','Intersight & hyperconverged infrastructure','Compute operations','service',[
@@ -145,6 +201,8 @@ export const domains = [
       service('Managed endpoint','Connector session','Supported systems report inventory and receive management changes using a connector or management endpoint.'),
     ],['Compute operator','Management platform','UCS endpoint'],'/computing/index.html',[
       ['intersight','Cisco Intersight','Operate supported compute infrastructure from a common management platform.'],
+      ['ucs-nutanix','Cisco Compute Hyperconverged with Nutanix','Run a supported hyperconverged design using Cisco compute and Nutanix software. Distinguish application, storage replication, and management traffic.'],
+      ['cimc','Cisco Integrated Management Controller','Administer supported servers out of band. Verify management can remain operational when the host OS network is unavailable.'],
       ['flexpod','FlexPod','Recognize an integrated infrastructure design combining Cisco networking and compute with NetApp storage.'],
     ]),
   ]),
@@ -152,25 +210,97 @@ export const domains = [
     family('provider-routing','IOS XR routing platforms','Provider access, aggregation, and core','router','wan',core,'/networking/sdwan-routers/8000-series/index.html',[
       ['ncs540','NCS 540 Series','Aggregate service-provider access links near customer or mobile sites.'],
       ['ncs5500','NCS 5500 Series','Build high-density packet aggregation or backbone roles according to the platform and service design.','aggregation'],
+      ['ncs560','NCS 560 Series','Aggregate provider access circuits from metro or mobile networks into the routed backbone.'],
+      ['ncs5700','NCS 5700 Series','Recognize a high-capacity IOS XR family for aggregation and core designs. Validate line-card and optics compatibility at the target speeds.','aggregation'],
       ['cisco8100xr','Cisco 8100 Series Routers','Use a fixed IOS XR platform in provider or large-scale IP networks. This Cisco 8000 family is distinct from the similarly numbered enterprise secure routers.','aggregation'],
       ['cisco8800','Cisco 8800 Series Routers','Use a modular Cisco 8000 chassis for high-capacity core, aggregation, or edge roles.','coreChassis'],
       ['asr9000','ASR 9000 Series','Recognize an IOS XR routing family for high-capacity provider edge and aggregation deployments.','coreChassis'],
+    ]),
+    family('crosswork','Cisco Crosswork','Provider automation, orchestration, and service assurance','service',[
+      ['Operator intent','API, service model, or workflow','Describe a service change with context so the platform can coordinate which devices or domains need configuration.'],
+      ['Network integration','Device adapters and telemetry','Read operational data and push approved changes using the protocol or adapter supported by each target.'],
+    ],['Network operator','Crosswork platform','Provider network','Service outcome'],cisco+'/c/en/us/products/collateral/cloud-systems-management/crosswork-network-automation/solution-overview-c22-739633.html',[
+      ['crosswork-automation','Crosswork Network Automation','Coordinate provider network visibility and automation. Relate the control, configuration, and telemetry paths before changing a service.'],
+      ['crosswork-nso','Crosswork Network Services Orchestrator','Translate service models into coordinated device configuration. Compare intended service parameters to the actual state on multiple devices.'],
+      ['crosswork-workflow','Crosswork Workflow Manager','Coordinate multi-step operations such as provisioning and validation. Plan for error handling when one system in the workflow fails.'],
+      ['crosswork-cloud','Crosswork Cloud','Use cloud-delivered visibility for supported provider network data. Establish the monitoring scope before interpreting a routing or service anomaly.'],
+      ['crosswork-assurance','Crosswork Assurance','Measure service performance and narrow down degradation with service and network telemetry.','service',[
+        ['Test input','Active probe or telemetry','Measure delay, loss, and availability between selected vantage points.'],
+        ['Assurance view','Service performance data','Correlate a symptom with affected locations and links before narrowing down the fault.'],
+      ]],
+      ['crosswork-sensors','Crosswork Assurance Sensors','Measure behavior at selected network locations so an operator can distinguish a local access failure from wider degradation.'],
     ]),
     family('optical','Optics & transport','Physical-layer connectivity','optical','optical',['Client router','Optic or transport system','Fiber span','Remote receiver'],'/networking/index.html',[
       ['sfp','SFP and SFP+ modules','Convert a compatible small-form-factor port to the appropriate physical interface. Check the device compatibility and optical type before connecting.','transceiver'],
       ['qsfp','QSFP-family modules','Connect higher-speed interfaces or supported breakout paths. The module form factor alone does not tell you which rates or modes are supported.','transceiver'],
       ['acacia','Acacia coherent pluggables','Carry data over an optical wavelength using coherent transport. Validate host support and optical design across the entire span.','transceiver'],
+      ['qdd-ols','QSFP-DD Pluggable Open Line System','Add optical line-system functions in a supported pluggable form factor. Confirm placement and link design with the host and line-system documentation.','transceiver'],
       ['ncs1000','NCS 1000 Series','Transport traffic over an optical line system. Trace client optics and line wavelengths separately when isolating a problem.'],
+    ]),
+    family('optical-line','Cisco line systems & transport','Optical wavelength routing and transport','optical',[
+      ['Client handoff','Client Ethernet or transponder','Connect a client signal or router optic to the optical deployment. Identify where the client ends and the line system begins.'],
+      ['Line side','DWDM span','Carry multiple wavelengths over fiber. Check channel plan, optical loss, and any amplifier or ROADM stages before commissioning.'],
+      management,power,
+    ],['Client router','Optical line system','Fiber span','Remote line system','Receiving router'],'https://www.cisco.com/c/en/us/support/optical-networking/category.html',[
+      ['ncs1010','NCS 1010','Use a modular optical line system in a routed optical design. Follow the wavelength through the line equipment separately from IP forwarding.'],
+      ['ncs2000','NCS 2000 Series','Recognize a DWDM transport family with modular line equipment. Check how the configured nodes add, drop, or pass each wavelength.','chassis'],
+      ['ncs4000','NCS 4000 Series','Recognize a converged optical and packet transport platform. Trace which layer handles the affected service before troubleshooting.','coreChassis'],
+      ['ons15454','ONS 15454 Series','Recognize a long-deployed multiservice optical transport platform. Verify the installed card types and support milestones for the specific configuration.','chassis'],
+      ['optical-passive','Optical passive components','Recognize passive filters and multiplexing components along a fiber path. They require no management interface, so inspect physical connections and optical measurements.','transceiver'],
+    ]),
+  ]),
+  domain('broadband','Broadband & mobile','Connect subscriber access networks to shared provider services.',[
+    family('provider-broadband','Broadband access & subscriber edge','Cable access and IP subscriber termination','router',[
+      ['Access side','Aggregation or RF access','Traffic reaches the provider from cable, fiber, or another access technology. Match the physical plant and handoff to the service design.'],
+      ['Network side','Provider core transport','Forward subscriber traffic into the IP network after it reaches the service edge.'],
+      management,power,
+    ],['Subscriber device','Access network','Subscriber edge','Provider IP services'],'https://www.cisco.com/c/en/us/support/video/index.html',[
+      ['cbr8','Cisco cBR-8 Converged Broadband Router','Recognize a cable access platform that terminates DOCSIS services and connects subscribers to the provider IP network.','coreChassis',[
+        ['Cable access','DOCSIS cable services','The platform serves cable modem traffic. Investigate RF or remote PHY issues separately from upstream IP routing.'],
+        ['IP uplink','Provider Ethernet','Forward aggregated traffic to the provider network. Verify the core handoff alongside subscriber-side service health.'],
+        management,power,
+      ]],
+      ['remote-phy','Remote PHY Compact Nodes','Move physical-layer cable functions toward the subscriber in a distributed cable design. Trace the coaxial access side separately from the digital Ethernet backhaul.','rugged'],
+      ['cloud-bng','Cloud Native Broadband Network Gateway','Terminate and manage broadband subscriber sessions in a cloud-native BNG design. Compare session state, address assignment, and upstream transport.','virtualRouter'],
+    ]),
+    family('mobile-core','Mobile packet core','Mobile sessions and subscriber policy','service',[
+      ['Access-side tunnel','Packet core transport','Receive subscriber traffic from the mobile access network through applicable transport and tunnel interfaces.'],
+      ['Policy or session','Subscriber control service','Apply subscriber identity and session rules separately from forwarding user packets.'],
+    ],['Mobile user','Radio access network','Mobile packet core','Internet or private service'],'https://www.cisco.com/c/en/us/support/wireless/index.html',[
+      ['asr5000','ASR 5000 Series','Recognize an established mobile packet-core platform in a carrier network. Identify its role using the live function and software, because the same hardware line can host different services.','coreChassis'],
+      ['mobile-policy','Cisco Policy Suite for Mobile','Use subscriber policy and charging interfaces to control allowed service behavior.'],
+      ['mobile-epdg','Cisco evolved Packet Data Gateway','Recognize an interworking function that can connect suitable untrusted access such as Wi-Fi to a mobile packet core.'],
     ]),
   ]),
   domain('industrial','Industrial & IoT','Connect machines, remote sites, and rugged environments.', [
     family('ie','Catalyst Industrial Ethernet','Machine access and industrial aggregation','rugged','industrial',['Machine or PLC','Industrial switch','Cell aggregation','Plant network'],'/networking/switches/index.html',[
       ['ie3100','Catalyst IE3100 Series','Connect industrial endpoints in compact installations such as control cabinets.'],
+      ['ie3200','Catalyst IE3200 Series','Use fixed industrial switching to connect machinery or other Ethernet endpoints in a cabinet.'],
       ['ie3300','Catalyst IE3300 Series','Use modular, rugged switching at an industrial cell or remote site.'],
       ['ie3400','Catalyst IE3400 Series','Connect OT devices in harsh locations. Confirm environmental rating, power, and design features for the specific model.'],
+      ['ie3500','Catalyst IE3500 Series','Evaluate a newer rugged platform for access in industrial networks. Check the enclosure and front-panel connection requirements for the chosen variant.'],
       ['ie9300','Catalyst IE9300 Series','Aggregate industrial Ethernet using a rack-mount rugged platform.','aggregation'],
     ]),
+    family('embedded-switching','Cisco embedded switching','Board-level switching for purpose-built systems','embedded',[
+      ['System-side network','Board connector or backplane','Connect internal processors, peripherals, and carrier-board interfaces. Read the integrator’s hardware map before assuming a standard rack-switch layout.'],
+      ['External network','Carrier or front-panel interface','Use the exported Ethernet or optical interface to reach the rest of the system network.'],
+      ['Recovery access','Board-level console','Use the carrier-specific cable and pinout for management or local recovery.'],
+      ['Board power','Host DC feed','The host or carrier board provides power. Check system constraints and cooling requirements before integration.'],
+    ],['Embedded endpoint','Switch module','Carrier or network uplink','Industrial system'],cisco+'/c/en/us/products/collateral/switches/catalyst-ess9300-embedded-series/datasheet-c78-744825.html',[
+      ['ess3300','Embedded Services 3300 Series','Add embedded Gigabit Ethernet switching to a custom equipment enclosure. The integrator decides how to present the interfaces to the rest of the product.'],
+      ['ess9300','Catalyst ESS9300 Embedded Series','Build higher-speed switching into a rugged system using a supported board and carrier arrangement. Identify which interfaces are internal and which leave the enclosure.'],
+      ['ess9300xmc','ESS9300 XMC+ module','Recognize an ESS9300 form factor intended for a compatible carrier system. Validate the actual exported optical, copper, and management connections.'],
+    ]),
+    family('embedded-routing','Cisco embedded routing','Board-level routing for rugged systems','embedded',[
+      ['Switched LAN','Carrier-board Ethernet','Connect onboard endpoints to the module’s switched interfaces.'],
+      ['Routed WAN','Gigabit Ethernet','Connect a routed interface to the host product’s WAN handoff. Validate route design independently of the connector choice.'],
+      ['Management','Embedded console','Use the host system’s exposed console and supported management interfaces.'],
+      ['Board power','Host DC feed','Power and cooling are part of the integrator’s system design.'],
+    ],['Onboard endpoint','Embedded router','External WAN','Operations system'],'/networking/sdwan-routers/6300-embedded-series-router/index.html',[
+      ['esr6300','ESR6300 Embedded Series Router','Add a Cisco IOS XE router to a purpose-built system. Trace the switched LAN, routed WAN, and carrier connections separately.'],
+    ]),
     family('ir','Cisco industrial routers','Remote and mobile industrial routing','rugged','industrialRouter',['Remote machine','Industrial router','Cellular or wired WAN','Operations center'],cisco+'/c/en/us/products/collateral/networking/industrial-routers-gateways/industrial-router-portfolio-aag.html',[
+      ['ir1000','IR1000 Rugged Secure Routers','Connect a compact field cabinet using a small rugged router. Identify the available wired or cellular handoffs on the chosen model.'],
       ['ir1101','Catalyst IR1101','Connect compact remote deployments where cellular WAN and space constraints matter.'],
       ['ir1800','Catalyst IR1800 Series','Connect mobile and field deployments. Antenna placement and WAN redundancy are part of the network design.'],
       ['ir8100','Catalyst IR8100 Series','Connect outdoor installations using a platform designed for harsh conditions.'],
@@ -179,6 +309,15 @@ export const domains = [
     family('industrial-wireless','Industrial wireless','Rugged industrial access','ap',[poe,radio],['Mobile machine','Rugged AP','Industrial access network','Plant application'],'/networking/industrial-wireless/outdoor-wireless/index.html',[
       ['iw9167','Catalyst IW9167 Series','Provide wireless connectivity in outdoor or demanding industrial environments. Match software mode to the design.','outdoorAp'],
       ['iw9165','Catalyst IW9165 Series','Connect industrial clients or infrastructure using variants designed for mobile or rugged applications.','outdoorAp'],
+    ]),
+    family('industrial-security','Industrial security','OT asset discovery, firewalling, and remote access','service',[
+      ['OT visibility','Network sensor or mirrored traffic','Monitor industrial communications using an appropriate passive or device-integrated visibility design.'],
+      ['Operational policy','Asset inventory or access control','Group OT devices and services by operational role, then monitor or enforce policy at supported points.'],
+    ],['OT device','Industrial network','Security service','OT operator'],'/security/industrial-security/index.html',[
+      ['cyber-vision','Cisco Cyber Vision','Discover industrial assets and observe their communications. Use the information to plan segmentation without interrupting machine control.'],
+      ['sea','Cisco Secure Equipment Access','Provide governed remote access to industrial equipment. Check which operators and vendors can reach each target and when.'],
+      ['isa3000','Cisco ISA3000','Place a rugged firewall between industrial zones. Validate accepted operational flows with the plant team before enforcing policy.','rugged',rackProfiles.firewall],
+      ['iot-fnd','Cisco IoT Field Network Director','Manage supported field network devices and inspect their connectivity and operational state.'],
     ]),
     family('physical','Meraki smart cameras & sensors','Physical security and environment telemetry','camera',[
       service('Uplink','Network connection','Supported cameras connect by Ethernet or Wi-Fi based on model and deployment. Sensors usually need a compatible gateway.'),
@@ -190,6 +329,8 @@ export const domains = [
   ]),
   domain('security','Security','Control access and protect traffic across trust boundaries.', [
     family('secure-firewall','Cisco Secure Firewall','Stateful inspection at zone boundaries','firewall','firewall',edge,'/security/firewalls/index.html',[
+      ['firepower1000','Firepower 1000 Series','Recognize a compact firewall you may encounter at existing branches. Check operating mode and lifecycle for the specific model before planning replacements.','compact'],
+      ['firepower9300','Firepower 9300 Series','Recognize a high-capacity modular security chassis. Identify the chassis interfaces and installed service modules before troubleshooting.','coreChassis'],
       ['sf200','Secure Firewall 200 Series','Protect smaller locations or distributed edges with a compact security appliance.','compact'],
       ['sf1200','Secure Firewall 1200 Series','Inspect traffic at branch and small-campus boundaries. Trace inside and outside interfaces, policy, and translation separately.'],
       ['sf3100','Secure Firewall 3100 Series','Secure higher-capacity campus or data-center traffic. Validate stateful flows and failover behavior.'],
@@ -203,6 +344,17 @@ export const domains = [
     ],['User or endpoint','Authenticator or application','Identity decision','Role or policy'],'/software/index.html',[
       ['ise','Identity Services Engine','Authorize wired or wireless sessions with policy. The switch or AP enforces the result received from ISE.'],
       ['duo','Duo','Verify users and devices for application access. Consider identity enrollment and recovery as part of deployment.'],
+    ]),
+    family('security-analytics','Detection, investigation & email security','Analyze traffic, files, and message flow','service',[
+      ['Signal intake','Telemetry, mail, or file submission','Capture events from the appropriate sensor or integration. Compare what the collection point can see with what the investigation needs.'],
+      ['Response','Detection or policy result','Review evidence and take an appropriate policy action through the supported enforcement or response system.'],
+    ],['Signal source','Security platform','Analyst or enforcement point'],'/software/index.html',[
+      ['talos','Cisco Talos','Use threat intelligence to inform investigation and policy. Talos operates as a research and intelligence capability, not a wired appliance.'],
+      ['secure-email','Cisco Secure Email','Inspect inbound or outbound mail via supported service and deployment options. Trace SMTP flow and verdict separately.'],
+      ['secure-malware','Cisco Secure Malware Analytics','Analyze suspicious files in a controlled environment and consume the resulting report through the appropriate integration.'],
+      ['secure-network-analytics','Cisco Secure Network Analytics','Use network flow telemetry to investigate anomalous communications. Verify sensor and exporter coverage before drawing conclusions.'],
+      ['telemetry-broker','Cisco Telemetry Broker','Collect and distribute telemetry to selected analytics tools. Separate source visibility issues from collection and forwarding policy.'],
+      ['multicloud-defense','Cisco Multicloud Defense','Manage network security policies and gateway enforcement across supported cloud environments.'],
     ]),
     family('cloud-security','Cloud & endpoint security','Controls beyond the building perimeter','service',[
       service('Traffic entry','Agent, DNS, or tunnel','Direct traffic or metadata to the relevant service using a supported integration.'),
@@ -224,6 +376,19 @@ export const domains = [
       service('Calling registration','SIP or managed calling','The phone registers with a supported calling service. A live switch link alone does not prove registration.'),
     ],['Desk phone','Access switch','Calling service','Remote party'],cisco+'/c/en/us/products/collateral/collaboration-endpoints/ip-phones/desk-phone-9800-series-ds.html',[
       ['phone9800','Cisco Desk Phone 9800 Series','Connect a physical user endpoint to an enterprise calling system. Learn to distinguish network, registration, and media problems.'],
+      ['phone7800','Cisco IP Phone 7800 Series','Recognize a wired enterprise voice endpoint in existing deployments. Inspect switchport configuration and call registration separately.'],
+      ['wireless-phone','Cisco Wireless Phone 840 & 860','Provide enterprise calling across Wi-Fi. Confirm WLAN roaming and voice QoS as well as registration.','phone',[
+        ['Wi-Fi access','Wireless station','Associate the handset to the voice-capable WLAN. Validate signal and roaming at the actual work locations.'],
+        ['Call registration','Supported calling service','The phone needs network reachability and credentials for the calling platform.'],
+      ]],
+      ['dect6800','Cisco IP DECT 6800 Series','Use a DECT handset and base station for mobile voice at a site. The handset’s DECT radio path is distinct from the base station’s Ethernet network.','phone',[
+        ['Handset link','DECT radio','The handset registers to a paired DECT base station within radio coverage.'],
+        ['Base station uplink','IP connectivity','The base station reaches the calling platform through the site LAN.'],
+      ]],
+      ['ata190','Cisco ATA 190 Series','Integrate an analog phone or supported endpoint with IP calling. Inspect power, wiring, and signaling on the proper side of the adapter.','compact',[
+        ['Analog device','FXS telephone port','Connect the supported analog endpoint with the appropriate telephone wiring.'],
+        ['IP uplink','Ethernet','Connect the adapter to the LAN so it can register with the calling service.'],
+      ]],
       ['phone8800','Cisco IP Phone 8800 Series','Recognize a widely deployed enterprise desk-phone family and verify the specific model’s PoE and calling support.'],
     ]),
     family('room','Cisco room devices','Room video, audio, and presentation','room',[
@@ -231,6 +396,8 @@ export const domains = [
       service('Room peripherals','Display, camera, or audio','Connect compatible room equipment and verify local signal paths separately from network reachability.'),
     ],['Meeting room','Access network','Meeting service','Remote room'],'https://www.webex.com/us/en/devices/room-devices.html',[
       ['room-bar','Cisco Room Bar','Add video and audio to a meeting room using a compact room device.','camera'],
+      ['desk-series','Cisco Desk Series','Use an integrated device for a personal office or small collaboration space. Inspect Ethernet or supported Wi-Fi connectivity and local peripherals.'],
+      ['room-navigator','Cisco Room Navigator','Provide a room booking or meeting control surface. Match the device’s deployment mode to its network, room endpoint, and power requirements.'],
       ['room-kit','Cisco Room Kit','Build a meeting room with a room collaboration system and supported peripherals.'],
       ['board-pro','Cisco Board Pro','Equip a collaboration space with an integrated room display and meeting device.'],
     ]),
@@ -242,6 +409,9 @@ export const domains = [
       ['webex-meetings','Webex Meetings','Connect participants and meeting rooms to collaboration sessions.'],
       ['webex-cc','Webex Contact Center','Connect customers and agents with cloud contact-center services and workflows.'],
       ['cucm','Unified Communications Manager','Manage enterprise call control in deployments that use Cisco on-premises calling infrastructure.'],
+      ['expressway','Cisco Expressway','Recognize a collaboration edge service used for supported traversal and remote access. Trace the external connection through the correct internal and external components.'],
+      ['emergency-responder','Cisco Emergency Responder','Associate enterprise calling endpoints with location information used for emergency call routing. Follow the applicable deployment and jurisdictional requirements.'],
+      ['broadworks','Cisco BroadWorks','Recognize a communications platform used by service providers for managed calling services. Trace provisioning and endpoint registration separately.'],
       ['cube','Cisco Unified Border Element','Connect SIP voice domains through a Cisco session border controller.'],
     ]),
   ]),
@@ -250,6 +420,7 @@ export const domains = [
       service('Automation interface','HTTPS and APIs','Operators discover devices, define intended configuration, or make controlled changes.'),
       service('Device telemetry','Management network','Managed infrastructure provides status, statistics, and event data on a separate operational path.'),
     ],['Network engineer','Management platform','Campus device'],'/software/index.html',[
+      ['cloud-control','Cisco Cloud Control','Relate operations data across supported Cisco management tools. Confirm the native controller and the central platform agree before applying a change.'],
       ['catalyst-center','Catalyst Center','Plan, provision, and monitor supported campus devices. Use assurance data to narrow down where a client experience failed.'],
       ['iosxe','IOS XE','Recognize the operating system used across many Catalyst platforms. Use CLI or supported APIs to inspect and configure device state.'],
       ['iosxr','IOS XR','Recognize the network operating system used by many Cisco service-provider platforms. Learn how its commit model differs from IOS XE.'],
@@ -270,13 +441,13 @@ export const domains = [
 
 export const catalog = domains.flatMap(domain => domain.families.flatMap(family => family.products.map(product => ({
   domain, family, product,
-  path: product.variant === 'coreChassis' || product.variant === 'aggregation' && family.id === 'catalyst-switching' ? campus : family.path,
+  path: ['catalyst-switching','c9000-smart'].includes(family.id) && ['aggregation','coreChassis'].includes(product.variant) ? campus : family.path,
   layout: product.variant || family.layout,
-  interfaces: product.variant === 'virtualRouter' ? [
+  interfaces: product.interfaces ?? (product.variant === 'virtualRouter' ? [
     service('Data interface','Virtual Ethernet NIC','Connect the VM to the intended virtual network. Confirm the platform’s interface mapping before applying policy.'),
     service('Management interface','Virtual management network','Use the VM console or supported management network to administer the appliance.'),
   ] : product.variant === 'transceiver' ? [
     service('Switch or router cage','Electrical host interface','Seat the module in a compatible host port. Confirm supported form factor and software requirements.'),
     service('Optical connector','Fiber link','Choose the right fiber and far-end optic for the interface and reach.'),
-  ] : family.id === 'catalyst-switching' && ['aggregation','coreChassis'].includes(product.variant) ? rackProfiles.aggregation : family.interfaces,
+  ] : ['catalyst-switching','c9000-smart'].includes(family.id) && ['aggregation','coreChassis'].includes(product.variant) ? rackProfiles.aggregation : family.interfaces),
 }))));

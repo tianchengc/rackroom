@@ -95,7 +95,33 @@ function rackDevice(device, form) {
   return points;
 }
 
+function embeddedModule(device) {
+  const pcb = 0x286452;
+  piece(device,[2.83,.069,1.84],[0,0,0],pcb);
+  for (const x of [-1.23,1.23]) {
+    for (const z of [-.74,.74]) piece(device,[.079,.028],[x,.045,z],colors.metal,20);
+  }
+  for (let lane=0;lane<6;lane++) {
+    piece(device,[1.18,.012,.012],[-.46,.043,-.40+lane*.114],0x98a96a);
+  }
+  piece(device,[.69,.10,.68],[.14,.082,-.06],colors.dark);
+  for (let n=0;n<10;n++) {
+    const x = -.145+n*.063;
+    piece(device,[.017,.014,.093],[x,.052,.31],colors.metal);
+    piece(device,[.017,.014,.093],[x,.052,-.43],colors.metal);
+  }
+  for (const z of [-.33,.03,.38]) piece(device,[.29,.05,.21],[-.60,.06,z],colors.frame);
+  piece(device,[.31,.109,.74],[-1.04,.08,.04],colors.dark);
+  piece(device,[.74,.15,.38],[.83,.103,.48],colors.metal);
+  piece(device,[.65,.10,.03],[.83,.109,.68],colors.dark);
+  piece(device,[.56,.10,.106],[.86,.075,-.64],colors.dark);
+  for (let n=0;n<5;n++) piece(device,[.036,.028,.04],[.68+n*.083,.126,-.64],colors.amber);
+  piece(device,[.35,.087,.195],[-.59,.082,-.682],colors.light);
+  return [[-1.06,.193,.04],[.92,.126,.739],[.89,.166,-.64],[-.59,.168,-.682]];
+}
+
 function appliance(device, form) {
+  if (form === 'embedded') return embeddedModule(device);
   if (form === 'ap' || form === 'outdoorAp' || form === 'sensor') {
     const outdoor = form === 'outdoorAp';
     const width = form === 'sensor' ? 1.65 : 2.27;
@@ -279,7 +305,11 @@ export function createDeviceModel(container, onInspect, onView) {
       cable = new T.Mesh(new T.TubeGeometry(curve,26,.031,8,false),cableMaterial);
       scene.add(cable);
     }
-    if (reframe) pose(marker.position.z < -.2 ? 'rear' : marker.position.y>.18 && layout==='ap' ? 'profile' : 'front');
+    if (reframe) {
+      const side = layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'profile'
+        : marker.position.z < -.2 ? 'rear' : 'front';
+      pose(side);
+    }
     else render();
   }
 

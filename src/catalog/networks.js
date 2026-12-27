@@ -1,0 +1,192 @@
+const environments = [
+  {
+    name:'Campus',
+    story:'Follow an employee’s web request from their desk to a protected service.',
+    nodes:[
+      ['Workstation','Source','Creates an IP packet and sends it toward its default gateway if the server is on another subnet.'],
+      ['Access switch','Copper Ethernet','Learns the workstation MAC address and forwards frames in the user VLAN.','c9300'],
+      ['Distribution','Fiber uplink','Acts as the default gateway in this design. It routes the packet out of the source VLAN.','c9500'],
+      ['Security boundary','Routed link','Applies policy between the user and service zones. Whether the session is allowed depends on the policy and return path.','sf1200'],
+      ['Application server','Service VLAN','Accepts the request on its application port and sends a response through its gateway.','ucs-c220'],
+    ],
+    supporting:['Network management','Catalyst Center uses a management path for inventory, visibility, and configuration. The user’s application request does not pass through it.','catalyst-center'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html',
+    lab:'inter-vlan',
+  },
+  {
+    name:'Wireless',
+    story:'Follow a laptop on a centrally switched WLAN. The AP tunnels client traffic to a controller in this example.',
+    nodes:[
+      ['Laptop','Source','Joins an SSID. Association and authentication must succeed before ordinary client traffic can flow.'],
+      ['Access point','Wi-Fi','Receives the wireless frame and sends client data toward the controller over its wired connection.','cw9166'],
+      ['Access switch','PoE Ethernet','Powers the AP and carries its traffic into the routed infrastructure. A live Ethernet link does not establish a controller session.','c9300'],
+      ['Wireless controller','CAPWAP over IP','Terminates the AP tunnel for this WLAN and places the traffic onto the appropriate client network. Local switching follows a different data path.','c9800'],
+      ['Client gateway','Client VLAN','Routes traffic from the wireless client subnet to other networks. DHCP scope and policy need to match the WLAN’s VLAN assignment.','c9500'],
+    ],
+    supporting:['Authentication','Cisco ISE can act as the RADIUS server for an enterprise WLAN. Identity messages support admission, while client application traffic follows the path above.','ise'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html',
+    lab:'ssid-vlan',
+  },
+  {
+    name:'Branch WAN',
+    story:'Follow a branch user to an application at a hub over a Catalyst SD-WAN overlay.',
+    nodes:[
+      ['Branch client','Source','Starts a session to an internal application.'],
+      ['Branch switch','Ethernet','Connects the user to the LAN and forwards toward the branch gateway.','c9200'],
+      ['Branch WAN edge','Routed handoff','Classifies application traffic and selects an available tunnel according to routing and policy.','c8300'],
+      ['Hub WAN edge','Overlay tunnel','Receives the tunneled traffic via a working WAN underlay, removes the overlay encapsulation, and routes toward the hub service network.','c8500'],
+      ['Hub application','Service network','Responds using a route back to the branch. Healthy tunnels alone do not guarantee that the application or its return path works.'],
+    ],
+    supporting:['WAN management','SD-WAN Manager provisions policy and collects operational data. WAN edges forward application traffic across the overlay.','sdwan-manager'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
+    lab:'sdwan-sla',
+  },
+  {
+    name:'Data center',
+    story:'Follow traffic between workloads on different leaves of a VXLAN fabric.',
+    nodes:[
+      ['Source workload','Source','Sends an Ethernet frame into the host’s network adapter.','ucs-c220'],
+      ['Source leaf','Server Ethernet','Classifies the source network and encapsulates the traffic in VXLAN when the destination is on another VTEP.','nexus9300'],
+      ['Spine','Routed fabric link','Forwards the outer IP packet toward the destination leaf. It does not need to terminate the workload VLAN for this path.','nexus9500'],
+      ['Destination leaf','VXLAN tunnel','Removes the encapsulation, then delivers traffic toward the destination network or host.','nexus9300'],
+      ['Destination workload','Server Ethernet','Consumes the original traffic. Reachability depends on both the routed underlay and the overlay mapping.','ucs-c240'],
+    ],
+    supporting:['Fabric operations','Nexus Dashboard provides supported fabric management and visibility. It is a separate operational service.','nexus-dashboard'],
+    reference:'https://www.cisco.com/c/en/us/support/docs/switches/nexus-9000-series-switches/118978-config-vxlan-00.html',
+    lab:'vxlan-vni',
+  },
+  {
+    name:'Industrial',
+    story:'Trace approved telemetry from a production cell to a historian in the industrial DMZ.',
+    nodes:[
+      ['PLC','Source','Produces operating data. Time-sensitive local control flows can remain inside the cell.'],
+      ['Cell switch','Industrial Ethernet','Connects the PLC and its local peers to the cell access network.','ie3400'],
+      ['Industrial boundary','Routed or firewall link','Enforces the zone policy. The authorized historian flow crosses the boundary without giving enterprise workstations direct access to the cell.','sf1200'],
+      ['Historian','Industrial DMZ','Records telemetry for later analysis. Its placement keeps the production and enterprise trust zones distinct.'],
+    ],
+    supporting:['Remote connectivity','When an isolated industrial site needs backhaul, a rugged router can provide a managed WAN or cellular uplink. It is an alternate design choice.','ir1101'],
+    reference:'https://www.cisco.com/c/en/us/solutions/design-zone/industrial-iot-cisco-validated/manufacturing/sd-access-for-manufacturing-fabric-to-distribution-layer.html',
+    lab:'industrial-cell-segmentation',
+  },
+  {
+    name:'Service provider',
+    story:'Follow an example customer packet across an MPLS Layer 3 VPN.',
+    nodes:[
+      ['Customer edge','Source site','Sends packets to the carrier handoff and exchanges customer routing information with the provider edge.','c8300'],
+      ['Ingress provider edge','Access circuit','Looks up the destination in the customer VRF and adds labels for transport and VPN forwarding.','cisco8100xr'],
+      ['Provider core','MPLS backbone','Forwards based on the transport label. It need not carry the customer VPN’s routing table for this role.','cisco8800'],
+      ['Egress provider edge','MPLS backbone','Uses VPN forwarding information to deliver traffic toward the correct customer site.','cisco8100xr'],
+      ['Remote customer edge','Access circuit','Receives the customer packet and routes toward the remote LAN.','c8300'],
+    ],
+    supporting:['Optical transport','A packet router’s port may hand off to an optical transport system. The wavelength moves bits between sites and does not participate in the customer’s VRF.','ncs1000'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html',
+    lab:'bgp-import-policy',
+  },
+  {
+    name:'Small office',
+    story:'Follow web traffic from a wired small-office device through its Internet gateway.',
+    nodes:[
+      ['Office endpoint','Source','Uses its local gateway to reach a destination outside the office subnet.'],
+      ['Small-site switch','Ethernet','Provides wired access and separates device groups into configured VLANs.','c1300'],
+      ['Office gateway','LAN uplink','Routes toward the provider and applies the office’s firewall and translation policy.','mx'],
+      ['Internet service','WAN handoff','Receives the request. Check the LAN, gateway policy, and WAN handoff independently when Internet access fails.'],
+    ],
+    supporting:['Device administration','Cisco Business Dashboard manages supported devices. Verify compatibility before using it with equipment from multiple product families.','business-dashboard'],
+    reference:'https://www.cisco.com/c/en/us/support/smb/product-support/small-business.html',
+    lab:'nat-pat',
+  },
+  {
+    name:'Storage fabric',
+    story:'Trace a host storage operation over one path of an independently redundant Fibre Channel fabric.',
+    nodes:[
+      ['Database server','Source','An application issues storage I/O. A Fibre Channel host bus adapter sends it to the storage fabric.','ucs-c240'],
+      ['SAN switch','Fibre Channel link','Forwards frames through the fabric. The active zone determines whether the host initiator can communicate with this storage target.','mds9100'],
+      ['Storage array','Target port','Presents the assigned LUN to the host. Array-side LUN permissions still matter after fabric zoning allows communication.'],
+    ],
+    supporting:['Second fabric','A separate HBA, switch, and target connection can provide another path. Host multipathing and a controlled failover exercise prove whether it can carry the workload.','mds9300'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x.pdf',
+    lab:'san-fabric-failover',
+  },
+  {
+    name:'Desk phone',
+    story:'Follow boot and registration for a Cisco desk phone on an office voice VLAN.',
+    nodes:[
+      ['Desk phone','Source','Powers on and learns voice network settings from the access network.','phone9800'],
+      ['Access switch','PoE Ethernet','Provides power and advertises, through a supported discovery protocol, the voice VLAN to use.','c9300'],
+      ['Voice network','Voice VLAN','Provides IP configuration through DHCP. In this example, Option 150 supplies the provisioning server address.'],
+      ['Call control','Routed IP path','Receives SIP registration after the phone obtains its provisioning configuration. Media transport may follow a separate path.','cucm'],
+    ],
+    supporting:['Provisioning','The provisioning service supplies endpoint configuration. A working phone Ethernet link alone says little about whether provisioning or registration succeeded.','cucm'],
+    reference:'https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-communications-manager-version-115/220669-understand-sip-ip-phone-registration-pro.pdf',
+    lab:'phone-registration',
+  },
+];
+
+export function buildNetworkMaps(deviceEntries) {
+  const section = document.createElement('section');
+  section.className = 'network-maps';
+  section.id = 'network-maps';
+  section.setAttribute('aria-labelledby','network-maps-title');
+  section.innerHTML = `
+    <h2 id="network-maps-title">Where devices work together</h2>
+    <p>Choose a network and follow one traffic flow. Select any stage to see what the device does.</p>
+    <label>Network example <select class="environment-choice"></select></label>
+    <p class="environment-story"></p>
+    <ol class="environment-path" aria-label="Traffic path"></ol>
+    <div class="environment-detail" aria-live="polite"></div>
+    <aside class="environment-support" aria-label="Supporting service or infrastructure"></aside>
+    <div class="article-links"><a class="environment-lab">Practice this network role</a><a class="environment-source" target="_blank" rel="noopener">Cisco design reference ↗</a></div>
+  `;
+  const choice = section.querySelector('select');
+  const path = section.querySelector('.environment-path');
+  const detail = section.querySelector('.environment-detail');
+  const supporting = section.querySelector('.environment-support');
+  function productLink(id) {
+    const product = deviceEntries.find(entry => entry.product.id === id)?.product;
+    if (!product) return null;
+    const anchor = document.createElement('a');
+    anchor.href = '#' + product.id;
+    anchor.dataset.mapProduct = '';
+    anchor.textContent = 'Inspect ' + product.name + ' ↑';
+    return anchor;
+  }
+  function describe(container,name,description,productId) {
+    const title = document.createElement('h3');
+    const caption = document.createElement('p');
+    title.textContent = name;
+    caption.textContent = description;
+    container.replaceChildren(title,caption);
+    const anchor = productLink(productId);
+    if (anchor) container.append(anchor);
+  }
+  function selectNetwork(network) {
+    section.querySelector('.environment-story').textContent = network.story;
+    section.querySelector('.environment-lab').href = 'labs.html#lab/' + network.lab;
+    section.querySelector('.environment-source').href = network.reference;
+    const next = network.nodes.map(([name,connection,note,id],index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const label = document.createElement('strong');
+      const metadata = document.createElement('span');
+      button.type = 'button';
+      button.setAttribute('aria-pressed',String(index===0));
+      label.textContent = name;
+      metadata.textContent = connection;
+      button.append(metadata,label);
+      button.addEventListener('click',() => {
+        for (const other of path.querySelectorAll('button')) other.setAttribute('aria-pressed',String(other===button));
+        describe(detail,name,note,id);
+      });
+      item.append(button);
+      return item;
+    });
+    path.replaceChildren(...next);
+    const [name,,note,id] = network.nodes[0];
+    describe(detail,name,note,id);
+    describe(supporting,...network.supporting);
+  }
+  for (const [index,network] of environments.entries()) choice.add(new Option(network.name,String(index)));
+  choice.addEventListener('change',() => selectNetwork(environments[Number(choice.value)]));
+  selectNetwork(environments[0]);
+  return section;
+}

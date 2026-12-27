@@ -1,5 +1,7 @@
 import { catalog, domains, officialCatalog, officialSeriesIndex } from './data.js';
 import { createDeviceModel } from './model.js';
+import { buildNetworkMaps } from './networks.js';
+import { buildSeriesDirectory } from './series-directory.js';
 
 const initialDevice = 'c9300';
 const relatedPractice = {
@@ -36,8 +38,9 @@ export function mountCatalog(root) {
         <p>Start with a network role, then explore product families, inspect their interfaces, and trace where traffic goes. The interactive guide covers ${catalog.length} selected product entries.</p>
       </div>
       <div class="official-links">
+        <a class="official" href="#network-maps">Network maps ↓</a>
+        <a class="official" href="#series-directory">Series directory ↓</a>
         <a class="official" href="${officialCatalog}" target="_blank" rel="noopener">Cisco product catalog ↗</a>
-        <a class="official" href="${officialSeriesIndex}" target="_blank" rel="noopener">Cisco A–Z series index ↗</a>
       </div>
     </div>
     <div class="columns">
@@ -51,7 +54,7 @@ export function mountCatalog(root) {
       <article class="article" aria-labelledby="product-title">
         <div class="article-head">
           <div class="crumbs" data-ui="crumbs"></div>
-          <h2 id="product-title" data-ui="title"></h2>
+          <h2 id="product-title" data-ui="title" tabindex="-1"></h2>
           <p data-ui="purpose"></p>
         </div>
         <div class="exhibit">
@@ -89,6 +92,14 @@ export function mountCatalog(root) {
     </div>
   `;
   const ui = elements(root);
+  root.append(buildNetworkMaps(catalog),buildSeriesDirectory(catalog));
+  root.addEventListener('click',event => {
+    if (!event.target.closest('[data-map-product]')) return;
+    ui.search.value = '';
+    renderTree();
+    ui.title.focus({preventScroll:true});
+    root.querySelector('.article').scrollIntoView({block:'start'});
+  });
   let current;
   let activeInterface=0;
   let activeHop=0;
@@ -108,7 +119,7 @@ export function mountCatalog(root) {
     const terms=ui.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const found=catalog.filter(({domain,family,product}) => {
       const text=[domain.name,domain.problem,family.name,family.role,product.id,product.name,product.purpose].join(' ').toLowerCase();
-      return terms.every(term=>text.includes(term));
+      return terms.every(term=>text.includes(term) || term.startsWith(product.id + '-') || term.startsWith('ws-' + product.id + '-'));
     });
     ui.tree.replaceChildren();
     for (const domain of domains) {
@@ -144,7 +155,12 @@ export function mountCatalog(root) {
     }
     if (!found.length) {
       const note=document.createElement('p');
-      note.textContent='No matching products. Try “router”, “VLAN”, or a model such as “9300”.';
+      const index=document.createElement('a');
+      index.href=officialSeriesIndex;
+      index.target='_blank';
+      index.rel='noopener';
+      index.textContent='Check Cisco’s A–Z index ↗';
+      note.append('No matching entries. Try a network role or a model family. ',index);
       ui.tree.append(note);
     }
   }
@@ -217,7 +233,9 @@ export function mountCatalog(root) {
     model?.pose(side);
   });
   show(location.hash.slice(1));
-  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  window.addEventListener('hashchange',()=>{
+    if (!['#network-maps','#series-directory'].includes(location.hash)) show(location.hash.slice(1));
+  });
 }
 const root=document.getElementById('catalog');
 if (root) mountCatalog(root);

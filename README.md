@@ -6,7 +6,7 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
-The [Cisco device guide](outputs/device-guide.html) groups the portfolio by network domain, product family, and product. Select an interface or trace an example traffic path to see how a device fits into a network. The 3D figures illustrate the major connections and form factors. Use the linked Cisco references for exact port layouts, SKUs, and lifecycle details.
+The [Cisco device guide](outputs/device-guide.html) groups products by network domain, product family, and product. Select an interface or open a network map to follow traffic across a campus, wireless network, branch WAN, data center, industrial cell, provider network, small office, storage fabric, or voice network. The maps link to product illustrations and practice tickets. The 3D figures illustrate major connections and form factors. Use the linked Cisco references and A–Z index for exact port layouts, SKUs, and lifecycle details.
 
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. The original VLAN 20 lab has a rack close-up and command interpreter. The other labs use scenario settings and simulated protocol outcomes.
 
