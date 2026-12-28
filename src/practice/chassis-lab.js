@@ -36,7 +36,7 @@ export const chassisLab = lab({
     link('core','service','Service network',upIf(chassisForwarding)),
   ],
   controls:[
-    patchCable('blueLead','core','Blue fiber lead · member B','slot-1',
+    patchCable('blueLead','core','Blue fiber lead · member B','slot-1','fiber',
       o('slot-1','Slot 1 port B'),o('slot-2','Slot 2 port B')),
     control('redundancy','core','Supervisor readiness','cold',
       o('cold','Standby not synchronized'),o('hot','Compatible pair with SSO standby hot')),

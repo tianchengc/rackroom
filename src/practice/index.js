@@ -93,13 +93,14 @@ function resourcesMarkup(resources = []) {
     '</ul></details>' : '';
 }
 
-function patchMarkup(control,value) {
+function patchMarkup(control,value,show3d) {
   return `<fieldset class="patch-control">
     <legend>${escape(control.label)}</legend>
     <p aria-live="polite">${value === null ? 'Lead is unplugged. Select a port to connect it.' : 'Select the connected port to unplug the lead.'}</p>
     <div class="patch-ports">${control.options.filter(option => option.value !== null).map(option =>
       `<button class="button" type="button" data-patch="${escape(control.id)}" data-port="${escape(option.value)}" aria-pressed="${option.value === value}">${escape(option.label)}</button>`
     ).join('')}</div>
+    ${show3d ? '<button class="button patch-open" type="button" data-open-patch="' + escape(control.id) + '">Inspect in 3D</button>' : ''}
   </fieldset>`;
 }
 
@@ -212,7 +213,7 @@ function showScenario(scenario) {
       const controls = scenario.controls.filter(control => control.node === selected || !control.node);
       const state = run.state;
       box.innerHTML = heading + (controls.length ? '<div class="action-list">' + controls.map(control => control.patch
-        ? patchMarkup(control,state[control.id])
+        ? patchMarkup(control,state[control.id],use3d)
         : `<form class="control-field" data-control="${escape(control.id)}">
           <label>${escape(control.label)}<select name="setting">${control.options.map(option =>
             '<option value="' + escape(option.value) + '"' + (option.value === state[control.id] ? ' selected' : '') +
@@ -257,7 +258,7 @@ function showScenario(scenario) {
   }
 
   try {
-    topology = createTopology(el('topology-scene'),scenario,run,selectNode);
+    topology = createTopology(el('topology-scene'),scenario,run,selectNode,patchPort);
   } catch (error) {
     use3d = false;
     el('show-scene').disabled = true;
@@ -295,18 +296,29 @@ function showScenario(scenario) {
     }
     record(result,control.label,'change');
     renderEvidence();
-    return result.changed;
+    return result;
+  }
+  function patchPort(control,port) {
+    const result = applyChange(control,run.state[control.id] === port ? null : port);
+    if (result.changed) renderPanels();
+    return result;
   }
 
   el('action-panel').addEventListener('click',event => {
-    const button = event.target.closest('[data-inspect], [data-check], [data-patch]');
+    const button = event.target.closest('[data-inspect], [data-check], [data-patch], [data-open-patch]');
     if (!button) return;
+    if (button.dataset.openPatch) {
+      const control = scenario.controls.find(entry => entry.id === button.dataset.openPatch);
+      setLayout('scene');
+      topology?.openPatch(control);
+      el('network-title').scrollIntoView({block:'nearest'});
+      return;
+    }
     if (button.dataset.patch) {
       const control = scenario.controls.find(entry => entry.id === button.dataset.patch);
       const port = control.options.find(option => option.value === button.dataset.port)?.value;
       if (port === undefined) return;
-      if (applyChange(control,run.state[control.id] === port ? null : port)) {
-        renderPanels();
+      if (patchPort(control,port).changed) {
         el('action-panel').querySelector(`[data-patch="${control.id}"][data-port="${port}"]`)?.focus();
       }
       return;
@@ -333,6 +345,7 @@ function showScenario(scenario) {
     if (value !== undefined) applyChange(control,value);
   });
   el('reset-lab').addEventListener('click',() => {
+    topology?.closePatch();
     run.reset();
     evidence = [];
     selected = scenario.nodes[0]?.id;

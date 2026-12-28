@@ -18,6 +18,8 @@ The [practice library](outputs/labs.html) lists the available engineering and ar
 
 Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.
 
+For tickets with a cable change, select the device and open **Inspect patch ports** in the 3D topology. In Walk mode, move near the device first. Select the connected plug to unplug it and the destination socket to reconnect it. The same controls are available under **Change** in the device list.
+
 ### VLAN 20 rack controls
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.

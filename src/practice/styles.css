@@ -130,6 +130,15 @@ input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px s
 .patch-ports { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 7px; }
 .patch-ports .button { justify-content: center; white-space: normal; text-align: center; }
 .patch-ports .button[aria-pressed="true"] { color: #ffdbab; border-color: #c48d59; background: #352a26; }
+.patch-open { margin-top: 7px; font-size: 12px; }
+.scene-patch-launch { position: absolute; top: 10px; left: 10px; z-index: 2; min-height: 37px; font-size: 12px; }
+.patch-scene { position: absolute; inset: 0; pointer-events: none; }
+.patch-scene-title { position: absolute; left: 12px; top: 12px; max-width: 49%; font-size: 13px; }
+.patch-back { position: absolute; top: 9px; right: 9px; min-height: 37px; font-size: 12px; }
+.patch-back, .scene-port { pointer-events: auto; }
+.scene-port { position: absolute; transform: translate(-50%, -50%); min-height: 40px; width: max-content; max-width: 28%; padding: 5px 8px; font-size: 11px; line-height: 1.2; white-space: normal; }
+.scene-port[aria-pressed="true"] { color: #ffdbab; border-color: #c48d59; background: #352a26; }
+.patch-scene-status.scene-note { max-width: calc(100% - 20px); }
 .evidence-head { display: flex; align-items: start; gap: 8px; justify-content: space-between; }
 .evidence-rows { padding: 0; list-style: none; display: grid; gap: 7px; margin-top: 10px; max-height: 245px; overflow: auto; }
 .evidence-rows li { padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: #0e1923; }

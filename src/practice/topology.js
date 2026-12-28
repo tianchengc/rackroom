@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createPatchView } from './patch-view.js';
 
 function material(color, emissive = 0) {
   return new T.MeshStandardMaterial({color, emissive, roughness: .72, metalness: .18});
@@ -59,7 +60,7 @@ function gridPositions(nodes) {
   });
 }
 
-export function createTopology(host, scenario, run, selectNode) {
+export function createTopology(host, scenario, run, selectNode, patchPort) {
   const renderer = new T.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -99,6 +100,15 @@ export function createTopology(host, scenario, run, selectNode) {
   pad.hidden = true;
   note.textContent = 'Drag to orbit · Select a device to inspect';
   host.append(note,pad);
+  const patchControls = scenario.controls.filter(control => control.patch);
+  const patchEntry = document.createElement('button');
+  patchEntry.type = 'button';
+  patchEntry.className = 'button scene-patch-launch';
+  patchEntry.textContent = 'Inspect patch ports';
+  patchEntry.hidden = true;
+  if (patchControls.length) host.append(patchEntry);
+  let selectedPatch;
+  let patch;
   const floor = new T.GridHelper(36,36,0x2b4257,0x20364a);
   floor.position.y = -.04;
   stage.add(floor);
@@ -169,6 +179,10 @@ export function createTopology(host, scenario, run, selectNode) {
 
   const projected = new T.Vector3();
   function render() {
+    if (patch) {
+      patch.view.render(camera.aspect,run.state[patch.control.id]);
+      return;
+    }
     camera.updateMatrixWorld();
     renderer.render(stage,camera);
     for (const {badge, position} of devices.values()) {
@@ -187,6 +201,46 @@ export function createTopology(host, scenario, run, selectNode) {
   let radius = 3;
   let fitted = false;
   let fittedAspect = 0;
+  function closePatch(restoreFocus = false) {
+    if (!patch) return;
+    const opener = patch.opener;
+    patch.view.dispose();
+    patch = undefined;
+    labels.hidden = false;
+    note.hidden = false;
+    note.textContent = walking ? 'WASD or arrows to walk · Drag to look' : 'Drag to orbit · Select a device to inspect';
+    pad.hidden = !walking;
+    patchEntry.hidden = !selectedPatch;
+    orbit.enabled = !walking;
+    renderer.domElement.style.cursor = '';
+    render();
+    if (restoreFocus) (opener?.isConnected ? opener : patchEntry).focus({preventScroll:true});
+  }
+  function activatePatch(port) {
+    const result = patchPort(patch.control,port);
+    if (!result.changed) patch.view.message(result.text);
+  }
+  function openPatch(control,requireProximity = false) {
+    if (patch) closePatch();
+    const device = devices.get(control.node);
+    if (requireProximity && walking && device &&
+        Math.hypot(camera.position.x-device.position.x,camera.position.z-device.position.z) > 2.65) {
+      note.textContent = 'Walk closer to the selected device to inspect its patch ports.';
+      return;
+    }
+    stopMove();
+    const opener = document.activeElement;
+    const view = createPatchView(host,renderer,control,activatePatch,() => closePatch(true));
+    patch = {control,view,opener};
+    labels.hidden = true;
+    note.hidden = true;
+    pad.hidden = true;
+    patchEntry.hidden = true;
+    orbit.enabled = false;
+    render();
+    view.focus();
+  }
+  patchEntry.addEventListener('click',() => { if (selectedPatch) openPatch(selectedPatch,true); });
   function resize() {
     const width = host.clientWidth;
     const height = host.clientHeight;
@@ -262,7 +316,12 @@ export function createTopology(host, scenario, run, selectNode) {
     }
   }
   function keyDown(event) {
-    if (!walking || event.target.closest('input,select,textarea') || event.metaKey || event.altKey || event.ctrlKey) return;
+    if (patch && event.key==='Escape') {
+      event.preventDefault();
+      closePatch(true);
+      return;
+    }
+    if (patch || !walking || event.target.closest('input,select,textarea') || event.metaKey || event.altKey || event.ctrlKey) return;
     if (movement[event.code]) {
       event.preventDefault();
       startMove(event.code);
@@ -298,9 +357,13 @@ export function createTopology(host, scenario, run, selectNode) {
   }
   renderer.domElement.addEventListener('pointerdown',event => {
     dragStart = {x:event.clientX,y:event.clientY,lastX:event.clientX,lastY:event.clientY};
-    if (walking) renderer.domElement.setPointerCapture(event.pointerId);
+    if (walking && !patch) renderer.domElement.setPointerCapture(event.pointerId);
   });
   renderer.domElement.addEventListener('pointermove',event => {
+    if (patch) {
+      renderer.domElement.style.cursor = patch.view.pointerAt(event) != null ? 'pointer' : '';
+      return;
+    }
     if (!walking || !dragStart) return;
     angles.setFromQuaternion(camera.quaternion);
     angles.y -= (event.clientX-dragStart.lastX)*.005;
@@ -313,20 +376,28 @@ export function createTopology(host, scenario, run, selectNode) {
   renderer.domElement.addEventListener('pointercancel',() => { dragStart = null; });
   renderer.domElement.addEventListener('pointerup',event => {
     if (dragStart && Math.hypot(dragStart.x-event.clientX,dragStart.y-event.clientY) < 5) {
-      const box = renderer.domElement.getBoundingClientRect();
-      raycaster.setFromCamera(new T.Vector2(
-        (event.clientX-box.left)/box.width*2-1,
-        1-(event.clientY-box.top)/box.height*2,
-      ),camera);
-      const hit = raycaster.intersectObjects(clickTargets)[0];
-      if (hit) selectNode(hit.object.userData.node);
+      if (patch) {
+        const port = patch.view.pointerAt(event);
+        if (port != null) activatePatch(port);
+      } else {
+        const box = renderer.domElement.getBoundingClientRect();
+        raycaster.setFromCamera(new T.Vector2(
+          (event.clientX-box.left)/box.width*2-1,
+          1-(event.clientY-box.top)/box.height*2,
+        ),camera);
+        const hit = raycaster.intersectObjects(clickTargets)[0];
+        if (hit) selectNode(hit.object.userData.node);
+      }
     }
     dragStart = null;
   });
   resize();
 
   return {
+    openPatch,
+    closePatch,
     setWalking(value) {
+      closePatch();
       if (value === walking) return;
       walking = value;
       orbit.enabled = !walking;
@@ -344,6 +415,8 @@ export function createTopology(host, scenario, run, selectNode) {
       render();
     },
     update(selected) {
+      selectedPatch = patchControls.find(control => control.node===selected);
+      patchEntry.hidden = Boolean(patch) || !selectedPatch;
       for (const [id,device] of devices) {
         device.badge.setAttribute('aria-pressed',String(id === selected));
         device.model.children[0].material = id === selected ? materials.selected : materials.base;
@@ -355,6 +428,7 @@ export function createTopology(host, scenario, run, selectNode) {
       render();
     },
     dispose() {
+      patch?.view.dispose();
       observer.disconnect();
       stopMove();
       window.removeEventListener('keydown',keyDown);

@@ -52,7 +52,7 @@ const bpduGuardRecovery = lab({
     link('sw', 'gw', 'Existing VLAN 23 uplink'),
   ],
   controls: [
-    patchCable('attachment', 'pc', 'Desk jack patch', 'bridge',
+    patchCable('attachment', 'pc', 'Desk jack patch', 'bridge', 'copper',
       o('bridge', 'DESK-SW uplink'), o('workstation', 'WS-23 NIC')),
     control('admin', 'sw', 'Gi1/0/23 administrative state', 'up',
       o('up', 'Enabled (no shutdown)'), o('down', 'Shutdown')),

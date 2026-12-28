@@ -57,7 +57,7 @@ export const branchEdgeRefresh = lab({
     control('platform','candidate','Candidate router','c8200-1n-4t',
       o('c8200-1n-4t','C8200-1N-4T'),o('c8300-1n1s-6t','C8300-1N1S-6T'),
       o('c8300-1n1s-4t2x','C8300-1N1S-4T2X'),o('c8300-2n2s-4t2x','C8300-2N2S-4T2X')),
-    patchCable('handoff','peer','Pilot fiber lead','legacy',
+    patchCable('handoff','peer','Pilot fiber lead','legacy','fiber',
       o('legacy','Legacy pilot port'),o('candidate','Candidate pilot port')),
     control('power','feeds','Candidate PSU inputs','shared',
       o('shared','All installed supplies on feed A'),o('split','One supply per independent feed')),

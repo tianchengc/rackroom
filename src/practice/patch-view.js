@@ -1,0 +1,130 @@
+import * as T from 'three';
+
+export function createPatchView(host,renderer,control,activate,close) {
+  const ports = control.options.filter(option => option.value !== null);
+  const fiber = control.medium === 'fiber';
+  const width = Math.max(3.6,ports.length*1.5+.55);
+  const scene = new T.Scene();
+  scene.background = new T.Color(0x142536);
+  scene.add(new T.HemisphereLight(0xd8edff,0x293a49,2.6));
+  const key = new T.DirectionalLight(0xfff4df,2.1);
+  key.position.set(-2,4,5);
+  scene.add(key);
+  const camera = new T.PerspectiveCamera(34,1,.1,30);
+  const overlay = document.createElement('div');
+  overlay.className = 'patch-scene';
+  overlay.setAttribute('role','group');
+  overlay.setAttribute('aria-label',control.label + ' patch panel');
+  const title = document.createElement('strong');
+  title.className = 'patch-scene-title';
+  title.textContent = control.label;
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'button patch-back';
+  back.textContent = 'Back to topology';
+  back.addEventListener('click',close);
+  const status = document.createElement('p');
+  status.className = 'scene-note patch-scene-status';
+  status.setAttribute('role','status');
+  overlay.append(title,back,status);
+  host.append(overlay);
+
+  const materials = Object.fromEntries(Object.entries({
+    body:0x2c475c, face:0x678393, shell:0x283c4a, opening:0x12202a, metal:0xb8c8cc,
+    contact:0xc79358, plug:fiber ? 0x517da7 : 0xe3a34e, cable:fiber ? 0x42a4e5 : 0xe9b562,
+  }).map(([name,color]) => [name,new T.MeshStandardMaterial({color,roughness:.67,metalness:.14})]));
+  function block(material,size,position) {
+    const mesh = new T.Mesh(new T.BoxGeometry(...size),materials[material]);
+    mesh.position.set(...position);
+    scene.add(mesh);
+    return mesh;
+  }
+
+  block('body',[width,1.06,.51],[0,.28,-.25]);
+  block('face',[width,1.04,.08],[0,.28,0]);
+  for (const x of [-width*.46,width*.46]) {
+    block('metal',[.10,.10,.045],[x,.28,.058]);
+    block('shell',[.064,.013,.018],[x,.28,.084]);
+  }
+  const sockets = [];
+  for (const [index,port] of ports.entries()) {
+    const x = (index-(ports.length-1)/2)*1.42;
+    block('shell',[.82,.59,.11],[x,.28,.087]);
+    const jack = block('opening',[.65,.44,.16],[x,.28,.12]);
+    jack.userData.port = port.value;
+    if (fiber) {
+      block('metal',[.56,.28,.035],[x,.28,.191]);
+      for (const offset of [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
+    } else {
+      block('metal',[.60,.06,.035],[x,.50,.186]);
+      for (let pin=0;pin<4;pin++) block('contact',[.041,.054,.012],[x-.135+pin*.09,.43,.208]);
+    }
+    const button = document.createElement('button');
+    button.className = 'button scene-port';
+    button.type = 'button';
+    button.textContent = port.label;
+    button.addEventListener('click',() => activate(port.value));
+    overlay.append(button);
+    sockets.push({port,x,button,jack});
+  }
+  const plug = block('plug',fiber ? [.52,.22,.46] : [.42,.29,.46],[0,0,0]);
+  const boot = block('shell',[.29,.22,.24],[0,0,0]);
+  const ray = new T.Raycaster();
+  const projected = new T.Vector3();
+  let cable;
+  let connected;
+
+  function routeLead(value) {
+    if (cable) {
+      scene.remove(cable);
+      cable.geometry.dispose();
+    }
+    const socket = sockets.find(item => item.port.value === value);
+    const end = socket ? new T.Vector3(socket.x,.28,.51) : new T.Vector3(0,-.88,.25);
+    plug.position.copy(end).z -= .17;
+    boot.position.copy(end).z += .12;
+    const path = socket
+      ? [end,end.clone().add(new T.Vector3(.03,-.12,.40)),new T.Vector3(end.x*.5,-.77,.78)]
+      : [end,end.clone().add(new T.Vector3(-.18,-.07,.35))];
+    path.push(new T.Vector3(-width*.34,-1.21,.56));
+    cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),24,.066,9,false),materials.cable);
+    scene.add(cable);
+    connected = value;
+    for (const {port,button} of sockets) button.setAttribute('aria-pressed',String(value===port.value));
+    status.textContent = socket ? 'Lead connected to ' + socket.port.label + '. Select it to unplug.'
+      : 'Lead unplugged. Select the destination port.';
+  }
+
+  return {
+    focus() { back.focus({preventScroll:true}); },
+    message(text) { status.textContent = text; },
+    render(aspect,value) {
+      if (connected !== value) routeLead(value);
+      camera.aspect = aspect;
+      const distance = Math.max(4.4,width*1.40/aspect);
+      camera.position.set(0,.78,distance);
+      camera.lookAt(0,-.21,0);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      renderer.render(scene,camera);
+      for (const {x,button} of sockets) {
+        projected.set(x,-.40,.28).project(camera);
+        button.style.left = (50+projected.x*50) + '%';
+        button.style.top = (50-projected.y*50) + '%';
+      }
+    },
+    pointerAt(event) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      ray.setFromCamera(new T.Vector2(
+        (event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2,
+      ),camera);
+      const target = ray.intersectObjects([plug,...sockets.map(({jack}) => jack)])[0]?.object;
+      return target === plug ? connected : target?.userData.port;
+    },
+    dispose() {
+      for (const child of scene.children) child.geometry?.dispose();
+      for (const material of Object.values(materials)) material.dispose();
+      overlay.remove();
+    },
+  };
+}

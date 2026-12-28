@@ -48,7 +48,7 @@ export const controllerHaLab = lab({
     link('ops','standby','WLC-B service port',upIf(standbyServiceReachable)),
   ],
   controls:[
-    patchCable('redundancyLead','standby','WLC-A copper RP lead','parked',
+    patchCable('redundancyLead','standby','WLC-A copper RP lead','parked','copper',
       o('parked','Bench parking jack'),o('peer','WLC-B copper redundancy port')),
     control('rmi','standby','Redundancy management addresses','unset',
       o('unset','Addresses not configured'),o('different','One chassis address outside the wireless management subnet'),
