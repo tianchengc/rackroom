@@ -26,6 +26,8 @@ For tickets with a cable change, select the device and open **Inspect patch port
 
 In the branch route ticket, select either router and open **Console**. Use `show ip route` to inspect forwarding, configure or remove the assigned static route, and compare a transit-sourced ping with a LAN-sourced ping. The wireless tickets cover wall-plate installation, FlexConnect WAN isolation, and a staged 6 GHz pilot.
 
+The data-center tickets cover vPC peer-link failure, scoped EVPN Type 5 route export, and dedicated UCS management. Repatch the keepalive or management cable in the 3D panel, then collect evidence while the relevant data path is down.
+
 ### VLAN 20 rack controls
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.

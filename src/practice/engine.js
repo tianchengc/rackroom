@@ -12,6 +12,7 @@ import { controllerHaLab } from './controller-ha-lab.js';
 import { dailyOperationsLabs } from './daily-operations-labs.js';
 import { systemsLabs } from './systems-labs.js';
 import { wirelessDesignLabs } from './wireless-design-labs.js';
+import { fabricLabs } from './fabric-labs.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -33,6 +34,7 @@ export const scenarios = [
   ...dailyOperationsLabs,
   ...systemsLabs,
   ...wirelessDesignLabs,
+  ...fabricLabs,
 ];
 
 function diagnosticResult(definition, state, history) {
