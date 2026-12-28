@@ -180,7 +180,7 @@ function faceplateDevice(device,faceplate) {
     const banks = faceplate.banks.map((bank,index) => ({...bank,index}))
       .filter(bank => bank.side === side);
     const positioned = banks.every(bank => Number.isFinite(bank.x));
-    const slotWidth = bank => bank.role === 'expansion' ? .62 : bank.role === 'power' ? .50 : .26;
+    const slotWidth = bank => bank.role === 'expansion' ? .62 : bank.role === 'power' ? .50 : bank.role === 'drive' ? .42 : .26;
     const groupWidth = bank => slotWidth(bank) * Math.ceil(bank.count/(bank.rows ?? 1));
     const preferredWidth = banks.reduce((sum,bank) => sum + groupWidth(bank) + .13,0);
     const ratio = Math.min(1,width*.91 / (preferredWidth || 1));
@@ -194,8 +194,9 @@ function faceplateDevice(device,faceplate) {
       const center = positioned ? width*.47*bank.x : cursor + span/2;
       const y = positioned ? (bank.y ?? 0)*height*.39 : 0;
       const pitch = span/columns;
-      const module = bank.role === 'expansion' || bank.role === 'power';
-      const rowSpacing = Math.min(module ? .30 : .19,height*.70/rows);
+      const drive = bank.role === 'drive';
+      const module = drive || bank.role === 'expansion' || bank.role === 'power';
+      const rowSpacing = drive ? height*(side==='front' ? .82 : .48)/rows : Math.min(module ? .30 : .19,height*.70/rows);
       for (let port=0;port<bank.count;port++) {
         const column = Math.floor(port/rows);
         const row = port%rows;
@@ -204,9 +205,12 @@ function faceplateDevice(device,faceplate) {
         if (bank.role === 'power' && bank.connector === 'DC') {
           piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
         } else if (module) {
-          const moduleHeight = rows > 1 ? rowSpacing*.82 : Math.min(.32,height*.60);
+          const moduleHeight = drive || rows>1 ? rowSpacing*.82 : Math.min(.32,height*.60);
           piece(device,[pitch*.90,moduleHeight,.064],[x,portY,z+.055*direction],colors.tray);
-          if (bank.connector === 'Fan module') {
+          if (drive) {
+            piece(device,[pitch*.69,moduleHeight*.22,.025],[x,portY-moduleHeight*.24,z+.096*direction],colors.dark);
+            piece(device,[Math.min(.033,pitch*.10),.018,.02],[x+pitch*.28*direction,portY+moduleHeight*.27,z+.102*direction],colors.sky);
+          } else if (bank.connector === 'Fan module') {
             strip(device,x,portY-.065,z+.102*direction,pitch*.62,4);
           } else {
             piece(device,[pitch*.58,moduleHeight*.45,.025],[x,portY,z+.096*direction],colors.dark);
@@ -618,7 +622,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
     const feature = accessPoint?.features[index];
     const canPatch = feature ? !['radio','mount'].includes(feature.kind)
-      : !chassis && !['expansion','storage'].includes(faceplate?.banks[index]?.role) &&
+      : !chassis && !['drive','expansion','storage'].includes(faceplate?.banks[index]?.role) &&
       !passiveForms.has(layout) && (!endpoint || index === 0);
     if (canPatch) {
       const start = marker.position.clone();

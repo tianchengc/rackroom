@@ -1,6 +1,7 @@
 import { officialCatalog, officialSeriesIndex } from './data.js';
 import { catalog, domains, support } from './series-materials.js';
 import { createDeviceModel } from './model.js';
+import { mountModelComparison } from './model-comparison.js';
 import { buildNetworkMaps } from './networks.js';
 import { buildSeriesDirectory } from './series-directory.js';
 
@@ -30,6 +31,9 @@ const productPractice = {
   cw9172:'wallplate-ap-refresh',
   cw9166:'six-ghz-enterprise-pilot',
   catalyst9100:'flexconnect-wan-outage',
+  nexus9300:'vpc-peer-link-drill',
+  'ucs-c220':'ucs-imc-dedicated',
+  'ucs-c240':'ucs-imc-dedicated',
 };
 const modelFamilies = new Map();
 for (const entry of catalog) {
@@ -93,6 +97,16 @@ export function mountCatalog(root) {
           <ul class="product-lifecycle" data-ui="lifecycle" aria-label="Cisco lifecycle markers" hidden></ul>
           <label class="model-options" data-ui="models" hidden>Hardware model <select data-ui="modelChoice"></select></label>
         </div>
+        <details class="comparison" data-ui="comparison" hidden>
+          <summary>Compare hardware models</summary>
+          <div class="comparison-views" aria-label="Both model views">
+            <button type="button" data-compare-side="front">Front</button>
+            <button type="button" data-compare-side="rear">Rear</button>
+            <button type="button" data-compare-side="profile">Top</button>
+            <button type="button" data-compare-side="bottom" hidden>Mounting side</button>
+          </div>
+          <div class="comparison-grid"></div>
+        </details>
         <div class="exhibit">
           <div class="stage" data-ui="stage">
             <div class="stage-tools" data-ui="view" aria-label="Model views">
@@ -129,6 +143,7 @@ export function mountCatalog(root) {
     </div>
   `;
   const ui = elements(root);
+  const showComparison = mountModelComparison(ui.comparison);
   root.append(buildNetworkMaps(catalog),buildSeriesDirectory());
   root.addEventListener('click',event => {
     if (!event.target.closest('[data-map-product]')) return;
@@ -278,6 +293,7 @@ export function mountCatalog(root) {
       }
       ui.modelChoice.value = current.product.id;
     }
+    showComparison(variants,current.product.id);
     const productSource = current.product.source;
     ui.source.textContent='Cisco reference for ' + (productSource ? current.product.name : current.family.name) + ' ↗';
     ui.source.href=productSource ?? current.family.link;

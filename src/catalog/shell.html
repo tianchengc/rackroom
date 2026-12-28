@@ -13,6 +13,25 @@
 @media(max-width:600px){.nav{gap:13px;min-height:55px}.nav a:not(.brand){font-size:12px}.brand{font-size:20px}.intro{display:block;margin-bottom:14px}.intro h1{margin-bottom:7px}.intro p{font-size:13px;margin-bottom:5px}.columns{display:block}.library{margin-bottom:10px}.tree{max-height:205px}.article-head{padding-top:11px}.stage{min-height:275px}}
 .official-links{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .model-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}.model-options select{max-width:100%;font:inherit;color:var(--ink);padding:5px 8px;background:#172b36;border:1px solid #3d5664;border-radius:5px}
+.comparison{padding:0 clamp(14px,2.7vw,28px) 14px}
+.comparison summary{width:fit-content;cursor:pointer;color:var(--ice);font-weight:650;font-size:13px}
+.comparison-views{display:flex;gap:5px;margin:12px 0 7px}
+.comparison-views button,.comparison-ports button{font:inherit;color:var(--ink);background:#172b36;border:1px solid #3d5664;border-radius:5px}
+.comparison-views button{padding:4px 9px;font-size:12px}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.comparison-model{display:grid;min-width:0;align-content:start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:7px;background:#101e26}
+.comparison-model .model-options{margin:0;align-items:start;flex-direction:column;gap:4px}
+.comparison-model select{width:100%;min-height:36px}
+.comparison-stage{min-height:clamp(150px,22vw,226px);border:1px solid var(--line);border-radius:5px}
+.comparison-stage p{padding:9px;font-size:12px;color:var(--muted)}
+.comparison-size{margin:0;color:var(--ice);font:11px var(--mono)}
+.comparison-role,.comparison-note{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.comparison-ports{display:grid;gap:4px}
+.comparison-ports button{display:grid;text-align:left;gap:2px;padding:6px 8px;overflow-wrap:anywhere}
+.comparison-ports strong{font-size:12px}.comparison-ports span{color:var(--muted);font-size:11px}
+.comparison-ports button[aria-pressed=true]{border-color:var(--ice);background:#233d49}
+.comparison-links.article-links{padding:0;border:0;gap:12px}.comparison-links a{font-size:12px}
+@media(max-width:660px){.comparison-grid{grid-template-columns:1fr}}
 .lifecycle-marker{display:inline-block;border:1px solid #8f6e48;background:#342c24;color:#ffd6a5;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:650}
 .tree .tree-models{margin:0 6px 5px 16px;border-left:1px solid #3e5963}.tree .tree-models summary{color:var(--muted)}
 .product-lifecycle{display:grid;gap:5px;list-style:none;margin:12px 0 0;padding:0}.product-lifecycle li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.product-lifecycle a{color:var(--ice);font-size:12px}

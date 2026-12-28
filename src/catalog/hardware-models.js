@@ -2,7 +2,9 @@ import { c1000Models } from './hardware-c1000.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { modularHardwareModels } from './hardware-modular.js';
+import { nexusHardwareModels } from './hardware-nexus.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
+import { ucsHardwareModels } from './hardware-ucs.js';
 import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
 import { wifi6HardwareModels } from './hardware-wifi6.js';
 import { wifi7Models } from './hardware-wifi7.js';
@@ -310,4 +312,6 @@ export const hardwareModels = [
   ...secureFirewallModels,
   ...wifi6HardwareModels,
   ...wifi7Models,
+  ...nexusHardwareModels,
+  ...ucsHardwareModels,
 ];
