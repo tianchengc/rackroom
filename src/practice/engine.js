@@ -4,6 +4,7 @@ import { wanLabs, dataCenterLabs } from './infrastructure-labs.js';
 import { operationsLabs, designLabs } from './operations-labs.js';
 import { specialtyLabs } from './specialty-labs.js';
 import { fieldLabs } from './field-labs.js';
+import { migrationLabs } from './migration-labs.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -17,6 +18,7 @@ export const scenarios = [
   ...designLabs,
   ...specialtyLabs,
   ...fieldLabs,
+  ...migrationLabs,
 ];
 
 function diagnosticResult(definition, state, history) {
