@@ -1,9 +1,17 @@
-import { catalog, domains, officialCatalog, officialSeriesIndex } from './data.js';
+import { officialCatalog, officialSeriesIndex } from './data.js';
+import { catalog, domains } from './series-materials.js';
 import { createDeviceModel } from './model.js';
 import { buildNetworkMaps } from './networks.js';
 import { buildSeriesDirectory } from './series-directory.js';
 
 const initialDevice = 'c9300';
+const byId = new Map(catalog.map(entry => [entry.product.id,entry]));
+const modelFamilies = new Map();
+for (const entry of catalog) {
+  if (!entry.parentId) continue;
+  if (!modelFamilies.has(entry.parentId)) modelFamilies.set(entry.parentId,[byId.get(entry.parentId)]);
+  modelFamilies.get(entry.parentId).push(entry);
+}
 const relatedPractice = {
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',
@@ -56,6 +64,7 @@ export function mountCatalog(root) {
           <div class="crumbs" data-ui="crumbs"></div>
           <h2 id="product-title" data-ui="title" tabindex="-1"></h2>
           <p data-ui="purpose"></p>
+          <label class="model-options" data-ui="models" hidden>Hardware model <select data-ui="modelChoice"></select></label>
         </div>
         <div class="exhibit">
           <div class="stage" data-ui="stage">
@@ -92,7 +101,7 @@ export function mountCatalog(root) {
     </div>
   `;
   const ui = elements(root);
-  root.append(buildNetworkMaps(catalog),buildSeriesDirectory(catalog));
+  root.append(buildNetworkMaps(catalog),buildSeriesDirectory());
   root.addEventListener('click',event => {
     if (!event.target.closest('[data-map-product]')) return;
     ui.search.value = '';
@@ -190,17 +199,29 @@ export function mountCatalog(root) {
   }
 
   function show(productId) {
-    const matched=catalog.find(entry=>entry.product.id===productId);
-    current=matched ?? catalog.find(entry=>entry.product.id===initialDevice);
+    current=byId.get(productId) ?? byId.get(initialDevice);
     ui.crumbs.textContent=current.domain.name + ' / ' + current.family.name;
     ui.title.textContent=current.product.name;
     ui.purpose.textContent=current.product.purpose;
-    ui.source.textContent='Cisco reference for ' + current.family.name + ' ↗';
-    ui.source.href=current.family.link;
-    const practiceId = relatedPractice[current.family.id];
+    const modelFamily = current.parentId ?? current.product.id;
+    const variants = modelFamilies.get(modelFamily) ?? [];
+    ui.models.hidden = !variants.length;
+    if (variants.length) {
+      if (ui.modelChoice.dataset.family !== modelFamily) {
+        ui.modelChoice.replaceChildren(...variants.map(({product}) =>
+          new Option(product.id === modelFamily ? 'Series overview' : product.name,product.id)
+        ));
+        ui.modelChoice.dataset.family = modelFamily;
+      }
+      ui.modelChoice.value = current.product.id;
+    }
+    const productSource = current.product.source;
+    ui.source.textContent='Cisco reference for ' + (productSource ? current.product.name : current.family.name) + ' ↗';
+    ui.source.href=productSource ?? current.family.link;
+    const practiceId = current.lab ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
-    ui.modelLabel.textContent=['virtualRouter','service'].includes(current.layout)
+    ui.modelLabel.textContent=current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
       : 'Illustrative model · Drag to rotate';
     ui.interfaces.replaceChildren(...current.interfaces.map(([name],index)=>{
@@ -226,6 +247,7 @@ export function mountCatalog(root) {
   }
 
   ui.search.addEventListener('input',renderTree);
+  ui.modelChoice.addEventListener('change',() => {location.hash=ui.modelChoice.value;});
   ui.trace.addEventListener('click',()=>trace((activeHop+1)%current.path.length));
   ui.view.addEventListener('click',event=>{
     const side=event.target.dataset.side;

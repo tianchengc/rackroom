@@ -8,6 +8,8 @@ Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](output
 
 The [Cisco device guide](outputs/device-guide.html) groups products by network domain, product family, and product. Select an interface or open a network map to follow traffic across a campus, wireless network, branch WAN, data center, industrial cell, provider network, small office, storage fabric, or voice network. The maps link to product illustrations and practice tickets. The 3D figures illustrate major connections and form factors. Use the linked Cisco references and A–Z index for exact port layouts, SKUs, and lifecycle details.
 
+The series directory covers all 364 links in the bundled [Cisco A–Z index](https://www.cisco.com/c/en/us/products/a-to-z-series-index.html) snapshot. Each opens its own interactive profile or an existing guide for the same series. In the Catalyst 9300 and 9500 guides, use the hardware model selector to compare 36 base or bundle PIDs using Cisco’s documented port counts and media.
+
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. The original VLAN 20 lab has a rack close-up and command interpreter. The other labs use scenario settings and simulated protocol outcomes.
 
 ### VLAN 20 rack controls
@@ -31,3 +33,5 @@ npm run build
 The build bundles the site and training logic in `src/` into standalone pages under `outputs/`. Keep these pages in the same directory so navigation works offline.
 
 The homepage uses Elaya’s [landing-page-design skill](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design), installed at `.agents/skills/landing-page-design`. It embeds the Geist typeface and screenshots from the playable VLAN 20 lab.
+
+To refresh the A–Z snapshot, save Cisco’s index HTML and run `python3 scripts/import-cisco-series.py saved-cisco-index.html`. The script writes the new JSON to standard output for review against `src/catalog/cisco-series.json`. Add interactive profiles for newly listed series before replacing the bundled snapshot.

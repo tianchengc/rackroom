@@ -28,7 +28,59 @@ function strip(device, x, y, z, width, count) {
   for (let n = 0; n < count; n++) piece(device,[width,.026,.04],[x,y+n*.047,z],colors.dark);
 }
 
-function rackDevice(device, form) {
+function detailedPorts(device, panel, front) {
+  const heights = panel.rows === 1 ? [0] : [.09,-.09];
+  function place(bank,x,spacing) {
+    const portWidth = Math.min(spacing*.86,bank.connector.startsWith('QSFP') ? .235 : .191);
+    for (let col=0;col<Math.ceil(bank.count/heights.length);col++) {
+      for (const [row,y] of heights.entries()) {
+        if (col*heights.length+row < bank.count) frontPort(device,x+col*spacing,y,front+.05,portWidth,.116);
+      }
+    }
+    return [x,heights[0],front+.12];
+  }
+
+  const points = [];
+  const fixedUplink = panel.separateUplink;
+  const mainBanks = fixedUplink ? panel.banks.slice(0,-1) : panel.banks;
+  const total = mainBanks.reduce((value,bank) => value + bank.count,0);
+  const span = panel.frontManagement && fixedUplink ? 2.64 : fixedUplink || panel.modularBay ? 2.87 : 3.56;
+  const columns = total / heights.length;
+  const spacing = Math.min(.27,span / columns);
+  let x = panel.frontManagement ? -1.47 : -1.75;
+  if (panel.centerBank) {
+    const [native,fast] = panel.banks;
+    const half = {...native,count:native.count/2};
+    points.push(place(half,x,spacing));
+    x += Math.ceil(half.count/heights.length) * spacing;
+    points.push(place(fast,x,spacing));
+    x += Math.ceil(fast.count/heights.length) * spacing;
+    place(half,x,spacing);
+  } else {
+    for (const bank of mainBanks) {
+      points.push(place(bank,x,spacing));
+      x += Math.ceil(bank.count/heights.length) * spacing;
+    }
+  }
+  if (fixedUplink) {
+    const uplink = panel.banks.at(-1);
+    const pitch = .62 / Math.max(Math.ceil(uplink.count/heights.length)-1,2);
+    points.push(place(uplink,1.33,pitch));
+  }
+  if (panel.modularBay) {
+    piece(device,[.87,.32,.04],[1.48,0,front+.05],colors.frame);
+    piece(device,[.68,.21,.018],[1.48,0,front+.079],colors.dark);
+    points.push([1.48,0,front+.13]);
+  }
+  const managementZ = panel.frontManagement ? front : -front;
+  const direction = panel.frontManagement ? 1 : -1;
+  frontPort(device,-1.87,.085,managementZ+.064*direction,.17,.118);
+  if (panel.frontManagement) frontPort(device,-1.87,-.085,front+.055,.17,.114);
+  points.push([-1.87,.085,managementZ+.124*direction]);
+  return points;
+}
+
+function rackDevice(device, form, panel) {
   const tall = ['chassis','coreChassis','serverChassis'].includes(form);
   const isServer = ['server','serverChassis'].includes(form);
   const dense = ['switch','aggregation','coreChassis','chassis'].includes(form);
@@ -43,8 +95,10 @@ function rackDevice(device, form) {
     piece(device,[.108,height,.25],[side*(width+.13)/2,0,front-.07],colors.frame);
     piece(device,[.042,.06,.014],[side*(width+.13)/2,height*.27,front+.065],colors.dark);
   }
-  const points = [];
-  if (isServer) {
+  const points = panel ? detailedPorts(device,panel,front) : [];
+  if (panel) {
+    piece(device,[.09,.045,.03],[-1.83,-.18,front+.05],colors.sky);
+  } else if (isServer) {
     for (const y of tall ? [-.39,.26] : [-.15,.13]) {
       for (let n=0;n<8;n++) {
         const x = -1.78+n*.4;
@@ -81,17 +135,19 @@ function rackDevice(device, form) {
     for (let n=0;n<6;n++) frontPort(device,-1.4+n*.29,-.04,-front-.068);
     points[0] = [-1.4,-.04,-front-.14];
     points[1] = [-.53,-.04,-front-.14];
-  } else {
+  } else if (!panel) {
     frontPort(device,-width*.4,-height*.34,-front-.057,.18,.12);
   }
-  frontPort(device,isServer ? .65 : -width*.4,height*.22,-front-.065,.195,.128);
-  points[2] = [isServer?.65:-width*.4,height*.22,-front-.137];
+  if (!panel) {
+    frontPort(device,isServer ? .65 : -width*.4,height*.22,-front-.065,.195,.128);
+    points[2] = [isServer?.65:-width*.4,height*.22,-front-.137];
+  }
   for (let n=0;n<2;n++) {
     const x = width*.21+n*.46;
     piece(device,[.405,height*.72,.065],[x,0,-front-.035],colors.tray);
     frontPort(device,x,-height*.13,-front-.078,.22,.16);
   }
-  points[3] = [width*.21,-height*.13,-front-.16];
+  if (!panel) points[3] = [width*.21,-height*.13,-front-.16];
   return points;
 }
 
@@ -122,6 +178,23 @@ function embeddedModule(device) {
 
 function appliance(device, form) {
   if (form === 'embedded') return embeddedModule(device);
+  if (form === 'headset') {
+    const headband = new T.Mesh(
+      new T.TorusGeometry(.94,.075,12,36,Math.PI),
+      new T.MeshStandardMaterial({color:colors.frame,roughness:.73,metalness:.14}),
+    );
+    headband.position.y=.16;
+    device.add(headband);
+    for (const side of [-1,1]) {
+      piece(device,[.12,.45,.18],[side*.94,-.04,0],colors.metal);
+      piece(device,[.45,.24],[side*.96,-.45,0],colors.body,28).rotation.z=Math.PI/2;
+      piece(device,[.40,.29],[side*.84,-.45,0],colors.dark,28).rotation.z=Math.PI/2;
+    }
+    const boom=piece(device,[.68,.08,.07],[-.63,-.58,.27],colors.frame);
+    boom.rotation.y=-.6;
+    piece(device,[.18,.11,.12],[-.34,-.58,.47],colors.light);
+    return [[1.06,-.54,.30],[-.32,-.51,.54],[-1.05,-.42,.40],[.96,.16,.14]];
+  }
   if (form === 'ap' || form === 'outdoorAp' || form === 'sensor') {
     const outdoor = form === 'outdoorAp';
     const width = form === 'sensor' ? 1.65 : 2.27;
@@ -171,7 +244,7 @@ function appliance(device, form) {
       piece(device,[.24,.11,.021],[x,.014,.196],colors.sky);
     }
     piece(device,[2.89,.12,.44],[0,-1,0],colors.frame);
-    return [[1.32,-.75,.19],[-1.32,-.75,.19]];
+    return [[1.32,-.75,.19],[-1.32,-.75,.19],[0,.90,.22]];
   }
   if (form === 'phone') {
     const body = piece(device,[2.12,.30,1.76],[0,0,0],colors.frame);
@@ -181,7 +254,8 @@ function appliance(device, form) {
     piece(device,[.36,.27,1.52],[-.74,.22,0],colors.body);
     for (let x=0;x<3;x++) for(let z=0;z<4;z++) piece(device,[.15,.043,.124],[.06+x*.24,.17,.05+z*.16],colors.metal);
     frontPort(device,.73,-.026,.91,.30,.14);
-    return [[.73,-.026,1],[.35,.26,-.4]];
+    frontPort(device,.24,-.026,.91,.23,.14);
+    return [[.73,-.026,1],[.35,.26,-.4],[.24,-.026,1]];
   }
   for (let n=0;n<3;n++) {
     const y=-.63+n*.53;
@@ -192,12 +266,12 @@ function appliance(device, form) {
   }
   piece(device,[.06,1.25,.061],[-1.04,-.01,.56],colors.metal);
   piece(device,[.06,1.25,.061],[1.04,-.01,.56],colors.metal);
-  return [[-.75,.43,.59],[.74,-.10,.59]];
+  return [[-.75,.43,.59],[.74,-.10,.59],[-.75,-.63,.59]];
 }
 
 const rackForms = new Set(['switch','router','chassis','coreChassis','aggregation','firewall','server','serverChassis','optical','compact','gateway']);
 const logicalForms = new Set(['service','virtualRouter']);
-const passiveForms = new Set(['service','virtualRouter','sensor']);
+const passiveForms = new Set(['service','virtualRouter','sensor','headset']);
 
 export function createDeviceModel(container, onInspect, onView) {
   const renderer = new T.WebGLRenderer({antialias:true, alpha:true});
@@ -273,7 +347,7 @@ export function createDeviceModel(container, onInspect, onView) {
     markerLayer.remove(...markers);
     markers.length=0;
     layout=entry.layout;
-    const positions = rackForms.has(layout) ? rackDevice(model,layout) : appliance(model,layout);
+    const positions = rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
       marker.position.fromArray(position);

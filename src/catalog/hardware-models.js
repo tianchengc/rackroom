@@ -1,0 +1,157 @@
+const installation9300 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig/Product-overview.html';
+const installation9500 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/hardware/install/b_catalyst_9500_hig/9500_product-overview.html';
+const installation9500X = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/hardware/install/b-c9500x-hig/9500x_product-overview.html';
+
+function bank(count, connector, speed) {
+  return {count,connector,speed};
+}
+
+const fixedUplinks = {
+  '4G': bank(4,'SFP','fixed 1 Gigabit Ethernet'),
+  '4X': bank(4,'SFP+','fixed 10 Gigabit Ethernet'),
+  '2Q': bank(2,'QSFP+','fixed 40 Gigabit Ethernet'),
+  '4Y': bank(4,'SFP28','fixed 25 Gigabit Ethernet'),
+};
+
+function fixedModel(name,count,poe = '',multigigabit = 0) {
+  const uplink = fixedUplinks[name.split('-').at(-1)];
+  const power = poe ? ' with ' + poe : '';
+  const banks = [bank(count-multigigabit,'RJ-45','1 Gigabit Ethernet'+power)];
+  if (multigigabit) banks.push(bank(multigigabit,'RJ-45','multigigabit Ethernet'+power));
+  banks.push(uplink);
+  const purpose = 'Connect ' + count + ' copper endpoints to the access layer with ' + uplink.count + ' ' + uplink.speed + ' uplinks.'
+    + (multigigabit ? ' Use the ' + multigigabit + ' multigigabit ports for compatible higher-speed devices.' : '')
+    + (poe ? ' Check the installed power supply and aggregate endpoint power.' : ' Plan separate power for devices that need it.');
+  return [name,{banks,purpose,separateUplink:true}];
+}
+
+const catalog9300 = {
+  'C9300-24T': {
+    banks:[bank(24,'RJ-45','1 Gigabit Ethernet')],
+    purpose:'Use 24 copper ports for workstations and other individually powered endpoints. Use a separate PoE source for a phone or access point that needs one.',
+  },
+  'C9300-48P': {
+    banks:[bank(48,'RJ-45','1 Gigabit Ethernet with PoE+')],
+    purpose:'Connect up to 48 copper endpoints at the access layer. Plan the chassis PoE budget before filling the switch with powered endpoints such as phones and cameras.',
+  },
+  'C9300-48S': {
+    banks:[bank(48,'SFP','1 Gigabit Ethernet')],
+    purpose:'Use 48 native SFP ports for deployments that need extended reach or optical isolation. The small form factor does not imply 10 Gigabit Ethernet on these access ports.',
+  },
+  'C9300X-48HX': {
+    banks:[bank(48,'RJ-45','multigigabit Ethernet with UPOE+')],
+    purpose:'Deploy multigigabit copper throughout a high-density access switch. Check the endpoint, cable, installed power supplies, and compatible C9300X uplink module for the intended deployment.',
+  },
+  ...Object.fromEntries([
+    ['C9300L-24T-4G',24],['C9300L-24P-4G',24,'PoE+'],
+    ['C9300L-24T-4X',24],['C9300L-24P-4X',24,'PoE+'],
+    ['C9300L-48T-4G',48],['C9300L-48P-4G',48,'PoE+'],
+    ['C9300L-48T-4X',48],['C9300L-48P-4X',48,'PoE+'],
+    ['C9300L-48PF-4G',48,'PoE+'],['C9300L-48PF-4X',48,'PoE+'],
+    ['C9300L-24UXG-4X',24,'UPOE',8],['C9300L-24UXG-2Q',24,'UPOE',8],
+    ['C9300L-48UXG-4X',48,'UPOE',12],['C9300L-48UXG-2Q',48,'UPOE',12],
+    ['C9300LM-48T-4Y',48],['C9300LM-24U-4Y',24,'UPOE'],
+    ['C9300LM-48U-4Y',48,'UPOE'],['C9300LM-48UX-4Y',48,'UPOE',8],
+  ].map(args => fixedModel(...args))),
+};
+
+const catalog9500 = {
+  'C9500-12Q': {
+    banks:[bank(12,'QSFP+','40 Gigabit Ethernet')],
+    purpose:'Aggregate a smaller set of 40 Gigabit Ethernet connections. Use Cisco’s port map when selecting native or supported breakout connectivity.',
+  },
+  'C9500-24Q': {
+    banks:[bank(24,'QSFP+','40 Gigabit Ethernet')],
+    purpose:'Bring 24 native 40 Gigabit Ethernet links together at distribution or core. Check breakout mapping before treating a native port as multiple lower-speed links.',
+  },
+  'C9500-16X': {
+    banks:[bank(16,'SFP+','10 Gigabit Ethernet')],
+    module:'C9500-NM-8X or C9500-NM-2Q',
+    purpose:'Aggregate 10 Gigabit Ethernet links with an optional module for extra 10 Gigabit Ethernet or 40 Gigabit Ethernet connections.',
+  },
+  'C9500-40X': {
+    banks:[bank(40,'SFP+','10 Gigabit Ethernet')],
+    module:'C9500-NM-8X or C9500-NM-2Q',
+    purpose:'Combine 40 native 10 Gigabit Ethernet links. Account for the installed module when calculating available upstream capacity.',
+  },
+  'C9500-24Y4C': {
+    banks:[bank(24,'SFP28','1/10/25 Gigabit Ethernet'),bank(4,'QSFP28','40/100 Gigabit Ethernet')],
+    separateUplink:true,
+    purpose:'Aggregate uplinks in a design that needs 24 SFP28 ports and four separate high-speed uplinks. Verify module compatibility at both ends when selecting optics.',
+  },
+  'C9500-48Y4C': {
+    banks:[bank(48,'SFP28','1/10/25 Gigabit Ethernet'),bank(4,'QSFP28','40/100 Gigabit Ethernet')],
+    separateUplink:true,
+    purpose:'Connect more building or access-switch uplinks with 48 SFP28 ports. Compare total ingress bandwidth and the available uplinks when sizing the switch for a failure.',
+  },
+  'C9500-32C': {
+    banks:[bank(32,'QSFP28','40/100 Gigabit Ethernet')],
+    purpose:'Use 32 native high-speed ports in the distribution or core layer. Breakout availability varies by port on this SKU, so check Cisco’s port mapping before planning breakout links.',
+  },
+  'C9500-32QC': {
+    banks:[bank(32,'QSFP28','32 × 40G mode or 16 × 100G mode')],
+    purpose:'Choose the native 40G or 100G operating mode to fit the design. Only ports on the upper row operate at 100G in the 16-port mode.',
+  },
+  'C9500-16X-2Q': {
+    banks:[bank(16,'SFP+','10 Gigabit Ethernet'),bank(2,'QSFP+','40 Gigabit Ethernet')],
+    separateUplink:true,
+    purpose:'The 16X bundle includes the two-port 40 Gigabit Ethernet module. Use its ports as installed uplinks, separate from the 16 native ports.',
+  },
+  'C9500-40X-2Q': {
+    banks:[bank(40,'SFP+','10 Gigabit Ethernet'),bank(2,'QSFP+','40 Gigabit Ethernet')],
+    separateUplink:true,
+    purpose:'The 40X bundle includes a pair of 40 Gigabit Ethernet module ports. Calculate oversubscription for the intended mix of access and upstream traffic.',
+  },
+  'C9500-24X': {
+    banks:[bank(16,'SFP+','native 10 Gigabit Ethernet'),bank(8,'SFP+','10 Gigabit Ethernet uplink module')],
+    separateUplink:true,
+    purpose:'This bundle combines 16 native ports and an eight-port network module. Inspect the module separately when a remote link does not come up.',
+  },
+  'C9500-48X': {
+    banks:[bank(40,'SFP+','native 10 Gigabit Ethernet'),bank(8,'SFP+','10 Gigabit Ethernet uplink module')],
+    separateUplink:true,
+    purpose:'This bundle combines 40 native ports and an eight-port network module. Distinguish native interfaces from the module during maintenance.',
+  },
+  'C9500X-28C8D': {
+    banks:[bank(28,'QSFP28','40/100 Gigabit Ethernet'),bank(8,'QSFP-DD','up to 400 Gigabit Ethernet')],
+    reference:installation9500X, centerBank:true, rows:1,
+    purpose:'Aggregate high-rate links on 28 native ports and connect faster peers on the eight separate up-to-400G ports. Confirm each endpoint, optic, and breakout mode.',
+  },
+  'C9500X-60L4D': {
+    banks:[bank(60,'SFP56','10/25/50 Gigabit Ethernet'),bank(4,'QSFP-DD','up to 400 Gigabit Ethernet')],
+    reference:installation9500X, centerBank:true,
+    purpose:'Use 60 SFP56 ports for dense aggregation and four faster ports to connect upstream. Verify transceiver support, especially when reusing lower-speed optics.',
+  },
+};
+
+function connectionFor({count,connector,speed}) {
+  const hint = connector === 'RJ-45'
+    ? 'Match the endpoint speed and twisted-pair cable category. Verify the PoE class and budget when the port supplies power.'
+    : 'Match the supported transceiver or cable, link speed, and far-end interface. Check optical media and reach for fiber links.';
+  return [count + ' ' + connector + ' ports',speed,hint];
+}
+
+function modelsFor(parentId,models,source) {
+  return Object.entries(models).map(([name,{purpose,banks,separateUplink=false,centerBank=false,rows=2,module,reference}]) => {
+    const modules = module ?? (parentId === 'c9300' && !separateUplink
+      ? (name.startsWith('C9300X') ? 'C9300X-NM' : 'C9300-NM')
+      : null);
+    const frontManagement = parentId === 'c9500' && !centerBank;
+    const interfaces = banks.map(connectionFor);
+    if (modules) {
+      interfaces.push(['Network module bay','Optional ' + modules + ' uplink module','Supported port count and speed depend on the installed module. The illustration shows the bay without an installed module.']);
+    }
+    interfaces.push(['Ethernet management','Out-of-band RJ-45','Connect to the management network and verify its routing independently of data ports.']);
+    return {
+      parentId,
+      product:{id:name.toLowerCase(),name,purpose,source:reference ?? source},
+      interfaces,
+      panel:{banks,separateUplink,centerBank,rows,modularBay:Boolean(modules),frontManagement},
+    };
+  });
+}
+
+export const hardwareModels = [
+  ...modelsFor('c9300',catalog9300,installation9300),
+  ...modelsFor('c9500',catalog9500,installation9500),
+];
