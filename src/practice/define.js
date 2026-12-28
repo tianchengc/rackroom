@@ -11,7 +11,7 @@ const ccnp = {
   url: 'https://learningnetwork.cisco.com/s/ccnp-enterprise',
 };
 
-export const node = (id, label, role) => ({ id, label, role });
+export const node = (id, label, role, productId) => ({ id, label, role, productId });
 
 export function link(from, to, label, status = () => 'up') {
   return { from, to, label, status };

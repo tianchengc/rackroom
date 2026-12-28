@@ -16,6 +16,8 @@ The Catalyst 8200 and 8300 guides cover six base branch router models. The Catal
 
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
+Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.
+
 ### VLAN 20 rack controls
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.

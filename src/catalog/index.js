@@ -13,6 +13,9 @@ const productPractice = {
   c9400:'chassis-uplink-failover',
   c9600:'chassis-uplink-failover',
   c9800:'wireless-controller-migration',
+  cw9800m:'wireless-controller-ha',
+  c8200:'branch-edge-refresh',
+  c8300:'branch-edge-refresh',
 };
 const modelFamilies = new Map();
 for (const entry of catalog) {
@@ -262,7 +265,8 @@ export function mountCatalog(root) {
     const productSource = current.product.source;
     ui.source.textContent='Cisco reference for ' + (productSource ? current.product.name : current.family.name) + ' ↗';
     ui.source.href=productSource ?? current.family.link;
-    const practiceId = current.lab ?? productPractice[modelFamily] ?? relatedPractice[current.family.id];
+    const practiceId = current.lab ?? productPractice[current.product.id] ??
+      productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.modelLabel.textContent=current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'

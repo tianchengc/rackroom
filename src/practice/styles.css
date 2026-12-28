@@ -123,6 +123,7 @@ input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px s
 .control-field + .control-field { margin-top: 4px; }
 .control-field button { align-self: end; font-size: 12px; min-height: 40px; }
 .control-field label { color: var(--ink); }
+.device-guide-link { display: inline-block; margin-top: 6px; color: var(--sky); font-size: 12px; }
 .patch-control { margin: 0; min-width: 0; padding: 8px 10px 10px; border: 1px solid var(--line); border-radius: 6px; }
 .patch-control legend { color: var(--ink); padding: 0 4px; font-size: 13px; }
 .patch-control p { color: var(--muted); font-size: 12px; margin: 0 0 8px; }

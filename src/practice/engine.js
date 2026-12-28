@@ -7,6 +7,9 @@ import { fieldLabs } from './field-labs.js';
 import { migrationLabs } from './migration-labs.js';
 import { resilienceLabs } from './resilience-labs.js';
 import { chassisLab } from './chassis-lab.js';
+import { branchEdgeRefresh } from './branch-edge-refresh.js';
+import { controllerHaLab } from './controller-ha-lab.js';
+import { dailyOperationsLabs } from './daily-operations-labs.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -23,6 +26,9 @@ export const scenarios = [
   ...migrationLabs,
   ...resilienceLabs,
   chassisLab,
+  branchEdgeRefresh,
+  controllerHaLab,
+  ...dailyOperationsLabs,
 ];
 
 function diagnosticResult(definition, state, history) {

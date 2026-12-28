@@ -192,7 +192,9 @@ function showScenario(scenario) {
     }
     const node = lookup(selected);
     const heading = '<h2>' + escape(node?.label ?? 'Network') + '</h2>' +
-      '<p class="device-caption">' + escape(node?.role) + '</p>';
+      '<p class="device-caption">' + escape(node?.role) + '</p>' +
+      (node?.productId ? '<a class="device-guide-link" href="./device-guide.html#' + encodeURIComponent(node.productId) +
+        '" target="_blank" rel="noopener">Open device guide ↗</a>' : '');
     const box = el('action-panel');
     if (panel === 'verify') {
       box.innerHTML = '<h2>Verify the change</h2><p class="section-note">Run the checks against the current network state.</p><div class="action-list">' +
