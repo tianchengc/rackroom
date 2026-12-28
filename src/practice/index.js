@@ -1,5 +1,6 @@
 import { scenarios, createRun } from './engine.js';
 import { createTopology } from './topology.js';
+import { createTerminal } from './terminal.js';
 
 const main = document.querySelector('main');
 const lessons = Array.from(scenarios);
@@ -108,6 +109,7 @@ function showScenario(scenario) {
   document.title = scenario.title + ' · Rackroom';
   main.classList.add('scenario-page');
   const run = createRun(scenario.id);
+  const terminals = new Map();
   let selected = scenario.nodes[0]?.id;
   let panel = 'inspect';
   let use3d = true;
@@ -148,7 +150,9 @@ function showScenario(scenario) {
       <div class="player-right">
         <section class="box lab-console" aria-label="Lab console">
           <div id="panel-nav" class="panel-nav" aria-label="Lab tools">
-            <button data-panel="inspect" type="button">Inspect</button><button data-panel="change" type="button">Change</button><button data-panel="verify" type="button">Verify</button>
+            <button data-panel="inspect" type="button">Inspect</button><button data-panel="change" type="button">Change</button>
+            ${scenario.consoles ? '<button data-panel="console" type="button">Console</button>' : ''}
+            <button data-panel="verify" type="button">Verify</button>
           </div>
           <div class="box-inner" id="action-panel"></div>
         </section>
@@ -161,6 +165,24 @@ function showScenario(scenario) {
   const el = id => document.getElementById(id);
   const lookup = id => scenario.nodes.find(node => node.id === id);
   const resultStatus = id => run.results[id] ? (run.results[id].pass ? 'Passed' : 'Failed') : 'Pending';
+  const controlFor = id => scenario.controls.find(control => control.id===id);
+
+  function terminalFor(id) {
+    const specification = scenario.consoles?.[id];
+    if (!specification) return null;
+    if (!terminals.has(id)) terminals.set(id,createTerminal(lookup(id).label,specification,{
+      state:() => run.state,
+      apply:(controlId,value) => applyChange(controlFor(controlId),value),
+    }));
+    return terminals.get(id);
+  }
+
+  function syncTerminal(terminal) {
+    const log = el('terminal-log');
+    log.textContent = terminal.text;
+    log.scrollTop = log.scrollHeight;
+    el('terminal-prompt').textContent = terminal.prompt;
+  }
 
   function renderMap() {
     el('topology-map').innerHTML = `<div class="map-nodes"><h3>Devices</h3>
@@ -197,7 +219,21 @@ function showScenario(scenario) {
       (node?.productId ? '<a class="device-guide-link" href="./device-guide.html#' + encodeURIComponent(node.productId) +
         '" target="_blank" rel="noopener">Open device guide ↗</a>' : '');
     const box = el('action-panel');
-    if (panel === 'verify') {
+    if (panel === 'console') {
+      const terminal = terminalFor(selected);
+      box.innerHTML = heading + (terminal ? `
+        <div class="device-terminal">
+          <pre id="terminal-log" role="log" aria-label="Router output" tabindex="0"></pre>
+          <form id="terminal-form">
+            <label id="terminal-prompt" for="terminal-input"></label>
+            <input id="terminal-input" aria-label="Router command" spellcheck="false" autocomplete="off" autocapitalize="off">
+            <button class="button" type="submit">Run</button>
+          </form>
+        </div>
+        <p class="section-note">Try <code>show ip interface brief</code>. Type <code>?</code> for commands in the current mode.</p>`
+        : '<p class="section-note">Select HQ-R1 or BR-R1 to use its console.</p>');
+      if (terminal) syncTerminal(terminal);
+    } else if (panel === 'verify') {
       box.innerHTML = '<h2>Verify the change</h2><p class="section-note">Run the checks against the current network state.</p><div class="action-list">' +
         scenario.checks.map(check => {
           const status = resultStatus(check.id);
@@ -278,6 +314,7 @@ function showScenario(scenario) {
     if (!button) return;
     panel = button.dataset.panel;
     renderPanels();
+    if (panel==='console') el('terminal-input')?.focus({preventScroll:true});
   });
 
   function record(result,label,kind) {
@@ -335,18 +372,34 @@ function showScenario(scenario) {
     renderEvidence();
   });
   el('action-panel').addEventListener('submit',event => {
+    if (event.target.id==='terminal-form') {
+      event.preventDefault();
+      const input = el('terminal-input');
+      const terminal = terminalFor(selected);
+      terminal.submit(input.value);
+      input.value = '';
+      syncTerminal(terminal);
+      input.focus({preventScroll:true});
+      return;
+    }
     const form = event.target.closest('[data-control]');
     if (!form) return;
     event.preventDefault();
     const id = form.dataset.control;
-    const control = scenario.controls.find(entry => entry.id === id);
+    const control = controlFor(id);
     const selectedOption = new FormData(form).get('setting');
     const value = control.options.find(option => String(option.value) === selectedOption)?.value;
     if (value !== undefined) applyChange(control,value);
   });
+  el('action-panel').addEventListener('keydown',event => {
+    if (event.target.id!=='terminal-input' || !['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    event.target.value = terminalFor(selected).recall(event.key==='ArrowUp' ? -1 : 1);
+  });
   el('reset-lab').addEventListener('click',() => {
     topology?.closePatch();
     run.reset();
+    terminals.clear();
     evidence = [];
     selected = scenario.nodes[0]?.id;
     panel = 'inspect';

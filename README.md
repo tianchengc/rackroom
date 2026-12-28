@@ -22,6 +22,8 @@ Try the branch edge refresh to select a chassis that fits the rack, then move th
 
 For tickets with a cable change, select the device and open **Inspect patch ports** in the 3D topology. In Walk mode, move near the device first. Select the connected plug to unplug it and the destination socket to reconnect it. The same controls are available under **Change** in the device list.
 
+In the branch route ticket, select either router and open **Console**. Use `show ip route` to inspect forwarding, configure or remove the assigned static route, and compare a transit-sourced ping with a LAN-sourced ping. The wireless tickets cover wall-plate installation, FlexConnect WAN isolation, and a staged 6 GHz pilot.
+
 ### VLAN 20 rack controls
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.

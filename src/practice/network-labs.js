@@ -1,4 +1,5 @@
 import { lab, node, link, control, option as o, diagnostic, check, upIf, healthyIf } from './define.js';
+import { branchRoutingConsoles } from './static-routing-console.js';
 
 const access = 'Campus switching';
 const routing = 'Routing and resilience';
@@ -135,9 +136,15 @@ export const routingLabs = [
   lab({
     id:'static-branch-route',area:routing,title:'Restore a branch route and return path',
     summary:'The next hop responds, while a new site subnet remains unreachable.',
-    ticket:'HQ cannot reach the new branch application subnet 10.24.0.0/24. Repair both directions of forwarding without changing the default route.',
-    nodes:[node('hq','HQ-R1','Router'),node('branch','BR-R1','Router'),node('server','BR-APP','Application server')],
+    ticket:'HQ clients in 10.10.10.0/24 cannot reach the new branch application at 10.24.0.50. Restore forwarding in both directions and keep the existing default route.',
+    constraints:[
+      'The router transit uses 172.16.0.0/30. HQ-R1 has 172.16.0.1 and BR-R1 has 172.16.0.2.',
+      'Select each router and use its Console or Change panel. Test from the HQ LAN source 10.10.10.1 as well as the transit interface.',
+    ],
+    nodes:[node('hq','HQ-R1','HQ router','c8300'),node('branch','BR-R1','Branch router','c8200'),
+      node('server','BR-APP','Application server at 10.24.0.50')],
     links:[link('hq','branch','172.16.0.0/30',healthyIf(staticReady)),link('branch','server','10.24.0.0/24')],
+    consoles:branchRoutingConsoles,
     controls:[
       control('forward','hq','Route to 10.24.0.0/24','none',o('none','No specific route'),o('wan','Via 172.16.0.2'),o('internet','Via ISP')),
       control('return','branch','Route to HQ client subnet','none',o('none','No specific route'),o('hq','Via 172.16.0.1'),o('local','Via branch LAN')),
@@ -149,6 +156,10 @@ export const routingLabs = [
     checks:[
       check('branch-ping','Ping the branch WAN interface',()=>true,'172.16.0.2 responded. This tests the directly connected transit only.','The transit should be directly connected.'),
       check('app-ping','Ping BR-APP from the HQ LAN',staticReady,'Branch application replies reached the HQ source subnet.','Inspect both forwarding lookups. A transit ping tests only one segment.'),
+    ],
+    resources:[
+      {label:'Cisco IOS XE static routing configuration',url:'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-iprouting.html'},
+      {label:'Cisco extended ping and source interface selection',url:'https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13730-ext-ping-trace.html'},
     ],
   }),
   lab({
