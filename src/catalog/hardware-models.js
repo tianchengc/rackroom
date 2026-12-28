@@ -1,4 +1,5 @@
 const installation9300 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig/Product-overview.html';
+const dataSheet9300 = 'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html';
 const installation9500 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/hardware/install/b_catalyst_9500_hig/9500_product-overview.html';
 const installation9500X = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/hardware/install/b-c9500x-hig/9500x_product-overview.html';
 
@@ -26,9 +27,41 @@ function fixedModel(name,count,poe = '',multigigabit = 0) {
 }
 
 const catalog9300 = {
+  'C9300-24H': {
+    banks:[bank(24,'RJ-45','1 Gigabit Ethernet with UPOE+')],
+    purpose:'Use 24 gigabit copper ports for higher-power endpoints. Size the power supply and wiring for the endpoint requirements and the switch’s total PoE budget.',
+  },
+  'C9300-24P': {
+    banks:[bank(24,'RJ-45','1 Gigabit Ethernet with PoE+')],
+    purpose:'Connect and power gigabit office devices on 24 access ports. Leave enough aggregate PoE budget for phones and access points to start together.',
+  },
+  'C9300-24S': {
+    banks:[bank(24,'SFP','1 Gigabit Ethernet')],
+    purpose:'Build an access layer around 24 gigabit SFP ports. Select the installed transceivers based on the required media, reach, and compatibility.',
+  },
   'C9300-24T': {
     banks:[bank(24,'RJ-45','1 Gigabit Ethernet')],
     purpose:'Use 24 copper ports for workstations and other individually powered endpoints. Use a separate PoE source for a phone or access point that needs one.',
+  },
+  'C9300-24U': {
+    banks:[bank(24,'RJ-45','1 Gigabit Ethernet with UPOE')],
+    purpose:'Connect powered endpoints that need a gigabit link and an appropriate UPOE power class. Verify the power source before connecting the full endpoint load.',
+  },
+  'C9300-24UB': {
+    banks:[bank(24,'RJ-45','1 Gigabit Ethernet with UPOE')],
+    purpose:'Use the 24-port UPOE model with deeper buffers where the design needs more tolerance for traffic bursts. Size the uplink for sustained traffic independently.',
+  },
+  'C9300-24UX': {
+    banks:[bank(24,'RJ-45','multigigabit Ethernet with UPOE')],
+    purpose:'Connect 24 multigigabit copper endpoints such as compatible access points. Check the maximum negotiated speed for each cable and endpoint.',
+  },
+  'C9300-24UXB': {
+    banks:[bank(24,'RJ-45','multigigabit Ethernet with UPOE')],
+    purpose:'Use multigigabit access with the deeper-buffer variant. Consider burst absorption, uplink utilization, and the chassis power budget as separate design inputs.',
+  },
+  'C9300-48H': {
+    banks:[bank(48,'RJ-45','1 Gigabit Ethernet with UPOE+')],
+    purpose:'Serve a dense set of powered gigabit devices with UPOE+. Count the endpoints that need high power and compare their total demand with the installed supply.',
   },
   'C9300-48P': {
     banks:[bank(48,'RJ-45','1 Gigabit Ethernet with PoE+')],
@@ -38,9 +71,51 @@ const catalog9300 = {
     banks:[bank(48,'SFP','1 Gigabit Ethernet')],
     purpose:'Use 48 native SFP ports for deployments that need extended reach or optical isolation. The small form factor does not imply 10 Gigabit Ethernet on these access ports.',
   },
+  'C9300-48T': {
+    banks:[bank(48,'RJ-45','1 Gigabit Ethernet')],
+    purpose:'Connect 48 independently powered endpoints on copper gigabit ports. Choose the optional uplink module separately to suit the distribution layer.',
+  },
+  'C9300-48U': {
+    banks:[bank(48,'RJ-45','1 Gigabit Ethernet with UPOE')],
+    purpose:'Use 48 copper access ports for gigabit powered devices. Total chassis PoE depends on the supplies, so check power before filling the switch.',
+  },
+  'C9300-48UB': {
+    banks:[bank(48,'RJ-45','1 Gigabit Ethernet with UPOE')],
+    purpose:'Use the deeper-buffer 48-port UPOE model in bursty gigabit access deployments. Check both the supported scale and the uplink path when planning for congestion.',
+  },
+  'C9300-48UN': {
+    banks:[bank(48,'RJ-45','multigigabit Ethernet up to 5 Gbps with UPOE')],
+    reference:dataSheet9300,
+    purpose:'Connect powered endpoints on the 48-port model documented for 5 Gigabit Ethernet access. Check rate negotiation and installed power against the target client mix.',
+  },
+  'C9300-48UXM': {
+    banks:[bank(36,'RJ-45','multigigabit Ethernet up to 2.5 Gbps with UPOE'),bank(12,'RJ-45','multigigabit Ethernet up to 10 Gbps with UPOE')],
+    reference:dataSheet9300,
+    purpose:'Use ports 1–36 for up to 2.5 Gigabit Ethernet and reserve 37–48 for compatible endpoints requiring up to 10 Gigabit Ethernet.',
+  },
+  'C9300X-12Y': {
+    banks:[bank(12,'SFP28','1/10/25 Gigabit Ethernet')],
+    purpose:'Provide a smaller set of fiber-capable 25 Gigabit Ethernet downlinks. Select a compatible optic and a C9300X uplink module for the upstream connection.',
+  },
+  'C9300X-24Y': {
+    banks:[bank(24,'SFP28','1/10/25 Gigabit Ethernet')],
+    purpose:'Provide 24 optical or direct-attach access links up to 25 Gigabit Ethernet. Verify stacking and uplink compatibility for the 9300X platform.',
+  },
+  'C9300X-24HX': {
+    banks:[bank(24,'RJ-45','multigigabit Ethernet with UPOE+')],
+    purpose:'Use up to 10 Gigabit Ethernet on 24 multigigabit ports with UPOE+. Review high-power endpoint demand before selecting the power configuration.',
+  },
   'C9300X-48HX': {
     banks:[bank(48,'RJ-45','multigigabit Ethernet with UPOE+')],
     purpose:'Deploy multigigabit copper throughout a high-density access switch. Check the endpoint, cable, installed power supplies, and compatible C9300X uplink module for the intended deployment.',
+  },
+  'C9300X-48HXN': {
+    banks:[bank(40,'RJ-45','multigigabit Ethernet up to 5 Gbps with UPOE+'),bank(8,'RJ-45','multigigabit Ethernet up to 10 Gbps with UPOE+')],
+    purpose:'Allocate the eight higher-speed ports to endpoints requiring 10 Gigabit Ethernet. The other 40 copper ports support multigigabit rates up to 5 Gbps.',
+  },
+  'C9300X-48TX': {
+    banks:[bank(48,'RJ-45','multigigabit Ethernet up to 10 Gbps')],
+    purpose:'Use dense multigigabit data access for independently powered endpoints. Plan upstream capacity with the installed C9300X network module.',
   },
   ...Object.fromEntries([
     ['C9300L-24T-4G',24],['C9300L-24P-4G',24,'PoE+'],
