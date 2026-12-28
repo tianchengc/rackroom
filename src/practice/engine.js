@@ -5,6 +5,8 @@ import { operationsLabs, designLabs } from './operations-labs.js';
 import { specialtyLabs } from './specialty-labs.js';
 import { fieldLabs } from './field-labs.js';
 import { migrationLabs } from './migration-labs.js';
+import { resilienceLabs } from './resilience-labs.js';
+import { chassisLab } from './chassis-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -19,6 +21,8 @@ export const scenarios = [
   ...specialtyLabs,
   ...fieldLabs,
   ...migrationLabs,
+  ...resilienceLabs,
+  chassisLab,
 ];
 
 function diagnosticResult(definition, state, history) {
@@ -60,6 +64,9 @@ export function createRun(scenarioId) {
     if (!option) throw new RangeError('Unknown setting or value.');
     const before = state[controlId];
     if (before === option.value) return { changed: false, text: setting.label + ' is already ' + option.label + '.' };
+    if (setting.patch && before !== null && option.value !== null) {
+      return { changed: false, text: 'Unplug the lead from its current port before reconnecting it.' };
+    }
     state[controlId] = option.value;
     history.push({ controlId, before, value: option.value });
     results = {};
@@ -98,5 +105,6 @@ export function createRun(scenarioId) {
     verify,
     reset,
     linkState(connection) { return connection.status(state, history); },
+    linkPresent(connection) { return connection.connected?.(state) ?? true; },
   };
 }

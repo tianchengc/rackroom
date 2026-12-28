@@ -25,6 +25,10 @@ export function control(id, node, label, initial, ...options) {
   return { id, node, label, initial, options };
 }
 
+export function patchCable(id, node, label, initial, ...ports) {
+  return {...control(id,node,label,initial,...ports,option(null,'Unplugged')),patch:true};
+}
+
 export function diagnostic(id, node, label, observe) {
   return { id, node, label, observe };
 }

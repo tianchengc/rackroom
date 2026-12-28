@@ -348,7 +348,10 @@ export function createTopology(host, scenario, run, selectNode) {
         device.badge.setAttribute('aria-pressed',String(id === selected));
         device.model.children[0].material = id === selected ? materials.selected : materials.base;
       }
-      for (const {link,wire} of links) wire.material = linkMaterials[run.linkState(link)] ?? linkMaterials.up;
+      for (const {link,wire} of links) {
+        wire.visible = run.linkPresent(link);
+        wire.material = linkMaterials[run.linkState(link)] ?? linkMaterials.up;
+      }
       render();
     },
     dispose() {

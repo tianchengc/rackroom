@@ -93,6 +93,16 @@ function resourcesMarkup(resources = []) {
     '</ul></details>' : '';
 }
 
+function patchMarkup(control,value) {
+  return `<fieldset class="patch-control">
+    <legend>${escape(control.label)}</legend>
+    <p aria-live="polite">${value === null ? 'Lead is unplugged. Select a port to connect it.' : 'Select the connected port to unplug the lead.'}</p>
+    <div class="patch-ports">${control.options.filter(option => option.value !== null).map(option =>
+      `<button class="button" type="button" data-patch="${escape(control.id)}" data-port="${escape(option.value)}" aria-pressed="${option.value === value}">${escape(option.label)}</button>`
+    ).join('')}</div>
+  </fieldset>`;
+}
+
 function showScenario(scenario) {
   document.title = scenario.title + ' · Rackroom';
   main.classList.add('scenario-page');
@@ -155,7 +165,7 @@ function showScenario(scenario) {
     el('topology-map').innerHTML = `<div class="map-nodes"><h3>Devices</h3>
       ${scenario.nodes.map(node => `<button class="node-button" type="button" data-node="${escape(node.id)}" aria-pressed="${node.id === selected}">
         <strong>${escape(node.label)}</strong><span>${escape(node.role)}</span></button>`).join('')}</div>
-      <div class="map-links"><h3>Links</h3><ul class="link-list">${scenario.links.map(link => linkMarkup(link,scenario,run)).join('')}</ul></div>`;
+      <div class="map-links"><h3>Links</h3><ul class="link-list">${scenario.links.filter(run.linkPresent).map(link => linkMarkup(link,scenario,run)).join('')}</ul></div>`;
   }
 
   function renderEvidence() {
@@ -198,10 +208,12 @@ function showScenario(scenario) {
       ).join('') + '</div>' : '<p class="section-note">Select a device with diagnostic readings.</p>');
     } else {
       const controls = scenario.controls.filter(control => control.node === selected || !control.node);
-      box.innerHTML = heading + (controls.length ? '<div class="action-list">' + controls.map(control =>
-        `<form class="control-field" data-control="${escape(control.id)}">
+      const state = run.state;
+      box.innerHTML = heading + (controls.length ? '<div class="action-list">' + controls.map(control => control.patch
+        ? patchMarkup(control,state[control.id])
+        : `<form class="control-field" data-control="${escape(control.id)}">
           <label>${escape(control.label)}<select name="setting">${control.options.map(option =>
-            '<option value="' + escape(option.value) + '"' + (String(option.value) === String(run.state[control.id]) ? ' selected' : '') +
+            '<option value="' + escape(option.value) + '"' + (option.value === state[control.id] ? ' selected' : '') +
             '>' + escape(option.label) + '</option>').join('')}</select></label><button class="button" type="submit">Apply</button></form>`
       ).join('') + '</div>' : '<p class="section-note">Select a device you can change.</p>');
     }
@@ -271,9 +283,32 @@ function showScenario(scenario) {
       label: result.label ?? label, text: result.text, kind, stale:false,
     },...evidence].slice(0,30);
   }
+  function applyChange(control,value) {
+    const result = run.apply(control.id,value);
+    if (result.changed) {
+      evidence = evidence.map(entry => entry.kind === 'observation' ? {...entry,stale:true} : entry);
+      topology?.update(selected);
+      renderMap();
+      renderProgress();
+    }
+    record(result,control.label,'change');
+    renderEvidence();
+    return result.changed;
+  }
+
   el('action-panel').addEventListener('click',event => {
-    const button = event.target.closest('[data-inspect], [data-check]');
+    const button = event.target.closest('[data-inspect], [data-check], [data-patch]');
     if (!button) return;
+    if (button.dataset.patch) {
+      const control = scenario.controls.find(entry => entry.id === button.dataset.patch);
+      const port = control.options.find(option => option.value === button.dataset.port)?.value;
+      if (port === undefined) return;
+      if (applyChange(control,run.state[control.id] === port ? null : port)) {
+        renderPanels();
+        el('action-panel').querySelector(`[data-patch="${control.id}"][data-port="${port}"]`)?.focus();
+      }
+      return;
+    }
     const diagnostic = button.dataset.inspect;
     const check = button.dataset.check;
     record(diagnostic ? run.inspect(diagnostic) : run.verify(check),button.textContent.trim(),'observation');
@@ -293,16 +328,7 @@ function showScenario(scenario) {
     const control = scenario.controls.find(entry => entry.id === id);
     const selectedOption = new FormData(form).get('setting');
     const value = control.options.find(option => String(option.value) === selectedOption)?.value;
-    if (value === undefined) return;
-    const result = run.apply(id,value);
-    if (result.changed) {
-      evidence = evidence.map(entry => entry.kind === 'observation' ? {...entry,stale:true} : entry);
-      topology?.update(selected);
-      renderMap();
-      renderProgress();
-    }
-    record(result,control.label,'change');
-    renderEvidence();
+    if (value !== undefined) applyChange(control,value);
   });
   el('reset-lab').addEventListener('click',() => {
     run.reset();

@@ -12,7 +12,7 @@ The series directory has 364 A–Z links and 635 product listings across the 17 
 
 Use the hardware model selector in the Catalyst 9200, 9200CX, 9300, and 9500 guides to compare 85 base or bundle PIDs using Cisco’s documented port counts and media. The 9300 guide covers the 40 models in the four switch-model tables of its hardware installation guide.
 
-The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. Try the switch replacement or controller migration tickets to practice recording a baseline, validating a staged configuration, and keeping a rollback path. The original VLAN 20 lab has a rack close-up and command interpreter. The other labs use scenario settings and simulated protocol outcomes.
+The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
 ### VLAN 20 rack controls
 
