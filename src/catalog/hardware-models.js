@@ -1,3 +1,6 @@
+const installation9200 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html';
+const installation9200cx = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200cx-hig/b-c9200cx-product-overview.html';
+const dataSheet9200 = 'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html';
 const installation9300 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig/Product-overview.html';
 const dataSheet9300 = 'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html';
 const installation9500 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/hardware/install/b_catalyst_9500_hig/9500_product-overview.html';
@@ -11,6 +14,7 @@ const fixedUplinks = {
   '4G': bank(4,'SFP','fixed 1 Gigabit Ethernet'),
   '4X': bank(4,'SFP+','fixed 10 Gigabit Ethernet'),
   '2Q': bank(2,'QSFP+','fixed 40 Gigabit Ethernet'),
+  '2Y': bank(2,'SFP28','fixed 25 Gigabit Ethernet'),
   '4Y': bank(4,'SFP28','fixed 25 Gigabit Ethernet'),
 };
 
@@ -25,6 +29,62 @@ function fixedModel(name,count,poe = '',multigigabit = 0) {
     + (poe ? ' Check the installed power supply and aggregate endpoint power.' : ' Plan separate power for devices that need it.');
   return [name,{banks,purpose,separateUplink:true}];
 }
+
+function modular9200(name,count,poe='',multigigabit=0,description='') {
+  const power = poe ? ' with ' + poe : '';
+  const banks = [bank(count-multigigabit,'RJ-45','1 Gigabit Ethernet'+power)];
+  if (multigigabit) banks.push(bank(multigigabit,'RJ-45','multigigabit Ethernet with PoE+'));
+  const purpose = 'Connect ' + count + ' copper endpoints through a modular-uplink Catalyst 9200.'
+    + (multigigabit ? ' The eight multigigabit ports support up to 10 Gigabit Ethernet.' : '')
+    + (description ? ' '+description : ' Select the uplink module for the upstream media and speed.');
+  return [name,{banks,purpose,module:multigigabit?'C9200-NM-4X, C9200-NM-2Y or C9200-NM-2Q':'C9200-NM-4G or C9200-NM-4X'}];
+}
+
+const catalog9200 = Object.fromEntries([
+  ...[
+    ['C9200-24T',24],['C9200-24P',24,'PoE+'],
+    ['C9200-24PB',24,'PoE+',0,'The enhanced VRF hardware has different stacking compatibility from the standard 9200 models.'],
+    ['C9200-24PXG',24,'PoE+',8],['C9200-48T',48],['C9200-48P',48,'PoE+'],
+    ['C9200-48PL',48,'partial PoE+'],
+    ['C9200-48PB',48,'PoE+',0,'Check the enhanced virtual network scale and supported stack members for this hardware.'],
+    ['C9200-48PXG',48,'PoE+',8],
+  ].map(args=>modular9200(...args)),
+  ...[
+    ['C9200L-24T-4G',24],['C9200L-24P-4G',24,'PoE+'],
+    ['C9200L-24T-4X',24],['C9200L-24P-4X',24,'PoE+'],
+    ['C9200L-48T-4G',48],['C9200L-48P-4G',48,'PoE+'],
+    ['C9200L-48PL-4G',48,'partial PoE+'],['C9200L-48T-4X',48],
+    ['C9200L-48P-4X',48,'PoE+'],['C9200L-48PL-4X',48,'partial PoE+'],
+    ['C9200L-24PXG-4X',24,'PoE+',8],['C9200L-24PXG-2Y',24,'PoE+',8],
+    ['C9200L-48PXG-4X',48,'PoE+',12],['C9200L-48PXG-2Y',48,'PoE+',12],
+  ].map(args=>fixedModel(...args)),
+]);
+
+const copperUplink = bank(2,'RJ-45','fixed 1 Gigabit Ethernet copper uplink');
+const opticalUplink = bank(2,'SFP+','fixed 10 Gigabit Ethernet optical uplink');
+
+function compactModel(banks,purpose) {
+  return {banks,purpose,compact:true};
+}
+
+const catalog9200cx = {
+  'C9200CX-12T-2X2G':compactModel([bank(12,'RJ-45','1 Gigabit Ethernet data'),copperUplink,opticalUplink],
+    'A compact fanless data switch with copper and optical uplinks. Supply power through a supported adapter or its designated powered-device uplink.'),
+  'C9200CX-12P-2X2G':compactModel([bank(12,'RJ-45','1 Gigabit Ethernet with PoE+'),copperUplink,opticalUplink],
+    'A compact fanless switch for 12 PoE+ endpoints. Choose from two copper and two optical uplink interfaces.'),
+  'C9200CX-8P-2X2G':compactModel([bank(8,'RJ-45','1 Gigabit Ethernet with PoE+'),copperUplink,opticalUplink],
+    'An eight-port PoE+ access switch for confined or quiet installations. Copper and optical uplinks offer different reach and media options.'),
+  'C9200CX-8UXG-2X':compactModel([bank(4,'RJ-45','1 Gigabit Ethernet with UPOE'),bank(4,'RJ-45','multigigabit Ethernet with UPOE'),opticalUplink],
+    'An AC-powered compact switch with four multigigabit and four gigabit copper endpoints. Both groups support UPOE.'),
+  'C9200CX-12P-2XGH':compactModel([bank(12,'RJ-45','1 Gigabit Ethernet with PoE+'),copperUplink,opticalUplink],
+    'A 12-port compact model for installations using the documented AC or high-voltage DC input. The downlinks provide PoE+ to compatible endpoints.'),
+  'C9200CX-8P-2XGH':compactModel([bank(8,'RJ-45','1 Gigabit Ethernet with PoE+'),copperUplink,opticalUplink],
+    'An eight-port PoE+ switch with documented AC or high-voltage DC input options. Check the approved feed and connector before comparing it with the AC model.'),
+  'C9200CX-8UXG-2XH':compactModel([bank(4,'RJ-45','1 Gigabit Ethernet with UPOE'),bank(4,'RJ-45','multigigabit Ethernet with UPOE'),opticalUplink],
+    'The compact high-voltage DC multigigabit option. Reserve the faster RJ-45 interfaces for compatible powered endpoints and use the SFP+ ports upstream.'),
+  'C9200CX-8PT-2G':compactModel([bank(8,'RJ-45','1 Gigabit Ethernet with PoE+'),bank(2,'RJ-45','1 Gigabit Ethernet uplink with Class 8 power input')],
+    'Pass power from supported upstream powered-device uplinks or an optional adapter to eight downstream PoE+ ports. Available downstream power depends on the input configuration.'),
+};
 
 const catalog9300 = {
   'C9300-24H': {
@@ -207,7 +267,7 @@ function connectionFor({count,connector,speed}) {
 }
 
 function modelsFor(parentId,models,source) {
-  return Object.entries(models).map(([name,{purpose,banks,separateUplink=false,centerBank=false,rows=2,module,reference}]) => {
+  return Object.entries(models).map(([name,{purpose,banks,separateUplink=false,centerBank=false,compact=false,rows=2,module,reference}]) => {
     const modules = module ?? (parentId === 'c9300' && !separateUplink
       ? (name.startsWith('C9300X') ? 'C9300X-NM' : 'C9300-NM')
       : null);
@@ -216,17 +276,21 @@ function modelsFor(parentId,models,source) {
     if (modules) {
       interfaces.push(['Network module bay','Optional ' + modules + ' uplink module','Supported port count and speed depend on the installed module. The illustration shows the bay without an installed module.']);
     }
-    interfaces.push(['Ethernet management','Out-of-band RJ-45','Connect to the management network and verify its routing independently of data ports.']);
+    interfaces.push(compact
+      ? ['Local console','USB micro Type-B','Use the documented USB console connection during installation and troubleshooting.']
+      : ['Ethernet management','Out-of-band RJ-45','Connect to the management network and verify its routing independently of data ports.']);
     return {
       parentId,
       product:{id:name.toLowerCase(),name,purpose,source:reference ?? source},
       interfaces,
-      panel:{banks,separateUplink,centerBank,rows,modularBay:Boolean(modules),frontManagement},
+      panel:{banks,separateUplink,centerBank,compact,rows,modularBay:Boolean(modules),frontManagement},
     };
   });
 }
 
 export const hardwareModels = [
+  ...modelsFor('c9200',catalog9200,installation9200),
+  ...modelsFor('c9200cx',catalog9200cx,installation9200cx),
   ...modelsFor('c9300',catalog9300,installation9300),
   ...modelsFor('c9500',catalog9500,installation9500),
 ];

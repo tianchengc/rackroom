@@ -5,6 +5,7 @@ import { dataCenterProfiles } from './series-datacenter-profiles.js';
 import { infrastructureProfiles } from './series-infrastructure-profiles.js';
 import { networkProfiles } from './series-network-profiles.js';
 import { servicesProfiles } from './series-services-profiles.js';
+import { collectSupportProfiles } from './support-materials.js';
 
 const categories = {
   'cloud-control': ['Cloud control','Network operations','safe-config-rollout'],
@@ -90,5 +91,7 @@ export const directory = seriesIndex.map(([slug,name,type,url]) => ({
 }));
 indexDomain.families.sort((a,b) => a.name.localeCompare(b.name));
 
-export const domains = indexDomain.families.length ? [...coreDomains,indexDomain] : coreDomains;
-export const catalog = [...coreCatalog,...hardwareCatalog,...extraCatalog.values()];
+const existingCatalog = [...coreCatalog,...hardwareCatalog,...extraCatalog.values()];
+export const support = collectSupportProfiles(existingCatalog);
+export const domains = [...coreDomains,indexDomain,support.domain];
+export const catalog = [...existingCatalog,...support.catalog];

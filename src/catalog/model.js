@@ -28,16 +28,17 @@ function strip(device, x, y, z, width, count) {
   for (let n = 0; n < count; n++) piece(device,[width,.026,.04],[x,y+n*.047,z],colors.dark);
 }
 
-function detailedPorts(device, panel, front) {
+function detailedPorts(device, panel, front, width) {
+  const scale = width / 4.2;
   const heights = panel.rows === 1 ? [0] : [.09,-.09];
   function place(bank,x,spacing) {
     const portWidth = Math.min(spacing*.86,bank.connector.startsWith('QSFP') ? .235 : .191);
     for (let col=0;col<Math.ceil(bank.count/heights.length);col++) {
       for (const [row,y] of heights.entries()) {
-        if (col*heights.length+row < bank.count) frontPort(device,x+col*spacing,y,front+.05,portWidth,.116);
+        if (col*heights.length+row < bank.count) frontPort(device,(x+col*spacing)*scale,y,front+.05,portWidth*scale,.116);
       }
     }
-    return [x,heights[0],front+.12];
+    return [x*scale,heights[0],front+.12];
   }
 
   const points = [];
@@ -46,7 +47,7 @@ function detailedPorts(device, panel, front) {
   const total = mainBanks.reduce((value,bank) => value + bank.count,0);
   const span = panel.frontManagement && fixedUplink ? 2.64 : fixedUplink || panel.modularBay ? 2.87 : 3.56;
   const columns = total / heights.length;
-  const spacing = Math.min(.27,span / columns);
+  const spacing = Math.min(panel.compact ? .42 : .27,span / columns);
   let x = panel.frontManagement ? -1.47 : -1.75;
   if (panel.centerBank) {
     const [native,fast] = panel.banks;
@@ -72,11 +73,13 @@ function detailedPorts(device, panel, front) {
     piece(device,[.68,.21,.018],[1.48,0,front+.079],colors.dark);
     points.push([1.48,0,front+.13]);
   }
-  const managementZ = panel.frontManagement ? front : -front;
-  const direction = panel.frontManagement ? 1 : -1;
-  frontPort(device,-1.87,.085,managementZ+.064*direction,.17,.118);
+  const frontService = panel.frontManagement || panel.compact;
+  const managementZ = frontService ? front : -front;
+  const direction = frontService ? 1 : -1;
+  const serviceY = panel.compact ? -.16 : .085;
+  frontPort(device,-1.87*scale,serviceY,managementZ+.064*direction,panel.compact?.095:.17,.118);
   if (panel.frontManagement) frontPort(device,-1.87,-.085,front+.055,.17,.114);
-  points.push([-1.87,.085,managementZ+.124*direction]);
+  points.push([-1.87*scale,serviceY,managementZ+.124*direction]);
   return points;
 }
 
@@ -95,9 +98,9 @@ function rackDevice(device, form, panel) {
     piece(device,[.108,height,.25],[side*(width+.13)/2,0,front-.07],colors.frame);
     piece(device,[.042,.06,.014],[side*(width+.13)/2,height*.27,front+.065],colors.dark);
   }
-  const points = panel ? detailedPorts(device,panel,front) : [];
+  const points = panel ? detailedPorts(device,panel,front,width) : [];
   if (panel) {
-    piece(device,[.09,.045,.03],[-1.83,-.18,front+.05],colors.sky);
+    piece(device,[.09,.045,.03],[-width*.43,-.20,front+.05],colors.sky);
   } else if (isServer) {
     for (const y of tall ? [-.39,.26] : [-.15,.13]) {
       for (let n=0;n<8;n++) {

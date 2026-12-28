@@ -1,11 +1,15 @@
 import { officialCatalog, officialSeriesIndex } from './data.js';
-import { catalog, domains } from './series-materials.js';
+import { catalog, domains, support } from './series-materials.js';
 import { createDeviceModel } from './model.js';
 import { buildNetworkMaps } from './networks.js';
 import { buildSeriesDirectory } from './series-directory.js';
 
 const initialDevice = 'c9300';
 const byId = new Map(catalog.map(entry => [entry.product.id,entry]));
+const productPractice = {
+  c9300:'campus-switch-replacement',
+  c9800:'wireless-controller-migration',
+};
 const modelFamilies = new Map();
 for (const entry of catalog) {
   if (!entry.parentId) continue;
@@ -64,6 +68,7 @@ export function mountCatalog(root) {
           <div class="crumbs" data-ui="crumbs"></div>
           <h2 id="product-title" data-ui="title" tabindex="-1"></h2>
           <p data-ui="purpose"></p>
+          <ul class="product-lifecycle" data-ui="lifecycle" aria-label="Cisco lifecycle markers" hidden></ul>
           <label class="model-options" data-ui="models" hidden>Hardware model <select data-ui="modelChoice"></select></label>
         </div>
         <div class="exhibit">
@@ -127,7 +132,8 @@ export function mountCatalog(root) {
   function renderTree() {
     const terms=ui.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const found=catalog.filter(({domain,family,product}) => {
-      const text=[domain.name,domain.problem,family.name,family.role,product.id,product.name,product.purpose].join(' ').toLowerCase();
+      const markers=(support.evidence.get(product.id) ?? []).flatMap(record=>[record.name,record.status]);
+      const text=[domain.name,domain.problem,family.name,family.role,product.id,product.name,product.purpose,...markers].join(' ').toLowerCase();
       return terms.every(term=>text.includes(term) || term.startsWith(product.id + '-') || term.startsWith('ws-' + product.id + '-'));
     });
     ui.tree.replaceChildren();
@@ -203,6 +209,21 @@ export function mountCatalog(root) {
     ui.crumbs.textContent=current.domain.name + ' / ' + current.family.name;
     ui.title.textContent=current.product.name;
     ui.purpose.textContent=current.product.purpose;
+    const lifecycle = (support.evidence.get(current.product.id) ?? []).filter(record => record.status);
+    ui.lifecycle.hidden = !lifecycle.length;
+    ui.lifecycle.replaceChildren(...lifecycle.map(record => {
+      const item = document.createElement('li');
+      const marker = document.createElement('span');
+      const source = document.createElement('a');
+      marker.className = 'lifecycle-marker';
+      marker.textContent = record.status;
+      source.href = record.categoryUrl;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      source.textContent = 'Cisco Support · ' + record.name + ' ↗';
+      item.append(marker,source);
+      return item;
+    }));
     const modelFamily = current.parentId ?? current.product.id;
     const variants = modelFamilies.get(modelFamily) ?? [];
     ui.models.hidden = !variants.length;
@@ -218,7 +239,7 @@ export function mountCatalog(root) {
     const productSource = current.product.source;
     ui.source.textContent='Cisco reference for ' + (productSource ? current.product.name : current.family.name) + ' ↗';
     ui.source.href=productSource ?? current.family.link;
-    const practiceId = current.lab ?? relatedPractice[current.family.id];
+    const practiceId = current.lab ?? productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.modelLabel.textContent=current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
