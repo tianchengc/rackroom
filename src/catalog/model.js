@@ -205,7 +205,11 @@ function faceplateDevice(device,faceplate) {
         } else if (module) {
           const moduleHeight = rows > 1 ? rowSpacing*.82 : Math.min(.32,height*.60);
           piece(device,[pitch*.90,moduleHeight,.064],[x,portY,z+.055*direction],colors.tray);
-          piece(device,[pitch*.58,moduleHeight*.45,.025],[x,portY,z+.096*direction],colors.dark);
+          if (bank.connector === 'Fan module') {
+            strip(device,x,portY-.065,z+.102*direction,pitch*.62,4);
+          } else {
+            piece(device,[pitch*.58,moduleHeight*.45,.025],[x,portY,z+.096*direction],colors.dark);
+          }
         } else {
           const connector = bank.connectors?.[port] ?? bank.connector;
           const optic = connector.startsWith('SFP') || connector.startsWith('QSFP');

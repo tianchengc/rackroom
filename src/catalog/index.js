@@ -7,6 +7,9 @@ import { buildSeriesDirectory } from './series-directory.js';
 const initialDevice = 'c9300';
 const byId = new Map(catalog.map(entry => [entry.product.id,entry]));
 byId.set('support-switches-catalyst-1000-series-switches',byId.get('c1000'));
+byId.set('series-storage-networking-mds-9100-series-multilayer-fabric-switches',byId.get('mds9100'));
+byId.set('series-storage-networking-mds-9200-series-multiservice-switches',byId.get('mds9200'));
+byId.set('series-storage-networking-mds-9300-series-multilayer-fabric-switches',byId.get('mds9300'));
 const productPractice = {
   c1000:'poe-budget',
   c9300:'campus-switch-replacement',
@@ -16,6 +19,10 @@ const productPractice = {
   cw9800m:'wireless-controller-ha',
   c8200:'branch-edge-refresh',
   c8300:'branch-edge-refresh',
+  mds9100:'san-npiv-guest-login',
+  mds9300:'san-vsan-trunk',
+  sf1200:'firewall-dmz-static-nat',
+  sf3100:'firewall-asymmetric-return',
 };
 const modelFamilies = new Map();
 for (const entry of catalog) {

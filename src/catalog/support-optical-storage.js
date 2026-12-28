@@ -70,9 +70,9 @@ export const storageSupport = {
   source:base + '/storage-networking/category.html',
   rows:[
     guide('MDS 9000 Multilayer Switches','storage-networking/mds-9000-series-multilayer-switches/series.html','','series-storage-networking-mds-9000-series-multilayer-switches'),
-    guide('MDS 9100 Multilayer Fabric Switches','storage-networking/mds-9100-series-multilayer-fabric-switches/series.html','','series-storage-networking-mds-9100-series-multilayer-fabric-switches'),
-    guide('MDS 9200 Multiservice Switches','storage-networking/mds-9200-series-multiservice-switches/series.html','','series-storage-networking-mds-9200-series-multiservice-switches'),
-    guide('MDS 9300 Multilayer Fabric Switches','storage-networking/mds-9300-series-multilayer-fabric-switches/series.html','','series-storage-networking-mds-9300-series-multilayer-fabric-switches'),
+    guide('MDS 9100 Multilayer Fabric Switches','storage-networking/mds-9100-series-multilayer-fabric-switches/series.html','','mds9100'),
+    guide('MDS 9200 Multiservice Switches','storage-networking/mds-9200-series-multiservice-switches/series.html','','mds9200'),
+    guide('MDS 9300 Multilayer Fabric Switches','storage-networking/mds-9300-series-multilayer-fabric-switches/series.html','','mds9300'),
     profile('support-storage-mds9500','Cisco MDS 9500 Multilayer Directors','storage-networking/mds-9500-series-multilayer-directors/series.html','coreChassis',
       'Recognize a legacy modular SAN director. Identify the installed Fibre Channel line cards and supervisors, then trace server-to-storage connectivity across the intended independent SAN fabric.',
       [

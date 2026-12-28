@@ -175,10 +175,14 @@ export const domains = [
         ['Network connection','Ethernet interface','Connect the adapter to the appropriate fabric port and match speed and optical or copper media.'],
       ]],
     ]),
-    family('mds','MDS storage networking','Fibre Channel storage fabric','switch','storage',storage,'/networking/switches/index.html',[
-      ['mds9100','MDS 9100 Series','Connect hosts and storage in a fixed Fibre Channel SAN switch. Trace application I/O through a host bus adapter and an independent storage fabric.'],
-      ['mds9200','MDS 9200 Series','Recognize multiservice storage switching used where a design integrates or extends storage fabric services. Confirm the installed ports and software feature set.'],
-      ['mds9300','MDS 9300 Series','Aggregate host and storage Fibre Channel ports with a fixed SAN switching platform.'],
+    family('mds','MDS storage networking','Fibre Channel storage fabric','switch','storage',storage,cisco+'/c/en/us/products/collateral/storage-networking/mds-9700-series-multilayer-directors/guide-c07-738795.html',[
+      ['mds9100','MDS 9100 Series','Deploy a fixed Fibre Channel switch near hosts and storage. Trace fabric login and zoning at the edge before investigating an upstream SAN path.'],
+      ['mds9200','MDS 9200 Series','Connect native Fibre Channel devices or extend storage across an IP network using a supported multiservice model.', 'aggregation',[
+        fc,
+        ['IP storage connection','Ethernet ports on applicable models','Use the designated IP storage ports for services such as Fibre Channel over IP. Trace the IP path to the remote storage fabric independently.'],
+        management,power,
+      ]],
+      ['mds9300','MDS 9300 Series','Aggregate host and storage Fibre Channel links on a dense fixed SAN switch. Compare interface and fabric statistics when investigating storage latency.','aggregation'],
       ['mds9700','MDS 9700 Series','Scale the SAN fabric using modular Fibre Channel directors.','coreChassis'],
     ]),
     family('fabric-control','ACI & Nexus Dashboard','Fabric control, operations, and assurance','service',[
