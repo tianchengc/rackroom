@@ -18,10 +18,10 @@ function piece(parent, size, position, color, segments = null) {
   return mesh;
 }
 
-function frontPort(device, x, y, z, width = .24, height = .145) {
+function frontPort(device, x, y, z, width = .24, height = .145, direction = 1) {
   piece(device, [width, height, .067], [x, y, z], colors.dark);
-  piece(device, [width * .74, .018, .009], [x, y + height * .26, z+.04], colors.metal);
-  piece(device, [.029,.014,.014], [x - width*.36, y + height*.78,z+.018], colors.sky);
+  piece(device, [width * .74, .018, .009], [x, y + height * .26, z+.04*direction], colors.metal);
+  piece(device, [.029,.014,.014], [x - width*.36*direction, y + height*.78,z+.018*direction], colors.sky);
 }
 
 function strip(device, x, y, z, width, count) {
@@ -165,8 +165,67 @@ function modularChassis(device, chassis) {
   ];
 }
 
+function faceplateSize({widthInches=17.5,depthInches=16,rackUnits=1}) {
+  return [widthInches*.24,rackUnits*.53,depthInches*.24];
+}
+
+function faceplateDevice(device,faceplate) {
+  const [width,height,depth] = faceplateSize(faceplate);
+  const points = [];
+  piece(device,[width,height,depth],[0,0,0],colors.body);
+  for (const [side,direction] of [['front',1],['rear',-1]]) {
+    const z = direction*depth/2;
+    piece(device,[width*.98,height*.92,.08],[0,0,z],side === 'front' ? colors.face : colors.frame);
+    const banks = faceplate.banks.map((bank,index) => ({...bank,index}))
+      .filter(bank => bank.side === side);
+    const positioned = banks.every(bank => Number.isFinite(bank.x));
+    const slotWidth = bank => bank.role === 'expansion' ? .62 : bank.role === 'power' ? .50 : .26;
+    const groupWidth = bank => slotWidth(bank) * Math.ceil(bank.count/(bank.rows ?? 1));
+    const preferredWidth = banks.reduce((sum,bank) => sum + groupWidth(bank) + .13,0);
+    const ratio = Math.min(1,width*.91 / (preferredWidth || 1));
+    let cursor = -preferredWidth*ratio/2;
+    for (const bank of banks) {
+      const rows = bank.rows ?? 1;
+      const columns = Math.ceil(bank.count/rows);
+      const span = positioned
+        ? Math.min(bank.span === undefined ? groupWidth(bank) : width*bank.span,width*.96)
+        : groupWidth(bank)*ratio;
+      const center = positioned ? width*.47*bank.x : cursor + span/2;
+      const y = positioned ? (bank.y ?? 0)*height*.39 : 0;
+      const pitch = span/columns;
+      const module = bank.role === 'expansion' || bank.role === 'power';
+      const rowSpacing = Math.min(module ? .30 : .19,height*.70/rows);
+      for (let port=0;port<bank.count;port++) {
+        const column = Math.floor(port/rows);
+        const row = port%rows;
+        const x = (center + (column-(columns-1)/2)*pitch)*direction;
+        const portY = y + ((rows-1)/2-row)*rowSpacing;
+        if (bank.role === 'power' && bank.connector === 'DC') {
+          piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
+        } else if (module) {
+          const moduleHeight = rows > 1 ? rowSpacing*.82 : Math.min(.32,height*.60);
+          piece(device,[pitch*.90,moduleHeight,.064],[x,portY,z+.055*direction],colors.tray);
+          piece(device,[pitch*.58,moduleHeight*.45,.025],[x,portY,z+.096*direction],colors.dark);
+        } else {
+          const connector = bank.connectors?.[port] ?? bank.connector;
+          const optic = connector.startsWith('SFP') || connector.startsWith('QSFP');
+          const usb = /usb/i.test(connector);
+          const portWidth = Math.min(pitch*.82,optic ? .23 : usb ? .13 : .19);
+          const portHeight = Math.min(rows > 1 ? rowSpacing*.70 : .14,optic ? .085 : usb ? .065 : .12);
+          frontPort(device,x,portY,z+.064*direction,portWidth,portHeight,direction);
+        }
+      }
+      points[bank.index] = [center*direction,y,z+.16*direction];
+      cursor += span + .13*ratio;
+    }
+  }
+  piece(device,[width*.19,.036,.025],[-width*.35,-height*.36,depth/2+.053],colors.metal);
+  return points;
+}
+
 function rackDevice(device, form, panel) {
   if (panel?.chassis) return modularChassis(device,panel.chassis);
+  if (panel?.faceplate) return faceplateDevice(device,panel.faceplate);
   const tall = ['chassis','coreChassis','serverChassis'].includes(form);
   const isServer = ['server','serverChassis'].includes(form);
   const dense = ['switch','aggregation','coreChassis','chassis'].includes(form);
@@ -408,6 +467,7 @@ export function createDeviceModel(container, onInspect, onView) {
   const markers = [];
   let layout;
   let chassis;
+  let faceplate;
   let cable;
   let face = 'front';
   const caster = new T.Raycaster();
@@ -425,7 +485,9 @@ export function createDeviceModel(container, onInspect, onView) {
   function pose(side) {
     face=side;
     onView(side);
-    const distance=Math.max(1,1.32/camera.aspect) * (chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1) : 1);
+    const fit = chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
+      : faceplate ? Math.max(.72,faceplateSize(faceplate)[0]/4.2,faceplateSize(faceplate)[2]/3.65) : 1;
+    const distance=Math.max(1,1.32/camera.aspect) * fit;
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
     const front = [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
@@ -445,12 +507,15 @@ export function createDeviceModel(container, onInspect, onView) {
     markers.length=0;
     layout=entry.layout;
     chassis=entry.panel?.chassis;
-    grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12 : -1.23;
-    controls.maxDistance = chassis ? 21 : 13;
+    faceplate=entry.panel?.faceplate;
+    grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
+      : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : -1.23;
+    controls.maxDistance = chassis || faceplate ? 21 : 13;
     const positions = rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
       marker.position.fromArray(position);
+      if (faceplate) marker.scale.setScalar(Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
       marker.userData.index = index;
       markers.push(marker);
       markerLayer.add(marker);
@@ -468,7 +533,8 @@ export function createDeviceModel(container, onInspect, onView) {
     const marker = markers[index];
     if (!marker) return;
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
-    const canPatch = !chassis && !passiveForms.has(layout) && (!endpoint || index === 0);
+    const canPatch = !chassis && !['expansion','storage'].includes(faceplate?.banks[index]?.role) &&
+      !passiveForms.has(layout) && (!endpoint || index === 0);
     if (canPatch) {
       const start = marker.position.clone();
       const direction = start.z < 0 ? -1 : 1;

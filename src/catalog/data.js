@@ -74,8 +74,8 @@ export const domains = [
       ['ms350','Meraki MS350','Build a stackable campus access layer and monitor ports from the cloud. Check the specific model and current lifecycle for new deployments.'],
     ]),
     family('catalyst-edge','Catalyst WAN edge','Branch routing and hub aggregation','router','routing',branch,'/networking/sdwan-routers/index.html',[
-      ['c8200','Catalyst 8200 Series','Route a smaller branch toward internet or private WAN circuits. Learn where the LAN gateway ends and the WAN handoff begins.'],
-      ['c8300','Catalyst 8300 Series','Connect a larger or modular branch, with deployment options that include Catalyst SD-WAN.'],
+      ['c8200','Catalyst 8200 Series','Route a smaller branch toward internet or private WAN circuits. Learn where the LAN gateway ends and the WAN handoff begins.','router',[lan,wan,localConsole,power]],
+      ['c8300','Catalyst 8300 Series','Connect a larger or modular branch, with deployment options that include Catalyst SD-WAN.','router',[lan,wan,localConsole,power]],
       ['c8500','Catalyst 8500 Series','Aggregate higher-capacity WAN connections at a hub or large site. Watch throughput and resiliency as branches scale up.'],
       ['c8000v','Catalyst 8000V','Deploy an IOS XE virtual routing instance in a cloud or virtualized environment. Virtual NICs substitute for rack ports.','virtualRouter'],
       ['isr4000','ISR 4000 Series','Recognize a router family you may still encounter in branches. Verify model lifecycle before choosing it for a new design.'],

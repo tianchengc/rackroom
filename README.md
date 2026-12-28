@@ -12,6 +12,8 @@ The series directory has 364 A–Z links and 635 product listings across the 17 
 
 Use the hardware model selector in the Catalyst 1000, 9200, 9200CX, 9300, 9400, 9500, and 9600 guides to compare 118 hardware models. Fixed switches show port counts and media. Modular chassis show line-card and supervisor slots, power supply bays, and the fan tray. The Catalyst 1000 guide covers 29 base hardware PIDs listed in Cisco’s end-of-sale notice. The 9300 guide covers the 40 models in the four switch-model tables of its hardware installation guide.
 
+The Catalyst 8200 and 8300 guides cover six base branch router models. The Catalyst 9800 guide covers eight physical controllers. Inspect the front and rear connections to distinguish native data ports, local console, expansion bays, power, and controller redundancy and management ports.
+
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
 ### VLAN 20 rack controls

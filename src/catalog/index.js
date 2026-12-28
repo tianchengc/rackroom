@@ -266,6 +266,7 @@ export function mountCatalog(root) {
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.modelLabel.textContent=current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
+      : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'
       : current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
       : 'Illustrative model · Drag to rotate';

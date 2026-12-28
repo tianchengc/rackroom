@@ -1,5 +1,7 @@
 import { c1000Models } from './hardware-c1000.js';
+import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { modularHardwareModels } from './hardware-modular.js';
+import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
 
 const installation9200 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html';
 const installation9200cx = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200cx-hig/b-c9200cx-product-overview.html';
@@ -298,4 +300,6 @@ export const hardwareModels = [
   ...modelsFor('c9300',catalog9300,installation9300),
   ...modelsFor('c9500',catalog9500,installation9500),
   ...modularHardwareModels,
+  ...catalystEdgeModels,
+  ...wirelessControllerHardwareModels,
 ];
