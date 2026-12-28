@@ -6,8 +6,12 @@ import { buildSeriesDirectory } from './series-directory.js';
 
 const initialDevice = 'c9300';
 const byId = new Map(catalog.map(entry => [entry.product.id,entry]));
+byId.set('support-switches-catalyst-1000-series-switches',byId.get('c1000'));
 const productPractice = {
+  c1000:'poe-budget',
   c9300:'campus-switch-replacement',
+  c9400:'chassis-uplink-failover',
+  c9600:'chassis-uplink-failover',
   c9800:'wireless-controller-migration',
 };
 const modelFamilies = new Map();
@@ -82,7 +86,7 @@ export function mountCatalog(root) {
             <div class="model-fallback" data-ui="fallback">Open this page in a WebGL-capable browser to rotate the illustration. The interface guide and traffic path are available below.</div>
           </div>
           <section class="connections" aria-labelledby="connections-title">
-            <h3 id="connections-title">Inspect connections</h3>
+            <h3 id="connections-title" data-ui="connectionsTitle">Inspect connections</h3>
             <div class="interface-list" data-ui="interfaces"></div>
             <div aria-live="polite">
               <p class="interface-meta" data-ui="interfaceType"></p>
@@ -156,13 +160,23 @@ export function mountCatalog(root) {
         const label=document.createElement('summary');
         label.textContent=family.name;
         subgroup.append(label);
-        for(const {product} of entries) {
-          const link=document.createElement('a');
-          link.className='product';
-          link.href='#'+product.id;
-          link.textContent=product.name;
-          if(current.product===product) link.setAttribute('aria-current','page');
-          subgroup.append(link);
+        const series = new Map();
+        for (const entry of entries) {
+          const parent = entry.parentId ? byId.get(entry.parentId) : entry;
+          if (!series.has(parent)) series.set(parent,[]);
+          if (entry.parentId) series.get(parent).push(entry);
+        }
+        for (const [parent,variants] of series) {
+          subgroup.append(productLink(parent));
+          if (!variants.length) continue;
+          const models = document.createElement('details');
+          models.className = 'tree-models';
+          models.open = Boolean(terms.length || current.parentId === parent.product.id);
+          const label = document.createElement('summary');
+          label.textContent = 'Hardware models';
+          label.setAttribute('aria-label',parent.product.name + ' hardware models');
+          models.append(label,...variants.map(productLink));
+          subgroup.append(models);
         }
         group.append(subgroup);
       }
@@ -178,6 +192,15 @@ export function mountCatalog(root) {
       note.append('No matching entries. Try a network role or a model family. ',index);
       ui.tree.append(note);
     }
+  }
+
+  function productLink({product}) {
+    const link=document.createElement('a');
+    link.className='product';
+    link.href='#'+product.id;
+    link.textContent=product.name;
+    if (current.product===product) link.setAttribute('aria-current','page');
+    return link;
   }
 
   function inspect(index,reframe) {
@@ -209,7 +232,8 @@ export function mountCatalog(root) {
     ui.crumbs.textContent=current.domain.name + ' / ' + current.family.name;
     ui.title.textContent=current.product.name;
     ui.purpose.textContent=current.product.purpose;
-    const lifecycle = (support.evidence.get(current.product.id) ?? []).filter(record => record.status);
+    const modelFamily = current.parentId ?? current.product.id;
+    const lifecycle = (support.evidence.get(modelFamily) ?? []).filter(record => record.status);
     ui.lifecycle.hidden = !lifecycle.length;
     ui.lifecycle.replaceChildren(...lifecycle.map(record => {
       const item = document.createElement('li');
@@ -220,11 +244,10 @@ export function mountCatalog(root) {
       source.href = record.categoryUrl;
       source.target = '_blank';
       source.rel = 'noopener';
-      source.textContent = 'Cisco Support · ' + record.name + ' ↗';
+      source.textContent = (current.parentId ? 'Cisco Support series listing · ' : 'Cisco Support · ') + record.name + ' ↗';
       item.append(marker,source);
       return item;
     }));
-    const modelFamily = current.parentId ?? current.product.id;
     const variants = modelFamilies.get(modelFamily) ?? [];
     ui.models.hidden = !variants.length;
     if (variants.length) {
@@ -242,9 +265,11 @@ export function mountCatalog(root) {
     const practiceId = current.lab ?? productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
-    ui.modelLabel.textContent=current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
+    ui.modelLabel.textContent=current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
+      : current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
       : 'Illustrative model · Drag to rotate';
+    ui.connectionsTitle.textContent = current.panel?.chassis ? 'Inspect chassis' : 'Inspect connections';
     ui.interfaces.replaceChildren(...current.interfaces.map(([name],index)=>{
       const button=document.createElement('button');
       button.type='button';

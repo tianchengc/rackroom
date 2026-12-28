@@ -31,9 +31,16 @@ function strip(device, x, y, z, width, count) {
 function detailedPorts(device, panel, front, width) {
   const scale = width / 4.2;
   const heights = panel.rows === 1 ? [0] : [.09,-.09];
+  const columnsFor = bank => bank.alternateConnector ? bank.count : Math.ceil(bank.count/heights.length);
   function place(bank,x,spacing) {
     const portWidth = Math.min(spacing*.86,bank.connector.startsWith('QSFP') ? .235 : .191);
-    for (let col=0;col<Math.ceil(bank.count/heights.length);col++) {
+    for (let col=0;col<columnsFor(bank);col++) {
+      if (bank.alternateConnector) {
+        const portX = (x+col*spacing)*scale;
+        frontPort(device,portX,.09,front+.05,portWidth*scale,.08);
+        frontPort(device,portX,-.09,front+.05,portWidth*scale,.128);
+        continue;
+      }
       for (const [row,y] of heights.entries()) {
         if (col*heights.length+row < bank.count) frontPort(device,(x+col*spacing)*scale,y,front+.05,portWidth*scale,.116);
       }
@@ -43,12 +50,14 @@ function detailedPorts(device, panel, front, width) {
 
   const points = [];
   const fixedUplink = panel.separateUplink;
-  const mainBanks = fixedUplink ? panel.banks.slice(0,-1) : panel.banks;
+  const labeledUplinks = panel.banks.filter(bank => bank.uplink);
+  const mainBanks = labeledUplinks.length ? panel.banks.filter(bank => !bank.uplink)
+    : fixedUplink ? panel.banks.slice(0,-1) : panel.banks;
   const total = mainBanks.reduce((value,bank) => value + bank.count,0);
   const span = panel.frontManagement && fixedUplink ? 2.64 : fixedUplink || panel.modularBay ? 2.87 : 3.56;
   const columns = total / heights.length;
   const spacing = Math.min(panel.compact ? .42 : .27,span / columns);
-  let x = panel.frontManagement ? -1.47 : -1.75;
+  let x = panel.frontManagement || panel.frontConsole ? -1.47 : -1.75;
   if (panel.centerBank) {
     const [native,fast] = panel.banks;
     const half = {...native,count:native.count/2};
@@ -63,7 +72,15 @@ function detailedPorts(device, panel, front, width) {
       x += Math.ceil(bank.count/heights.length) * spacing;
     }
   }
-  if (fixedUplink) {
+  if (labeledUplinks.length) {
+    const uplinkColumns = labeledUplinks.reduce((value,bank) => value + columnsFor(bank),0);
+    const pitch = .69 / Math.max(uplinkColumns,2);
+    let uplinkX = 1.34;
+    for (const bank of labeledUplinks) {
+      points.push(place(bank,uplinkX,pitch));
+      uplinkX += columnsFor(bank) * pitch;
+    }
+  } else if (fixedUplink) {
     const uplink = panel.banks.at(-1);
     const pitch = .62 / Math.max(Math.ceil(uplink.count/heights.length)-1,2);
     points.push(place(uplink,1.33,pitch));
@@ -73,17 +90,83 @@ function detailedPorts(device, panel, front, width) {
     piece(device,[.68,.21,.018],[1.48,0,front+.079],colors.dark);
     points.push([1.48,0,front+.13]);
   }
-  const frontService = panel.frontManagement || panel.compact;
+  const frontService = panel.frontManagement || panel.frontConsole || panel.compact;
   const managementZ = frontService ? front : -front;
   const direction = frontService ? 1 : -1;
-  const serviceY = panel.compact ? -.16 : .085;
-  frontPort(device,-1.87*scale,serviceY,managementZ+.064*direction,panel.compact?.095:.17,.118);
+  const serviceY = panel.frontConsole ? 0 : panel.compact ? -.16 : .085;
+  frontPort(device,-1.87*scale,serviceY,managementZ+.064*direction,panel.compact && !panel.frontConsole ? .095 : .17,.118);
   if (panel.frontManagement) frontPort(device,-1.87,-.085,front+.055,.17,.114);
   points.push([-1.87*scale,serviceY,managementZ+.124*direction]);
   return points;
 }
 
+const rackUnit = .387;
+
+function modularChassis(device, chassis) {
+  const {rackUnits,slots,powerSupplyBays,powerPosition,fanSide,powerRows=1} = chassis;
+  const width = 4.2;
+  const height = rackUnits * rackUnit;
+  const depth = 2.4;
+  const front = depth / 2;
+  piece(device,[width,height,depth],[0,0,0],colors.body);
+  piece(device,[width-.14,height-.14,.08],[0,0,front],colors.frame);
+  for (const side of [-1,1]) {
+    piece(device,[.10,height,.16],[side*width/2,0,front-.03],colors.metal);
+    for (const y of [-height/2+.22,height/2-.22]) {
+      piece(device,[.052,.052,.02],[side*width/2,y,front+.063],colors.dark);
+    }
+  }
+
+  const powerHeight = powerRows * rackUnit;
+  const powerSide = powerPosition === 'top' ? 1 : -1;
+  const powerZ = chassis.powerAccess === 'rear' ? -front : front;
+  const powerDirection = Math.sign(powerZ);
+  const powerCenter = powerSide * (height - powerHeight) / 2;
+  const powerColumns = Math.ceil(powerSupplyBays / powerRows);
+  const bayWidth = (width-.36)/powerColumns;
+  for (let bay=0;bay<powerSupplyBays;bay++) {
+    const x = (bay%powerColumns - (powerColumns-1)/2) * bayWidth;
+    const y = powerCenter + ((powerRows-1)/2 - Math.floor(bay/powerColumns)) * rackUnit;
+    piece(device,[bayWidth-.06,rackUnit-.055,.062],[x,y,powerZ+.05*powerDirection],colors.tray);
+    strip(device,x-.14,y-.075,powerZ+.09*powerDirection,bayWidth*.48,4);
+    piece(device,[.11,.09,.04],[x+bayWidth*.33,y,powerZ+.09*powerDirection],colors.dark);
+  }
+
+  const slotHeight = (height - powerHeight - .20)/slots.length;
+  const slotCenter = -powerSide * powerHeight/2;
+  const fanSign = fanSide === 'left' ? -1 : 1;
+  const slotX = -fanSign*.40;
+  const fanX = fanSign*1.62;
+  const frontMarker = front+.16;
+  const slotMarkers = {};
+  for (const [index,type] of slots.entries()) {
+    const y = slotCenter + ((slots.length-1)/2-index)*slotHeight;
+    const supervisor = type === 'supervisor';
+    piece(device,[3.04,slotHeight-.045,.074],[slotX,y,front+.05],supervisor ? colors.metal : colors.tray);
+    piece(device,[2.45,.07,.035],[slotX,y,front+.10],supervisor ? colors.frame : colors.dark);
+    for (const side of [-1,1]) {
+      piece(device,[.17,.12,.05],[slotX+side*1.38,y,front+.11],colors.dark);
+    }
+    slotMarkers[type] ??= [slotX,y,frontMarker];
+  }
+
+  const fanZ = chassis.fanAccess === 'rear' ? -front : front;
+  const fanDirection = Math.sign(fanZ);
+  const fanHeight = slotHeight*slots.length;
+  piece(device,[.68,fanHeight,.07],[fanX,slotCenter,fanZ+.055*fanDirection],colors.tray);
+  for (const side of [-1,1]) {
+    piece(device,[.08,fanHeight-.20,.04],[fanX+side*.20,slotCenter,fanZ+.10*fanDirection],colors.metal);
+  }
+  return [
+    slotMarkers['line-card'],
+    slotMarkers.supervisor,
+    [0,powerCenter,powerZ+.16*powerDirection],
+    [fanX,slotCenter,fanZ+.16*fanDirection],
+  ];
+}
+
 function rackDevice(device, form, panel) {
+  if (panel?.chassis) return modularChassis(device,panel.chassis);
   const tall = ['chassis','coreChassis','serverChassis'].includes(form);
   const isServer = ['server','serverChassis'].includes(form);
   const dense = ['switch','aggregation','coreChassis','chassis'].includes(form);
@@ -145,12 +228,22 @@ function rackDevice(device, form, panel) {
     frontPort(device,isServer ? .65 : -width*.4,height*.22,-front-.065,.195,.128);
     points[2] = [isServer?.65:-width*.4,height*.22,-front-.137];
   }
-  for (let n=0;n<2;n++) {
-    const x = width*.21+n*.46;
-    piece(device,[.405,height*.72,.065],[x,0,-front-.035],colors.tray);
-    frontPort(device,x,-height*.13,-front-.078,.22,.16);
+  if (panel?.powerInput) {
+    const x = width*.32;
+    if (panel.powerInput === 'dc') {
+      piece(device,[.095,.045],[x,0,-front-.043],colors.dark,16).rotation.x = Math.PI/2;
+    } else {
+      piece(device,[.28,.17,.055],[x,0,-front-.058],colors.dark);
+    }
+    points.push([x,0,-front-.14]);
+  } else {
+    for (let n=0;n<2;n++) {
+      const x = width*.21+n*.46;
+      piece(device,[.405,height*.72,.065],[x,0,-front-.035],colors.tray);
+      frontPort(device,x,-height*.13,-front-.078,.22,.16);
+    }
+    if (!panel) points[3] = [width*.21,-height*.13,-front-.16];
   }
-  if (!panel) points[3] = [width*.21,-height*.13,-front-.16];
   return points;
 }
 
@@ -314,6 +407,7 @@ export function createDeviceModel(container, onInspect, onView) {
   const cableMaterial = new T.MeshStandardMaterial({color:colors.amber,roughness:.48});
   const markers = [];
   let layout;
+  let chassis;
   let cable;
   let face = 'front';
   const caster = new T.Raycaster();
@@ -331,7 +425,7 @@ export function createDeviceModel(container, onInspect, onView) {
   function pose(side) {
     face=side;
     onView(side);
-    const distance=Math.max(1,1.32/camera.aspect);
+    const distance=Math.max(1,1.32/camera.aspect) * (chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1) : 1);
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
     const front = [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
@@ -350,6 +444,9 @@ export function createDeviceModel(container, onInspect, onView) {
     markerLayer.remove(...markers);
     markers.length=0;
     layout=entry.layout;
+    chassis=entry.panel?.chassis;
+    grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12 : -1.23;
+    controls.maxDistance = chassis ? 21 : 13;
     const positions = rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
@@ -370,8 +467,9 @@ export function createDeviceModel(container, onInspect, onView) {
     }
     const marker = markers[index];
     if (!marker) return;
-    if (!passiveForms.has(layout) && !['phone','room','camera','ap','outdoorAp'].includes(layout) ||
-        ['ap','outdoorAp','phone','room','camera'].includes(layout) && index === 0) {
+    const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
+    const canPatch = !chassis && !passiveForms.has(layout) && (!endpoint || index === 0);
+    if (canPatch) {
       const start = marker.position.clone();
       const direction = start.z < 0 ? -1 : 1;
       const end = start.clone().add(new T.Vector3(layout === 'transceiver' ? .68 : .51,-.93,.64*direction));

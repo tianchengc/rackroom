@@ -101,6 +101,11 @@ export const domains = [
     ]),
   ]),
   domain('small-business','Small business','Connect a smaller site with a right-sized switch, AP, and gateway.',[
+    family('catalyst-1000-switching','Catalyst 1000 switching','Fixed small-site access switching','switch','access',
+      ['Office endpoint','Small-site switch','Site gateway','Application'],
+      cisco+'/c/en/us/support/switches/catalyst-1000-series-switches/series.html',[
+      ['c1000','Catalyst 1000 Series','Identify the access switch already serving a small office. Models vary in access speed, PoE capacity, and uplink media. Check the published lifecycle notice before planning a refresh.'],
+    ]),
     family('smb-catalyst','Catalyst 1200 & 1300','Small-site managed switching','switch',[
       copper, optic,
       service('Management interface','HTTPS or supported management tools','Configure VLANs, inspect link status, and confirm the management path reaches the switch. Do not assume the platform uses the same interface or features as enterprise Catalyst.'),

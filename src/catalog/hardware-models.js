@@ -1,3 +1,6 @@
+import { c1000Models } from './hardware-c1000.js';
+import { modularHardwareModels } from './hardware-modular.js';
+
 const installation9200 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html';
 const installation9200cx = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200cx-hig/b-c9200cx-product-overview.html';
 const dataSheet9200 = 'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html';
@@ -289,8 +292,10 @@ function modelsFor(parentId,models,source) {
 }
 
 export const hardwareModels = [
+  ...c1000Models,
   ...modelsFor('c9200',catalog9200,installation9200),
   ...modelsFor('c9200cx',catalog9200cx,installation9200cx),
   ...modelsFor('c9300',catalog9300,installation9300),
   ...modelsFor('c9500',catalog9500,installation9500),
+  ...modularHardwareModels,
 ];

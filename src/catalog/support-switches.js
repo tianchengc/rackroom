@@ -60,9 +60,7 @@ export const switchSupport = {
   label:'Switches',
   source,
   rows:[
-    profile("catalyst-1000-series-switches","Catalyst 1000 Series Switches","End of Sale","compact","access",
-      "Use fixed Gigabit access switching in a small office. Check whether the installed model provides PoE and which ports are designated as the uplink.",
-      ["Workstation or AP","Gigabit Ethernet","Identify the endpoint VLAN and confirm whether the particular port can supply PoE."]),
+    guide("catalyst-1000-series-switches","Catalyst 1000 Series Switches","End of Sale","c1000"),
     guide("catalyst-1200-series-switches","Catalyst 1200 Series Switches","","c1200"),
     guide("catalyst-1300-series-switches","Catalyst 1300 Series Switches","","c1300"),
     guide("catalyst-1300x-series-switches","Catalyst 1300X Series Switches","","c1300x"),
