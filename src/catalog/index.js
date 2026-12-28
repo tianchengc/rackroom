@@ -10,6 +10,10 @@ byId.set('support-switches-catalyst-1000-series-switches',byId.get('c1000'));
 byId.set('series-storage-networking-mds-9100-series-multilayer-fabric-switches',byId.get('mds9100'));
 byId.set('series-storage-networking-mds-9200-series-multiservice-switches',byId.get('mds9200'));
 byId.set('series-storage-networking-mds-9300-series-multilayer-fabric-switches',byId.get('mds9300'));
+byId.set('support-wireless-wireless-9171-series-access-points',byId.get('cw9171'));
+byId.set('support-wireless-catalyst-9174-series-access-points',byId.get('cw9174'));
+byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177'));
+byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
 const productPractice = {
   c1000:'poe-budget',
   c9300:'campus-switch-replacement',
@@ -23,6 +27,9 @@ const productPractice = {
   mds9300:'san-vsan-trunk',
   sf1200:'firewall-dmz-static-nat',
   sf3100:'firewall-asymmetric-return',
+  cw9172:'wallplate-ap-refresh',
+  cw9166:'six-ghz-enterprise-pilot',
+  catalyst9100:'flexconnect-wan-outage',
 };
 const modelFamilies = new Map();
 for (const entry of catalog) {
@@ -38,6 +45,7 @@ const relatedPractice = {
   'meraki-edge': 'wan-failover',
   'wan-policy': 'sdwan-sla',
   'campus-aps': 'ap-join',
+  wifi7: 'six-ghz-enterprise-pilot',
   'wireless-control': 'ssid-vlan',
   nexus: 'vxlan-vni',
   mds: 'san-fabric-failover',
@@ -90,7 +98,8 @@ export function mountCatalog(root) {
             <div class="stage-tools" data-ui="view" aria-label="Model views">
               <button type="button" data-side="front" aria-pressed="true">Front</button>
               <button type="button" data-side="rear" aria-pressed="false">Rear</button>
-              <button type="button" data-side="profile" aria-pressed="false">Top</button>
+              <button type="button" data-side="profile" data-ui="profileView" aria-pressed="false">Top</button>
+              <button type="button" data-side="bottom" data-ui="mountView" aria-pressed="false" hidden>Mounting side</button>
             </div>
             <div class="model-label" data-ui="modelLabel">Training model · Drag to rotate</div>
             <div class="model-fallback" data-ui="fallback">Open this page in a WebGL-capable browser to rotate the illustration. The interface guide and traffic path are available below.</div>
@@ -276,7 +285,11 @@ export function mountCatalog(root) {
       productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
-    ui.modelLabel.textContent=current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
+    const accessPoint = current.panel?.accessPoint;
+    ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
+    ui.mountView.hidden = !accessPoint;
+    ui.modelLabel.textContent=accessPoint ? 'Ports and mounting · Drag to rotate'
+      : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
       : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'
       : current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
@@ -299,7 +312,7 @@ export function mountCatalog(root) {
       return li;
     }));
     model?.set(current);
-    inspect(0,true);
+    inspect(0,!accessPoint);
     trace(0);
     renderTree();
   }

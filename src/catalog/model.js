@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const colors = {
   body: 0x475d68, face: 0x657986, frame: 0x293e4c,
@@ -335,6 +336,71 @@ function embeddedModule(device) {
   return [[-1.06,.193,.04],[.92,.126,.739],[.89,.166,-.64],[-.59,.168,-.682]];
 }
 
+const accessPointSides = {
+  front:[0,0,1], rear:[0,0,-1], left:[-1,0,0], right:[1,0,0], top:[0,1,0], bottom:[0,-1,0],
+};
+
+function accessPointSize({widthInches,depthInches,heightInches}) {
+  return [widthInches*.32,heightInches*.32,depthInches*.32];
+}
+
+function accessPointDevice(device,ap) {
+  const [width,height,depth] = accessPointSize(ap);
+  const outdoor = ap.shape==='outdoor';
+  const wall = ap.shape==='wall';
+  const rounded = ap.shape==='ceiling' || wall;
+  const coverColor = outdoor ? 0xd6dede : 0xe1e8e5;
+  function shell(size,color,y,radius) {
+    const geometry = new RoundedBoxGeometry(...size,3,radius);
+    const material = new T.MeshStandardMaterial({color,roughness:.77});
+    const mesh = new T.Mesh(geometry,material);
+    mesh.position.y = y;
+    device.add(mesh);
+  }
+  shell([width,height*.45,depth],outdoor ? colors.body : colors.frame,-height*.24,rounded ? .10 : .045);
+  shell([width,height*.61,depth],coverColor,height*.19,rounded ? .12 : .05);
+  piece(device,[Math.min(.34,width*.12),.015,.046],[width*.31,height*.50,depth*.28],colors.sky);
+  if (outdoor) {
+    for (let fin=0;fin<9;fin++) {
+      const x = width*(-.38+fin*.095);
+      piece(device,[.047,.093,depth*.58],[x,-height*.46,0],colors.metal);
+    }
+  }
+  const frontAxis = new T.Vector3(0,0,1);
+  return ap.features.map(({kind,side,x=0,z=0,y=0,count=1,connector}) => {
+    const exposed = new T.Vector3(...accessPointSides[side]);
+    const location = new T.Vector3(x*width*.46,y*height*.38,z*depth*.46);
+    if (exposed.x) location.x = exposed.x*width/2;
+    if (exposed.y) location.y = exposed.y*height/2;
+    if (exposed.z) location.z = exposed.z*depth/2;
+    const terminal = new T.Group();
+    terminal.position.copy(location);
+    terminal.quaternion.setFromUnitVectors(frontAxis,exposed);
+    device.add(terminal);
+    if (kind==='mount') {
+      piece(terminal,[width*.43,depth*.25,.05],[0,0,.031],colors.metal);
+      for (const x of [-width*.15,width*.15]) {
+        piece(terminal,[.08,.08,.035],[x,0,.066],colors.frame);
+      }
+    } else if (kind!=='radio') {
+      const pitch = kind==='antenna' ? .29 : .26;
+      for (let port=0;port<count;port++) {
+        const x = (port-(count-1)/2)*pitch;
+        if (kind==='dc' || (kind==='antenna' && !connector?.startsWith('DART'))) {
+          const radius = kind==='dc' ? .064 : .082;
+          piece(terminal,[radius,.073],[x,0,.042],colors.metal,14).rotation.x = Math.PI/2;
+          piece(terminal,[radius*.52,.02],[x,0,.088],colors.dark,14).rotation.x = Math.PI/2;
+        } else {
+          const wide = kind==='sfp' || kind==='antenna';
+          const height = kind==='usb' ? .078 : wide ? .10 : .137;
+          frontPort(terminal,x,0,.043,wide ? .255 : .208,height);
+        }
+      }
+    }
+    return location.addScaledVector(exposed,.105).toArray();
+  });
+}
+
 function appliance(device, form) {
   if (form === 'embedded') return embeddedModule(device);
   if (form === 'headset') {
@@ -457,6 +523,10 @@ export function createDeviceModel(container, onInspect, onView) {
   const fill = new T.DirectionalLight(0xa8c5fa,1.9);
   fill.position.set(-3,2,-4);
   scene.add(fill);
+  const undersideLight = new T.DirectionalLight(0xc4def1,1.8);
+  undersideLight.position.set(.5,-4,2);
+  undersideLight.visible = false;
+  scene.add(undersideLight);
 
   const model = new T.Group();
   const markerLayer = new T.Group();
@@ -472,6 +542,7 @@ export function createDeviceModel(container, onInspect, onView) {
   let layout;
   let chassis;
   let faceplate;
+  let accessPoint;
   let cable;
   let face = 'front';
   const caster = new T.Raycaster();
@@ -489,43 +560,51 @@ export function createDeviceModel(container, onInspect, onView) {
   function pose(side) {
     face=side;
     onView(side);
-    const fit = chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
+    const apSize = accessPoint && accessPointSize(accessPoint);
+    const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
+      : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
       : faceplate ? Math.max(.72,faceplateSize(faceplate)[0]/4.2,faceplateSize(faceplate)[2]/3.65) : 1;
-    const distance=Math.max(1,1.32/camera.aspect) * fit;
+    const distance=Math.max(1,1.32/camera.aspect) * fit * (side==='bottom' ? 1.08 : 1);
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
     const front = [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
-    const profile = [1.85,4.75,4.65];
-    camera.position.fromArray({front,rear,profile}[side]).multiplyScalar(distance);
-    controls.target.set(0,-.10,0);
+    const profile = accessPoint ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
+    const bottom = [1.25,-5.25,2.5];
+    camera.position.fromArray({front,rear,profile,bottom,left:[-6.1,1.3,2],right:[6.1,1.3,2]}[side]).multiplyScalar(distance);
+    controls.target.set(0,accessPoint ? 0 : -.10,0);
     controls.update();
     render();
   }
   function set(entry) {
-    for (const mesh of model.children) {
-      mesh.geometry.dispose();
-      mesh.material.dispose();
-    }
+    model.traverse(mesh => {
+      mesh.geometry?.dispose();
+      mesh.material?.dispose();
+    });
     model.clear();
     markerLayer.remove(...markers);
     markers.length=0;
     layout=entry.layout;
     chassis=entry.panel?.chassis;
     faceplate=entry.panel?.faceplate;
+    accessPoint=entry.panel?.accessPoint;
+    undersideLight.visible = Boolean(accessPoint);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
       : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : -1.23;
     controls.maxDistance = chassis || faceplate ? 21 : 13;
-    const positions = rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
+    controls.maxPolarAngle = accessPoint ? 2.88 : 2.1;
+    const positions = accessPoint ? accessPointDevice(model,accessPoint)
+      : rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
       marker.position.fromArray(position);
       if (faceplate) marker.scale.setScalar(Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
+      if (accessPoint) marker.scale.setScalar(.67);
       marker.userData.index = index;
       markers.push(marker);
       markerLayer.add(marker);
     });
-    grid.visible = !logicalForms.has(layout);
-    pose('front');
+    grid.visible = !accessPoint && !logicalForms.has(layout);
+    pose(accessPoint ? 'profile' : 'front');
   }
   function select(index, reframe = false) {
     for (const [markerIndex, marker] of markers.entries()) marker.material = markerIndex === index ? selected : normal;
@@ -537,21 +616,24 @@ export function createDeviceModel(container, onInspect, onView) {
     const marker = markers[index];
     if (!marker) return;
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
-    const canPatch = !chassis && !['expansion','storage'].includes(faceplate?.banks[index]?.role) &&
+    const feature = accessPoint?.features[index];
+    const canPatch = feature ? !['radio','mount'].includes(feature.kind)
+      : !chassis && !['expansion','storage'].includes(faceplate?.banks[index]?.role) &&
       !passiveForms.has(layout) && (!endpoint || index === 0);
     if (canPatch) {
       const start = marker.position.clone();
-      const direction = start.z < 0 ? -1 : 1;
-      const end = start.clone().add(new T.Vector3(layout === 'transceiver' ? .68 : .51,-.93,.64*direction));
+      const outward = feature ? new T.Vector3(...accessPointSides[feature.side]) : new T.Vector3(0,0,start.z < 0 ? -1 : 1);
+      const end = start.clone().addScaledVector(outward,.60).add(new T.Vector3(layout === 'transceiver' ? .68 : .51,-.93,0));
       const curve = new T.CatmullRomCurve3([
-        start, start.clone().add(new T.Vector3(.03,-.02,.30*direction)),
+        start, start.clone().addScaledVector(outward,.30),
         end.clone().add(new T.Vector3(-.05,.32,0)), end,
       ]);
       cable = new T.Mesh(new T.TubeGeometry(curve,26,.031,8,false),cableMaterial);
       scene.add(cable);
     }
     if (reframe) {
-      const side = layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'profile'
+      const side = feature ? (feature.side==='top' ? 'profile' : feature.side)
+        : layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'profile'
         : marker.position.z < -.2 ? 'rear' : 'front';
       pose(side);
     }

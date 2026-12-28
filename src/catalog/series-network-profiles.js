@@ -468,13 +468,7 @@ export const networkProfiles = {
      ['Line system','DWDM fiber path','Trace the optical span through the line system and confirm loss, channel plan, and far-end compatibility.']],
     ['IP router with coherent optic','Optical line system','Fiber span','Remote IP router'],
   ),
-  'wireless-9177-series-access-points': profile(
-    'Deploy a weather-resistant Wi-Fi 7 access point for a suitable outdoor or difficult environment. Match the selected antenna model, wired backhaul, and power to the intended coverage.',
-    'outdoorAp',
-    [['Backhaul port','Supported Ethernet and PoE','Connect the AP to a switch and check available power and the physical uplink. Use the specified weatherproof installation for the chosen variant.'],
-     ['Radio coverage','Wi-Fi 7 wireless connection','Verify real device coverage and channel availability for the regulatory domain and outdoor deployment.']],
-    ['Wi-Fi client','Wireless 9177 AP','Network switch','Site application'],
-  ),
+  'wireless-9177-series-access-points': { existingId:'cw9177' },
   'wireless-control-system-navigator': profile(
     'Recognize WCS Navigator as a dashboard across multiple Cisco Wireless Control System servers in legacy deployments. Investigate regional faults on the responsible WCS instance.',
     'service',

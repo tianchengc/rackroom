@@ -38,10 +38,6 @@ function normalized(name) {
 
 const profiles = {...dataCenterProfiles,...infrastructureProfiles,...networkProfiles,...servicesProfiles};
 const coreById = new Map(coreCatalog.map(entry => [entry.product.id,entry]));
-const hardwareCatalog = hardwareModels.map(model => {
-  const parent = coreById.get(model.parentId);
-  return {...parent,...model};
-});
 const coreByName = new Map();
 for (const entry of coreCatalog) {
   const name = normalized(entry.product.name);
@@ -91,7 +87,13 @@ export const directory = seriesIndex.map(([slug,name,type,url]) => ({
 }));
 indexDomain.families.sort((a,b) => a.name.localeCompare(b.name));
 
-const existingCatalog = [...coreCatalog,...hardwareCatalog,...extraCatalog.values()];
+const existingCatalog = [...coreCatalog,...extraCatalog.values()];
 export const support = collectSupportProfiles(existingCatalog);
+const parents = new Map([...existingCatalog,...support.catalog].map(entry => [entry.product.id,entry]));
+const hardwareCatalog = hardwareModels.map(model => {
+  const parent = parents.get(model.parentId);
+  if (!parent) throw new Error('Missing hardware family for ' + model.product.id);
+  return {...parent,...model};
+});
 export const domains = [...coreDomains,indexDomain,support.domain];
-export const catalog = [...existingCatalog,...support.catalog];
+export const catalog = [...existingCatalog,...support.catalog,...hardwareCatalog];

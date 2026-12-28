@@ -142,10 +142,16 @@ export const domains = [
     family('campus-aps','Cisco wireless access points','Wireless access','ap',[poe,radio],wireless,'/networking/wireless/index.html',[
       ['catalyst9100','Catalyst 9100 Series','Provide Wi-Fi in campus deployments. Identify model-specific radio generation, management mode, and power needs.'],
       ['cw9166','Catalyst 9166 Series','Deploy Wi-Fi 6E access with a management mode supported by the specific SKU and configuration.'],
-      ['cw9172','Wireless 9172 Series','Use a Wi-Fi 7 access point for appropriately sized spaces. The wall-plate variant has a different form factor from ceiling models.'],
-      ['cw9176','Wireless 9176 Series','Use an enterprise Wi-Fi 7 AP with a PoE Ethernet uplink and compatible management.'],
-      ['cw9178','Wireless 9178 Series','Plan Wi-Fi 7 access in demanding spaces. Check radios, power requirements, and uplink capacity together.'],
       ['meraki-mr','Meraki MR','Deploy cloud-managed Wi-Fi. Traffic and policy depend on the SSID configuration and how it is bridged or tunneled.'],
+    ]),
+    family('wifi7','Wi-Fi 7 access points','Indoor, wall-plate, directional and outdoor wireless access','ap',[poe,radio],wireless,'/networking/wireless/access-points/index.html',[
+      ['cw9171','Wireless 9171 Series','Use compact indoor coverage with a 2.4 GHz radio and a configurable 5 or 6 GHz radio.'],
+      ['cw9172','Wireless 9172 Series','Use a Wi-Fi 7 access point for appropriately sized spaces. The wall-plate variant has a different form factor from ceiling models.'],
+      ['cw9174','Wireless 9174 Series','Choose integrated or external antennas to match the required coverage pattern, then size the wired backhaul and power budget.'],
+      ['cw9176','Wireless 9176 Series','Use an enterprise Wi-Fi 7 AP with a PoE Ethernet uplink and compatible management.'],
+      ['cw9177','Wireless 9177 Series','Design weather-resistant outdoor service around an omnidirectional, directional, or external antenna model. Trace power separately if the data link uses fiber.','outdoorAp'],
+      ['cw9178','Wireless 9178 Series','Plan Wi-Fi 7 access in demanding spaces. Check radios, power requirements, and uplink capacity together.'],
+      ['cw9179','Wireless 9179 Series','Aim a configurable directional antenna at a high-density venue and choose the environment pack for the installation.'],
     ]),
     family('wireless-control','Catalyst wireless controllers','AP and WLAN control','router','controller',['Wi-Fi client','Access point','IP network','Wireless controller'],'/networking/wireless/index.html',[
       ['c9800','Catalyst 9800 Series','Manage APs and WLAN policy through a controller. A broken controller path can affect AP join even when the AP has power.'],

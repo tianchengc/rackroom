@@ -4,6 +4,8 @@ import { mdsHardwareModels } from './hardware-mds.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
+import { wifi6HardwareModels } from './hardware-wifi6.js';
+import { wifi7Models } from './hardware-wifi7.js';
 
 const installation9200 = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html';
 const installation9200cx = 'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200cx-hig/b-c9200cx-product-overview.html';
@@ -306,4 +308,6 @@ export const hardwareModels = [
   ...wirelessControllerHardwareModels,
   ...mdsHardwareModels,
   ...secureFirewallModels,
+  ...wifi6HardwareModels,
+  ...wifi7Models,
 ];
