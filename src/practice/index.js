@@ -1,6 +1,7 @@
 import { scenarios, createRun } from './engine.js';
 import { createTopology } from './topology.js';
 import { createTerminal } from './terminal.js';
+import { learningPaths } from './learning-paths.js';
 
 const main = document.querySelector('main');
 const lessons = Array.from(scenarios);
@@ -12,6 +13,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 const hashFor = id => '#lab/' + encodeURIComponent(id);
 const distinctValues = key => Array.from(new Set(lessons.map(scenario => scenario[key]).filter(Boolean)));
 let topology;
+let activeLearningPath = learningPaths[0];
 
 function tags(scenario) {
   return [
@@ -26,6 +28,19 @@ function filterMarkup(key,label) {
   const options = distinctValues(key).map(value =>
     '<option value="' + escape(value) + '">' + escape(value) + '</option>').join('');
   return '<label>' + label + '<select name="' + key + '"><option value="">All</option>' + options + '</select></label>';
+}
+
+function renderLearningPath() {
+  main.querySelector('.learning-objective').textContent = activeLearningPath.objective;
+  main.querySelector('.learning-steps').innerHTML = activeLearningPath.steps.map(([topic,device,productId,labId]) => {
+    const href = labId==='rackroom' ? './rackroom.html' : hashFor(labId);
+    const title = labId==='rackroom' ? 'Move a workstation to VLAN 20' : scenarioById.get(labId)?.title;
+    return `<li>
+      <h3>${escape(topic)}</h3>
+      <a href="./device-guide.html#${encodeURIComponent(productId)}">Inspect ${escape(device)} ↗</a>
+      <a href="${href}">${escape(title)} →</a>
+    </li>`;
+  }).join('');
 }
 
 function showLibrary() {
@@ -43,6 +58,16 @@ function showLibrary() {
         <a class="primary-link" href="./rackroom.html">Open VLAN 20 lab</a>
       </article>
     </section>
+    <section class="learning-paths" aria-labelledby="learning-paths">
+      <div class="learning-head">
+        <h2 id="learning-paths" tabindex="-1">Learning paths</h2>
+        <label>Network track <select class="learning-choice">
+          ${learningPaths.map(path => '<option value="' + escape(path.id) + '">' + escape(path.title) + '</option>').join('')}
+        </select></label>
+      </div>
+      <p class="learning-objective"></p>
+      <ol class="learning-steps"></ol>
+    </section>
     <div class="filterbar" role="search" aria-label="Filter practice labs">
       <label>Search labs<input type="search" name="query" placeholder="OSPF, fiber, failover…"></label>
       ${filterMarkup('area','Network area')}
@@ -52,6 +77,13 @@ function showLibrary() {
     <p class="results-count" role="status" id="results-count"></p>
     <div id="lab-results"></div>`;
   const filterbar = main.querySelector('.filterbar');
+  const track = main.querySelector('.learning-choice');
+  track.value = activeLearningPath.id;
+  track.addEventListener('change',() => {
+    activeLearningPath = learningPaths.find(path=>path.id===track.value);
+    renderLearningPath();
+  });
+  renderLearningPath();
   for (const input of filterbar.querySelectorAll('input,select')) input.value = filters[input.name];
   function update() {
     const query = filters.query.toLocaleLowerCase().trim();
@@ -420,7 +452,11 @@ function navigate(focus) {
   }
   if (scenario) showScenario(scenario);
   else showLibrary();
-  if (focus) {
+  if (!scenario && location.hash==='#learning-paths') {
+    const heading = document.getElementById('learning-paths');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  } else if (focus) {
     main.focus({preventScroll:true});
     window.scrollTo(0,0);
   }

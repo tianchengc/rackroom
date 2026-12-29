@@ -1,0 +1,52 @@
+export const learningPaths = [
+  {
+    id:'campus',
+    title:'Campus networking',
+    objective:'Trace a wired endpoint from its access port through a trunk and a routed return path.',
+    steps:[
+      ['Access ports and VLANs','Catalyst access switch','c9300','rackroom'],
+      ['Trunks between switches','Catalyst distribution switch','c9500','trunk-allow-list'],
+      ['Forward and return routes','Catalyst branch router','c8200','static-branch-route'],
+    ],
+  },
+  {
+    id:'wireless',
+    title:'Wireless access',
+    objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',
+    steps:[
+      ['Wired AP connections and power','CW9172H wall-plate AP','cw9172h','wallplate-ap-refresh'],
+      ['Controller discovery and AP join','Catalyst 9800 controller','c9800','ap-join'],
+      ['Wireless redundancy','CW9800M controller','cw9800m','wireless-controller-ha'],
+    ],
+  },
+  {
+    id:'data-center',
+    title:'Data-center fabrics',
+    objective:'Follow server connectivity into the fabric, then verify reachability when a link or route changes.',
+    steps:[
+      ['Host data and management paths','UCS C220 rack server','ucs-c220','ucs-imc-dedicated'],
+      ['Redundant Nexus attachment','Nexus 9300 switch','nexus9300','vpc-peer-link-drill'],
+      ['Layer 3 routes between sites and workloads','Nexus 9300 fabric switch','nexus9300','evpn-type5-export'],
+    ],
+  },
+  {
+    id:'industrial',
+    title:'Industrial networks',
+    objective:'Commission a rugged cabinet connection, verify a resilient ring, and keep production traffic in its zone.',
+    steps:[
+      ['Optics and the physical uplink','Catalyst IE3100 switch','ie3100','fiber-link-budget'],
+      ['Industrial ring recovery','Catalyst IE3300 switch','ie3300','industrial-mrp-ring'],
+      ['Cell-to-DMZ policy','Catalyst IE3400 switch','ie3400','industrial-cell-segmentation'],
+    ],
+  },
+  {
+    id:'provider',
+    title:'WAN and service provider',
+    objective:'Verify the WAN path, mapped Ethernet service, and timing delivered to a remote site.',
+    steps:[
+      ['WAN path health','Catalyst 8500 hub router','c8500','sdwan-sla'],
+      ['Ethernet service handoff','NCS 540 router','ncs540','provider-evc-handoff'],
+      ['Frequency and phase delivery','NCS 540 router','ncs540','provider-ptp-phase'],
+    ],
+  },
+];

@@ -30,6 +30,8 @@ In the branch route ticket, select either router and open **Console**. Use `show
 
 The data-center tickets cover vPC peer-link failure, scoped EVPN Type 5 route export, and dedicated UCS management. Repatch the keepalive or management cable in the 3D panel, then collect evidence while the relevant data path is down.
 
+The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet handoff VLAN mapping, and separate verification of SyncE frequency and PTP phase.
+
 ### VLAN 20 rack controls
 
 - Walk with **WASD** or the on-screen arrows. Drag to look around.

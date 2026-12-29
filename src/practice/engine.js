@@ -13,6 +13,7 @@ import { dailyOperationsLabs } from './daily-operations-labs.js';
 import { systemsLabs } from './systems-labs.js';
 import { wirelessDesignLabs } from './wireless-design-labs.js';
 import { fabricLabs } from './fabric-labs.js';
+import { fieldNetworkLabs } from './field-network-labs.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -35,6 +36,7 @@ export const scenarios = [
   ...systemsLabs,
   ...wirelessDesignLabs,
   ...fabricLabs,
+  ...fieldNetworkLabs,
 ];
 
 function diagnosticResult(definition, state, history) {

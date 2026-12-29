@@ -47,6 +47,18 @@ main { max-width: 1500px; margin: auto; padding: clamp(22px, 4.5vw, 64px) clamp(
 .feature .primary-link { background: var(--amber); }
 .feature .primary-link:hover { background: #ffe0b6; }
 .feature-tag { color: var(--amber); font: 12px var(--mono); margin-bottom: 10px; }
+.learning-paths { margin-bottom: 18px; padding: clamp(12px,2vw,20px); border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.learning-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.learning-head h2 { font-size: clamp(23px,2.5vw,33px); letter-spacing: -.03em; scroll-margin-top: 12px; }
+.learning-head label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--muted); font-size: 13px; }
+.learning-head select { max-width: 100%; }
+.learning-objective { margin: 10px 0 12px; color: var(--muted); font-size: 14px; }
+.learning-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; }
+.learning-steps li { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: #142331; }
+.learning-steps h3 { font-size: 15px; letter-spacing: -.01em; }
+.learning-steps a { width: fit-content; max-width: 100%; color: var(--sky); font-size: 13px; }
+.learning-steps a:last-child { color: var(--amber); }
+.learning-steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .filterbar { display: grid; grid-template-columns: minmax(205px, 1.2fr) minmax(130px,.65fr) minmax(115px,.5fr) minmax(115px,.5fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .filterbar label, .control-field label { color: var(--muted); font-size: 12px; display: grid; gap: 5px; }
 input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px solid #486076; background: var(--bg); border-radius: 5px; padding: 6px 8px; }
@@ -158,6 +170,7 @@ input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px s
   .player-right { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 @media(max-width: 660px) {
+  .learning-steps { grid-template-columns: 1fr; }
   .library-hero, .player-right { grid-template-columns: 1fr; }
   .library-hero { align-items: start; margin-bottom: 18px; }
   .filterbar { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
