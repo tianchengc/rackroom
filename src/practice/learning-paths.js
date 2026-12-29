@@ -23,6 +23,7 @@ export const learningPaths = [
         ['Size and summarize IPv4 subnets','Catalyst 8200 branch router','c8200','ip-plan'],
         ['Verify IPv6 router advertisements','Cisco IOS XE','iosxe','ipv6-router-advertisements'],
         ['Connect and discover a wireless access point','Catalyst 9800 wireless controller','c9800','ap-join'],
+        ['Join a WPA2-Personal pilot and verify its client VLAN','Catalyst 9800-L wireless controller','c9800-l-c-k9','ccna-wlan-personal'],
       ]},
       {title:'Switching and network access',steps:[
         ['Patch a host and configure an access VLAN','Catalyst 9300 access switch','c9300','rackroom'],
@@ -31,6 +32,7 @@ export const learningPaths = [
         ['Cable and verify a routed LACP bundle','Catalyst 9300 with modular optics','c9300-24t','ccna-routed-etherchannel'],
         ['Protect a workstation port with BPDU Guard','Catalyst 9300 access switch','c9300','bpdu-guard-recovery'],
         ['Replace an authorized dock on a switchport with port security','Catalyst 9300 access switch','c9300-24t','ccna-port-security-move'],
+        ['Contain a burst of broadcast traffic','Catalyst 9300 access switch','c9300-24t','ccna-storm-control'],
         ['Route traffic between VLANs','Catalyst 9500 distribution switch','c9500','inter-vlan'],
       ]},
       {title:'Routing',steps:[
@@ -42,6 +44,8 @@ export const learningPaths = [
       ]},
       {title:'Network services and security',steps:[
         ['Deliver IPv4 leases with a DHCP relay','Catalyst 9500 distribution switch','c9500','dhcp-relay'],
+        ['Troubleshoot A, AAAA, and CNAME records','Cisco Prime Network Registrar','series-cloud-systems-management-prime-network-registrar','ccna-dns-dual-stack'],
+        ['Restore NS delegation, MX delivery, and a reverse PTR','Cisco Prime Network Registrar','series-cloud-systems-management-prime-network-registrar','ccna-dns-mail-delegation'],
         ['Share an Internet address with PAT','Catalyst 8200 branch router','c8200','nat-pat'],
         ['Secure remote switch administration with SSH','Catalyst 9300 access switch','c9300-24t','ccna-ssh-switch-management'],
         ['Apply a named IPv4 extended ACL','Catalyst 9300 Layer 3 switch','c9300-48p','ccna-ipv4-extended-acl'],
@@ -53,6 +57,7 @@ export const learningPaths = [
         ['Correlate syslog events with synchronized time','Cisco IOS XE','iosxe','ntp-syslog'],
         ['Back up the running configuration over SCP','Catalyst 9300 access switch','c9300-24t','ccna-secure-config-backup'],
         ['Run a scoped Ansible audit with the IOS collection','Cisco IOS XE','iosxe','ccna-ansible-pilot-audit'],
+        ['Validate an AI assistant’s recommendation against current evidence','Cisco Catalyst Center','catalyst-center','ccna-ai-assurance-review'],
         ['Provision a switch with a controller','Cisco Catalyst Center','catalyst-center','catalyst-center-pnp-branch-switch'],
         ['Review and verify a model-driven change','Cisco IOS XE','iosxe','iosxe-netconf-candidate-change'],
       ]},

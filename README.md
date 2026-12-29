@@ -110,7 +110,7 @@ The [compute and fabric operations track](outputs/labs.html#learning-paths/compu
 
 The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.
 
-The [CCNA practice track](outputs/labs.html#learning-paths/ccna) covers routed LACP, IPv4 and IPv6 static route failover, OSPF, switched access protection, SSH management, SCP backups, and Ansible audits. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
+The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco devices to foundational tickets across infrastructure, switching, routing, services, security, and network operations. Troubleshoot for real outcomes such as dual-stack HTTPS, DNS mail delivery, a scoped WPA2-Personal WLAN, storm-control recovery, and a switch port change guided by current evidence. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
 
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 

@@ -70,6 +70,11 @@ import { ccnaRaGuardLab } from './ccna-ra-guard-lab.js';
 import { ccnaSecureConfigBackupLab } from './ccna-secure-config-backup-lab.js';
 import { ccnaAnsibleAuditLab } from './ccna-ansible-audit-lab.js';
 import { ccnaPortSecurityLab } from './ccna-port-security-lab.js';
+import { ccnaDnsDualStackLab } from './ccna-dns-dual-stack-lab.js';
+import { ccnaDnsMailDelegationLab } from './ccna-dns-mail-delegation-lab.js';
+import { ccnaWlanPersonalLab } from './ccna-wlan-personal-lab.js';
+import { ccnaStormControlLab } from './ccna-storm-control-lab.js';
+import { ccnaAiAssuranceReviewLab } from './ccna-ai-assurance-review-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -149,6 +154,11 @@ export const scenarios = [
   ccnaSecureConfigBackupLab,
   ccnaAnsibleAuditLab,
   ccnaPortSecurityLab,
+  ccnaDnsDualStackLab,
+  ccnaDnsMailDelegationLab,
+  ccnaWlanPersonalLab,
+  ccnaStormControlLab,
+  ccnaAiAssuranceReviewLab,
 ];
 
 function diagnosticResult(definition, state, history) {
