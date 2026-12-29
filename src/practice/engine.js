@@ -21,6 +21,9 @@ import { merakiSwitchStaging } from './meraki-switch-staging.js';
 import { merakiLabs } from './meraki-labs.js';
 import { storageChangeLabs } from './storage-change-labs.js';
 import { ucsXFabricLab } from './ucs-x-fabric-lab.js';
+import { intersightProfileLab } from './intersight-profile-lab.js';
+import { ucsNutanixUplinkLab } from './ucs-nutanix-uplink-lab.js';
+import { ucsGpuRailLab } from './ucs-gpu-rail-lab.js';
 import { providerTransportLabs } from './provider-transport-labs.js';
 import { iosXrDrainLab } from './ios-xr-isis-drain.js';
 import { secureBranchLabs } from './secure-branch-labs.js';
@@ -83,6 +86,9 @@ export const scenarios = [
   merakiSizing,
   ...storageChangeLabs,
   ucsXFabricLab,
+  intersightProfileLab,
+  ucsNutanixUplinkLab,
+  ucsGpuRailLab,
   ...providerTransportLabs,
   iosXrDrainLab,
   ...secureBranchLabs,

@@ -31,6 +31,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'compute-fabric',
+    title:'Compute and fabric operations',
+    objective:'Deploy a pilot host profile, prove storage and guest traffic on a standby uplink, and trace a 400G GPU fabric rail.',
+    steps:[
+      ['Deploy and activate a scoped profile change','Cisco Intersight','intersight','intersight-server-profile-pilot'],
+      ['Verify replicated I/O and guest access over Fabric B','Cisco Compute Hyperconverged with Nutanix','ucs-nutanix','ucs-nutanix-redundant-uplink'],
+      ['Move a live backend NIC to its assigned rail','Nexus 9332D-GX2B leaf','n9k-c9332d-gx2b','ucs-gpu-backend-rail-repair'],
+    ],
+  },
+  {
     id:'storage',
     title:'Fibre Channel storage',
     objective:'Verify redundant host paths, isolate a faulty fabric link, and keep storage responsive through a maintenance window.',

@@ -100,6 +100,8 @@ The [cloud and web security track](outputs/labs.html#learning-paths/cloud-web-se
 
 The [network automation and change control track](outputs/labs.html#learning-paths/network-automation) covers checking a fresh CML import, patching and claiming a Catalyst switch through Plug and Play, using IOS XE NETCONF candidate and confirmed commits, and reconciling NSO service drift before deploying a reviewed native diff to two switches.
 
+The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls
