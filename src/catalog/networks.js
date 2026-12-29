@@ -42,6 +42,51 @@ const environments = [
     lab:'sdwan-sla',
   },
   {
+    name:'Meraki branch',
+    track:['meraki','Meraki branches learning path'],
+    flows:[
+      {
+        name:'Private application',
+        story:'Follow a staff request to an application behind an Auto VPN hub. In this example the branch uses split tunneling.',
+        nodes:[
+          ['Branch workstation','Staff VLAN','Sends the private destination to its default gateway.'],
+          ['Branch switch','Tagged uplink','Carries staff Ethernet frames on the assigned VLAN toward the MX.','ms130-24p'],
+          ['Branch MX','Auto VPN spoke','Matches the advertised private prefix and sends the traffic over the overlay to the hub.','mx95'],
+          ['Hub MX','Auto VPN hub','Receives the VPN traffic and forwards it towards the private application. The hub and application network also need a path back to the branch subnet.','mx250'],
+          ['Private application','Hub service network','Accepts the request and returns it through its configured gateway. Test both directions across the whole path.'],
+        ],
+        lab:'meraki-auto-vpn-subnets',
+        reference:'https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Configuration_Guides/Site-to-site_VPN/Site-to-Site_VPN_Settings',
+      },
+      {
+        name:'Guest Internet',
+        story:'Follow a guest Wi-Fi request through the branch’s local Internet gateway. The guest network stays local and uses its own firewall policy.',
+        nodes:[
+          ['Guest client','Guest SSID','Uses a guest address and the gateway assigned for that segment.'],
+          ['Access point','Wireless bridge','Bridges guest traffic to its assigned wired VLAN. An association only proves the wireless leg is up.','meraki-mr'],
+          ['Branch switch','Guest VLAN','Carries guest frames to the MX on its uplink. Verify the VLAN is present on the AP link and the uplink.','ms130-24p'],
+          ['Branch MX','Local firewall and NAT','Applies the guest firewall rules and forwards permitted Internet traffic on the local WAN. Verify denial toward the staff subnet separately.','mx95'],
+          ['Internet service','Provider path','Receives the request through the branch provider and returns it to the MX’s translated address.'],
+        ],
+        lab:'small-office-managed-uplink',
+      },
+      {
+        name:'Dashboard management',
+        story:'Follow configuration and telemetry between a branch switch and the Meraki cloud.',
+        nodes:[
+          ['Branch switch','Management VLAN','Uses its management address, resolver and default gateway to reach the cloud. Local traffic continues under the last active configuration during a cloud connectivity loss.','ms130-24p'],
+          ['Branch MX','Management egress','Permits the required management connections under site policy. Inspect DNS and cloud-session reachability independently.','mx95'],
+          ['Meraki Dashboard','Cloud management','Shows device status and distributes configuration. Use it with local checks to confirm a change reached the device.','dashboard'],
+        ],
+        lab:'meraki-cloud-management-path',
+        reference:'https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture',
+      },
+    ],
+    supporting:['Secondary WAN','An MG can present cellular service as a wired uplink to an MX. Confirm application and VPN behavior on the alternate provider before relying on it.','mg51'],
+    reference:'https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture',
+    lab:'meraki-branch-sizing',
+  },
+  {
     name:'Data center',
     story:'Follow traffic between workloads on different leaves of a VXLAN fabric.',
     nodes:[
@@ -162,6 +207,7 @@ const environments = [
   },
   {
     name:'Webex meeting room',
+    track:['collaboration','Voice and video learning path'],
     flows:[
       {
         name:'Meeting setup',
@@ -206,7 +252,11 @@ export function buildNetworkMaps(deviceEntries) {
     <ol class="environment-path" aria-label="Traffic path"></ol>
     <div class="environment-detail" aria-live="polite"></div>
     <aside class="environment-support" aria-label="Supporting service or infrastructure"></aside>
-    <div class="article-links"><a class="environment-lab">Practice this network role</a><a class="environment-source" target="_blank" rel="noopener">Cisco design reference ↗</a></div>
+    <div class="article-links">
+      <a class="environment-lab">Practice this network role</a>
+      <a class="environment-track" hidden></a>
+      <a class="environment-source" target="_blank" rel="noopener">Cisco design reference ↗</a>
+    </div>
   `;
   const choice = section.querySelector('.environment-choice');
   const flowChoice = section.querySelector('.flow-choice');
@@ -235,8 +285,15 @@ export function buildNetworkMaps(deviceEntries) {
     const network = environments[Number(choice.value)];
     const flow = network.flows?.[Number(flowChoice.value)] ?? network;
     section.querySelector('.environment-story').textContent = flow.story;
-    section.querySelector('.environment-lab').href = 'labs.html#lab/' + network.lab;
-    section.querySelector('.environment-source').href = network.reference;
+    section.querySelector('.environment-lab').href = 'labs.html#lab/' + (flow.lab ?? network.lab);
+    section.querySelector('.environment-source').href = flow.reference ?? network.reference;
+    const track = section.querySelector('.environment-track');
+    track.hidden = !network.track;
+    if (network.track) {
+      const [id,label] = network.track;
+      track.href = 'labs.html#learning-paths/' + id;
+      track.textContent = label;
+    }
     const next = flow.nodes.map(([name,connection,note,id],index) => {
       const item = document.createElement('li');
       const button = document.createElement('button');

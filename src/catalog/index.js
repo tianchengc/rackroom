@@ -45,6 +45,10 @@ const productPractice = {
   ncs1010:'optical-wavelength-handoff',
   'optical-passive':'optical-wavelength-handoff',
   ms130:'meraki-cloud-management-path',
+  'ms130-24p':'meraki-ms-port-profile-staging',
+  mx:'meraki-branch-sizing',
+  mx95:'meraki-wan2-turnup',
+  mx250:'meraki-auto-vpn-subnets',
   dashboard:'meraki-cloud-management-path',
   phone9800:'desk-phone-pass-through',
   'room-bar':'room-navigator-turnup',
@@ -133,6 +137,7 @@ export function mountCatalog(root) {
               <button type="button" data-side="profile" data-ui="profileView" aria-pressed="false">Top</button>
               <button type="button" data-side="bottom" data-ui="mountView" aria-pressed="false" hidden>Mounting side</button>
               <button type="button" data-side="right" data-ui="sideView" aria-pressed="false" hidden>Side</button>
+              <button type="button" data-side="left" data-ui="leftView" aria-pressed="false" hidden>Left</button>
             </div>
             <div class="model-label" data-ui="modelLabel">Training model · Drag to rotate</div>
             <div class="model-fallback" data-ui="fallback">Open this page in a WebGL-capable browser to rotate the illustration. The interface guide and traffic path are available below.</div>
@@ -325,7 +330,9 @@ export function mountCatalog(root) {
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
     ui.mountView.textContent = deskPhone ? 'Underside' : 'Mounting side';
     ui.mountView.hidden = !accessPoint && !deskPhone;
-    ui.sideView.hidden = !(deskPhone?.features ?? current.panel?.faceplate?.banks)?.some(feature=>feature.side==='right');
+    const ports = deskPhone?.features ?? current.panel?.faceplate?.banks ?? [];
+    ui.sideView.hidden = !ports.some(port=>port.side==='right');
+    ui.leftView.hidden = !ports.some(port=>port.side==='left');
     ui.modelLabel.textContent=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'

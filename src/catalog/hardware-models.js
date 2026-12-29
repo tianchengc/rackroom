@@ -3,6 +3,9 @@ import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { mdsHardwareModels } from './hardware-mds.js';
+import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
+import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
+import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { nexusHardwareModels } from './hardware-nexus.js';
 import { opticalHardwareModels } from './hardware-optical.js';
@@ -326,4 +329,7 @@ export const hardwareModels = [
   ...opticalHardwareModels,
   ...deskPhoneHardwareModels,
   ...roomVideoHardwareModels,
+  ...merakiSwitchHardwareModels,
+  ...merakiEdgeHardwareModels,
+  ...merakiCellularHardwareModels,
 ];

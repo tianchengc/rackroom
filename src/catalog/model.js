@@ -201,6 +201,20 @@ function faceplateDevice(device,faceplate) {
         : groupWidth(bank)*ratio;
       const center = positioned ? width*.47*bank.x : cursor + span/2;
       const y = positioned ? (bank.y ?? 0)*height*.39 : 0;
+      if (bank.role==='antenna') {
+        const spacing = width*(bank.antennaSpread ?? .84)/Math.max(1,bank.count-1);
+        const firstX = center-(bank.count-1)/2*spacing;
+        const antennaZ = z+.15*direction;
+        for (let port=0;port<bank.count;port++) {
+          const x = (firstX+port*spacing)*direction;
+          piece(device,[.072,.15],[x,y+.06,antennaZ],colors.dark,18);
+          piece(device,[.062,.81],[x,y+.51,antennaZ],colors.frame,18);
+          piece(device,[.060,.038],[x,y+.93,antennaZ],colors.dark,18);
+        }
+        points[bank.index] = [firstX*direction,y+.53,antennaZ+.09*direction];
+        cursor += span + .13*ratio;
+        continue;
+      }
       const pitch = span/columns;
       const drive = bank.role === 'drive';
       const module = drive || bank.role === 'expansion' || bank.role === 'power';
@@ -275,12 +289,33 @@ function faceplateDevice(device,faceplate) {
     }
   }
   for (const [index,bank] of faceplate.banks.entries()) {
-    if (bank.side!=='right') continue;
+    if (bank.side!=='right' && bank.side!=='left') continue;
+    const direction = bank.side==='right' ? 1 : -1;
+    const x = width/2*direction;
     const y = (bank.y ?? 0)*height*.39;
     const z = -(bank.x ?? 0)*depth*.47;
-    piece(device,[.069,height*.40,depth*(bank.span ?? .42)],[width/2+.047,y,z],colors.tray);
-    piece(device,[.026,height*.26,depth*(bank.span ?? .42)*.73],[width/2+.091,y,z],colors.dark);
-    points[index] = [width/2+.15,y,z];
+    if (bank.role==='peripheral' || bank.role==='sim') {
+      const slotHeight = bank.role==='sim' ? .032 : .064;
+      const slotWidth = bank.role==='sim' ? .078 : .14;
+      piece(device,[.030,slotHeight,slotWidth],[x+.017*direction,y,z],colors.metal);
+      piece(device,[.025,slotHeight*.61,slotWidth*.79],[x+.034*direction,y,z],colors.dark);
+    } else if (bank.connector==='DC' || bank.role==='ground') {
+      const ground = bank.role==='ground';
+      const radius = ground ? .039 : .066;
+      piece(device,[radius,.038],[x+.031*direction,y,z],colors.metal,16).rotation.z = Math.PI/2;
+      piece(device,[radius*.51,.021],[x+.054*direction,y,z],colors.dark,16).rotation.z = Math.PI/2;
+    } else if (/terminal block/i.test(bank.connector)) {
+      const slotWidth = depth*(bank.span ?? .15);
+      piece(device,[.055,height*.32,slotWidth],[x+.034*direction,y,z],0x356b5a);
+      for (const offset of [-.24,.24]) {
+        piece(device,[.021,.060,slotWidth*.23],[x+.067*direction,y,z+slotWidth*offset],colors.dark);
+      }
+    } else {
+      const slotWidth = depth*(bank.span ?? .42);
+      piece(device,[.069,height*.40,slotWidth],[x+.047*direction,y,z],colors.tray);
+      piece(device,[.026,height*.26,slotWidth*.73],[x+.091*direction,y,z],colors.dark);
+    }
+    points[index] = [x+.15*direction,y,z];
   }
   if (faceplate.touchPanel==='table') {
     piece(device,[width*.66,.09,enclosureDepth*.76],[0,-height*.50,-enclosureDepth*.30],colors.frame);
@@ -797,7 +832,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const feature = (accessPoint ?? deskPhone)?.features[index];
     const bank = faceplate?.banks[index];
     const canPatch = feature ? !['radio','mount','display','nfc'].includes(feature.kind)
-      : !chassis && !['drive','expansion','storage','camera','microphone','speaker','display','indicator','button'].includes(bank?.role) &&
+      : !chassis && !['drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim'].includes(bank?.role) &&
       !passiveForms.has(layout) && (bank || !endpoint || index===0);
     if (canPatch) {
       const start = marker.position.clone();
