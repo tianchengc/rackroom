@@ -1382,6 +1382,61 @@ const environments = [
     lab:'phone-registration',
   },
   {
+    name:'Voice edge and contact center',
+    track:['voice-edge','Voice edge and contact center learning path'],
+    flows:[
+      {
+        name:'Inbound carrier call through CUBE',
+        story:'Follow the same called number across the carrier leg and the Webex Calling leg of a Local Gateway.',
+        nodes:[
+          ['Carrier call','Inbound SIP INVITE','Read the carrier’s called number and caller identity separately. Check which format it uses for the newly assigned destination.'],
+          ['Cisco CUBE Local Gateway','Inbound and outbound dial peers','Compare each leg. Normalize only the approved called number before sending it to Webex Calling. The router hosts the voice-edge function.','cube'],
+          ['Webex Calling','Trunk and assigned number','Verify the trunk, then trace the actual destination’s lookup and call routing. A registered trunk can carry a call that the remote dial plan rejects.','webex-calling'],
+          ['Reception phone','Answer and two-way media','Confirm the expected phone rings and verify audio in both directions. Repeat the control call to the existing service desk.','dp-9861'],
+        ],
+        lab:'webex-local-gateway-pstn',
+        reference:'https://help.webex.com/en-us/article/jr1i3r/Configure-Local-Gateway-on-Cisco-IOS-XE-for-Webex-Calling',
+      },
+      {
+        name:'Analog handset on a multi-pair breakout',
+        story:'Match an individual handset pair to the gateway station port and its cloud workspace assignment.',
+        nodes:[
+          ['Analog handset','RJ-11 station lead','The handset goes off-hook on an analog pair. In this installation it plugs into its assigned breakout jack.'],
+          ['Voice breakout','RJ-11 jacks to the shared RJ-21 bank','Trace the individual station pair before unplugging anything. Other handsets share this RJ-21 trunk.'],
+          ['VG410 voice gateway','FXS bank and IP uplink','Read the hook state on the numbered FXS interface. The gateway connects the station to call control over Ethernet.','vg410-24fxs'],
+          ['Webex Calling','Control Hub port and workspace','Compare the line selected in Control Hub with the IOS XE port. A call in each direction confirms the correct workspace and handset.','webex-calling'],
+        ],
+        lab:'vg410-analog-handset',
+        reference:'https://help.webex.com/en-us/article/nj4t084/Configure-Your-Cisco-Voice-Gateway-VG400-ATA-in-Control-Hub',
+      },
+      {
+        name:'Branch call control through WAN loss',
+        story:'Trace the phone’s normal Unified CM registration and its local SRST path during a controlled WAN outage.',
+        nodes:[
+          ['Branch SIP phones','Endpoint registration','Find the active call-control server and the provisioned backup registrar on the phone.','dp-9861'],
+          ['Central Unified CM','Primary call control and device pool','Install the correct branch reference in the device pool and verify that the phones receive it before the rehearsal.','cucm'],
+          ['Branch IOS XE router','Local Unified SRST registrar','When the central path is isolated, verify local registration and place a call between branch extensions.','series-unified-communications-unified-survivable-remote-site-telephony'],
+          ['Local carrier route','Separate branch SIP trunk','Verify the approved carrier test while the HQ path is isolated. Then restore the branch WAN and confirm central call control again.','c8300-1n1s-4t2x'],
+        ],
+        lab:'cucm-branch-srst-rehearsal',
+        reference:'https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cusrst/admin/sccp_sip_srst/configuration/guide/SCCP_and_SIP_SRST_Admin_Guide/srst_overview.html',
+      },
+      {
+        name:'Customer call from entry point to agent',
+        story:'Trace a customer’s call through its inbound entry point, queue, and agent offer, then verify the voice handoff.',
+        nodes:[
+          ['Customer call','Support number and entry point','The inbound number selects an entry point. Confirm that it started the expected published flow.','webex-cc'],
+          ['Published flow','Business hours and Queue Contact','Check which flow branch runs and which queue receives the contact during the open interval.','webex-cc'],
+          ['Contact-center queue','Call Distribution Group','Compare assigned teams, current agent states, and the intended destination before broadening eligibility.','webex-cc'],
+          ['Returns agent','Desktop offer and media','Read the offer at the desktop and confirm that the correct agent can hear and speak with the customer.'],
+        ],
+        lab:'webex-contact-center-queue',
+        reference:'https://help.webex.com/en-us/article/ubg5qd/Create-queues-and-configure-routing-patterns',
+      },
+    ],
+    supporting:['On-premises contact center','Unified CCX uses a Unified CM route point and its own Contact Service Queue. Compare the call path with the Webex Contact Center flow.','series-contact-center-unified-contact-center-express'],
+  },
+  {
     name:'Webex meeting room',
     track:['collaboration','Voice and video learning path'],
     flows:[

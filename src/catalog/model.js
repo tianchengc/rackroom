@@ -352,6 +352,25 @@ function faceplateDevice(device,faceplate,layerParts) {
               piece(device,[radius,.035],[x+dx*blockWidth,portY+dy*blockHeight,z+.091*direction],colors.metal,10).rotation.x = Math.PI/2;
             }
           }
+        } else if (connector==='RJ-21') {
+          const socketWidth = Math.min(pitch*.9,.46);
+          const socketHeight = Math.min(height*.24,.13);
+          piece(device,[socketWidth,socketHeight,.05],[x,portY,z+.055*direction],colors.metal);
+          piece(device,[socketWidth*.72,socketHeight*.65,.028],[x,portY,z+.085*direction],colors.dark);
+          for (const offset of [-.41,.41]) {
+            piece(device,[socketWidth*.075,.019],[x+offset*socketWidth,portY,z+.089*direction],colors.frame,12).rotation.x = Math.PI/2;
+          }
+          for (const offset of [-.12,.12]) {
+            piece(device,[socketWidth*.62,socketHeight*.07,.015],
+              [x,portY+offset*socketHeight,z+.103*direction],colors.metal);
+          }
+        } else if (connector==='RJ-11') {
+          const jackWidth = Math.min(pitch*.82,.145);
+          piece(device,[jackWidth,.093,.042],[x,portY,z+.061*direction],colors.metal);
+          piece(device,[jackWidth*.79,.069,.024],[x,portY,z+.088*direction],colors.dark);
+          for (const offset of [-.12,.12]) {
+            piece(device,[jackWidth*.085,.028,.014],[x+offset*jackWidth,portY+.019,z+.102*direction],colors.metal);
+          }
         } else if (/^IEC C(13|14|16|20)$/.test(connector)) {
           iecConnector(device,connector,x,portY,z,pitch,direction);
         } else if (bank.role === 'power' && connector === 'DC') {

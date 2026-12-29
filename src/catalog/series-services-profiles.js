@@ -303,15 +303,7 @@ export const servicesProfiles = {
     ],
     ['Incoming caller','Voice portal and queue','Unified CCE routing','Finesse agent and phone'],
   ),
-  'webex-contact-center': service(
-    'Route customer voice and digital interactions to available agents using a cloud contact center. Configure flows and queues in the service and validate separately how agents and customers connect.',
-    [
-      ['Customer channel','Voice ingress or supported digital connector','Verify the interaction reaches the configured entry point and enters the intended flow. Telephony and digital delivery have different dependencies.'],
-      ['Queue and routing','Webex Contact Center flow and agent assignment','Read the queue and routing outcome against expected skills and agent availability. Distinguish self-service flow from actual agent connection.'],
-      ['Agent interaction','Agent Desktop and channel endpoint','Check desktop reachability, agent state, and the voice or digital handoff. A healthy desktop session does not establish voice media quality.'],
-    ],
-    ['Customer channel','Webex Contact Center flow','Queue and routing','Agent Desktop'],
-  ),
+  'webex-contact-center': {existingId:'webex-cc'},
 
   'industrial-security-appliance-isa': { existingId: 'isa3000' },
   'application-centric-infrastructure-simulator': service(
@@ -706,22 +698,8 @@ export const servicesProfiles = {
     ],
     ['Synthetic agent','Network and application test','Measured destination','ThousandEyes result'],
   ),
-  'unified-contact-center-enterprise': service(
-    'Route enterprise-scale contact-center interactions using customer context, routing scripts, and agent state. Unified CCE integrates telephony, voice treatment, agent desktops, and reporting.',
-    [
-      ['Routing control','Unified CCE routing configuration','Follow an incoming interaction to its script, skill, and target. Check agent availability and record the actual queue treatment.'],
-      ['Delivery and reporting','Call-control, agent platform, and media','Check the selected agent’s extension and media separately from the routing result. Align agent reports with telephony timestamps during an incident.'],
-    ],
-    ['Inbound interaction','Unified CCE routing','Call control and queue','Agent desktop and media'],
-  ),
-  'unified-contact-center-express': service(
-    'Run contact-center queues and customer self-service applications in a Cisco Unified Contact Center Express deployment integrated with Unified CM.',
-    [
-      ['Interaction entry','Unified CM route point and application trigger','Check the called number maps to the correct trigger and that the application script starts.'],
-      ['Queue and agent','Contact Service Queue and agent resources','Inspect resource state and skill or queue assignment. Validate both test-call routing and audio after the call is delivered.'],
-    ],
-    ['Caller','Unified CM route point','Unified CCX script and queue','Agent'],
-  ),
+  'unified-contact-center-enterprise': {existingId:'series-contact-center-unified-contact-center-enterprise'},
+  'unified-contact-center-express': {existingId:'series-contact-center-unified-contact-center-express'},
   'unified-customer-voice-portal': service(
     'Handle voice call treatment, interactive self-service, and queue announcements through a Cisco Unified Customer Voice Portal deployment.',
     [

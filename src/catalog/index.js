@@ -18,6 +18,8 @@ byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'
 byId.set('series-collaboration-endpoints-webex-room-navigator',byId.get('room-navigator'));
 byId.set('series-interfaces-modules-nexus-smartnic',byId.get('nexus-smartnic'));
 byId.set('support-security-defense-center',byId.get('fmc'));
+byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
+byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 const productPractice = {
   c1000:'poe-budget',
   c1200:'small-office-managed-uplink',
@@ -62,6 +64,13 @@ const productPractice = {
   'secure-email':'secure-email-quarantine-release',
   'secure-endpoint':'secure-endpoint-connector-restore',
   xdr:'xdr-scoped-endpoint-containment',
+  cube:'webex-local-gateway-pstn',
+  'webex-calling':'webex-local-gateway-pstn',
+  vg400:'vg410-analog-handset',
+  vg410:'vg410-analog-handset',
+  vg420:'vg410-analog-handset',
+  'series-unified-communications-unified-survivable-remote-site-telephony':'cucm-branch-srst-rehearsal',
+  'webex-cc':'webex-contact-center-queue',
   'series-security-web-security-appliance':'secure-web-explicit-proxy-staging',
   'catalyst-center':'catalyst-center-pnp-branch-switch',
   'catalyst-center-ai-assistant':'ccna-ai-assurance-review',
@@ -144,11 +153,22 @@ const productPractice = {
   cucm:'one-way-call-audio',
   c8500:'sdwan-sla',
 };
-const routerNames = [
+const relatedProducts = [
   {secure8100:'8100 Secure · Enterprise edge',cisco8100xr:'Cisco 8100 · Provider IOS XR'},
   {secure8200:'8200 Secure · Enterprise edge',c8200:'Catalyst 8200 · Branch edge',cisco8200xr:'Cisco 8200 · Provider IOS XR'},
   {secure8300:'8300 Secure · Enterprise edge',c8300:'Catalyst 8300 · Branch edge'},
   {secure8500:'8500 Secure · Secure hub',c8500:'Catalyst 8500 · WAN aggregation'},
+  {
+    'series-unified-communications-vg-series-gateways':'VG Series overview',
+    vg400:'VG400 · Individual station jacks',
+    vg410:'VG410 · Multi-pair station banks',
+    vg420:'VG420 · High-density station banks',
+  },
+  {
+    'webex-cc':'Webex Contact Center · Cloud',
+    'series-contact-center-unified-contact-center-enterprise':'Unified CCE · On-premises',
+    'series-contact-center-unified-contact-center-express':'Unified CCX · On-premises',
+  },
 ];
 const modelFamilies = new Map();
 for (const entry of catalog) {
@@ -262,7 +282,7 @@ export function mountCatalog(root) {
           <a data-ui="practice" href="labs.html">Find a practice lab</a>
           <a data-ui="uplinkModules" data-map-product href="#c9300-uplink-modules" hidden>Compare removable uplink modules ↑</a>
         </footer>
-        <nav class="article-links" data-ui="routerNames" aria-label="Similarly named router families"></nav>
+        <nav class="article-links" data-ui="relatedProducts" aria-label="Related product families"></nav>
       </article>
     </div>
   `;
@@ -429,15 +449,15 @@ export function mountCatalog(root) {
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.uplinkModules.hidden = modelFamily!=='c9300' || Boolean(current.parentId && !current.panel?.modularBay);
-    const similarlyNamed = routerNames.find(group => modelFamily in group) ?? {};
-    ui.routerNames.replaceChildren(...Object.entries(similarlyNamed).filter(([id]) => id !== modelFamily).map(([id,label]) => {
+    const related = relatedProducts.find(group => modelFamily in group) ?? {};
+    ui.relatedProducts.replaceChildren(...Object.entries(related).filter(([id]) => id !== modelFamily).map(([id,label]) => {
       const link = document.createElement('a');
       link.href = '#' + id;
       link.dataset.mapProduct = '';
       link.textContent = label + ' ↑';
       return link;
     }));
-    ui.routerNames.hidden = !ui.routerNames.childElementCount;
+    ui.relatedProducts.hidden = !ui.relatedProducts.childElementCount;
     const accessPoint = current.panel?.accessPoint;
     const deskPhone = current.panel?.deskPhone;
     const ports = deskPhone?.features ?? current.panel?.faceplate?.banks ?? [];

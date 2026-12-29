@@ -18,14 +18,14 @@ export const vg410AnalogHandsetLab = lab({
   summary:'Move an RJ-11 lead on the voice breakout, match its physical FXS port with the Control Hub line assignment, and prove that the original reception line still works.',
   ticket:'The shipping desk is keeping its analog handset during a Webex Calling migration. The VG410 is online and Reception on extension 2400 already works. The shipping handset is connected to an unlabeled staging position and its approved workspace does not have a gateway line assigned. Move only the shipping lead and activate extension 2421.',
   constraints:[
-    'Work on the labeled RJ-11 jacks at the breakout panel. The RJ-21 trunk to the gateway carries multiple analog pairs and must stay connected.',
+    'Work on the labeled RJ-11 jacks at the breakout panel. The RJ-21 trunk to the gateway carries multiple analog pairs. An FXS port supplies the analog line to a handset.',
     'Use the existing Shipping Desk workspace and leave Reception on the gateway’s first line. The shipping installation record reserves its own pair and line on this gateway.',
     'All extensions, endpoints, and calls in this ticket are simulated. Make a call in each direction and prove that the calls reach the expected handset and workspace.',
   ],
   nodes:[
     node('shipping','SHIPPING HANDSET','Analog phone and movable RJ-11 patch lead'),
     node('breakout','VOICE BREAKOUT','Labeled line jacks connected to the VG410 FXS bank'),
-    node('gateway','VG410','FXS subscriber loops and Ethernet uplink','series-unified-communications-vg-series-gateways'),
+    node('gateway','VG410','FXS subscriber loops and Ethernet uplink','vg410-24fxs'),
     node('cloud','WEBEX CALLING','Control Hub gateway and workspace assignment','webex-calling'),
     node('reception','RECEPTION','Existing analog workspace on line 1'),
     node('probe','TEST CALLER','Authorized Webex extension for two-way call verification'),

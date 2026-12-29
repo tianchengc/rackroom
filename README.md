@@ -66,6 +66,8 @@ The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Ci
 
 The collaboration guides cover five Cisco Desk Phone 9800 base models and four NR variants, plus eight Cisco room endpoints and controllers. Inspect the underside LAN and PC connections on a desk phone, then trace separate LAN, control, and AV connections on room hardware. In the Webex meeting-room map, switch between HTTPS setup and the UDP media path.
 
+The [voice gateway and survivability guides](outputs/device-guide.html#vg410) cover ten VG400, VG410, and VG420 base models, CUBE at a carrier boundary, and Unified SRST on a branch router. Compare individual RJ-11 station and line jacks, multi-pair RJ-21 banks, and VG420 expansion slots. The [contact center guide](outputs/device-guide.html#webex-cc) groups Webex Contact Center with Unified CCE and Unified CCX. Use the voice edge map to trace a carrier call, an analog station pair, a WAN failure, or a customer queue before opening its ticket.
+
 The Meraki guides cover 12 MS130 and MS130R switches, 12 MX appliance variants, and four MG41 and MG51 gateways. Compare PoE budgets, optical and copper WAN ports, SIM slots, antenna connectors, and rugged switch power inputs. In the Meraki branch map, switch between Auto VPN, local guest Internet, and Dashboard management to see which devices each path uses.
 
 The physical monitoring guides cover 18 Meraki MV cameras and eight MT sensors. Compare camera mounts, lens arrangements, PoE, onboard recording, sensor probe connections, and Bluetooth Low Energy gateway placement. The network map links direct and proxy video, archive recovery, sensor alerts, and MQTT telemetry to their practice tickets.

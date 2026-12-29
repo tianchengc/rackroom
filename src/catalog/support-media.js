@@ -97,7 +97,7 @@ export const contactCenterSupport = {
     existing('Packaged Contact Center Enterprise', customerCollaboration('packaged-contact-center-enterprise'), 'series-contact-center-packaged-contact-center-enterprise'),
     existing('Unified Contact Center Enterprise', customerCollaboration('unified-contact-center-enterprise'), 'series-contact-center-unified-contact-center-enterprise'),
     existing('Unified Contact Center Express', customerCollaboration('unified-contact-center-express'), 'series-contact-center-unified-contact-center-express'),
-    existing('Webex Contact Center', customerCollaboration('webex-contact-center'), 'series-contact-center-webex-contact-center'),
+    existing('Webex Contact Center', customerCollaboration('webex-contact-center'), 'webex-cc'),
     guide('Webex Contact Center Enterprise', contactCenter('webex-contact-center-enterprise'), 'support-contact-center-webex-contact-center-enterprise', 'service',
       'Use hosted Contact Center Enterprise services to run enterprise call routing, agent workflows, and reporting.',
       ['Customer call', 'Carrier or enterprise voice edge', 'Webex Contact Center Enterprise', 'Agent desktop and voice endpoint'], [

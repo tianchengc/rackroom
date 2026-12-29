@@ -176,7 +176,7 @@ export const communicationsSupport = {
       ['Video endpoint','VCS Control','VCS Expressway or neighbor','Remote video endpoint'],
       ['Video signaling','SIP and H.323 where deployed','Check the registration and search or routing rules that select the next hop.'],
       ['Traversal relationship','Configured control-to-edge zone','Verify each VCS zone and the negotiated media path across the deployment.']),
-    series(communications,'Unified Border Element (CUBE)','unified-border-element'),
+    existing(communications,'Unified Border Element (CUBE)','unified-border-element','cube'),
     guide(communications,'Unified SIP Proxy (CUSP)','unified-sip-proxy-software',support,'service',
       'Route SIP requests across a Cisco voice network using configurable policies and available downstream signaling destinations.',
       ['SIP originating system','Unified SIP Proxy','Selected SIP next hop','Call destination'],

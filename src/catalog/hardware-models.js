@@ -1,3 +1,4 @@
+import { analogVoiceGatewayModels } from './hardware-vg400.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
@@ -402,6 +403,7 @@ export const hardwareModels = [
   ...legacyCatalystAccessModels,
   ...opticalHardwareModels,
   ...deskPhoneHardwareModels,
+  ...analogVoiceGatewayModels,
   ...roomVideoHardwareModels,
   ...merakiSwitchHardwareModels,
   ...merakiEdgeHardwareModels,
