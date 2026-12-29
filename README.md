@@ -36,6 +36,8 @@ The [Catalyst 9300 uplink guide](outputs/device-guide.html#c9300-uplink-modules)
 
 The [AireOS controller guide](outputs/device-guide.html#aireos-wlc) compares the 2504, 3504, 5508, 5520, and 8540. Inspect the model-specific data, console, service, and redundancy connections, then use the wireless deployment map to follow a pilot WLAN or migrate an AP to Catalyst 9800. The [Prime Network Registrar guide](outputs/device-guide.html#series-cloud-systems-management-prime-network-registrar) connects authoritative and caching DNS to the new web and mail troubleshooting tickets.
 
+The Catalyst 2960-S, 2960-X, and 2960-XR guides add six schematic models for comparing fixed uplinks, PoE access, FlexStack, and power options. The campus resilience and refresh map connects them to the [access switch replacement ticket](outputs/labs.html#lab/campus-switch-replacement) and traces the spanning-tree, OSPF, and VRRP exercises.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

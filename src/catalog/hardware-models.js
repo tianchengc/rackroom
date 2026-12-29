@@ -43,6 +43,7 @@ import { secureWebHardwareModels } from './hardware-secure-web.js';
 import { smbHardwareModels } from './hardware-smb.js';
 import { smartCampusHardwareModels } from './hardware-smart-campus.js';
 import { c9300UplinkHardwareModels } from './hardware-c9300-uplinks.js';
+import { legacyCatalystAccessModels } from './hardware-catalyst-legacy-access.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
 import { ucsXComputeHardwareModels } from './hardware-ucs-x-compute.js';
@@ -392,6 +393,7 @@ export const hardwareModels = [
   ...smbHardwareModels,
   ...smartCampusHardwareModels,
   ...c9300UplinkHardwareModels,
+  ...legacyCatalystAccessModels,
   ...opticalHardwareModels,
   ...deskPhoneHardwareModels,
   ...roomVideoHardwareModels,

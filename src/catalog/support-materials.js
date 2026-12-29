@@ -37,6 +37,8 @@ const relatedLabs = {
 };
 const migrationLabs = {
   'support-switches-catalyst-2960-s-series-switches':'campus-switch-replacement',
+  'support-switches-catalyst-2960-x-series-switches':'campus-switch-replacement',
+  'support-switches-catalyst-2960-xr-series-switches':'campus-switch-replacement',
   'support-wireless-5500-series-wireless-controllers':'wireless-controller-migration',
 };
 

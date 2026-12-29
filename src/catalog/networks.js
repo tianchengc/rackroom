@@ -167,6 +167,68 @@ const environments = [
     supporting:['Physical rack practice','Start with a switch access port and a patch lead, then verify the workstation’s VLAN assignment and connectivity.','c9300'],
   },
   {
+    name:'Campus resilience and refresh',
+    track:['campus-resilience','Campus resilience learning path'],
+    flows:[
+      {
+        name:'Root Guard at a downstream handoff',
+        story:'Follow a superior BPDU into a designated port and see where the switch keeps it from changing the campus root.',
+        nodes:[
+          ['Campus core','Approved spanning-tree root','Determine which link leads to the intended root before choosing a port for Root Guard.','c9500-48y4c'],
+          ['Catalyst distribution switch','Root-inconsistent state','Root Guard blocks the downstream port when it sees a superior BPDU. Verify production forwarding through the other uplink.','c9300-48p'],
+          ['Training switch','Ordinary and superior BPDUs','When the superior BPDUs stop, check that the downstream port returns to forwarding and the training client regains access.'],
+        ],
+        lab:'ccna-stp-root-guard',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9300_cg/configuring_optional_spanning_tree_features.html',
+      },
+      {
+        name:'Loop Guard and alternate fiber',
+        story:'Follow the alternate port’s spanning-tree state when it stops receiving BPDUs despite having Ethernet carrier.',
+        nodes:[
+          ['Catalyst access switch','Alternate port with Loop Guard','When received BPDUs disappear, Loop Guard prevents the alternate from becoming designated and forwarding.','c9300-24t'],
+          ['Fiber uplinks','Original and prepared spare','Identify the exact ends of the alternate lead and match its optics and configuration on the spare port.','c9300-nm-8x'],
+          ['Campus core','Primary forwarding path','The root port continues to receive BPDUs and carries application traffic throughout the alternate-link repair.','c9500-48y4c'],
+        ],
+        lab:'ccna-stp-loop-guard',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9300_cg/configuring_optional_spanning_tree_features.html',
+      },
+      {
+        name:'OSPF broadcast election',
+        story:'Follow an Ethernet transit segment through a designated router maintenance window.',
+        nodes:[
+          ['Primary core router','Original designated router','Read which routers are DR, BDR, or DROTHER before isolating the maintenance attachment.','c8300-1n1s-4t2x'],
+          ['Shared Ethernet switch','Area 0 broadcast segment','The BDR can become DR when the original DR leaves. A returning router does not displace an established DR simply by having higher priority.','c9300-24t'],
+          ['Branch edge router','Neighbor state and next hop','Two DROTHERs can remain 2-WAY with each other. Compare that observation with the installed route and an application test.','c8200-1n-4t'],
+        ],
+        lab:'ccna-ospf-broadcast-election',
+        reference:'https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13685-13.html',
+      },
+      {
+        name:'VRRP route tracking',
+        story:'Follow a client’s virtual gateway when the active distribution router loses its upstream application route.',
+        nodes:[
+          ['Campus workstation','Same virtual IP and MAC','The resolved first-hop entry can stay valid even when the active router no longer has an application route.'],
+          ['Preferred distribution router','VRRP priority and route tracking','Match the tracked object to the upstream route. Compare effective priorities when the route becomes unavailable.','c9500-48y4c'],
+          ['Alternate distribution router','Independent application path','Verify which router owns the virtual gateway, then make a new service request during failover and again after restoration.','c9500-48y4c'],
+        ],
+        lab:'ccna-vrrp-gateway-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/fhrp/fhrp-configuration-guide/vrrp.html',
+      },
+      {
+        name:'Catalyst access switch replacement',
+        story:'Compare the installed access switch with the replacement before rehearsing an uplink and desk cutover.',
+        nodes:[
+          ['Catalyst 2960-S','Original PoE and fixed SFP uplinks','Record the live VLANs, native VLAN, optics, and spanning-tree root. Keep its configuration and cabling ready for rollback.','ws-c2960s-48fps-l'],
+          ['Catalyst 9300','Replacement access and management','Stage the phone and workstation VLANs, match the optics, and verify the approved management path before the move.','c9300-48p'],
+          ['Distribution switch','Uplink and spanning-tree root','Verify voice and application access after cutover and check that the root stays in distribution.','c9500-48y4c'],
+        ],
+        lab:'campus-switch-replacement',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-upgrading-cat-9000-cte-en.html',
+      },
+    ],
+    supporting:['Power design during refresh','Compare fixed supply and external RPS connections with field-replaceable power bays before moving a powered access layer.','ws-c2960xr-48fpd-i'],
+  },
+  {
     name:'Campus smart switches',
     story:'Follow campus traffic across fixed access and aggregation switches into a modular core. Compare connector and failure boundaries at each layer.',
     nodes:[

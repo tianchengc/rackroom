@@ -78,6 +78,7 @@ export const learningPaths = [
       ['Observe DR and BDR during a maintenance handoff','Catalyst 8300 router','c8300-1n1s-4t2x','ccna-ospf-broadcast-election'],
       ['Keep a gateway available with HSRP','Catalyst 9500 distribution switch','c9500','first-hop-redundancy'],
       ['Verify VRRP roles, virtual gateway, and application paths','Catalyst 9500 distribution switch','c9500-48y4c','ccna-vrrp-gateway-recovery'],
+      ['Rehearse an access switch replacement','Catalyst 2960-S access switch','ws-c2960s-48fps-l','campus-switch-replacement'],
     ],
   },
   {

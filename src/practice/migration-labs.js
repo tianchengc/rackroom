@@ -27,8 +27,9 @@ const switchReplacement = lab({
   ],
   level:'Professional',kind:'Change',minutes:14,
   nodes:[
-    node('old','ASW-LEGACY','Catalyst 2960-S'),node('new','ASW-REPLACEMENT','Catalyst 9300'),
-    node('dist','DIST-1','Distribution switch and VLAN gateways'),node('desk','PILOT-DESK','Phone and workstation'),
+    node('old','ASW-LEGACY','Catalyst 2960-S PoE+ access switch','ws-c2960s-48fps-l'),
+    node('new','ASW-REPLACEMENT','Catalyst 9300 PoE+ access switch','c9300-48p'),
+    node('dist','DIST-1','Catalyst 9500 distribution switch and VLAN gateways','c9500-48y4c'),node('desk','PILOT-DESK','Phone and workstation'),
     node('ops','OOB-NET','Network operations access'),
   ],
   links:[
