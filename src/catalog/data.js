@@ -428,7 +428,23 @@ export const domains = [
       service('Authentication','RADIUS or identity API','Network devices or applications send authentication requests. The identity service can return role- or posture-based decisions.'),
       service('Identity source','Directory or identity provider','Policy can depend on who the user is, the device status, and the network context.'),
     ],['User or endpoint','Authenticator or application','Identity decision','Role or policy'],'/software/index.html',[
-      ['ise','Identity Services Engine','Authorize wired or wireless sessions with policy. The switch or AP enforces the result received from ISE.'],
+      {id:'ise',name:'Cisco Identity Services Engine',variant:'service',
+        purpose:'Evaluate network and device-administration requests, publish policy decisions, and collect session evidence. A distributed ISE deployment can run different personas on different nodes.',
+        source:'https://www.cisco.com/c/en/us/td/docs/security/ise/3-5/install_guide/b_ise_Installation_Guide_35/b_ise_InstallationGuide_chapter_1/c_node_types_and_personas_in_distributed_deployments.html',
+        path:['Endpoint or network administrator','Network access device','ISE Policy Service Node','Decision enforced on the network device'],interfaces:[
+          ['Administration persona','Policy Administration Node (PAN)','Define policies and register deployment nodes. This persona distributes configuration to the deployment.'],
+          ['Policy Service persona','RADIUS and TACACS+ requests','Process network access and device administration transactions on the Policy Service Node. Check that the network device can reach the intended server.'],
+          ['Monitoring persona','Logs, reports, and Live Logs','Review authentication, authorization, and accounting events against the actual network session.'],
+          ['pxGrid persona','Context-sharing integration','Exchange approved session and policy context with connected systems using supported integrations.'],
+        ]},
+      {id:'trustsec',name:'Cisco TrustSec',variant:'service',
+        purpose:'Use security group tags and a permissions matrix to enforce access by group. Trace the source tag to the enforcement point before changing an access rule.',
+        source:'https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/220183-troubleshoot-trustsec-inline-tagging.html',
+        path:['Endpoint','Access switch classifies source','Network carries source tag','Egress switch applies group policy'],interfaces:[
+          ['Classification','Security Group Tag (SGT)','Assign a source group from an authenticated session or another approved mapping. Confirm the actual classification at the access switch.'],
+          ['Tag propagation','Inline SGT on trusted network links','Carry the original source tag to a peer that supports it. Verify both sender and receiver treatment on the approved link.'],
+          ['Enforcement','Source and destination groups in an SGACL matrix','Resolve the destination group and evaluate the matrix on the enforcement device. Use monitor counters to preview potential denies before enabling enforcement.'],
+        ]},
       ['duo','Duo','Verify users and devices for application access. Consider identity enrollment and recovery as part of deployment.'],
     ]),
     family('security-analytics','Detection, investigation & email security','Analyze traffic, files, and message flow','service',[

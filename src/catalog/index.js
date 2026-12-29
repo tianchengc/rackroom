@@ -47,6 +47,8 @@ const productPractice = {
   sf200:'secure-firewall-management-recovery',
   fmc:'secure-firewall-management-recovery',
   firepower9300:'secure-firewall-cluster-rejoin',
+  trustsec:'ise-trustsec-inline-enforcement',
+  'sns-3855-k9':'ise-radius-psn-resilience',
   cw9172:'wallplate-ap-refresh',
   cw9166:'six-ghz-enterprise-pilot',
   catalyst9100:'flexconnect-wan-outage',

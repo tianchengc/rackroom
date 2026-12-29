@@ -15,6 +15,7 @@ import { industrialAggregationModels } from './hardware-industrial-aggregation.j
 import { industrialEdgeModels } from './hardware-industrial-edge.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { ir1000Models } from './hardware-ir1000.js';
+import { iseHardwareModels } from './hardware-ise.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
@@ -352,6 +353,7 @@ export const hardwareModels = [
   ...secureFirewallNewModels,
   ...firepower9300HardwareModels,
   ...firewallManagerHardwareModels,
+  ...iseHardwareModels,
   ...networkAnalyticsHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,

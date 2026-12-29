@@ -14,6 +14,73 @@ const environments = [
     lab:'inter-vlan',
   },
   {
+    name:'Identity and network access',
+    track:['identity-access','Identity and network access learning path'],
+    flows:[
+      {
+        name:'Wired 802.1X admission',
+        story:'Follow a managed workstation through wired authentication and verify which permissions the access switch puts into effect.',
+        nodes:[
+          ['Managed workstation','802.1X supplicant','Begins an EAP exchange with the access switch. Inspect session state when a live link has no useful application access.'],
+          ['Catalyst access switch','Authenticator and RADIUS client','Conveys the authentication exchange to ISE. Check the requested method and the returned authorization for this session.','c9300'],
+          ['ISE Policy Service Node','Authentication and authorization','Evaluates identity and policy, then returns the authorization for the session.','ise'],
+          ['Access session','Switch enforcement','Verify the actual VLAN or access policy on the switch, then open an application connection.','c9300'],
+        ],
+        lab:'dot1x-onboarding',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ieee_8021x_port_based_authentication.html',
+      },
+      {
+        name:'Headless endpoint profiling and CoA',
+        story:'Trace a scanner through MAC Authentication Bypass, endpoint classification, and the reauthorization of one existing session.',
+        nodes:[
+          ['Inventory scanner','Headless endpoint','Connects without an 802.1X supplicant. Its session starts with a restricted onboarding authorization.'],
+          ['Catalyst access switch','Device Sensor and RADIUS accounting','Collects the approved DHCP and LLDP attributes and sends them to ISE for classification.','c9300'],
+          ['ISE Policy Service Node','Profiling and identity groups','Evaluates both the dynamic scanner profile and the static inventory approval. Sends the targeted reauthentication request to the switch.','sns-3855-k9'],
+          ['Scanner access session','Downloadable ACL','The switch applies the new authorization after reauthentication. Verify access to the inventory API and denial of an unrelated service.','c9300'],
+        ],
+        lab:'ise-mab-profile-coa',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_asset_visibility.html',
+      },
+      {
+        name:'RADIUS backup and critical access',
+        story:'Follow a new wired session during a single policy node failure and during a complete RADIUS outage.',
+        nodes:[
+          ['Test workstation','Fresh 802.1X attempt','Start a new session after each change so the result reflects the current server availability.'],
+          ['Catalyst access switch','RADIUS group and retry criteria','Tries the alternate PSN after a primary timeout. A valid Access-Reject proves the responder is reachable and denies the request.','c9300'],
+          ['Available ISE policy node','Normal RADIUS decision','The backup PSN provides an authorization decision using the deployment policy when the preferred node is unavailable.','sns-3855-k9'],
+          ['Critical VLAN','Restricted local recovery','When both configured nodes are unreachable, the switch’s pilot fallback allows only remediation. Verify that it denies the production service.','c9300'],
+        ],
+        lab:'ise-radius-psn-resilience',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_aaa_dead-server_detection.html',
+      },
+      {
+        name:'TrustSec tag transport and enforcement',
+        story:'Follow a source security group tag to the switch that has the destination mapping and applies the policy.',
+        nodes:[
+          ['Access switch','Authenticated source SGT','Learns distinct employee and contractor security group tags from ISE authorization.','c9300'],
+          ['Inter-switch link','Inline source tag','Carries the original tag between the two approved peers. The receiving port must preserve the tag for the intended policy cell to match.','trustsec'],
+          ['Service switch','SGACL matrix','Uses the local destination group and the received source tag to look up policy. Evaluate monitor counters first, then check live enforcement.','c9300'],
+          ['Reporting application','End-to-end validation','Verify the permitted and denied clients. Test the separate DNS service to confirm its policy still works.'],
+        ],
+        lab:'ise-trustsec-inline-enforcement',
+        reference:'https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/220183-troubleshoot-trustsec-inline-tagging.html',
+      },
+      {
+        name:'TACACS+ device administration',
+        story:'Follow an operator from a restricted management network through login, per-command authorization, and accounting.',
+        nodes:[
+          ['Operations jump host','Approved SSH source','Check whether the switch accepts the connection from the intended source before testing operator permissions.'],
+          ['Catalyst pilot switch','Named AAA methods','Uses the ISE decision to authorize commands. Independently verify the local recovery path before applying a new management policy.','c9300'],
+          ['ISE Policy Service Node','TACACS+ command set','Evaluates login and command requests separately. The operator can establish a shell while configuration commands remain denied.','ise'],
+          ['ISE monitoring reports','Command accounting','Verify the allowed command’s accounting and the rejected command’s authorization record in the same change window.','sns-3895-k9'],
+        ],
+        lab:'ise-tacacs-operator-approval',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/admin_guide/b_ise_admin_3_4/b_ISE_admin_device_admin.html',
+      },
+    ],
+    supporting:['ISE personas','Policy Service Nodes handle requests, the Policy Administration Node distributes configuration, the Monitoring persona collects evidence, and pxGrid shares approved context with other services.','ise'],
+  },
+  {
     name:'Wireless',
     story:'Follow a laptop on a centrally switched WLAN. The AP tunnels client traffic to a controller in this example.',
     nodes:[

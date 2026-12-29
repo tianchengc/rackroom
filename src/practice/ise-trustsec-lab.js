@@ -45,7 +45,7 @@ export const iseTrustSecLab = lab({
     node('employee','EMPLOYEE','Authorized client assigned SGT 10'),
     node('contractor','CONTRACTOR','Authorized network client assigned SGT 20'),
     node('access','ACCESS C9300','Classifies the authenticated sessions and sends the source tag','c9300'),
-    node('service','SERVICE C9300','Receives the source tag, resolves destination group, and applies policy','c9300'),
+    node('service','SERVICE C9300','Receives the source tag, resolves destination group, and applies policy','trustsec'),
     node('report','REPORTING','HTTPS application in destination group 40'),
     node('dns','INTERNAL DNS','Unaffected service in destination group 50'),
   ],
