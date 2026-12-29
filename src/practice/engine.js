@@ -49,6 +49,10 @@ import { duoTrustedEndpointLab } from './duo-trusted-endpoint-lab.js';
 import { secureAccessPrivateAppLab } from './secure-access-private-app-lab.js';
 import { secureWebProxyLab } from './secure-web-proxy-lab.js';
 import { umbrellaDnsSecurityLab } from './umbrella-dns-security-lab.js';
+import { catalystCenterPnpLab } from './catalyst-center-pnp-lab.js';
+import { cmlReplayLab } from './cml-replay-lab.js';
+import { iosxeNetconfChangeLab } from './iosxe-netconf-change-lab.js';
+import { nsoServiceChangeLab } from './nso-service-change-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -107,6 +111,10 @@ export const scenarios = [
   duoTrustedEndpointLab,
   secureAccessPrivateAppLab,
   secureWebProxyLab,
+  cmlReplayLab,
+  catalystCenterPnpLab,
+  iosxeNetconfChangeLab,
+  nsoServiceChangeLab,
 ];
 
 function diagnosticResult(definition, state, history) {

@@ -96,6 +96,8 @@ The [identity and network access track](outputs/labs.html#learning-paths/identit
 
 The [cloud and web security track](outputs/labs.html#learning-paths/cloud-web-security) covers public and private DNS routing with Umbrella, a Duo Trusted Endpoints pilot, a private application served by two Secure Access Resource Connectors, and a physical patch and browser cutover to a replacement Secure Web Appliance.
 
+The [network automation and change control track](outputs/labs.html#learning-paths/network-automation) covers checking a fresh CML import, patching and claiming a Catalyst switch through Plug and Play, using IOS XE NETCONF candidate and confirmed commits, and reconciling NSO service drift before deploying a reviewed native diff to two switches.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls
