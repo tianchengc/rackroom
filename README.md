@@ -28,6 +28,8 @@ The Secure Web Appliance guide covers 12 x95, x96, and x98 appliances. Compare d
 
 The Catalyst Center guide covers nine DN2, DN3, and DN4 physical appliances. Compare device-facing Enterprise ports, Intracluster links, optional application management, dedicated CIMC, and model-specific storage. The automation map connects those roles to Plug and Play and traces how CML, IOS XE NETCONF, and NSO handle configuration changes at different stages.
 
+The UCS compute guides cover X210c, X215c, and X410c blades, the X440p PCIe node, and C245, C845A, C880A, and C885A rack servers. Compare local storage, chassis connectors, and PCIe expansion. On accelerated servers, inspect the separate cluster, workload, and hardware management connections. The compute operations map connects these exhibits to profile deployment, Nutanix uplink verification, and GPU rail repair.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

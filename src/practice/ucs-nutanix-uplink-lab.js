@@ -29,7 +29,7 @@ export const ucsNutanixUplinkLab = lab({
     'Stage the approved VLAN addition on the pilot’s standby vNIC while A is available. Simulate the loss only on the pilot. Another host and the management control plane remain reachable.',
   ],
   nodes:[
-    node('ahv','AHV-04','UCS X215c M8 · Nutanix AHV host','ucs-nutanix'),
+    node('ahv','AHV-04','UCS X215c M8 · Nutanix AHV host','ucsx-215c-m8'),
     node('fia','FI-A','Primary host vNIC path','ucs-fi'),
     node('fib','FI-B','Standby host vNIC path','ucs-fi'),
     node('cluster','CVM-CLUSTER','Peer Controller VMs and replicated storage','ucs-nutanix'),

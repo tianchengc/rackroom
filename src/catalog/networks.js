@@ -878,6 +878,48 @@ const environments = [
     lab:'ucs-x9508-fabric-b',
   },
   {
+    name:'Compute and fabric operations',
+    track:['compute-fabric','Compute and fabric operations learning path'],
+    flows:[
+      {
+        name:'Intersight server profile',
+        story:'Follow a reviewed pilot policy from a template and profile to the running host and its two data paths.',
+        nodes:[
+          ['Intersight operator','Policy and template associations','Estimate which profiles a shared policy change affects. Attach pilot-specific policies before deploying.','intersight'],
+          ['Assigned server profile','Deployment and activation','Inspect what is staged and what is running. Respect the approved workload evacuation and reboot window when the change requires activation.','intersight'],
+          ['X410c pilot','Virtual NIC placement','After activation, check the effective VLAN configuration on data-a and data-b. Each vNIC connects to a different UCS fabric.','ucsx-410c-m8'],
+          ['Fabric Interconnect','Upstream application access','Verify an application request through each fabric before returning the original workload to the pilot.','ucs-fi-6536'],
+        ],
+        lab:'intersight-server-profile-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/b_Intersight_Managed_Mode_Configuration_Guide/m_server_profiles.html',
+      },
+      {
+        name:'Nutanix standby uplink',
+        story:'Follow a storage operation from an AHV guest to its Controller VM and across the surviving UCS fabric.',
+        nodes:[
+          ['AHV guest','Datastore operation','A guest application can have network connectivity during failover and still depend on distributed storage for a successful response.','ucs-nutanix'],
+          ['X215c host','Virtual switch bond','When the active uplink becomes unavailable, the standby vNIC takes over. It must carry the host and Controller VM VLAN as well as the guest VLAN.','ucsx-215c-m8'],
+          ['Fabric Interconnect B','Tagged cluster and guest paths','Forward tags between the host-facing vNIC and the data-center network. Verify the allowed VLANs on the affected host and upstream.','ucs-fi-6536'],
+          ['Peer Controller VM','Replicated storage','Check peer connectivity and a read-back of a replicated test write. Test the guest service before restoring the preferred uplink.','ucs-nutanix'],
+        ],
+        lab:'ucs-nutanix-redundant-uplink',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/CCHC_Nutanix_IMM.html',
+      },
+      {
+        name:'GPU backend rail',
+        story:'Follow a 400GbE transfer between same-rank NICs on separate servers using the assigned leaf.',
+        nodes:[
+          ['C885A GPU server','A GPU-associated backend NIC','Match the NIC rank and the leaf in the rack plan. Verify the far end even when the NIC sees 400GbE carrier.','ucsc-885a-m8-h23'],
+          ['Nexus backend leaf','Two-way rail design','In this design, odd NICs attach to the first leaf and even NICs attach to the second. Same-rank peers share a leaf.','n9k-c9332d-gx2b'],
+          ['C885A peer','RDMA and collective test','Confirm a transfer across the repaired rail, then run a collective that depends on all GPU ranks.','ucsc-885a-m8-h23'],
+        ],
+        lab:'ucs-gpu-backend-rail-repair',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/cisco_aipod_pure.html',
+      },
+    ],
+    supporting:['Server hardware management','Cisco IMC provides an independent view of server power and console. Compare it with the workload front end and the GPU backend when triaging a rack outage.','cimc'],
+  },
+  {
     name:'Storage fabric',
     track:['storage','Fibre Channel storage learning path'],
     flows:[

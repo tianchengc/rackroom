@@ -43,6 +43,8 @@ import { secureWebHardwareModels } from './hardware-secure-web.js';
 import { smbHardwareModels } from './hardware-smb.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
+import { ucsXComputeHardwareModels } from './hardware-ucs-x-compute.js';
+import { ucsAcceleratedHardwareModels } from './hardware-ucs-accelerated.js';
 import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
 import { wifi6HardwareModels } from './hardware-wifi6.js';
 import { wifi7Models } from './hardware-wifi7.js';
@@ -367,6 +369,8 @@ export const hardwareModels = [
   ...nexusLowLatencyModels,
   ...nexusSmartModels,
   ...ucsHardwareModels,
+  ...ucsXComputeHardwareModels,
+  ...ucsAcceleratedHardwareModels,
   ...ucsFabricHardwareModels,
   ...industrialHardwareModels,
   ...ir1000Models,

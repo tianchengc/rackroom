@@ -93,8 +93,8 @@ export const intersightProfileLab = lab({
   ],
   nodes: [
     node('controller', 'INTERSIGHT', 'Server profiles, derived templates, and deployment activity', 'intersight'),
-    node('pilot', 'UCS-PILOT', 'X410c in the X9508 chassis · target for the approved change', 'ucs-x410c'),
-    node('peer', 'UCS-PEER', 'Unchanged X410c · workload evacuation capacity', 'ucs-x410c'),
+    node('pilot', 'UCS-PILOT', 'X410c M8 in the X9508 chassis · target for the approved change', 'ucsx-410c-m8'),
+    node('peer', 'UCS-PEER', 'Unchanged X410c M8 · workload evacuation capacity', 'ucsx-410c-m8'),
     node('fia', 'FI-A', 'Fabric A · pilot data-a placement', 'ucs-fi'),
     node('fib', 'FI-B', 'Fabric B · pilot data-b placement', 'ucs-fi'),
     node('service', 'APPLICATION', 'Production health check and independent VLAN 220 canary'),

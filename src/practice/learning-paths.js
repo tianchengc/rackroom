@@ -37,7 +37,7 @@ export const learningPaths = [
     steps:[
       ['Deploy and activate a scoped profile change','Cisco Intersight','intersight','intersight-server-profile-pilot'],
       ['Verify replicated I/O and guest access over Fabric B','Cisco Compute Hyperconverged with Nutanix','ucs-nutanix','ucs-nutanix-redundant-uplink'],
-      ['Move a live backend NIC to its assigned rail','Nexus 9332D-GX2B leaf','n9k-c9332d-gx2b','ucs-gpu-backend-rail-repair'],
+      ['Move a live backend NIC to its assigned rail','Cisco UCS C885A M8 with NVIDIA H200','ucsc-885a-m8-h23','ucs-gpu-backend-rail-repair'],
     ],
   },
   {

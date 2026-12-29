@@ -19,10 +19,10 @@ export const ucsGpuRailLab = lab({
     'Test a small two-host all-reduce, which combines the same result across both hosts. The front-end workload network, dedicated out-of-band management, and the first backend rail have their own paths.',
   ],
   nodes:[
-    node('gpu','GPU-04','UCS C885A M8 replacement server'),
+    node('gpu','GPU-04','UCS C885A M8 replacement server','ucsc-885a-m8-h23'),
     node('leaf1','BACKEND-1','Nexus 9332D-GX2B · odd NICs','n9k-c9332d-gx2b'),
     node('leaf2','BACKEND-2','Nexus 9332D-GX2B · even NICs','n9k-c9332d-gx2b'),
-    node('peer','GPU-03','UCS C885A M8 known-good peer'),
+    node('peer','GPU-03','UCS C885A M8 known-good peer','ucsc-885a-m8-h23'),
     node('frontend','FRONTEND','Workload and job orchestration network'),
     node('oob','MGMT','Dedicated out-of-band management'),
   ],
