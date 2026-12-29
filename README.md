@@ -24,6 +24,8 @@ The firewall operations guides add 30 exhibits for the Secure Firewall 200 and 6
 
 The identity guides cover nine Cisco Secure Network Server appliances across the SNS 3600, 3700, and 3800 families. Compare ISE application ports with dedicated CIMC management, inspect the storage configurations, and follow the identity map from authenticator to policy decision and switch enforcement. The map also traces TrustSec tag propagation and TACACS+ operator accounting.
 
+The Secure Web Appliance guide covers 12 x95, x96, and x98 appliances. Compare dedicated M1 administration, P1 and P2 proxy data, and passive monitoring interfaces. The cloud and web security map also traces Secure Client DNS forwarding, Duo trust at sign-in, and the two sides of a Secure Access Resource Connector. [Cisco x95 lifecycle notice](https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x95-hardware-app-eol.html) · [Cisco x96 lifecycle notice](https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x96-hardware-app-eol.html)
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

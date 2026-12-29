@@ -81,6 +81,70 @@ const environments = [
     supporting:['ISE personas','Policy Service Nodes handle requests, the Policy Administration Node distributes configuration, the Monitoring persona collects evidence, and pxGrid shares approved context with other services.','ise'],
   },
   {
+    name:'Cloud and web security',
+    track:['cloud-web-security','Cloud and web security learning path'],
+    flows:[
+      {
+        name:'Protected public DNS',
+        story:'Follow a public DNS query from a roaming laptop to Umbrella, then verify which identity and policy handled it.',
+        nodes:[
+          ['Roaming laptop','Umbrella module','Identifies the enrolled endpoint and sends eligible DNS queries to the configured resolver. Verify resolver reachability after registration.','secure-client'],
+          ['Site edge','Approved resolver egress','Permits the selected DNS transport to the approved resolver addresses. Compare the client’s protection status with the egress test.','c8300'],
+          ['Umbrella resolver','Identity and DNS policy','Evaluates the destination name under the assigned roaming policy. Verify one approved lookup and one benign block test using Activity Search.','umbrella'],
+        ],
+        lab:'umbrella-roaming-dns-policy',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security/umbrella/224762-resolve-unprotected-or-unencrypted.html',
+      },
+      {
+        name:'Private DNS on the local resolver',
+        story:'Follow the inventory portal’s private name via the configured Internal Domains list to the site resolver.',
+        nodes:[
+          ['Roaming laptop','Internal Domains list','Matches the designated private zone while other names continue to use the public policy.','secure-client'],
+          ['Site resolver','Private authoritative data or forwarding','Answers the internal inventory name on the local DNS path. Check the resolver’s fresh query evidence.'],
+          ['Inventory portal','Private application connection','The client uses the returned private address. Confirm both the DNS result and the application response.'],
+        ],
+        lab:'umbrella-roaming-dns-policy',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security/umbrella/224693-configure-umbrella-roaming-client-on-a.html',
+      },
+      {
+        name:'Duo device trust at application sign-in',
+        story:'Follow a fresh Payroll sign-in while Duo evaluates the enrolled user, the allowed factor, and the endpoint’s approved trust status.',
+        nodes:[
+          ['User and endpoint','Enrolled user and Duo Desktop','Start a new browser session. Device trust depends on the approved management information associated with the endpoint.'],
+          ['Duo Universal Prompt','Application-group policy','Evaluates the applicable device trust requirement and the enrolled factor for the Payroll pilot.','duo'],
+          ['Payroll application','Authorized browser session','A recognized managed laptop can complete the sign-in. Enforcement denies the unmanaged device. Test the Training Portal separately.'],
+        ],
+        lab:'duo-trusted-endpoints-payroll-pilot',
+        reference:'https://duo.com/docs/trusted-endpoints',
+      },
+      {
+        name:'Secure Access private application',
+        story:'Trace a Finance request through client-based Zero Trust Access to the private Ledger listener, including the connector’s route to the server.',
+        nodes:[
+          ['Managed Finance endpoint','Secure Client Zero Trust Access module','Starts a connection for the assigned private resource. Confirm the client, intended resource, and supported posture checks.','secure-client'],
+          ['Cisco Secure Access','Private access policy','Matches identity, posture, and destination, then sends the session through the group assigned to the allowed resource.','secure-access'],
+          ['Resource Connector group','Private DNS and application transport','Each eligible connector must resolve and reach the private application listener. Verify application reachability even when all members show online.','secure-access-resource-connector'],
+          ['Ledger application','Private TCP 8443 listener','Expect a fresh eligible request to complete through both healthy members. Recheck the neighboring denied destination independently.'],
+        ],
+        lab:'secure-access-private-app-connector',
+        reference:'https://www.cisco.com/c/en/us/solutions/collateral/cisco-validated/security/csa-design-guide.html',
+      },
+      {
+        name:'Explicit on-premises web proxy',
+        story:'Follow a managed browser’s HTTPS request through the Secure Web Appliance data interfaces. Operations uses the separate M1 network.',
+        nodes:[
+          ['Managed browser','PAC selection','Uses its managed auto-configuration to choose the replacement proxy and TCP 3128 for the partner URL.'],
+          ['Secure Web Appliance P1','Explicit proxy listener','Receives the HTTP CONNECT request, challenges for the approved credentials, and evaluates the scoped Access Policy.','wsa-s398-k9'],
+          ['Secure Web Appliance P2','Upstream connection','Opens the approved connection toward the origin. Compare an authentication challenge, a policy denial, and a successful upstream transaction.','wsa-s398-k9'],
+          ['Partner origin','HTTPS response','Check the user-visible response and the proxy transaction from the same test window.'],
+        ],
+        lab:'secure-web-explicit-proxy-staging',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/221980-understand-packet-flow-in-secure-web-app.html',
+      },
+    ],
+    supporting:['Cisco Secure Client modules','The VPN, Zero Trust Access, and Umbrella Roaming Security modules send different traffic to their configured network or service. Inspect which module is handling the tested request.','secure-client'],
+  },
+  {
     name:'Wireless',
     story:'Follow a laptop on a centrally switched WLAN. The AP tunnels client traffic to a controller in this example.',
     nodes:[

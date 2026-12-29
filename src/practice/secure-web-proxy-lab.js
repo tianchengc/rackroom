@@ -26,7 +26,7 @@ export const secureWebProxyLab = lab({
     node('browser','MANAGED BROWSER','Pilot client with managed PAC profile and approved user credentials'),
     node('guest','GUEST BROWSER','Separate unauthenticated access test'),
     node('lan','PILOT ACCESS SWITCH','Client-facing data VLAN','c9300'),
-    node('proxy','SECURE WEB APPLIANCE','M1 management, P1 explicit listener, P2 upstream data','series-security-web-security-appliance'),
+    node('proxy','SECURE WEB APPLIANCE','M1 management, P1 explicit listener, P2 upstream data','wsa-s398-k9'),
     node('ops','OPERATIONS CONSOLE','Separate appliance management path'),
     node('partner','PARTNER PORTAL','Approved HTTPS origin'),
   ],

@@ -647,6 +647,7 @@ export const servicesProfiles = {
     [
       ['Client request','Explicit proxy or supported transparent redirection','Confirm the test client actually uses the appliance. Check lookup and reachability to the proxy address separately from Internet resolution.'],
       ['Web decision','URL or content policy and outbound connectivity','Compare allowed and denied test URLs in the appliance log. Distinguish an upstream connection failure from an explicit proxy policy block.'],
+      ['Management connection','M1 or the configured management path','Verify appliance access as a separate observation. Inspect the assigned data interface and the selected proxy listener before testing policy.'],
     ],
     ['Employee browser','Secure Web Appliance','Web policy and inspection','Allowed external site'],
   ),

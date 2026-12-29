@@ -38,6 +38,7 @@ import { remotePhyHardwareModels } from './hardware-remote-phy.js';
 import { roomVideoHardwareModels } from './hardware-room-video.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
+import { secureWebHardwareModels } from './hardware-secure-web.js';
 import { smbHardwareModels } from './hardware-smb.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
@@ -353,6 +354,7 @@ export const hardwareModels = [
   ...secureFirewallNewModels,
   ...firepower9300HardwareModels,
   ...firewallManagerHardwareModels,
+  ...secureWebHardwareModels,
   ...iseHardwareModels,
   ...networkAnalyticsHardwareModels,
   ...wifi6HardwareModels,

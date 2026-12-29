@@ -155,7 +155,7 @@ export const learningPaths = [
       ['Verify protected public DNS and local private DNS','Cisco Umbrella','umbrella','umbrella-roaming-dns-policy'],
       ['Pilot device trust for one finance application','Cisco Duo','duo','duo-trusted-endpoints-payroll-pilot'],
       ['Restore access through the private app connector group','Cisco Secure Access','secure-access','secure-access-private-app-connector'],
-      ['Repatch and commission an explicit web proxy','Cisco Secure Web Appliance','series-security-web-security-appliance','secure-web-explicit-proxy-staging'],
+      ['Repatch and commission an explicit web proxy','Cisco Secure Web Appliance S398','wsa-s398-k9','secure-web-explicit-proxy-staging'],
     ],
   },
   {
