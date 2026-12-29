@@ -123,6 +123,10 @@ import { ncs5508LineCardLab } from './ncs5508-line-card-lab.js';
 import { merakiMs150StackLab } from './meraki-ms150-stack-lab.js';
 import { merakiVlanProfileLab } from './meraki-vlan-profile-lab.js';
 import { catalystCloudConfigSourceLab } from './catalyst-cloud-config-source-lab.js';
+import { asr9000EvcLab } from './asr9000-evc-lab.js';
+import { asr9000CfmLab } from './asr9000-cfm-lab.js';
+import { asr9000CarrierQosLab } from './asr9000-carrier-qos-lab.js';
+import { asr9000SatelliteIclLab } from './asr9000-satellite-icl-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -255,6 +259,10 @@ export const scenarios = [
   merakiMs150StackLab,
   merakiVlanProfileLab,
   catalystCloudConfigSourceLab,
+  asr9000EvcLab,
+  asr9000CfmLab,
+  asr9000CarrierQosLab,
+  asr9000SatelliteIclLab,
 ];
 
 function diagnosticResult(definition, state, history) {

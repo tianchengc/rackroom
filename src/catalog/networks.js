@@ -1267,6 +1267,60 @@ const environments = [
     supporting:['Route processor role','Inspect dedicated management, console, and timing connections separately from the line-card traffic and the internal fabric.','nc55-rp2-e'],
   },
   {
+    name:'Carrier Ethernet operations',
+    track:['carrier-ethernet','Carrier Ethernet operations track'],
+    flows:[
+      {
+        name:'Connect the remote access shelf',
+        story:'Follow the customer port through its satellite shelf to the IOS XR host that configures its service.',
+        nodes:[
+          ['Pilot customer','Assigned 1 GbE access port','The pilot client enters the remote shelf on port 4. Existing customer links use their own attachments.'],
+          ['ASR 9000v-V2','10 GbE satellite uplink','Follow the shelf end of the fiber from its designated inter-chassis port. The shelf depends on host discovery and provisioning.','a9kv-v2-ac'],
+          ['ASR 9001 host','Approved native SFP+ cage','A connected optic can show carrier on the wrong port. Confirm the configured inter-chassis link, satellite discovery, and the remote port range in IOS XR.','asr-9001'],
+          ['Metro application','Host-managed virtual access interface','Use a fresh request from each satellite and check that the pilot and reference use their assigned host links.'],
+        ],
+        lab:'asr9000-satellite-icl',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r6-4/nV/configuration/guide/b-nv-system-cg-asr9000-64x.pdf',
+      },
+      {
+        name:'Activate a tagged customer Ethernet attachment',
+        story:'Trace a customer frame from a shared Ethernet handoff to the remote customer site.',
+        nodes:[
+          ['Customer handoff','Market VLAN 310 on a shared link','Identify the new customer tag alongside the existing River service. Their frames arrive on the same physical fiber.'],
+          ['ASR 9006 provider edge','Ethernet flow point and bridge domain','Classify the requested VLAN on its own subinterface, normalize its tag for forwarding, and join the approved bridge domain.','asr-9006'],
+          ['Remote ASR 9006','Pseudowire and delivery tag','The pseudowire carries Ethernet between the sites. The remote edge delivers Market traffic with its local handoff tag.','asr-9006'],
+          ['Market and River endpoints','Forward, return, and scope checks','Verify Market in each direction, confirm the existing River path still works, and check that frames cannot cross between the customers.'],
+        ],
+        lab:'asr9000-evc-handoff',
+        reference:'https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/116453-technote-ios-xr-l2vpn-00.html',
+      },
+      {
+        name:'Reconcile the circuit continuity alarm',
+        story:'Compare Ethernet maintenance messages with a customer request after a provider edge was replaced.',
+        nodes:[
+          ['Replacement ASR 9910','Ethernet maintenance endpoint','Read the approved replacement record and the live endpoint ID. The new endpoint sends periodic continuity-check messages over the existing service.','asr-9910'],
+          ['West ASR 9906','CFM cross-check','Compare the endpoint heard on the wire with the configured expectation. A missing expected ID and an unexpected live ID can coexist with working customer traffic.','asr-9906'],
+          ['Operation and application checks','Layer 2 loopback and customer transaction','Verify the Ethernet endpoint answers at Layer 2, then collect an independent application response on the same circuit and on a comparison circuit.'],
+        ],
+        lab:'asr9000-cfm-crosscheck',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/interfaces/configuration/guide/b-interfaces-hardware-component-cg-asr9000-26xx/configuring-ethernet-oam.html',
+      },
+      {
+        name:'Validate shaping and priority under load',
+        story:'Trace the egress queue that voice and backups share before deciding where to apply the approved policy.',
+        nodes:[
+          ['Replay source','Concurrent voice, backup, and comparison traffic','Measure the pilot and sibling services in the same load interval. This exposes contention that an idle probe misses.'],
+          ['ASR 9904','Pilot VLAN output policy','Read the programmed policy on the pilot subinterface and confirm the neighboring VLAN has its own output policy.','asr-9904'],
+          ['Dual-rate service-edge line card','Parent shaping and child queues','Keep the pilot rate limit while giving voice a separate priority queue within it. Read the active queue counters after deployment.','a9k-24x10ge-1g-se'],
+          ['Pilot and sibling applications','Fresh performance readings','Confirm voice delay and loss, delivered backup throughput, and the comparison service during a concurrent replay.'],
+        ],
+        lab:'asr9000-carrier-egress-qos',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/qos/configuration/guide/b-qos-cg-asr9k-711x/config-hierarchical-mod-qos.html',
+      },
+    ],
+    supporting:['Chassis service access','The route switch processor provides console and management connections. Customer handoffs connect to the installed Ethernet card.','a9k-rsp5-se'],
+  },
+  {
     name:'Provider automation',
     track:['provider-automation','Provider automation learning path'],
     flows:[

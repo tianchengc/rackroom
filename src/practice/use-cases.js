@@ -4,7 +4,8 @@ export const useCases = [
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
     areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
-      'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring'],
+      'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
+      'asr9000-satellite-icl'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -16,6 +17,12 @@ export const useCases = [
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export'],
+  },
+  {
+    id:'carrier-services', title:'Activate and assure carrier Ethernet',
+    description:'Connect a remote access shelf or customer circuit, verify Ethernet maintenance endpoints, and check performance with concurrent traffic.',
+    areas:['Carrier Ethernet operations'],
+    labs:['provider-evc-handoff','crosswork-service-health-probe'],
   },
   {
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
@@ -46,7 +53,7 @@ export const useCases = [
     description:'Compare counters, captures, logs, and monitoring vantage points before changing the network.',
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
-      'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor'],
+      'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',

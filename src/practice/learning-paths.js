@@ -411,6 +411,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'carrier-ethernet',
+    title:'Carrier Ethernet operations',
+    objective:'Connect a remote access shelf, provision a customer Ethernet attachment, repair circuit monitoring, and verify per-service QoS under contention.',
+    steps:[
+      ['Repatch a remote access shelf to its host and verify discovery','Cisco ASR 9000v-V2','a9kv-v2-ac','asr9000-satellite-icl'],
+      ['Activate a tagged attachment across two sites and verify tenant isolation','Cisco ASR 9006','asr-9006','asr9000-evc-handoff'],
+      ['Reconcile a continuity alarm after an endpoint replacement','Cisco ASR 9906','asr-9906','asr9000-cfm-crosscheck'],
+      ['Restore the approved per-service egress policy and check it under load','Cisco ASR 9904','asr-9904','asr9000-carrier-egress-qos'],
+    ],
+  },
+  {
     id:'provider-automation',
     title:'Provider automation',
     objective:'Verify how a provider controller steers traffic, gathers service evidence, and coordinates a recoverable network change.',
