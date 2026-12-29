@@ -58,6 +58,8 @@ import { iseHardwareModels } from './hardware-ise.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
+import { merakiInstalledMxModels } from './hardware-meraki-mx-installed.js';
+import { merakiTeleworkerHardwareModels } from './hardware-meraki-teleworker.js';
 import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
 import { merakiMrHardwareModels } from './hardware-meraki-mr.js';
 import { aironetIndoorModels } from './hardware-aironet-indoor.js';
@@ -531,6 +533,8 @@ export const hardwareModels = [
   ...merakiMs355Models,
   ...merakiCatalystHardwareModels,
   ...merakiEdgeHardwareModels,
+  ...merakiInstalledMxModels,
+  ...merakiTeleworkerHardwareModels,
   ...merakiCellularHardwareModels,
   ...merakiMvModels,
   ...merakiMtModels,

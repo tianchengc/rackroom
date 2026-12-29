@@ -370,6 +370,16 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {mx:'Meraki MX · Current physical branch and hub hardware',
+    'meraki-z-series':'Meraki Z-Series · Teleworker gateways',
+    'meraki-mx-installed':'Installed Meraki MX · Branch security appliances',
+    'meraki-mx-concentrators':'Meraki MX physical hubs · Warm-spare and one-arm connections'},
+  {'meraki-vmx':'Meraki vMX · Virtual appliance roles','vmx-s':'vMX-S · Smaller virtual VPN hub',
+    'vmx-m':'vMX-M · Midrange virtual VPN hub','vmx-l':'vMX-L · Higher-capacity virtual VPN hub',
+    'meraki-vmx-aws':'vMX on AWS · VPC virtual interfaces and routing',
+    'meraki-vmx-azure':'vMX on Azure · Subnets and user-defined routes',
+    vmx100:'vMX100 · Installed virtual hub and migration',
+    'meraki-mx-concentrators':'Meraki MX physical hubs · Warm-spare and one-arm connections'},
   {ncs4000:'NCS 4000 · Chassis, slots, and shelf management',
     'ncs4000-line-cards':'NCS 4000 line cards · Client ODU and transport ports',
     ons15454:'ONS 15454 · Optical shelf chassis',

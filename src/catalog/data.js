@@ -8,6 +8,9 @@ const cisco = 'https://www.cisco.com';
 const products = cisco + '/site/us/en/products';
 const meraki = 'https://meraki.cisco.com/products';
 const merakiSwitchDocs = 'https://documentation.meraki.com/Switching/MS_-_Switches';
+const merakiMxDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/MX';
+const merakiZDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/Z-Series_Teleworker_Gateways';
+const vmxDocs = merakiMxDocs+'/Install_and_Get_Started/Installation_Guides';
 const source = (path) => path.startsWith('https:') ? path : products + path;
 
 const access = ['Workstation or AP', 'Access switch', 'Distribution switch', 'Application'];
@@ -78,6 +81,18 @@ function installedMerakiSwitch(series, purpose, forwardingPath, interfaces, refe
   const id = series.toLowerCase();
   return {id,name:`Meraki ${series} Series`,variant:'switch',purpose,path:forwardingPath,interfaces,
     source:reference ?? `${merakiSwitchDocs}/Install_and_Get_Started/Installation_Guides/${series}_Series_Installation_Guide`};
+}
+
+function vmxTier(size,throughput,tunnels) {
+  return {id:'vmx-'+size.toLowerCase(),name:'Meraki vMX-'+size,variant:'service',
+    purpose:`Size a virtual Auto VPN headend for the cloud. Cisco lists ${throughput} VPN throughput and ${tunnels.toLocaleString('en-US')} site-to-site tunnel connections for this tier. Confirm the host, firmware, and license for the deployment.`,
+    source:vmxDocs+'/vMX_Comparison_Datasheet',
+    path:['Remote MX or Z gateway','Auto VPN overlay','vMX-'+size,'Cloud workload route'],
+    interfaces:[
+      ['VPN termination','Auto VPN peer','Advertise only the cloud prefixes approved for the remote sites. Compare headend status with live reachability.'],
+      ['Cloud virtual interface','Network adapter and associated subnets','Confirm one-arm concentrator or NAT mode, then match the virtual interfaces to the deployment.'],
+      ['Workload reply path','Cloud route table or routing instance','Follow the workload’s effective return route to the appliance that owns the VPN path.'],
+    ]};
 }
 
 const merakiLocalStatus = service('Local management','Dedicated RJ-45','Connect a laptop to the Local Status Page. The switch checks in with Dashboard through its configured management network.');
@@ -427,6 +442,73 @@ export const domains = [
     family('meraki-edge','Meraki MX & MG','Cloud-managed WAN and cellular access','router','routing',branch,meraki+'/',[
       ['mx','Meraki MX','Apply branch security and connect sites using a dashboard-managed appliance. The LAN and WAN sides have different responsibilities.'],
       ['mg','Meraki MG','Present a cellular connection as an Ethernet WAN handoff to a router or security appliance.','gateway'],
+    ]),
+    family('meraki-remote-edge','Meraki teleworker and physical VPN hubs','Remote work, installed branch appliances, and physical concentrators','router','routing',branch,
+      merakiMxDocs+'/Design_and_Configure/Deployment_Guides/VPN_Concentrator_Deployment_Guide',[
+      {id:'meraki-z-series',name:'Meraki Z-Series Teleworker Gateways',variant:'compact',
+        purpose:'Connect a remote workspace to corporate services over Auto VPN. Compare the wired WAN, powered office endpoints, local Wi-Fi, and the built-in cellular connections on supported models.',
+        source:merakiZDocs+'/Install_and_Get_Started/Z3%2F%2FZ4_Quick_Start',
+        path:['Home desk phone or laptop','Z-Series LAN','Broadband or installed cellular uplink','Auto VPN hub','Corporate service'],
+        interfaces:[
+          ['Office LAN','Ethernet, model-specific PoE, and Wi-Fi','Check which jack powers the phone and which VLAN carries corporate traffic.'],
+          ['Broadband handoff','Dedicated Internet port','Verify local Internet and Dashboard connectivity independently of any private route.'],
+          ['Private Auto VPN','Advertised local subnets','Approve which home-office subnets and corporate services belong on the private overlay.'],
+        ]},
+      {id:'meraki-mx-installed',name:'Installed Meraki MX branch appliances',variant:'firewall',
+        purpose:'Identify the ports on an installed MX64, MX65, MX84, or MX100 before a replacement or uplink move. Compare the LAN, WAN, PoE, and power differences by model.',
+        source:merakiMxDocs+'/Install_and_Get_Started/Installation_Guides',path:branch,
+        interfaces:[
+          ['WAN attachment','Model-specific dedicated or convertible interfaces','Check the port roles in Dashboard and compare wired copper and optical handoffs.'],
+          ['Local data interfaces','Copper and model-specific SFP or PoE','Match each device and local VLAN to the supported front or rear interface on the appliance.'],
+          ['Power and local status','Model-specific service ports','Identify the supply type and the correct device access path for staging or recovery.'],
+        ]},
+      {id:'meraki-mx-concentrators',name:'Meraki MX physical VPN concentrators',variant:'firewall',
+        purpose:'Terminate Auto VPN at a data center. Compare supported Internet and LAN handoffs for the selected MX and trace the active appliance, its virtual IP, and the upstream route.',
+        source:merakiMxDocs+'/Design_and_Configure/Deployment_Guides/VPN_Concentrator_Deployment_Guide',
+        path:['Z or MX spoke','Auto VPN','MX concentrator Internet interface','Data-center transit network','Private workload'],
+        interfaces:[
+          ['One-arm Internet interface','Shared data-center transit','The one-arm topology uses the Internet-side interface for the upstream network and the routed service path.'],
+          ['Warm-spare peer','Shared upstream subnet and a virtual IP where configured','Verify the standby’s upstream connection, the current address owner, and workload return routing during a rehearsal.'],
+        ]},
+    ]),
+    family('meraki-virtual-edge','Meraki virtual VPN appliances','Auto VPN headends and private cloud routing','service',[
+      service('Branch overlay','Auto VPN to cloud','Trace the advertised remote prefix from a Z or MX appliance to its virtual hub.'),
+      service('Cloud route','Workload return path','Inspect the virtual interface and effective cloud subnet routing for the reply.'),
+    ],['Branch MX or Z','Auto VPN','Virtual hub','Cloud workload'],vmxDocs+'/vMX_Comparison_Datasheet',[
+      {id:'meraki-vmx',name:'Meraki virtual MX',variant:'service',
+        purpose:'Use a virtual MX appliance to attach branch networks to private cloud workloads. Choose a capacity tier and inspect the cloud interface and effective return routes.',
+        source:vmxDocs+'/vMX_Comparison_Datasheet',
+        path:['Remote branch','Auto VPN overlay','Virtual MX','Cloud routing','Private workload'],
+        interfaces:[
+          ['Dashboard','Licensing, device enrollment, and VPN routes','Use the assigned vMX tier and check the learned remote networks.'],
+          ['Cloud compute','Virtual appliance and network interfaces','Check the selected deployment mode and distinguish VM interface roles from physical MX appliance ports.'],
+          ['Cloud routing','Workload subnet route table','Verify that replies use the correct appliance. Cloud availability options depend on the provider and architecture.'],
+        ]},
+      vmxTier('S','250 Mb/s',50),vmxTier('M','500 Mb/s',250),vmxTier('L','1 Gb/s',1000),
+      {id:'meraki-vmx-aws',name:'Meraki vMX on AWS',variant:'service',
+        purpose:'Connect remote Auto VPN sites to an AWS VPC. In a one-arm deployment, follow the branch prefix through the vMX’s network interface and the application subnet’s return route.',
+        source:vmxDocs+'/vMX_Setup_Guide_for_Amazon_Web_Services_%28AWS%29',
+        path:['MX or Z spoke','Auto VPN','AWS vMX network interface','VPC application subnet','Reply through the subnet route table'],
+        interfaces:[
+          ['vMX network interface','AWS EC2 elastic network interface (ENI)','Verify forwarding eligibility on the interface that carries the VPN and workload traffic.'],
+          ['Application subnet association','VPC route table','Identify the table used by the workload. Route the approved remote prefix to the active vMX interface or instance.'],
+        ]},
+      {id:'meraki-vmx-azure',name:'Meraki vMX on Azure',variant:'service',
+        purpose:'Connect remote sites to an Azure virtual network. Trace a separate workload subnet and the user-defined route toward the vMX in its own subnet.',
+        source:vmxDocs+'/vMX_Setup_Guide_for_Microsoft_Azure',
+        path:['Branch Auto VPN','Azure vMX virtual interface','Azure virtual network','Workload subnet','User-defined return route'],
+        interfaces:[
+          ['Virtual appliance','Azure vMX instance and virtual NIC','Confirm how the appliance subnet connects to the application virtual network.'],
+          ['Workload route','User-defined route or supported dynamic route design','Inspect the route table applied to the workload subnet and confirm which vMX it points to.'],
+        ]},
+      {id:'vmx100',name:'Meraki vMX100',variant:'service',
+        purpose:'Recognize an installed earlier virtual MX deployment. Use the current transition guide to compare the vMX100 footprint with supported vMX-S, vMX-M, or vMX-L replacements.',
+        source:merakiMxDocs+'/Design_and_Configure/Deployment_Guides/vMX100_to_vMX_S%2F%2FM%2F%2FL_Transition_FAQ',
+        path:['Remote branch','Existing vMX100 hub','Cloud subnet return route','Scoped replacement vMX'],
+        interfaces:[
+          ['Legacy VPN instance','Existing cloud compute and license','Check firmware, deployment type, and available replacement tier in the same environment.'],
+          ['Workload return path','Cloud routing to the installed VPN appliance','Capture the branch prefixes and workload route associations before switching to a replacement.'],
+        ]},
     ]),
     family('wan-policy','Catalyst SD-WAN','Overlay orchestration, management, routing, forwarding, and assurance','service',[
       service('Orchestration','SD-WAN Validator','The WAN edge uses its transport to reach the Validator and discover its assigned control components.'),
