@@ -63,6 +63,10 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'iosxe-stateless-dhcpv6':'ipv6-stateless-dhcp-relay',
+  'iosxe-ipv6-first-hop-security':'ccna-ipv6-ra-guard',
+  'iosxe-ipv6-pmtud':'ipv6-path-mtu-feedback',
+  'iosxe-nat64-dns64':'ipv6-nat64-dns64',
   'catalyst-center-device-discovery':'catalyst-center-brownfield-discovery',
   'catalyst-center-configuration-compliance':'catalyst-center-compliance-drift',
   'prime-infrastructure-migration':'prime-infrastructure-pdmt-pilot',

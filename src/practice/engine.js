@@ -100,6 +100,9 @@ import { catalystCenterPnpLab } from './catalyst-center-pnp-lab.js';
 import { catalystCenterBrownfieldDiscoveryLab } from './catalyst-center-brownfield-discovery-lab.js';
 import { catalystCenterComplianceDriftLab } from './catalyst-center-compliance-drift-lab.js';
 import { primeInfrastructurePdmtLab } from './prime-infrastructure-pdmt-lab.js';
+import { ipv6StatelessDhcpRelayLab } from './ipv6-stateless-dhcp-relay-lab.js';
+import { ipv6Nat64Dns64Lab } from './ipv6-nat64-dns64-lab.js';
+import { ipv6PathMtuFeedbackLab } from './ipv6-path-mtu-feedback-lab.js';
 import { campusRoutedBuildingLab } from './campus-routed-building-lab.js';
 import { catalystCenterSwimPilotLab } from './catalyst-center-swim-pilot-lab.js';
 import { primeDhcpPoolExhaustionLab } from './prime-dhcp-pool-exhaustion-lab.js';
@@ -327,6 +330,9 @@ export const scenarios = [
   catalystCenterBrownfieldDiscoveryLab,
   primeInfrastructurePdmtLab,
   catalystCenterComplianceDriftLab,
+  ipv6StatelessDhcpRelayLab,
+  ipv6PathMtuFeedbackLab,
+  ipv6Nat64Dns64Lab,
   campusRoutedBuildingLab,
   catalystCenterSwimPilotLab,
   primeDhcpPoolExhaustionLab,

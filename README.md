@@ -278,6 +278,8 @@ The [campus commissioning and maintenance track](outputs/labs.html#learning-path
 
 The [brownfield campus operations track](outputs/labs.html#learning-paths/brownfield-campus) covers moving a live switch’s out-of-band management lead, migrating one Prime Infrastructure floor, and correcting an AP trunk without losing an approved phone-port change. Each ticket checks both management evidence and live forwarding.
 
+The [Enterprise IPv6 operations track](outputs/labs.html#learning-paths/enterprise-ipv6) pairs the existing RA Guard exercise with three tickets. Restore DHCPv6 DNS options on a working SLAAC network, recover the Packet Too Big feedback that lets a source send a full upload, and retire a stale DNS64 prefix while restoring the full NAT64 return route.
+
 The [installed Catalyst operations track](outputs/labs.html#learning-paths/installed-catalyst) covers restoring full AP radio operation on a PoE+ line card, repatching one member of a 4500-X Virtual Switch Link while the other member stays up, and recovering a 6500 remote SPAN capture without changing application forwarding. The network map links each path to its hardware and practice ticket.
 
 The [Catalyst modular campus operations track](outputs/labs.html#learning-paths/modular-campus) covers recovering a standby-supervisor uplink before an SSO rehearsal, enabling IEEE 802.3bt on one 9400 line card, repairing a 9600 direct Fast Hello circuit, and commissioning one 400 GbE port group without interrupting neighboring 100 GbE links.

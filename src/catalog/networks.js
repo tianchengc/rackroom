@@ -98,6 +98,59 @@ const environments = [
     supporting:['Prime appliance administration','Identify the application management interface and separate chassis management jack on both installed generations.','support-management-prime-infrastructure'],
   },
   {
+    name:'Enterprise IPv6 operations',
+    track:['enterprise-ipv6','Enterprise IPv6 operations learning path'],
+    flows:[
+      {
+        name:'Deliver DNS options on a SLAAC subnet',
+        story:'Follow separate exchanges that give a client its IPv6 address, default router, and DNS configuration.',
+        nodes:[
+          ['Pilot workstation','SLAAC address and default gateway','Verify a global address and a successful request to a literal IPv6 address before changing the DNS path.'],
+          ['Catalyst 9300 gateway','Router advertisements and DHCPv6 relay','Read the Other configuration flag and the relay destination configured on the SVI.','c9300-48p'],
+          ['DHCPv6 options server','Information-request and Reply','Verify DNS server and search list options, then start a new connection using the resulting name.','iosxe-stateless-dhcpv6'],
+        ],
+        lab:'ipv6-stateless-dhcp-relay',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/ip/b_1715_ip_9300_cg/configuring_ipv6_client_ip_address_learning.html',
+      },
+      {
+        name:'Protect the router advertisement path',
+        story:'Compare the authorized gateway advertisement with a test advertisement received on a client-facing port.',
+        nodes:[
+          ['Default gateway','Authorized router advertisement','Record the expected prefix and default router before comparing advertisements at the access layer.'],
+          ['Catalyst switch','RA Guard interface policy','Confirm which direction the switch receives each advertisement and which port role lets it pass.','iosxe-ipv6-first-hop-security'],
+          ['IPv6 client','Selected default router and connectivity','Check the client route and prove that a fresh application request follows the expected gateway.'],
+        ],
+        lab:'ccna-ipv6-ra-guard',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ipv6_first_hop_security.html',
+      },
+      {
+        name:'Restore IPv6 Packet Too Big feedback',
+        story:'Follow an oversized packet to the smaller link and trace the returned MTU information back through the branch filter.',
+        nodes:[
+          ['IPv6 upload client','Small request and larger upload','Compare the working connection setup with the stalled data transfer.'],
+          ['ASR 920 metro router','Smaller IPv6 link MTU','Locate the router that emits the Packet Too Big message and read the reported next-hop MTU.','asr-920-24sz-im'],
+          ['Catalyst 8300 branch edge','WAN ingress ACL','Match the feedback source, destination prefix, and ICMPv6 type before the existing deny.','c8300-1n1s-6t'],
+          ['IPv6 source and inventory API','New full-size application test','Verify receipt of the feedback and a complete upload. Test the separate IPv4 session and the existing out-of-scope policy.','iosxe-ipv6-pmtud'],
+        ],
+        lab:'ipv6-path-mtu-feedback',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr920/configuration/guide/ipv6/17-1-1/b-ip6b-xe-17-1-asr920/b-ip6b-xe-17-1-asr920_chapter_011.html',
+      },
+      {
+        name:'Translate an IPv6 connection to an IPv4 service',
+        story:'Trace the synthesized destination address, the stateful translation, and the route that sends both clients’ IPv4 replies back.',
+        nodes:[
+          ['IPv6-only workstation','A service name with no native AAAA','Read the original A record and compare it with the IPv6 destination delivered by the pilot resolver.'],
+          ['DNS64 and Catalyst 9500','Consistent synthesis and translation prefix','Match the prefix that the resolver uses with the one installed on the stateful translator.','iosxe-nat64-dns64'],
+          ['Catalyst 8300 services edge','IPv4 return route for the pool','Verify that each translated IPv4 source maps back to the translator through the full prefix.','c8300-1n1s-4t2x'],
+          ['IPv4 inventory endpoint','Two fresh HTTPS sessions and references','Correlate translation bindings with server observations. Repeat the native IPv6 and direct IPv4 tests.'],
+        ],
+        lab:'ipv6-nat64-dns64',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-12/configuration_guide/ip/b_1712_ip_9500_cg/configuring_stateful_network_address_translation64.html',
+      },
+    ],
+    supporting:['Metro interface roles','Inspect the ASR 920’s uplinks, customer ports, and the separate management and timing connectors.','series-routers-asr-920-series-aggregation-services-router'],
+  },
+  {
     name:'CCNA practice',
     track:['ccna','CCNA practice track'],
     flows:[

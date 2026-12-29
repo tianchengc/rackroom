@@ -154,6 +154,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'enterprise-ipv6',
+    title:'Enterprise IPv6 operations',
+    objective:'Verify address and DNS learning, protect the first hop, restore large IPv6 transfers, and translate connections to IPv4 services.',
+    steps:[
+      ['Recover DHCPv6 DNS options while SLAAC and the default route stay active','Catalyst 9300 and stateless DHCPv6 relay','iosxe-stateless-dhcpv6','ipv6-stateless-dhcp-relay'],
+      ['Keep router advertisements restricted to the authorized path','Catalyst IPv6 first-hop security','iosxe-ipv6-first-hop-security','ccna-ipv6-ra-guard'],
+      ['Restore Packet Too Big feedback and verify a full upload','ASR 920 Metro Ethernet handoff','asr-920-24sz-im','ipv6-path-mtu-feedback'],
+      ['Fix synthesized DNS and the return route for translated flows','Catalyst 9500 High Performance','c9500-48y4c','ipv6-nat64-dns64'],
+    ],
+  },
+  {
     id:'wireless',
     title:'Wireless access',
     objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',

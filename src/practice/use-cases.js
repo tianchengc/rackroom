@@ -26,7 +26,8 @@ export const useCases = [
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations','IOS XE enterprise routing'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return',
-      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns','meraki-vmx-aws-return-route','campus-routed-building'],
+      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns','meraki-vmx-aws-return-route','campus-routed-building',
+      'ipv6-nat64-dns64'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -59,7 +60,8 @@ export const useCases = [
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
     areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints','Mobile voice access'],
-    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation','meraki-z4-teleworker-voice','meraki-vmx-aws-return-route','prime-dhcp-pool-exhaustion'],
+    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation','meraki-z4-teleworker-voice','meraki-vmx-aws-return-route','prime-dhcp-pool-exhaustion',
+      'ipv6-stateless-dhcp-relay','ipv6-path-mtu-feedback','ipv6-nat64-dns64'],
   },
   {
     id:'video-delivery', title:'Deliver live video to displays',
@@ -76,7 +78,7 @@ export const useCases = [
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery','ons15454-osc-recovery',
       'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery','nexus-3548-warp-span',
-      'catalyst-center-brownfield-discovery','catalyst-center-compliance-drift'],
+      'catalyst-center-brownfield-discovery','catalyst-center-compliance-drift','ipv6-stateless-dhcp-relay','ipv6-path-mtu-feedback'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
