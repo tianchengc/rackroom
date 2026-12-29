@@ -415,7 +415,7 @@ function faceplateDevice(device,faceplate,layerParts) {
           piece(device,[portWidth,portHeight,.043],[x,portY,z+.060*direction],colors.metal);
           piece(device,[portWidth*.81,portHeight*.65,.026],[x,portY,z+.085*direction],colors.dark);
         } else {
-          const wideOptic = /^(OSFP|CFP)/.test(connector);
+          const wideOptic = /^(OSFP|CFP|X2\b|XENPAK)/.test(connector);
           const optic = wideOptic || /^(QSFP|SFP)/.test(connector);
           const usb = /usb/i.test(connector);
           const portWidth = Math.min(pitch*.82,wideOptic ? .27 : optic ? .23 : usb ? .13 : .19);

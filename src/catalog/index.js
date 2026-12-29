@@ -26,6 +26,11 @@ byId.set('support-switches-nexus-2000-series-fabric-extenders',byId.get('nexus20
 byId.set('support-switches-nexus-5000-series-switches',byId.get('nexus5000'));
 byId.set('support-switches-nexus-6000-series-switches',byId.get('nexus6000'));
 byId.set('support-switches-nexus-7000-series-switches',byId.get('nexus7000'));
+byId.set('support-switches-catalyst-4500-series-switches',byId.get('c4500'));
+byId.set('support-switches-catalyst-4500-x-series-switches',byId.get('c4500x'));
+byId.set('support-switches-catalyst-6500-series-switches',byId.get('c6500'));
+byId.set('support-switches-catalyst-6500-virtual-switching-system-1440',byId.get('c6500-vss-1440'));
+byId.set('support-switches-catalyst-6800-series-switches',byId.get('c6800'));
 const productPractice = {
   ms150:'meraki-ms150-stack-ring',
   ms350:'meraki-named-vlan-profile',
@@ -227,6 +232,17 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    c4500:'Catalyst 4500 and 4500-E · Modular distribution',
+    c4500x:'Catalyst 4500-X · Fixed optical aggregation',
+    'c4500-modules':'Catalyst 4500 · Supervisors and access modules',
+  },
+  {
+    c6500:'Catalyst 6500 · Modular campus core',
+    'c6500-vss-1440':'Catalyst 6500 VSS 1440 · Paired chassis',
+    c6800:'Catalyst 6800 · Fixed and modular aggregation',
+    'c6500-modules':'Catalyst 6500 and 6800 · Supervisors and Ethernet modules',
+  },
   {
     nexus2000:'Nexus 2000 · Remote server interfaces',
     nexus5000:'Nexus 5000 and 5500 · Installed server and FEX access',
@@ -638,9 +654,19 @@ export function mountCatalog(root) {
     if (!side) return;
     model?.pose(side);
   });
-  show(location.hash.slice(1));
+  function showProductHash() {
+    const fragment = location.hash.slice(1);
+    let productId;
+    try {
+      productId = decodeURIComponent(fragment);
+    } catch {
+      productId = fragment;
+    }
+    show(productId);
+  }
+  showProductHash();
   window.addEventListener('hashchange',()=>{
-    if (!['#network-maps','#series-directory'].includes(location.hash)) show(location.hash.slice(1));
+    if (!['#network-maps','#series-directory'].includes(location.hash)) showProductHash();
   });
 }
 const root=document.getElementById('catalog');
