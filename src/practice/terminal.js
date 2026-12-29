@@ -39,7 +39,7 @@ function iosSession(hostname,specification,api) {
     const port = /^(?:interface|int) (.+)$/.exec(command)?.[1];
     if (configuring && port && specification.configurationInterface) {
       if (!specification.configurationInterface.includes(port.replaceAll(' ',''))) {
-        return '% Select the uplink assigned in this ticket.';
+        return '% Select the interface assigned in this ticket.';
       }
       mode = 'interface';
       return '';

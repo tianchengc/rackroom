@@ -210,6 +210,8 @@ The [Catalyst modular campus operations track](outputs/labs.html#learning-paths/
 
 The [installed access stack track](outputs/labs.html#learning-paths/installed-access-stacks) covers restoring one supply’s worth of StackPower reserve, preparing and cabling a 3850 replacement at the original member number, and reconciling a version-mismatched 3650 without rebooting the working members. Each ticket verifies a fresh result through the affected path and a separate service.
 
+The [compact campus and building edge track](outputs/labs.html#learning-paths/compact-building-edge) covers commissioning an optical wall jack, recovering a PoE pass-through AP during a powered-uplink rehearsal, and migrating a lighting fixture to a UPOE port. The final design ticket compares four classroom switch candidates for PoE reserve, spare access ports, and a routed 10 GbE optical handoff before rehearsing the refresh.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 The [installed WAN edge track](outputs/labs.html#learning-paths/installed-wan-edge) covers diagnosing an ISR4331 forwarding limit, staging and testing an uncommitted ISR4351 IOS XE release, and observing an ASR1006-X route processor switchover while its forwarding processor stays active. The ISR tickets use a simulated IOS XE console, and the ASR ticket replays the intervals before, during, and after BGP convergence.

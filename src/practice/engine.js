@@ -151,6 +151,10 @@ import { catalyst9400BtPowerLab } from './catalyst9400-bt-power-lab.js';
 import { catalyst9600DadRepairLab } from './catalyst9600-dad-repair-lab.js';
 import { catalyst9600400gPortGroupLab } from './catalyst9600-400g-port-group-lab.js';
 import { catalyst4500PoeApLab } from './catalyst4500-poe-ap-lab.js';
+import { catalyst3560CxUplinkPowerLab } from './catalyst-3560cx-uplink-power-lab.js';
+import { catalystBuildingLightingLab } from './catalyst-building-lighting-lab.js';
+import { catalystMicroWalljackLab } from './catalyst-micro-walljack-lab.js';
+import { catalystCompactRefreshLab } from './catalyst-compact-refresh-lab.js';
 import { catalyst4500xVslRepairLab } from './catalyst4500x-vsl-repair-lab.js';
 import { catalyst6500RspanLab } from './catalyst6500-rspan-lab.js';
 import { catalystStackPowerLab } from './catalyst-stackpower-lab.js';
@@ -316,6 +320,10 @@ export const scenarios = [
   catalyst9600DadRepairLab,
   catalyst9600400gPortGroupLab,
   catalyst4500PoeApLab,
+  catalyst3560CxUplinkPowerLab,
+  catalystBuildingLightingLab,
+  catalystMicroWalljackLab,
+  catalystCompactRefreshLab,
   catalyst4500xVslRepairLab,
   catalyst6500RspanLab,
   catalystStackPowerLab,

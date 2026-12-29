@@ -10,12 +10,12 @@ export const useCases = [
       'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
-      'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b'],
+      'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
-    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed access stack operations'],
+    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed access stack operations','Compact campus and building edge'],
     labs:['isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
   },
   {
@@ -76,7 +76,7 @@ export const useCases = [
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
-      'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b'],
+      'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power'],
   },
   {
     id:'design-a-network', title:'Design or size a network',

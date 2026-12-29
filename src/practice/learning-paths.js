@@ -68,6 +68,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'compact-building-edge',
+    title:'Compact campus and building edge',
+    objective:'Trace how fanless room switches receive power, extend a campus VLAN to a wall jack, and size an access replacement for its endpoint load and uplink.',
+    steps:[
+      ['Commission a fiber-fed wall jack and verify the new kiosk and existing voice path','Catalyst Micro CMICR-4PC','cmicr-4pc','catalyst-micro-walljack'],
+      ['Recover a room AP and rehearse the loss of a powered uplink','Catalyst 3560CX-8PT-S','ws-c3560cx-8pt-s','catalyst3560cx-uplink-power'],
+      ['Move a high-power fixture and verify lighting control','Catalyst Digital Building CDB-8U','cdb-8u','catalyst-building-lighting'],
+      ['Size a compact refresh and rehearse its optical routed handoff','Catalyst 2960-C room switch','ws-c2960c-8pc-l','catalyst-compact-refresh'],
+    ],
+  },
+  {
     id:'installed-access-stacks',
     title:'Installed access stack operations',
     objective:'Separate data stacking from power sharing, replace a failed member while preserving its access configuration, and recover a member with incompatible software.',

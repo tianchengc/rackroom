@@ -61,6 +61,13 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'support-switches-catalyst-2960-c-series-switches':'catalyst-compact-refresh',
+  'support-switches-catalyst-2960-cx-series-switches':'catalyst-compact-refresh',
+  'support-switches-catalyst-3560-c-series-switches':'catalyst3560cx-uplink-power',
+  'support-switches-catalyst-3560-cx-series-switches':'catalyst3560cx-uplink-power',
+  'support-switches-catalyst-digital-building-series-switches':'catalyst-building-lighting',
+  'support-switches-catalyst-micro-switches':'catalyst-micro-walljack',
+  'c9200cx-12p-2x2g':'catalyst-compact-refresh',
   c3750:'catalyst3850-stack-member-replacement',
   c3750x:'catalyst-stackpower-reserve',
   c3650:'catalyst3650-stack-image-recovery',
@@ -434,7 +441,6 @@ for (const entry of catalog) {
   modelFamilies.get(entry.parentId).push(entry);
 }
 const relatedPractice = {
-  'compact-campus-switches':'trunk-allow-list',
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',
   'catalyst-edge': 'static-branch-route',

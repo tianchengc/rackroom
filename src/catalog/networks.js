@@ -167,6 +167,59 @@ const environments = [
     supporting:['Physical rack practice','Start with a switch access port and a patch lead, then verify the workstation’s VLAN assignment and connectivity.','c9300'],
   },
   {
+    name:'Compact campus and building edge',
+    track:['compact-building-edge','Compact campus and building edge learning path'],
+    flows:[
+      {
+        name:'Commission a fiber-fed wall jack',
+        story:'Trace an optical trunk from the wiring closet to a locally powered room switch, then follow the kiosk’s PoE and campus service paths.',
+        nodes:[
+          ['Closet access switch','Staged optical trunk and existing phone port','Match the approved fiber position to the kiosk VLAN. The voice endpoint has its own existing copper and PoE connection.','c9200l-24p-4g'],
+          ['CMICR-4PC','Fixed SFP uplink and independent DC supply','Seat the fiber at the closet patch field. Check optical carrier and the allowed VLAN while preserving the wall switch’s adapter feed.','cmicr-4pc'],
+          ['Visitor kiosk','Local PoE+ access port and access VLAN','Enable automatic PoE on the authorized port. Confirm the allocated power, the kiosk VLAN, and a fresh directory request.'],
+          ['Existing help phone','Independent voice reference','Place a new call to check the unchanged service after commissioning.','cp-7841-k9'],
+        ],
+        lab:'catalyst-micro-walljack',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_microswitches/hardware/install/b-micro-hig/m-micro-product-overview.html',
+      },
+      {
+        name:'Recover a PoE pass-through access point',
+        story:'Follow data and input power together on the closet uplinks, then compare the switch’s remaining output power with its endpoint allocations.',
+        nodes:[
+          ['Closet power source','Copper UPOE data links','Locate the approved second powered feed. An Ethernet link can forward while its negotiated power still falls short.','c9300-48u'],
+          ['Catalyst 3560CX-8PT-S','Two powered inputs, output pool, and auxiliary input','Use the input report and port-channel state to distinguish one working member from two UPOE feeds. Compare the downstream allocation under each patch.','ws-c3560cx-8pt-s'],
+          ['Room phone and AP','Separate power allocations and services','Rehearse loss of the second uplink. Read a phone call and an AP client test during the rehearsal and after restoring the connection.'],
+        ],
+        lab:'catalyst3560cx-uplink-power',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960cx_3650cx/software/release/15-2_7_e/configuration_guide/b_1527e_consolidated_3560cx_2960cx_cg/b_1527e_consolidated_3560cx_2960cx_cg_chapter_0110.html',
+      },
+      {
+        name:'Migrate a high-power lighting fixture',
+        story:'Compare connector-compatible switch ports with different power limits, then trace the replacement fixture’s controller VLAN.',
+        nodes:[
+          ['CDB-8P','PoE+ and the unchanged reference fixture','Compare the replacement’s 42 W requirement with the per-port limit. Leave the working 16 W fixture in place.','cdb-8p'],
+          ['CDB-8U','UPOE port and existing building trunk','Move the affected lead and verify the new allocation. Assign only the approved fixture port to its lighting VLAN.','cdb-8u'],
+          ['Lighting controller','Application commands and acknowledgments','Send new commands to both fixtures to confirm that power, VLAN forwarding, and application control all work.'],
+        ],
+        lab:'catalyst-building-lighting',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_digital_building_series_switches/hardware/install/b-cdb-hig/b-cdb-hig_chapter_01.html',
+      },
+      {
+        name:'Size and rehearse a compact classroom refresh',
+        story:'Size a replacement using the equipment schedule, then prove the proposed uplink and room services on a separate rehearsal switch.',
+        nodes:[
+          ['Existing classroom','Catalyst 2960-C and independent reference call','Inventory the working switch, its legacy uplink, and the voice path that stays live during the rehearsal.','ws-c2960c-8pc-l'],
+          ['Candidate chassis','Access ports, power reserve, and uplink capabilities','Compare fanless candidates against the active outlet count, planned growth, and switch-side PoE allocations.','c9200cx-12p-2x2g'],
+          ['Distribution handoff','SFP+ over OM3 and routed OSPF adjacency','Match the approved optical rate at both ends and apply the routed profile. Confirm that the peer learns the room routes.'],
+          ['Rehearsal classroom','Fresh wireless, video, voice, badge, and wired checks','Run the new room tests and place another reference call from the original classroom.'],
+        ],
+        lab:'catalyst-compact-refresh',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/catalyst-9200cx-architecture-wp.html',
+      },
+    ],
+    supporting:['Other compact power designs','The CMICR-4PT has a powered uplink input, a combo data uplink, and a budget shared between PoE downlinks and USB-C outputs.','cmicr-4pt'],
+  },
+  {
     name:'Installed access stack operations',
     track:['installed-access-stacks','Installed access stack operations track'],
     flows:[
