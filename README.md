@@ -114,6 +114,8 @@ The [controller-managed fabrics track](outputs/labs.html#learning-paths/controll
 
 The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco devices to foundational tickets across infrastructure, switching, routing, services, security, and network operations. Troubleshoot for real outcomes such as dual-stack HTTPS, DNS mail delivery, a scoped WPA2-Personal WLAN, storm-control recovery, and a switch port change guided by current evidence. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
 
+The [campus resilience track](outputs/labs.html#learning-paths/campus-resilience) covers Root Guard, one-way BPDU loss and Loop Guard, broadcast OSPF designated-router election, and gateway recovery with HSRP and VRRP. Verify the control-plane state and the application path during each change.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls

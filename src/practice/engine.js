@@ -75,6 +75,10 @@ import { ccnaDnsMailDelegationLab } from './ccna-dns-mail-delegation-lab.js';
 import { ccnaWlanPersonalLab } from './ccna-wlan-personal-lab.js';
 import { ccnaStormControlLab } from './ccna-storm-control-lab.js';
 import { ccnaAiAssuranceReviewLab } from './ccna-ai-assurance-review-lab.js';
+import { ccnaRootGuardLab } from './ccna-root-guard-lab.js';
+import { ccnaLoopGuardLab } from './ccna-loop-guard-lab.js';
+import { ccnaOspfElectionLab } from './ccna-ospf-election-lab.js';
+import { ccnaVrrpLab } from './ccna-vrrp-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -159,6 +163,10 @@ export const scenarios = [
   ccnaWlanPersonalLab,
   ccnaStormControlLab,
   ccnaAiAssuranceReviewLab,
+  ccnaRootGuardLab,
+  ccnaLoopGuardLab,
+  ccnaOspfElectionLab,
+  ccnaVrrpLab,
 ];
 
 function diagnosticResult(definition, state, history) {
