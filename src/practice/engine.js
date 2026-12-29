@@ -82,6 +82,9 @@ import { ccnaVrrpLab } from './ccna-vrrp-lab.js';
 import { cyberVisionSensorLab } from './cyber-vision-sensor-lab.js';
 import { isa3000BypassRehearsalLab } from './isa3000-bypass-rehearsal-lab.js';
 import { industrialUrwbHandoffLab } from './industrial-urwb-handoff-lab.js';
+import { secureEmailQuarantineLab } from './secure-email-quarantine-lab.js';
+import { secureEndpointConnectorLab } from './secure-endpoint-connector-lab.js';
+import { ciscoXdrIncidentLab } from './cisco-xdr-incident-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -173,6 +176,9 @@ export const scenarios = [
   cyberVisionSensorLab,
   isa3000BypassRehearsalLab,
   industrialUrwbHandoffLab,
+  secureEmailQuarantineLab,
+  secureEndpointConnectorLab,
+  ciscoXdrIncidentLab,
 ];
 
 function diagnosticResult(definition, state, history) {

@@ -112,6 +112,8 @@ The [identity and network access track](outputs/labs.html#learning-paths/identit
 
 The [cloud and web security track](outputs/labs.html#learning-paths/cloud-web-security) covers public and private DNS routing with Umbrella, a Duo Trusted Endpoints pilot, a private application served by two Secure Access Resource Connectors, and a physical patch and browser cutover to a replacement Secure Web Appliance.
 
+The [security operations track](outputs/labs.html#learning-paths/security-operations) covers tracing and releasing one verified policy-quarantined message, restoring a managed connector’s cloud access through an approved proxy rule, and using a Cisco XDR incident to contain one identified workstation. Each ticket asks you to verify the result and use a separate comparison to check the scope of the change.
+
 The [network automation and change control track](outputs/labs.html#learning-paths/network-automation) covers checking a fresh CML import, patching and claiming a Catalyst switch through Plug and Play, using IOS XE NETCONF candidate and confirmed commits, and reconciling NSO service drift before deploying a reviewed native diff to two switches.
 
 The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
