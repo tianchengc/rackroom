@@ -31,6 +31,10 @@ import { providerTransportLabs } from './provider-transport-labs.js';
 import { iosXrDrainLab } from './ios-xr-isis-drain.js';
 import { secureBranchLabs } from './secure-branch-labs.js';
 import { secureBranchBreakout } from './secure-branch-breakout.js';
+import { sdwanOmpPrefixLab } from './sdwan-omp-prefix-lab.js';
+import { sdwanTlocBfdLab } from './sdwan-tloc-bfd-lab.js';
+import { sdwanServiceVpnSharingLab } from './sdwan-service-vpn-sharing-lab.js';
+import { sdwanConfigGroupPilotLab } from './sdwan-config-group-pilot-lab.js';
 import { industrialEdgeLabs } from './industrial-edge-labs.js';
 import { industrialFleetLab } from './industrial-fleet-lab.js';
 import { industrialRepEdgeLab } from './industrial-rep-edge-lab.js';
@@ -200,6 +204,10 @@ export const scenarios = [
   iosXrDrainLab,
   ...secureBranchLabs,
   secureBranchBreakout,
+  sdwanOmpPrefixLab,
+  sdwanTlocBfdLab,
+  sdwanServiceVpnSharingLab,
+  sdwanConfigGroupPilotLab,
   ...industrialEdgeLabs,
   industrialFleetLab,
   industrialRepEdgeLab,

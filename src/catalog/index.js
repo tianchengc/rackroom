@@ -61,6 +61,13 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  sdwan:'sdwan-omp-prefix-recovery',
+  'sdwan-manager':'sdwan-config-group-pilot',
+  'sdwan-controller':'sdwan-omp-prefix-recovery',
+  'sdwan-validator':'secure-sdwan-validated-cutover',
+  'support-router-iosxe-sdwan':'sdwan-service-vpn-sharing',
+  'c8300-1n1s-4t2x':'sdwan-tloc-bfd-recovery',
+  'c8500-12x':'sdwan-omp-prefix-recovery',
   'support-switches-catalyst-2960-c-series-switches':'catalyst-compact-refresh',
   'support-switches-catalyst-2960-cx-series-switches':'catalyst-compact-refresh',
   'support-switches-catalyst-3560-c-series-switches':'catalyst3560cx-uplink-power',

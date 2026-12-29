@@ -216,6 +216,8 @@ The [compact campus and building edge track](outputs/labs.html#learning-paths/co
 
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
+The [Catalyst SD-WAN overlay operations track](outputs/labs.html#learning-paths/sdwan-overlay) starts with an app prefix missing after OMP policy and a backup tunnel that fails despite established control sessions. Then share an approved local service between two VPNs and preview, deploy, and reverse a device-specific Configuration Group change. Use the simulated IOS XE console and Manager controls to compare current state with fresh application and isolation checks.
+
 The [installed WAN edge track](outputs/labs.html#learning-paths/installed-wan-edge) covers diagnosing an ISR4331 forwarding limit, staging and testing an uncommitted ISR4351 IOS XE release, and observing an ASR1006-X route processor switchover while its forwarding processor stays active. The ISR tickets use a simulated IOS XE console, and the ASR ticket replays the intervals before, during, and after BGP convergence.
 
 ### VLAN 20 rack controls

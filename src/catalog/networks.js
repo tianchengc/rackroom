@@ -819,7 +819,7 @@ const environments = [
           ['SD-WAN Controller','OMP routes and centralized control policy','Check the VPN, prefix, site scope, and advertised transport locator after policy.','sdwan-controller'],
           ['Branch WAN edge','Received route and forwarding context','Compare OMP route state with the corresponding service routing table and selected data tunnel.','support-router-iosxe-sdwan'],
         ],
-        lab:'sdwan-sla',
+        lab:'sdwan-omp-prefix-recovery',
         reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
       },
       {
@@ -836,6 +836,59 @@ const environments = [
       },
     ],
     supporting:['Virtual edge option','A Catalyst 8000V uses virtual NICs for the transport and service attachments. Follow the hosting network as well as the overlay.','c8000v'],
+  },
+  {
+    name:'Catalyst SD-WAN overlay operations',
+    track:['sdwan-overlay','Catalyst SD-WAN overlay operations learning path'],
+    flows:[
+      {
+        name:'Recover a missing OMP prefix',
+        story:'Trace the application route from the hub’s service routing table to the branch. Use the existing control sessions and tunnels to narrow the fault to policy.',
+        nodes:[
+          ['Hub WAN edge','Service VRF and originating OMP route','Confirm the application prefix is locally reachable and that the hub advertises it in the intended VPN.','c8500-12x'],
+          ['SD-WAN Controller','Learned routes and outbound policy scope','Compare what the Controller received with its advertisements to the branch site list. Use an exact match for the required prefix in its VPN.','sdwan-controller'],
+          ['Branch WAN edge','Received OMP route and installed service route','Verify the selected route in OMP and the destination VRF. Test the affected and reference app and check the excluded segments.','c8300-1n1s-4t2x'],
+        ],
+        lab:'sdwan-omp-prefix-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html',
+      },
+      {
+        name:'Restore a standby transport tunnel',
+        story:'Compare the backup handoff, local transport locator, and hub advertisement. Prove that a new request actually uses the recovered path during the fault replay.',
+        nodes:[
+          ['Branch WAN edge','Secondary Ethernet handoff and restricted color','Read carrier and local TLOC properties. Stage the supported tunnel color on the authorized transport and commit the change.','c8300-1n1s-4t2x'],
+          ['Hub WAN edge','Matching advertised TLOC and BFD peer','Confirm the peer advertises the intended color and that the operational backup BFD session comes up.','c8500-12x'],
+          ['Branch application client','Fresh HTTPS probe with observed path','Temporarily isolate the primary data path, read the control and tunnel state, and check the new request uses the backup. Restore and verify the primary.'],
+        ],
+        lab:'sdwan-tloc-bfd-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
+      },
+      {
+        name:'Share a local service between two VPNs',
+        story:'Follow the request and response in separate service routing tables. The hub imports only the approved portal and staff return routes.',
+        nodes:[
+          ['Staff VPN 10','Destination route to the shared portal','Check the staff table for the portal host route. Confirm the adjacent admin route stays outside the import.'],
+          ['Site WAN edge','Two directional static route imports','Apply the prepared route policies through Manager, then compare the installed routes in both local VRFs.','support-router-iosxe-sdwan'],
+          ['Shared services VPN 20','Return route and local reference','Verify the staff training subnet is present as the return route and the portal still responds inside its own VPN.'],
+          ['Guest VPN 30','Independent table and negative probe','Verify guest still lacks the portal route and cannot make the same request.'],
+        ],
+        lab:'sdwan-service-vpn-sharing',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/route-leaking-between-vpns-ref/configure-route-leaking.html',
+      },
+      {
+        name:'Deploy and reverse a pilot-only device value',
+        story:'Follow a single device-specific input from the saved Configuration Group value through preview and deployment, then restore and redeploy the previous value.',
+        nodes:[
+          ['SD-WAN Manager','Configuration Group and device variable','Confirm the selected device and inspect the rendered CLI difference before submitting a deployment.','sdwan-manager'],
+          ['Pilot branch','Running service interface and overlay state','Verify the applied description and current control, data, and service route state. Repeat after restoring the old value.','c8200-1n-4t'],
+          ['Reference branch','Same group with its own values','Read the comparison branch’s live interface and repeat a reference inventory transaction.','c8200-1n-4t'],
+          ['Pilot client','Fresh inventory request','Run a new service check after each deployment while validating the Manager task result separately.'],
+        ],
+        lab:'sdwan-config-group-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/config-groups/configuration-group-guide/using-configuration-groups.html',
+      },
+    ],
+    supporting:['Application observations over time','Compare fresh device and client evidence with the relevant site and measurement window in SD-WAN Analytics.','sdwan-analytics'],
   },
   {
     name:'Secure branch WAN',

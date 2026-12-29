@@ -22,7 +22,8 @@ export const useCases = [
     id:'route-and-forward', title:'Route traffic between networks',
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
-    labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu'],
+    labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -41,7 +42,7 @@ export const useCases = [
     description:'Work with identity, segmentation, firewall rules, remote access, and scoped incident response.',
     areas:['Security and identity','Identity and network access','Firewall operations','Cloud and web security','Security operations'],
     labs:['ccna-port-security-move','desk-phone-pass-through','industrial-cell-segmentation','sea-vendor-maintenance-window',
-      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup'],
+      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing'],
   },
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
@@ -60,7 +61,8 @@ export const useCases = [
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
-      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain'],
+      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
@@ -76,7 +78,7 @@ export const useCases = [
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
-      'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power'],
+      'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -93,7 +95,7 @@ export const useCases = [
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
-      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap'],
+      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot'],
   },
 ];
 
