@@ -355,6 +355,9 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {nexus9800:'Nexus 9800 · Chassis and rear fabric bays',
+    'nexus9800-line-cards':'Nexus 9800 line cards · QSFP-DD, QSFP28, and OSFP',
+    'nexus9800-internal-modules':'Nexus 9800 internal modules · Supervisors and fabric planes'},
   {c9350:'C9350 · Access switch faceplates',
     'c9350-uplink-modules':'C9350 modules · Uplink media and modes',
     c9550:'C9550 · Fixed optical aggregation and management',
