@@ -374,6 +374,47 @@ const environments = [
     supporting:['Cisco Secure Client modules','The VPN, Zero Trust Access, and Umbrella Roaming Security modules send different traffic to their configured network or service. Inspect which module is handling the tested request.','secure-client'],
   },
   {
+    name:'Security operations',
+    track:['security-operations','Security operations learning path'],
+    flows:[
+      {
+        name:'Email delivery and policy quarantine',
+        story:'Follow a vendor message through the SMTP listener, the gateway’s local quarantine, and onward delivery after an approved release.',
+        nodes:[
+          ['Vendor mail server','Inbound SMTP','The vendor receives an SMTP 250 response when the company gateway accepts the transaction. Track what the gateway does with the accepted message.'],
+          ['Secure Email Gateway','Configured listener on a data interface','The gateway inspects the message, assigns a message ID, and records the applied content filter.','esa-c395-k9'],
+          ['Policy quarantine','Held message and approved release','Compare the original Message-ID, sender, recipient, and gateway MID with the independent approval. Release the authorized message only.','secure-email'],
+          ['Receiving mail server','Downstream SMTP and mailbox','Confirm that the receiving server accepted the released message and it appeared in the intended inbox.'],
+        ],
+        lab:'secure-email-quarantine-release',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/esa/esa16-0/user_guide/b_ESA_Admin_Guide_16-0/b_ESA_Admin_Guide_12_1_chapter_011110.html',
+      },
+      {
+        name:'Endpoint policy and event reporting',
+        story:'Follow a managed Windows connector through a proxy to its cloud services, and verify its independent internal application path.',
+        nodes:[
+          ['Managed Windows workstation','Installed Secure Endpoint connector','Compare the current device address, applied policy, and cached policy with the console’s assignment.','secure-endpoint'],
+          ['Managed proxy','Scoped source and destination rule','Permit the authorized workstation to reach the required regional cloud hostnames over outbound HTTPS. Verify the applied rule in the proxy logs.'],
+          ['Secure Endpoint cloud','Management, policy, and event intake','Confirm a fresh policy update and an event from that connector. Check the internal portal from the endpoint using its separate application path.','secure-endpoint'],
+        ],
+        lab:'secure-endpoint-connector-restore',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security/sourcefire-amp-appliances/118121-technote-sourcefire-00.html',
+      },
+      {
+        name:'XDR incident and endpoint isolation',
+        story:'Trace a containment request from correlated evidence to the integrated product that applies it.',
+        nodes:[
+          ['Cisco XDR incident','Original event and asset identity','Compare the evidence timestamp and the endpoint connector identity with the host identity. Check when the incident IP was reassigned.','xdr'],
+          ['Integrated Secure Endpoint action','Verified connector GUID','Submit the approved response, review the worklog, and check the connector’s actual isolation status.','secure-endpoint'],
+          ['Finance and Shipping workstations','Application and management checks','The isolated connector can still communicate with the Cisco cloud. Compare ordinary portal requests from the scoped workstation and a neighboring workstation.'],
+        ],
+        lab:'xdr-scoped-endpoint-containment',
+        reference:'https://connect.xdr.security.cisco.com/automation/atomic/cisco-secure-endpoint-isolate-host',
+      },
+    ],
+    supporting:['Secure Email and Web Manager','An M-Series appliance can centralize tracking and quarantine across supported gateways. The illustrated mail ticket uses a local gateway quarantine.','sma-m395-k9'],
+  },
+  {
     name:'Network automation and change control',
     track:['network-automation','Network automation and change control learning path'],
     flows:[

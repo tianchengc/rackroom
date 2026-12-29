@@ -39,6 +39,7 @@ import { opticalHardwareModels } from './hardware-optical.js';
 import { providerHardwareModels } from './hardware-provider.js';
 import { remotePhyHardwareModels } from './hardware-remote-phy.js';
 import { roomVideoHardwareModels } from './hardware-room-video.js';
+import { secureEmailHardwareModels } from './hardware-secure-email.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
 import { secureWebHardwareModels } from './hardware-secure-web.js';
@@ -364,6 +365,7 @@ export const hardwareModels = [
   ...secureFirewallNewModels,
   ...firepower9300HardwareModels,
   ...firewallManagerHardwareModels,
+  ...secureEmailHardwareModels,
   ...secureWebHardwareModels,
   ...iseHardwareModels,
   ...networkAnalyticsHardwareModels,

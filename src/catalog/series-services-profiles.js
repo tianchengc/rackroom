@@ -52,15 +52,15 @@ export const servicesProfiles = {
     ],
     ['Client traffic','Detection and mitigation','Clean traffic path','Protected service'],
   ),
-  'content-security-management-appliance': service(
+  'content-security-management-appliance': {...service(
     'Centralize reporting, tracking, and supported quarantine operations for Secure Email and Web deployments. The manager receives and administers security data while the managed gateways handle inspection.',
     [
       ['Gateway integration','Managed Secure Email or Web gateway','Register compatible appliances and verify the management connection. Inspection still occurs on the appropriate gateway.'],
       ['Message tracking','Aggregated delivery and security records','Search across gateway records for a sender, recipient, or message. Follow scanning and disposition results independently of the appliance that stored the report.'],
-      ['Policy quarantine','Central quarantine workflow','Confirm where policy violations are quarantined and who can release them. Verify the release from both the management view and the receiving mailbox.'],
+      ['Policy quarantine','Central quarantine workflow','Confirm where policy violations are quarantined and who can release them. The related ticket uses a local gateway quarantine to practice tracking and verifying the release.'],
     ],
     ['Email or web gateway','Central management','Security operator'],
-  ),
+  ),lab:'secure-email-quarantine-release'},
   'amp-for-endpoints': { existingId: 'secure-endpoint' },
   'fireamp-private-cloud-virtual-appliance': service(
     'Host supported Secure Endpoint management and analysis services in a customer-controlled private-cloud deployment. Endpoints still need an installed connector and a reachable service endpoint.',

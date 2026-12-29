@@ -38,7 +38,7 @@ export const secureEmailQuarantineLab = lab({
   ],
   nodes: [
     node('sender', 'VENDOR MAIL SERVER', 'External sender for the expected packing list'),
-    node('gateway', 'SECURE EMAIL GATEWAY', 'SMTP listener, message tracking, and content filters', 'secure-email'),
+    node('gateway', 'SECURE EMAIL GATEWAY', 'SMTP listener, message tracking, and content filters', 'esa-c395-k9'),
     node('quarantine', 'POLICY QUARANTINE', 'Local queue for content filter matches'),
     node('review', 'PROCUREMENT & SECURITY', 'Vendor callback and isolated security review record'),
     node('mail-server', 'INTERNAL MAIL SERVER', 'SMTP next hop for example.org'),

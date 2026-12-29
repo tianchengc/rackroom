@@ -268,7 +268,7 @@ export const learningPaths = [
     title:'Security operations',
     objective:'Trace a missing message, restore a connector’s cloud access, and verify that a containment action reached the approved workstation.',
     steps:[
-      ['Trace and release one approved quarantined message','Cisco Secure Email Gateway','secure-email','secure-email-quarantine-release'],
+      ['Trace and release one approved quarantined message','Cisco Secure Email Gateway C395','esa-c395-k9','secure-email-quarantine-release'],
       ['Restore a pilot connector’s cloud sessions','Cisco Secure Endpoint','secure-endpoint','secure-endpoint-connector-restore'],
       ['Correlate an incident and isolate one verified connector','Cisco XDR','xdr','xdr-scoped-endpoint-containment'],
     ],
