@@ -1,6 +1,8 @@
 import { analogVoiceGatewayModels } from './hardware-vg400.js';
 import { asr1000HardwareModels } from './hardware-asr1000.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
+import { asr9000ModularModels } from './hardware-asr9000-modular.js';
+import { asr9000SatelliteModels } from './hardware-asr9000-satellites.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
@@ -421,6 +423,8 @@ export const hardwareModels = [
   ...mobileTransportModels,
   ...mobilePacketCoreModels,
   ...asr9000CompactModels,
+  ...asr9000ModularModels,
+  ...asr9000SatelliteModels,
   ...cbrHardwareModels,
   ...cbrCardModels,
   ...remotePhyHardwareModels,
