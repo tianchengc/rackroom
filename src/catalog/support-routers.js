@@ -101,14 +101,6 @@ const profiles = {
       ['Service chain','Virtual firewall and routing functions','Check configured order, health monitoring and return traffic when the chosen branch service uses several functions.'],
     ],
     ['SD-WAN site','Colocation hub','Hosted service chain','Cloud or enterprise network']),
-  'vedge-router-model': profile('support-router-vedge','router',
-    'Recognize a classic Cisco SD-WAN vEdge appliance in a managed branch overlay. Examine WAN transport readiness separately from the centrally distributed overlay routes.',
-    [
-      ['Transport interfaces','Internet or private WAN tunnels','Check ISP link status, reachability and the SD-WAN tunnel health for each transport.'],
-      ['Service VPN','Branch-facing routed segment','Validate the VPN and routes carrying the affected branch application.'],
-      ['Management and control','SD-WAN Manager and controllers','Confirm managed identity and route exchange when the attached WAN circuit itself is reachable.'],
-    ],
-    ['Branch LAN','vEdge router','SD-WAN overlay','Shared enterprise service']),
   '5000-series-enterprise-network-compute-system': profile('support-router-encs5000','server',
     'Recognize Cisco 5000 Enterprise Network Compute System hardware deployed as a virtualized branch appliance. NFVIS runs network functions in guests sharing local compute and connectivity.',
     [
@@ -288,7 +280,7 @@ const listings = [
   ["SD-Routing", "routers/sd-routing/series.html", ""],
   ["SD-WAN", "routers/sd-wan/series.html", "", "sdwan"],
   ["SD-WAN Cloud OnRamp for Co-Location", "routers/sd-wan-network-hub/series.html", "End of Sale"],
-  ["vEdge Router", "routers/vedge-router-model/model.html", "End of Sale"],
+  ["vEdge Router", "routers/vedge-router-model/model.html", "End of Sale", "support-router-vedge"],
   ["XE SD-WAN Routers", "routers/xe-sd-wan-routers/series.html", "", "support-router-iosxe-sdwan"],
   ["5000 Enterprise Network Compute", "routers/5000-series-enterprise-network-compute-system/series.html", "End of Sale"],
   ["Cloud Services 1000V", "routers/cloud-services-router-1000v/model.html", "End of Support"],

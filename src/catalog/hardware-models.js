@@ -40,6 +40,8 @@ import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urw
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { installedIndustrialClassicModels } from './hardware-industrial-classic.js';
 import { installedIndustrialRackModels } from './hardware-industrial-installed.js';
+import { vedgeCompactModels } from './hardware-vedge-compact.js';
+import { vedgeRackModels } from './hardware-vedge-rack.js';
 import { ir1000Models } from './hardware-ir1000.js';
 import { isr1100HardwareModels } from './hardware-isr1100.js';
 import { isr4000HardwareModels } from './hardware-isr4000.js';
@@ -451,6 +453,8 @@ export const hardwareModels = [
   ...industrialHardwareModels,
   ...installedIndustrialClassicModels,
   ...installedIndustrialRackModels,
+  ...vedgeCompactModels,
+  ...vedgeRackModels,
   ...embeddedRoutingModels,
   ...embeddedSwitchingModels,
   ...ir1000Models,

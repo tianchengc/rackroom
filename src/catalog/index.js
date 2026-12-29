@@ -321,6 +321,9 @@ const relatedProducts = [
     'support-router-iosxe-sdwan':'IOS XE WAN Edge · Transport, tunnels, and service VPNs',
     'sdwan-analytics':'SD-WAN Analytics · Application and transport visibility',
     c8000v:'Catalyst 8000V · Virtual WAN edge',
+    'support-router-vedge':'Classic vEdge · Branch and aggregation hardware',
+    'vedge-interface-modules':'Classic vEdge · PIM and NIM ports',
+    'vedge-cloud':'vEdge Cloud · Viptela OS in a virtual deployment',
   },
   {
     'support-switches-catalyst-2960-c-series-switches':'Catalyst 2960-C · Legacy compact Layer 2 access',
@@ -457,6 +460,7 @@ for (const entry of catalog) {
   modelFamilies.get(entry.parentId).push(entry);
 }
 const relatedPractice = {
+  'classic-vedge':'static-branch-route',
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',
   'catalyst-edge': 'static-branch-route',

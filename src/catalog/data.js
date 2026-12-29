@@ -430,6 +430,32 @@ export const domains = [
           service('Application experience','Site and application metrics','Correlate the user’s affected time and location with telemetry. Reproduce the symptom with a new test when possible.'),
         ]},
     ]),
+    family('classic-vedge','Classic SD-WAN vEdge hardware','Installed SD-WAN branch and aggregation appliances','router',[
+      service('Transport connection','Model-specific Ethernet or cellular interface','Locate the configured transport port and provider handoff. On modular units, confirm the installed expansion card and slot before choosing the interface.'),
+      service('Service connection','Ethernet port assigned to a service VPN','Trace the site-side VLAN and addressing separately from the WAN transports.'),
+      service('Administration','Model-specific console or management port','Use the documented local access. On chassis with an independent management interface, trace the out-of-band path separately from data forwarding.'),
+      power,
+    ],['Branch service network','Classic vEdge router','WAN transport and overlay','Peer WAN edge'],
+      'https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/sd-wan/nb-07-vedge-routers-data-sheet-cte-en.html',[
+      {id:'support-router-vedge',name:'Cisco SD-WAN vEdge Routers',
+        purpose:'Identify an installed Viptela OS vEdge before a connection change or migration. Compare the compact 100 family and the 1000, 2000, and 5000 chassis for Ethernet, cellular, local administration, and expansion.',
+        source:'https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/sd-wan/nb-07-vedge-routers-data-sheet-cte-en.html'},
+      {id:'vedge-interface-modules',name:'vEdge 2000 and 5000 interface modules',variant:'aggregation',
+        purpose:'Compare vEdge 2000 plug-in interface modules and vEdge 5000 network interface modules. Match the approved chassis slot with its supported copper or optical port grouping.',
+        source:'https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/sd-wan/nb-07-vedge-routers-data-sheet-cte-en.html',
+        path:['Service or transport circuit','PIM or NIM front interface','Supported vEdge slot','WAN edge forwarding'],interfaces:[
+          service('Front data bank','RJ-45, SFP, or SFP+ on the selected module','Identify the actual port medium, rate, and interface assigned to the circuit.'),
+          service('Chassis connector','Model-specific expansion attachment','Confirm which chassis accepts the module and which ports the selected slot supports.'),
+        ]},
+      {id:'vedge-cloud',name:'Cisco vEdge Cloud',variant:'virtualRouter',
+        purpose:'Recognize the virtual Viptela OS edge and trace its host-network attachments. Inspect the virtual NIC assigned to each network in the installed deployment.',
+        source:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html',
+        path:['Local virtual or cloud service','vEdge Cloud service interface','WAN transport virtual NIC','SD-WAN overlay'],interfaces:[
+          service('WAN virtual NIC','Transport network in VPN 0','Confirm the virtual network or cloud subnet provides the underlay route needed by the edge.'),
+          service('Service virtual NIC','Host or cloud network in a service VPN','Follow the workload’s subnet and return route through the host’s or cloud’s network attachment.'),
+          service('Management virtual NIC','Out-of-band interface in VPN 512','Identify the independent management network and check the assigned address and reachability.'),
+        ]},
+    ]),
   ]),
   domain('small-business','Small business','Connect a smaller site with a right-sized switch, AP, and gateway.',[
     family('catalyst-1000-switching','Catalyst 1000 switching','Fixed small-site access switching','switch','access',
