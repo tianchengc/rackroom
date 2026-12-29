@@ -321,3 +321,9 @@ The build bundles the site and training logic in `src/` into standalone pages un
 The homepage uses Elaya’s [landing-page-design skill](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design), installed at `.agents/skills/landing-page-design`. It embeds the Geist typeface and screenshots from the playable VLAN 20 lab.
 
 To refresh the A–Z snapshot, save Cisco’s index HTML and run `python3 scripts/import-cisco-series.py saved-cisco-index.html`. The script writes the new JSON to standard output for review against `src/catalog/cisco-series.json`. Add interactive profiles for newly listed series before replacing the bundled snapshot.
+
+## Contributing
+
+Use a feature branch and open a pull request targeting `main`. GitHub offers issue forms for bug reports and feature requests, and the PR template asks what changed and how it was verified.
+
+To enforce this workflow on GitHub, import [the Protect main ruleset](.github/rulesets/protect-main.json) in the repository’s **Settings → Rulesets → New ruleset → Import a ruleset** and save it as **Active**. It requires pull requests and blocks branch deletion and force pushes. The ruleset has no bypass actors and allows a maintainer to merge a PR without a second reviewer. [GitHub ruleset setup](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)

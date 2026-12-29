@@ -1,0 +1,23 @@
+name: Request a feature
+description: Suggest a new lab, device exhibit, learning path, or site improvement.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What should a learner or contributor be able to do?
+      description: Describe the task, the audience, and what is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What change would help?
+      description: For a lab, outline the starting state, the activity, and how the learner verifies success. For an exhibit, list the device or model and the ports or connections to illustrate.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Supporting references
+      description: Link to relevant vendor documentation, diagrams, or existing examples if available.

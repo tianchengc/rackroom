@@ -1,0 +1,36 @@
+name: Report a bug
+description: Report a problem with Rackroom or a correction to its networking content.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you see the problem?
+      options:
+        - Homepage
+        - VLAN 20 rack lab
+        - Device guide or network map
+        - Practice lab or learning path
+        - Build or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the page, lab, or device name and the actions or console commands that led to the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a device or networking correction, include a relevant Cisco reference if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Environment and supporting evidence
+      description: Include the browser and OS, any relevant error output, and a screenshot if it helps reproduce the issue.
