@@ -32,7 +32,7 @@ const dpuPolicy = lab({
   nodes:[
     node('app','PILOT APP','Approved origin in the routed pilot VRF'),
     node('guest','CONTROL WORKLOAD','Unapproved test source in the pilot VRF'),
-    node('switch','NEXUS SMART SWITCH','Network processing and internal service redirection','n9300-smart'),
+    node('switch','NEXUS SMART SWITCH','Network processing and internal service redirection','n9324c-se1u'),
     node('dpu','EMBEDDED DPU','Stateful inspection inside the switch'),
     node('controller','HYPERSHIELD','Approval and policy deployment','hypershield'),
     node('db','PILOT DATABASE','TCP 5432 application target'),
@@ -112,7 +112,7 @@ const timestampMirror = lab({
   ],
   nodes:[
     node('source','REPLAY SOURCES','Two lab feeds at 7.2 and 6.1 Gb/s'),
-    node('switch','NEXUS 3550-F HPT','Layer 1 forwarding plus a separate monitored copy','nexus3550'),
+    node('switch','NEXUS 3550-F HPT','Layer 1 forwarding plus a separate monitored copy','n35-fhpt-48x'),
     node('live','LIVE RECEIVERS','Existing destination for both transparently forwarded feeds'),
     node('recorder','CAPTURE HOST','One 10 GbE port and the HPT metadata decoder'),
   ],

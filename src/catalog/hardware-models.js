@@ -24,6 +24,8 @@ import { mobilePacketCoreModels } from './hardware-mobile-packet-core.js';
 import { mobileTransportModels } from './hardware-mobile-transport.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
+import { nexusLowLatencyModels } from './hardware-nexus-low-latency.js';
+import { nexusSmartModels } from './hardware-nexus-smart.js';
 import { nexusHardwareModels } from './hardware-nexus.js';
 import { opticalHardwareModels } from './hardware-optical.js';
 import { providerHardwareModels } from './hardware-provider.js';
@@ -346,6 +348,8 @@ export const hardwareModels = [
   ...wifi7Models,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,
+  ...nexusLowLatencyModels,
+  ...nexusSmartModels,
   ...ucsHardwareModels,
   ...ucsFabricHardwareModels,
   ...industrialHardwareModels,

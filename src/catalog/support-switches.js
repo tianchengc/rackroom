@@ -165,7 +165,7 @@ export const switchSupport = {
       ["Chassis interface","Line-card Ethernet port","Trace the physical slot and consult the corresponding logical context before a configuration change."]),
     guide("nexus-9000-series-switches","Nexus 9000 Series Switches","","series-switches-nexus-9000-series-switches"),
     guide("nexus-dashboard","Nexus Dashboard","","nexus-dashboard","data-center-analytics"),
-    guide("nexus-smartnic","Nexus SmartNIC","","series-interfaces-modules-nexus-smartnic","interfaces-modules"),
+    guide("nexus-smartnic","Nexus SmartNIC","","nexus-smartnic","interfaces-modules"),
     guide("application-centric-infrastructure-virtual-edge","ACI Virtual Edge","","series-switches-application-centric-infrastructure-virtual-edge"),
     guide("application-centric-infrastructure-virtual-pod","ACI Virtual Pod","","series-switches-application-centric-infrastructure-virtual-pod"),
     profile("cloud-services-platform-5000","Cisco Cloud Services Platform 5000","End of Sale","server","virtual",

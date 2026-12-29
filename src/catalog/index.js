@@ -16,6 +16,7 @@ byId.set('support-wireless-catalyst-9174-series-access-points',byId.get('cw9174'
 byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177'));
 byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
 byId.set('series-collaboration-endpoints-webex-room-navigator',byId.get('room-navigator'));
+byId.set('series-interfaces-modules-nexus-smartnic',byId.get('nexus-smartnic'));
 const productPractice = {
   c1000:'poe-budget',
   c1200:'small-office-managed-uplink',
@@ -45,6 +46,10 @@ const productPractice = {
   cw9166:'six-ghz-enterprise-pilot',
   catalyst9100:'flexconnect-wan-outage',
   nexus9300:'vpc-peer-link-drill',
+  apic:'aci-epg-contract-turnup',
+  'n9300-smart':'nexus-smart-dpu-policy-pilot',
+  'n9k-c9332d-gx2b':'roce-congestion-acceptance',
+  nexus3550:'nexus3550-hpt-monitor-copy',
   nexus9500:'leaf-spine-capacity',
   nexus9800:'leaf-spine-capacity',
   'ucs-c220':'ucs-imc-dedicated',

@@ -1001,7 +1001,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const feature = (accessPoint ?? deskPhone)?.features[index];
     const bank = faceplate?.banks[index];
     const canPatch = feature ? !['radio','mount','display','nfc'].includes(feature.kind)
-      : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland'].includes(bank?.role) &&
+      : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland','disabled'].includes(bank?.role) &&
       !passiveForms.has(layout) && (bank || !endpoint || index===0);
     if (canPatch) {
       const start = marker.position.clone();

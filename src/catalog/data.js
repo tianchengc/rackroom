@@ -190,10 +190,14 @@ export const domains = [
     family('advanced-dc','Nexus smart switching & accelerated networking','Workload security, ultra-low latency, and host offload','switch','fabric',fabric,'/networking/cloud-networking-switches/index.html',[
       ['n9300-smart','N9300 Series Smart Switches','Place supported security and telemetry functions at the data-center access layer. Compare enforcement at the switch with controls managed at the workload boundary.','aggregation'],
       ['nexus3550','Nexus 3550 Series','Use different ultra-low-latency switching and timing capabilities depending on the model. Measure the complete path when validating latency-sensitive designs.','aggregation'],
-      ['nexus-smartnic','Nexus SmartNIC','Offload supported functions at the server attachment point. Identify the physical network link as distinct from the host-side bus.','embedded',[
-        ['Host connection','PCIe interface','Seat the adapter in a supported server system and verify driver or application support.'],
-        ['Network connection','Ethernet interface','Connect the adapter to the appropriate fabric port and match speed and optical or copper media.'],
-      ]],
+      {id:'nexus3500',name:'Nexus 3500 Series',purpose:'Identify Nexus 3524 and 3548 switches in installed low-latency Ethernet networks. Check the exact PID, port activation and software before reusing an older chassis.',variant:'aggregation',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-3548-switch/data_sheet_c78-707001.html'},
+      {id:'nexus-smartnic',name:'Nexus SmartNIC',purpose:'Use a programmable FPGA adapter for supported low-latency workloads. Trace data across the host’s PCIe slot and out the cable-facing network port.',variant:'embedded',
+        source:'https://www.cisco.com/c/en/us/products/interfaces-modules/nexus-smartnic/index.html',
+        path:['Host application','PCIe Nexus SmartNIC','Ethernet network','Peer'],interfaces:[
+          ['Host connection','PCIe interface','Seat the adapter in a supported server system and verify driver or application support.'],
+          ['Network connection','Ethernet interface','Connect the adapter to the appropriate fabric port and match speed and optical or copper media. Verify acceleration and timing separately from basic connectivity.'],
+        ]},
     ]),
     family('mds','MDS storage networking','Fibre Channel storage fabric','switch','storage',storage,cisco+'/c/en/us/products/collateral/storage-networking/mds-9700-series-multilayer-directors/guide-c07-738795.html',[
       ['mds9100','MDS 9100 Series','Deploy a fixed Fibre Channel switch near hosts and storage. Trace fabric login and zoning at the edge before investigating an upstream SAN path.'],

@@ -211,6 +211,60 @@ const environments = [
     lab:'vxlan-vni',
   },
   {
+    name:'Advanced data-center fabrics',
+    track:['advanced-fabric','Advanced data-center fabrics learning path'],
+    flows:[
+      {
+        name:'ACI application contract',
+        story:'Follow a request from a moved web endpoint to an application in another endpoint group under an enforced VRF.',
+        nodes:[
+          ['Web endpoint','802.1Q tag 310','Sends a request to TCP 8443. A live Ethernet link and a responding gateway can coexist with an application policy failure.'],
+          ['ACI leaf','Endpoint group classification','Uses the leaf port and tag to place the endpoint in WEB. The switch applies the policy APIC configured.','nexus9300'],
+          ['Application provider','Contract enforcement','APP provides the contract to WEB. When both directions use reversed filter ports, the request matches destination 8443 and the reply matches source 8443.'],
+        ],
+        lab:'aci-epg-contract-turnup',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html',
+      },
+      {
+        name:'Embedded DPU inspection',
+        story:'Follow one routed pilot connection through an embedded firewall service while a separate storage VRF keeps its normal forwarding path.',
+        nodes:[
+          ['Pilot workload','Routed PILOT VRF','Opens a PostgreSQL connection to the approved destination on TCP 5432.'],
+          ['Nexus Smart Switch','Network processing','Selects the service path for the configured pilot VRF after onboarding, policy deployment, and firewall activation.','n9324c-se1u'],
+          ['Onboard DPU','Internal switch path','Checks the pilot rule and tracks the TCP session. The ordinary storage VRF stays outside the redirect.','n9324c-se1u'],
+          ['Database','Approved service','Receives the inspected request. Replies in the same TCP flow pass the stateful check.'],
+        ],
+        lab:'nexus-smart-dpu-policy-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/cisco-smart-switches-configuration-guide-for-dpu-security-mode-release-106x/onboarding-and-security-enablement/configure-traffic-redirection-to-the-firewall-service.html',
+      },
+      {
+        name:'RoCEv2 checkpoint and feedback',
+        story:'Trace two simultaneous checkpoint streams through a shared egress, then follow the resulting congestion notification back to a sender.',
+        nodes:[
+          ['GPU worker','RoCEv2 packets','Sends checkpoint data with the site-approved DSCP marking for the RDMA queue.'],
+          ['Nexus 400GbE leaf','Congested egress queue','Marks eligible packets with ECN before sustained priority pause is necessary. Priority Flow Control applies backpressure for the configured class on an individual link.','n9k-c9332d-gx2b'],
+          ['Checkpoint receiver','ECN feedback','Receives a congestion-marked packet and sends a congestion notification packet (CNP) toward the original sender.'],
+          ['GPU worker','Sender rate control','Responds to the CNP by reducing the flow’s sending rate. Measure checkpoint throughput, packet loss, and metadata latency in the same loaded window.'],
+        ],
+        lab:'roce-congestion-acceptance',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/cisco_ai_pod_for_training_design.html',
+      },
+      {
+        name:'Hardware-timestamped monitor copy',
+        story:'Follow a copy of one ingress feed to a recorder on a separate 10 GbE output. The live destinations retain their established paths.',
+        nodes:[
+          ['Monitored feed','Optical Ethernet input','Enters the switch on its assigned port. The analyzer ticket authorizes a copy of this input.'],
+          ['Nexus 3550-F Fusion HPT','Ingress mirror','Keeps transparent forwarding to the live destination and creates a second frame for monitoring.','n35-fhpt-48x'],
+          ['Monitor output','Reserved optical port','Carries the mirrored frame with its appended hardware timestamp and ingress identity. Aggregate copies must fit the single link at the sustained replay rate.','n35-fhpt-48x'],
+          ['Analyzer','HPT decoder','Checks the ingress identity, decodes the timestamp, and compares recorded and transmitted sequence counts.'],
+        ],
+        lab:'nexus3550-hpt-monitor-copy',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nexus3550/3550-f/sw/user-guide/cisco-nexus-3550-f-fusion-user-guide/mirror-hpt.html',
+      },
+    ],
+    supporting:['Fabric policy controller','APIC publishes endpoint classification and contracts to an ACI fabric. Verify the resulting state at the leaf that handles the endpoint.','apic'],
+  },
+  {
     name:'Industrial',
     story:'Trace approved telemetry from a production cell to a historian in the industrial DMZ.',
     nodes:[

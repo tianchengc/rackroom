@@ -84,7 +84,7 @@ export const accessoriesSupport = {
       ],
       ['Branch LAN','Site router','LTE interface','Mobile provider','WAN service']),
     guide('Network Modules',accessorySeries('network-modules'),'series-interfaces-modules-network-modules'),
-    guide('Nexus SmartNIC',accessorySeries('nexus-smartnic'),'series-interfaces-modules-nexus-smartnic'),
+    guide('Nexus SmartNIC',accessorySeries('nexus-smartnic'),'nexus-smartnic'),
     guide('Port Adapters',accessorySeries('port-adapters'),'series-interfaces-modules-port-adapters'),
     guide('Route Processors and Route Switch Processors',accessorySeries('route-processors-route-switch-processors'),'series-interfaces-modules-route-processors-route-switch-processors'),
     guide('Services Modules',accessorySeries('services-modules'),'series-interfaces-modules-services-modules','End of Support'),
