@@ -102,6 +102,8 @@ The [mobile access and packet core track](outputs/labs.html#learning-paths/mobil
 
 The small-office and optical tickets cover an unmanaged-to-managed switch replacement, Meraki cloud management recovery with local forwarding in service, and commissioning a wavelength while an adjacent channel stays live.
 
+The [optical transport operations track](outputs/labs.html#learning-paths/optical-operations) covers reading reflectometry traces from opposite ends of the same fiber, restoring one ROADM add/drop circuit while an express channel stays live, matching coherent line framing and checking forward error correction, and patching the COM and LINE sides of a pluggable Open Line System.
+
 The voice and video track covers desk phone registration, separate admission for a phone and a workstation on one switch port, Room Navigator turn-up with a Webex media check, and diagnosis of one-way audio after call setup succeeds.
 
 The [voice edge and contact center track](outputs/labs.html#learning-paths/voice-edge) covers scoped called-number normalization on Cisco CUBE, connecting an analog handset through a VG410, rehearsing branch call control through a WAN outage, and fixing a Webex Contact Center queue-to-agent handoff. Each ticket includes a comparison call outside the change.

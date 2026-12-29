@@ -93,6 +93,10 @@ import { splunkNetworkLogsLab } from './splunk-network-logs-lab.js';
 import { splunkEdgeHubTelemetryLab } from './splunk-edge-hub-telemetry-lab.js';
 import { appDynamicsDependencyLab } from './appdynamics-dependency-lab.js';
 import { splunkItsiServiceLab } from './splunk-itsi-service-lab.js';
+import { ncsOpticalReflectometryLab } from './ncs-optical-reflectometry-lab.js';
+import { ncs2000RoadmDropLab } from './ncs2000-roadm-drop-lab.js';
+import { coherentZrpTurnupLab } from './coherent-zrp-turnup-lab.js';
+import { pluggableOlsCommissionLab } from './pluggable-ols-commission-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -195,6 +199,10 @@ export const scenarios = [
   splunkEdgeHubTelemetryLab,
   appDynamicsDependencyLab,
   splunkItsiServiceLab,
+  ncsOpticalReflectometryLab,
+  ncs2000RoadmDropLab,
+  coherentZrpTurnupLab,
+  pluggableOlsCommissionLab,
 ];
 
 function diagnosticResult(definition, state, history) {

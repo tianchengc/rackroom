@@ -349,6 +349,19 @@ export const learningPaths = [
     ],
   },
   {
+    id:'optical-operations',
+    title:'Optical transport operations',
+    objective:'Trace Ethernet from its client handoff through the assigned wavelength or fiber. Use measurements and traffic to verify work on a shared optical path.',
+    steps:[
+      ['Check far-end optics, span loss, and fiber polarity','Optical interfaces','sfp','fiber-link-budget'],
+      ['Commission a wavelength over shared metro fiber','Cisco NCS 1000','ncs1000','optical-wavelength-handoff'],
+      ['Localize excess loss with traces from both ends','Cisco NCS 1010','ncs1010-sa','ncs-optical-span-reflectometry'],
+      ['Restore one local wavelength while the express channel stays live','Cisco NCS 2000','ncs2000','ncs2000-roadm-selective-drop'],
+      ['Match coherent line framing and verify FEC and Ethernet service','Cisco coherent optics','acacia','coherent-zrp-line-mode'],
+      ['Patch the coherent and span sides of a pluggable line system','Cisco pluggable Open Line System','qdd-ols','pluggable-ols-com-line'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
     objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',
