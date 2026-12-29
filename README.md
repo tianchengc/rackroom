@@ -132,6 +132,8 @@ The [installed Nexus operations track](outputs/labs.html#learning-paths/installe
 
 The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet handoff VLAN mapping, and separate verification of SyncE frequency and PTP phase.
 
+The [installed industrial switching track](outputs/labs.html#learning-paths/installed-industrial-switching) starts with reconnecting a REP ring and recovering an independent path on a PRP RedBox. Then match a PTP boundary clock to the site domain and use Layer 2 NAT to publish distinct plant-side addresses for two PLCs with the same local IP. Each ticket asks for an observation before the change and a fresh service check afterward.
+
 The [industrial edge track](outputs/labs.html#learning-paths/industrial-edge) covers forwarding serial cabinet reports over a routed WAN, preserving a vehicle’s locally buffered telemetry through shutdown, putting copper and fiber backup on independent routed interfaces, and granting a vendor scheduled access to one equipment status page.
 
 The [embedded system networking track](outputs/labs.html#learning-paths/embedded-systems) covers tracing a carrier jack to an ESS3300 expansion port, commissioning an ESR6300 optical WAN through the IOS XE console and a 3D patch panel, and restoring isolated operator access after an ESS9300 carrier migration. Each ticket verifies an application and a separate service outside the intended change.

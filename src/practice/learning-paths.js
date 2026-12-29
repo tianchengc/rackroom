@@ -207,6 +207,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-industrial-switching',
+    title:'Installed industrial switching',
+    objective:'Restore redundant cell paths, recover a precision clock, and expose two machines with overlapping addresses to the same monitoring station.',
+    steps:[
+      ['Restore a secondary REP edge and verify telemetry from both cells','Cisco IE 2000 ring edge and IE 3000 cell switches','ie-2000-16tc-g-e','industrial-rep-secondary-edge'],
+      ['Reconnect redundant LAN B and verify delivery through either path','Cisco IE 4000 PRP RedBox','ie-4000-8gt4g-e','industrial-prp-redbox-lan-b'],
+      ['Restore the boundary clock domain and compare fresh timestamps','Cisco IE 5000 timing aggregation','ie-5000-12s12p-10g','industrial-ptp-boundary-domain'],
+      ['Change one cell’s published address and verify both machines','Cisco IE 2000 Layer 2 NAT switch','ie-2000-16tc-g-n','industrial-l2nat-overlap'],
+    ],
+  },
+  {
     id:'industrial-operations',
     title:'Industrial operations and security',
     objective:'Recover passive visibility, verify a reporting path during cabinet maintenance, and keep telemetry working as a vehicle moves between radios.',

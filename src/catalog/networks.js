@@ -1142,6 +1142,61 @@ const environments = [
     lab:'industrial-cell-segmentation',
   },
   {
+    name:'Installed industrial switching',
+    track:['installed-industrial-switching','Installed industrial switching learning path'],
+    flows:[
+      {
+        name:'Close a Resilient Ethernet Protocol ring',
+        story:'Follow the working path through two cells, then trace the parked return fiber to the second edge port on the same switch.',
+        nodes:[
+          ['Ring edge','IE 2000 primary and secondary trunks','Gi1/1 provides the existing path. Stage the secondary REP role on the shut Gi1/2 trunk before seating its return fiber.','ie-2000-16tc-g-e'],
+          ['Cell A and Cell B','Two IE 3000 regular members','Trace the working trunks and each cell sampler. The last cell provides the return fiber for the secondary edge.','ie-3000-8tc'],
+          ['Restored edge','Carrier and alternate forwarding role','Verify the link has carrier and REP elected a port that blocks the data loop.','ie-2000-16tc-g-e'],
+          ['Telemetry collector','Fresh reports from both cells','Read a new sample from each cell and confirm both still report through the primary path.'],
+        ],
+        lab:'industrial-rep-secondary-edge',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie2000/software/release/15_0_2_eb/configuration/guide/scg-ie2000/swrep.html',
+      },
+      {
+        name:'Restore a PRP RedBox’s second network',
+        story:'Follow the same reply over two independent LANs and observe how the RedBox presents one reply to a single-port workstation.',
+        nodes:[
+          ['Packaging controller','Native doubly attached PRP node','The controller sends a copy of each reply over each of its two independent Ethernet attachments.'],
+          ['LAN A and LAN B','Separate transport networks','Trace the healthy LAN A path and the parked panel end of LAN B. Keep the networks independent while repatching.'],
+          ['IE 4000 RedBox','Gi1/1 and Gi1/2 PRP channel and Gi1/5 interlink','Use ingress counter deltas around fresh replies to verify the RedBox passes one copy and discards the duplicate.','ie-4000-8gt4g-e'],
+          ['Maintenance workstation','Single Ethernet attachment','Test fresh reads when both paths are available, during the authorized LAN A isolation, and after both paths are restored.'],
+        ],
+        lab:'industrial-prp-redbox-lan-b',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/industrial/software/configuration/guide/b_prp_ie4k_5k.html',
+      },
+      {
+        name:'Recover a precision time boundary clock',
+        story:'Follow the grandmaster through the boundary clock to the recorder and compare it with the independent timing and ordinary data paths.',
+        nodes:[
+          ['Site grandmaster','IEEE 1588 Default Profile','Read the commissioned clock domain and source identity.'],
+          ['IE 5000 boundary clock','Upstream follower and downstream time source','Match the site domain, verify the selected grandmaster, and inspect the state of each PTP port.','ie-5000-12s12p-10g'],
+          ['Event recorder','PTP receiver and live Ethernet sender','Measure a fresh offset and collect a new upload. The two observations answer different questions.'],
+          ['Independent reference','Separate path to the same grandmaster','Take another timing sample on the reference path and compare its source with the repaired receiver.'],
+        ],
+        lab:'industrial-ptp-boundary-domain',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie4000/software/release/15-2_4_e/b_ptp_ie4k.html',
+      },
+      {
+        name:'Reach two machines with overlapping addresses',
+        story:'Trace two isolated machines with the same local address through separate Layer 2 NAT instances to the shared plant network.',
+        nodes:[
+          ['Cell A and B PLCs','Identical private addresses in separate cells','Read the local labels and distinguish the machine identities before changing the plant-facing alias.'],
+          ['IE 2000 cell uplinks','Per-cell NAT instance on Gi1/1 VLAN 240','Keep each instance bound to its own uplink. Replace the stale inside mapping for Cell B and preserve its HMI mapping.','ie-2000-16tc-g-n'],
+          ['Plant switch','Shared supervisory VLAN','The translated addresses are reachable on the plant side. Each approved alias identifies one PLC.'],
+          ['Supervisory HMI','Distinct aliases and a retired address','Probe both approved aliases to confirm they still reach the right PLCs, then check that the retired alias has stopped responding.'],
+        ],
+        lab:'industrial-l2nat-overlap',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie2000/software/release/15_0_2_eb/configuration/guide/scg-ie2000/l2nat.html',
+      },
+    ],
+    supporting:['Rack-mounted cell aggregation','Compare IE 4010 optical and PoE banks when several cabinets feed one plant rack.','ie4010'],
+  },
+  {
     name:'Industrial operations and security',
     track:['industrial-operations','Industrial operations and security learning path'],
     flows:[

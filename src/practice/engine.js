@@ -33,6 +33,10 @@ import { secureBranchLabs } from './secure-branch-labs.js';
 import { secureBranchBreakout } from './secure-branch-breakout.js';
 import { industrialEdgeLabs } from './industrial-edge-labs.js';
 import { industrialFleetLab } from './industrial-fleet-lab.js';
+import { industrialRepEdgeLab } from './industrial-rep-edge-lab.js';
+import { industrialPrpRedboxLab } from './industrial-prp-redbox-lab.js';
+import { industrialPtpDomainLab } from './industrial-ptp-domain-lab.js';
+import { industrialL2NatOverlapLab } from './industrial-l2nat-overlap-lab.js';
 import { broadbandSubscriberLabs } from './broadband-subscriber-labs.js';
 import { remotePhyLab } from './remote-phy-lab.js';
 import { mobileCoreLabs } from './mobile-core-labs.js';
@@ -194,6 +198,10 @@ export const scenarios = [
   secureBranchBreakout,
   ...industrialEdgeLabs,
   industrialFleetLab,
+  industrialRepEdgeLab,
+  industrialPrpRedboxLab,
+  industrialPtpDomainLab,
+  industrialL2NatOverlapLab,
   remotePhyLab,
   ...broadbandSubscriberLabs,
   mobileFronthaulLab,

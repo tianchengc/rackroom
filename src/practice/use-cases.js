@@ -9,7 +9,8 @@ export const useCases = [
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
       'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
-      'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair'],
+      'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
+      'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -59,12 +60,12 @@ export const useCases = [
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
-      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay'],
+      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
     description:'Bring up industrial, embedded, broadband, and mobile connectivity, then check the service at its source.',
-    areas:['Industrial networks','Embedded system networking','Broadband access','Mobile networks'],
+    areas:['Industrial networks','Installed industrial switching','Embedded system networking','Broadband access','Mobile networks'],
   },
   {
     id:'rehearse-failover', title:'Rehearse failover and recovery',
@@ -75,7 +76,7 @@ export const useCases = [
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
-      'ucs-vic-1467-uplink-pair'],
+      'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -92,7 +93,7 @@ export const useCases = [
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
-      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery'],
+      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap'],
   },
 ];
 
