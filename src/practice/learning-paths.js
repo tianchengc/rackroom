@@ -51,6 +51,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'industrial-edge',
+    title:'Industrial edge and field routing',
+    objective:'Commission legacy telemetry, verify a mobile gateway, recover a field uplink, and grant a vendor limited maintenance access.',
+    steps:[
+      ['Carry serial telemetry over a private WAN','Catalyst IR1101 cabinet router','ir1101','ir1101-serial-telemetry'],
+      ['Commission a vehicle telemetry router','Catalyst IR1800 vehicle router','ir1800','ir1800-fleet-ignition'],
+      ['Put primary and backup on separate routed ports','Catalyst IR8300 aggregation router','ir8300','ir8340-combo-wan-backup'],
+      ['Authorize one scheduled remote session path','Cisco Secure Equipment Access','sea','sea-vendor-maintenance-window'],
+    ],
+  },
+  {
     id:'small-office',
     title:'Small-office networking',
     objective:'Migrate wired access and guest Wi-Fi, then troubleshoot cloud management separately from user traffic.',

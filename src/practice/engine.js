@@ -25,6 +25,8 @@ import { providerTransportLabs } from './provider-transport-labs.js';
 import { iosXrDrainLab } from './ios-xr-isis-drain.js';
 import { secureBranchLabs } from './secure-branch-labs.js';
 import { secureBranchBreakout } from './secure-branch-breakout.js';
+import { industrialEdgeLabs } from './industrial-edge-labs.js';
+import { industrialFleetLab } from './industrial-fleet-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -59,6 +61,8 @@ export const scenarios = [
   iosXrDrainLab,
   ...secureBranchLabs,
   secureBranchBreakout,
+  ...industrialEdgeLabs,
+  industrialFleetLab,
 ];
 
 function diagnosticResult(definition, state, history) {
