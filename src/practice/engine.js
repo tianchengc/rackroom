@@ -97,6 +97,10 @@ import { ncsOpticalReflectometryLab } from './ncs-optical-reflectometry-lab.js';
 import { ncs2000RoadmDropLab } from './ncs2000-roadm-drop-lab.js';
 import { coherentZrpTurnupLab } from './coherent-zrp-turnup-lab.js';
 import { pluggableOlsCommissionLab } from './pluggable-ols-commission-lab.js';
+import { crossworkSrPolicyLab } from './crosswork-sr-policy-lab.js';
+import { crossworkServiceHealthLab } from './crosswork-service-health-lab.js';
+import { crossworkDataGatewayLab } from './crosswork-data-gateway-lab.js';
+import { crossworkWorkflowTimeoutLab } from './crosswork-workflow-timeout-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -203,6 +207,10 @@ export const scenarios = [
   ncs2000RoadmDropLab,
   coherentZrpTurnupLab,
   pluggableOlsCommissionLab,
+  crossworkSrPolicyLab,
+  crossworkServiceHealthLab,
+  crossworkDataGatewayLab,
+  crossworkWorkflowTimeoutLab,
 ];
 
 function diagnosticResult(definition, state, history) {

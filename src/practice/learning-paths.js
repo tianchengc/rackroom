@@ -349,6 +349,18 @@ export const learningPaths = [
     ],
   },
   {
+    id:'provider-automation',
+    title:'Provider automation',
+    objective:'Verify how a provider controller steers traffic, gathers service evidence, and coordinates a recoverable network change.',
+    steps:[
+      ['Reconcile the network source of truth before a service change','Cisco Crosswork NSO','crosswork-nso','nso-service-drift-change'],
+      ['Steer a selected service around planned maintenance','Cisco Crosswork Network Controller','crosswork-automation','crosswork-sr-policy-steering'],
+      ['Detect an SLA impairment on a forwarding service','Cisco Crosswork Network Controller','crosswork-automation','crosswork-service-health-probe'],
+      ['Restore a scoped dial-in telemetry session and its destination stream','Cisco Crosswork Network Controller','crosswork-automation','crosswork-data-gateway-telemetry'],
+      ['Recover a workflow after a provisioning request times out','Cisco Crosswork Workflow Manager','crosswork-workflow','crosswork-workflow-timeout-recovery'],
+    ],
+  },
+  {
     id:'optical-operations',
     title:'Optical transport operations',
     objective:'Trace Ethernet from its client handoff through the assigned wavelength or fiber. Use measurements and traffic to verify work on a shared optical path.',
