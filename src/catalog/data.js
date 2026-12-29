@@ -1,4 +1,5 @@
 import { mobileCoreSupportRows } from './support-wireless.js';
+import { observabilitySupport } from './support-compute.js';
 
 export const officialCatalog = 'https://www.cisco.com/site/us/en/products/index.html';
 export const officialSeriesIndex = 'https://www.cisco.com/c/en/us/products/a-to-z-series-index.html';
@@ -57,6 +58,12 @@ function family(id, name, role, layout, interfaces, path, link, entries) {
 }
 function domain(id, name, problem, families) {
   return {id, name, problem, families};
+}
+
+function splunkSupportProduct(slug,name) {
+  const id = 'support-observability-' + slug;
+  const {layout,purpose,interfaces,path,url} = observabilitySupport.rows.find(row=>row.id===id);
+  return {id,name,variant:layout,purpose,interfaces,path,source:url};
 }
 
 const mobileCoreProducts = mobileCoreSupportRows.map(({id,name,purpose,layout,interfaces,path,url})=>
@@ -808,7 +815,7 @@ export const domains = [
           ['External connectivity','Internal links or configured external connectors','A System Bridge can reach outside the virtual environment. Select the intended boundaries before starting a rehearsal.'],
         ]},
     ]),
-    family('observability','Digital experience & telemetry','Network, application, and event visibility','service',[
+    family('observability','Network experience','Network path and end-user visibility','service',[
       service('Signal source','Probes, agents, or logs','Collect information from managed devices, instrumentation, or tests run from selected vantage points.'),
       service('Analysis','Dashboards, search, and alerts','Correlate timing and scope before deciding whether an application, link, provider, or dependency is responsible.'),
     ],['Endpoint or agent','Telemetry platform','Incident responder'],'/observability/index.html',[
@@ -821,10 +828,80 @@ export const domains = [
           ['Endpoint Agent','User device vantage point','Observe experience on a supported user device. The local Wi-Fi, VPN, and resolver can differ from an Enterprise Agent’s test path.'],
           ['Measurements','HTTP phases, end-to-end loss, and path trace','Compare like-for-like intervals. A missing intermediate-hop reply alone does not identify where end-to-end traffic was lost.'],
         ]},
-      ['splunk','Splunk Platform','Index and search logs or events from network, infrastructure, and application sources.'],
-      ['splunk-observability','Splunk Observability Cloud','Follow metrics and traces across applications and services.'],
-      ['appdynamics','Splunk AppDynamics','Trace application transactions and the components contributing to a slowdown.'],
-      ['spaces','Cisco Spaces','Use supported wireless and IoT signals for physical-space analytics and services.'],
+    ]),
+    family('telemetry-platform','Data collection and indexing','Source ingestion, index routing, and search','service',[
+      ['Ingestion','Forwarding or HTTP Event Collector','Verify that the receiving service accepted the payload, then check which index received it.'],
+      ['Search','Index, source, time window, and permissions','Compare a fresh source event with the indexed record before interpreting an empty dashboard.'],
+    ],['Device or application','Collector','Splunk index','Search or dashboard'],'https://help.splunk.com/en/data-management',[
+      ['splunk','Splunk Platform','Collect and search machine data. Splunk Enterprise runs in a customer-managed environment and Splunk Cloud Platform provides managed indexing and search.'],
+      {id:'support-observability-enterprise',name:'Splunk Enterprise',variant:'service',
+        purpose:'Run customer-managed indexing and search. Follow data from a source through collection and parsing, then confirm that the same event is visible to the intended search role.',
+        source:'https://help.splunk.com/en/splunk-enterprise/get-data-in/collect-http-event-data/set-up-and-use-http-event-collector-in-splunk-web',
+        path:['Source event','Collector or forwarder','Splunk Enterprise indexer','Search and Reporting'],interfaces:[
+          ['Intake','HTTP Event Collector or supported input','Check the configured endpoint, token, and scope. Match the received payload to the source and current observation window.'],
+          ['Indexing','Indexed source, sourcetype, and index','Confirm the event reached the expected index with its source and timestamp. The collection response is one piece of evidence.'],
+          ['Search','Search head, index filter, and role','Run a search for the exact new event. If it appears in one index and the target dashboard searches another, inspect source routing.'],
+        ]},
+      splunkSupportProduct('cloud-platform','Splunk Cloud Platform'),
+      {id:'splunk-sc4s',name:'Splunk Connect for Syslog',variant:'service',
+        purpose:'Receive syslog from network and other devices, classify supported formats, and deliver the records to an approved Splunk HTTP Event Collector.',
+        source:'https://splunk.github.io/splunk-connect-for-syslog/main/sources/vendor/Cisco/cisco_ios/',
+        path:['IOS XE device','SC4S syslog listener','HTTP Event Collector','Splunk index'],interfaces:[
+          ['Syslog listener','Device-side message delivery','Confirm the event left the right source and appeared at the collector. Compare sender identity and timestamp on both sides.'],
+          ['Cisco IOS classification','Vendor defaults and source-specific overrides','Check the expected sourcetype and effective index. An override can route one device differently while the collector keeps receiving events.'],
+          ['HEC delivery','Collector to Splunk','Verify the new record reached the expected index. Keep unrelated devices on their approved routes.'],
+        ]},
+    ]),
+    family('application-observability','Application and user experience monitoring','Request traces, infrastructure metrics, and user tests','service',[
+      ['Instrumentation','Agents, probes, or OpenTelemetry','Identify where measured requests or metrics originate and what fields connect them across systems.'],
+      ['Dependency analysis','Transactions, traces, and network measurements','Compare matching time windows and follow the affected request into the component that adds delay.'],
+    ],['User request','Instrumented service','Observability tool','Incident responder'],'https://help.splunk.com/en/splunk-observability-cloud',[
+      ['splunk-observability','Splunk Observability Cloud','Explore application performance, infrastructure metrics, and real or synthetic user experience. Compare the vantage point and scope of each signal.'],
+      splunkSupportProduct('apm','Splunk Application Performance Monitoring'),
+      splunkSupportProduct('infrastructure-monitoring','Splunk Infrastructure Monitoring'),
+      splunkSupportProduct('rum','Splunk Real User Monitoring'),
+      splunkSupportProduct('synthetics','Splunk Synthetic Monitoring'),
+      {id:'appdynamics',name:'Splunk AppDynamics',variant:'service',
+        purpose:'Monitor business transactions through instrumented application tiers. Compare a slow transaction with its normal baseline and trace the delayed request into the affected dependency.',
+        source:'https://help.splunk.com/en/appdynamics-saas',
+        path:['Application request','Instrumented tiers and dependencies','AppDynamics controller','Transaction snapshots and network evidence'],interfaces:[
+          ['Business Transactions','Response time, errors, and baseline','Compare the affected transaction with a known healthy transaction and the expected range for the same window.'],
+          ['Transaction snapshot','Exit call and correlated downstream call graph','An outbound call’s duration includes more than transport time. Examine the downstream operation and compare it with the independent network measurements.'],
+          ['Network Visibility','TCP latency and packet loss','Compare link evidence with affected request time. Confirm the fault by retesting the transaction and a control request after the scoped change.'],
+        ]},
+    ]),
+    family('service-health','Service health and incident operations','Service dependencies, indicators, and incident context','service',[
+      ['Service model','Entities and dependencies','Identify the hosts, paths, and other services that contribute to the service being measured.'],
+      ['Health indicators','Search, thresholds, and observed state','Read the underlying measurements and independently test the customer path.'],
+    ],['Telemetry sources','Service model and indicators','Service Analyzer','Operations team'],'https://help.splunk.com/en/splunk-it-service-intelligence',[
+      {id:'support-observability-itsi',name:'Splunk IT Service Intelligence',variant:'service',
+        purpose:'Measure operational service health using dependencies, entities, and key performance indicators built from telemetry in Splunk.',
+        source:'https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/visualize-and-assess-service-health/5.0/create-services/define-entity-rules-for-a-service-in-itsi',
+        path:['Indexed measurements','Entity aliases and services','KPI search and threshold','Service Analyzer'],interfaces:[
+          ['Entity rules','Field and alias matches','Preview the matching hosts. Separate production dependencies from test sources without losing production coverage.'],
+          ['Key performance indicator','KPI search and entity filter','Check the source data, the field used to split or filter by entity, and whether the KPI uses the service’s currently matched entities.'],
+          ['Service Analyzer','Service health and underlying KPIs','Compare an alarm with an independent test, then confirm the service still reports an intentional in-scope degradation.'],
+        ]},
+    ]),
+    family('facility-telemetry','Facility and edge telemetry','Environmental signals and physical-space visibility','service',[
+      ['Local measurement','Built-in, attached, or networked sensor','Verify a current reading from the intended device and preserve its units and identity.'],
+      ['Delivery','Network path and configured receiver','Check local sensor status, transport, and whether the value appears in the expected platform.'],
+    ],['Sensor','Edge gateway or service','Telemetry receiver','Facilities operations'],'https://help.splunk.com/en/splunk-cloud-platform/ot-intelligence',[
+      {id:'support-observability-edge-hub',name:'Splunk Edge Hub',variant:'compact',
+        purpose:'Collect environmental readings at the point of measurement and send them to a configured Splunk platform. Compare local readings, network connectivity, and metrics indexing independently.',
+        source:'https://help.splunk.com/en/splunk-cloud-platform/ot-intelligence/administer-splunk-edge-hub-os/2.6/get-started/installation-and-configuration-overview-for-splunk-edge-hub-os',
+        path:['Onboard or compatible external sensor','Splunk Edge Hub','HTTP Event Collector','Splunk metrics index'],interfaces:[
+          ['Local sensor input','Onboard and supported external sensors','Read values at the device before checking the server. Compare the expected sensor, units, and sampling window.'],
+          ['Wired delivery','Ethernet and configured receiver','Check link, address, gateway, and reachability to the approved receiver. Confirm the device remains powered while moving its network lead.'],
+          ['Metrics verification','Splunk App for Edge Hub and metrics indexes','Compare recent device measurements with the correct hub identity and metrics series.'],
+        ]},
+      {id:'spaces',name:'Cisco Spaces',variant:'service',
+        purpose:'Use supported wireless and IoT signals to understand activity and device presence in physical spaces.',
+        source:'https://spaces.cisco.com/platform/',
+        path:['Wireless or IoT infrastructure','Cisco Spaces integration','Location or occupancy application'],interfaces:[
+          ['Source integration','Supported wireless and IoT signals','Check which infrastructure and locations send the signals your application uses.'],
+          ['Location context','Sites, floors, and physical zones','Confirm placement and configuration when an activity record appears in the wrong physical area.'],
+        ]},
     ]),
   ]),
 ];

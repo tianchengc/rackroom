@@ -25,7 +25,7 @@ export const splunkEdgeHubTelemetryLab = lab({
     'Readings and requests in this training ticket are simulated. A fresh sampling check represents one complete local reading, collection, and indexing interval.',
   ],
   nodes:[
-    node('hub','EDGE-HUB-FAC-01','Splunk Edge Hub running on its adapter with a wired uplink','support-observability-edge-hub'),
+    node('hub','EDGE-HUB-FAC-01','Splunk Edge Hub running on its adapter with a wired uplink','splkeh201gl'),
     node('staging','COMMISSIONING JACK','VLAN 506 with a local management path'),
     node('monitoring','MONITORING JACK','Approved VLAN 507 and pilot reservation','ie-3400-8t2s-e'),
     node('edge','FACILITIES FIREWALL','Scoped egress between the monitoring network and collector','sf1200'),

@@ -74,7 +74,7 @@ export const splunkNetworkLogsLab = lab({
   nodes:[
     node('pilot','ASW-FLOOR3','Promoted Catalyst 9300 running IOS XE','c9300-24t'),
     node('bench','ASW-BENCH','Cisco bench switch with a continuing lab index assignment','c9300-24t'),
-    node('collector','SC4S COLLECTOR','Syslog ingestion, Cisco classification, and source-specific Splunk metadata'),
+    node('collector','SC4S COLLECTOR','Syslog ingestion, Cisco classification, and source-specific Splunk metadata','splunk-sc4s'),
     node('splunk','SPLUNK ENTERPRISE','HTTP Event Collector and authorized index search','support-observability-enterprise'),
     node('dashboard','NETWORK OPS DASHBOARD','Operational search limited to the netops index'),
   ],

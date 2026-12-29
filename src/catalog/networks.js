@@ -879,6 +879,61 @@ const environments = [
     supporting:['Fabric policy controller','APIC publishes endpoint classification and contracts to an ACI fabric. Verify the resulting state at the leaf that handles the endpoint.','apic'],
   },
   {
+    name:'Service observability',
+    track:['service-observability','Service observability learning path'],
+    flows:[
+      {
+        name:'Cisco syslog to a Splunk index',
+        story:'Follow a new switch event through syslog classification and collection into the index the operations dashboard actually searches.',
+        nodes:[
+          ['Catalyst access switch','Numbered IOS XE syslog event','Record the emitter and send a fresh event. Compare its timestamp and sequence across the processing path.','c9300-24t'],
+          ['Splunk Connect for Syslog','Cisco classification and source overrides','Confirm the selected sourcetype and check whether an exception changes the destination index for just this switch.','splunk-sc4s'],
+          ['Splunk Enterprise','HTTP Event Collector and indexing','Check whether the record was accepted and indexed in the expected location with source and time intact. An authorized test switch keeps its own index.','support-observability-enterprise'],
+          ['Network operations dashboard','Scoped search across indexed records','Find the fresh floor switch event in the production view. Confirm the old event stayed in its original index.','splunk'],
+        ],
+        lab:'splunk-network-log-pipeline',
+        reference:'https://splunk.github.io/splunk-connect-for-syslog/main/sources/vendor/Cisco/cisco_ios/',
+      },
+      {
+        name:'Edge Hub measurement to a metrics index',
+        story:'Trace a local temperature reading from the powered hub through a wired monitoring network to Splunk.',
+        nodes:[
+          ['Splunk Edge Hub','Onboard environmental sensor','Read the temperature on the powered device. The onboard sensor can still record a local value during an Ethernet fault.','splkeh201gl'],
+          ['Industrial access switch','Approved monitoring VLAN','Move the Ethernet lead to the monitoring jack and verify the pilot’s reserved address and gateway.','ie-3400-8t2s-e'],
+          ['Facilities firewall','Scoped collector egress','Permit this pilot’s connection to the authorized HEC endpoint and retain the unrelated destination denial.','sf1200'],
+          ['Splunk Enterprise','HEC and metrics index','Compare HEC acceptance with a fresh temperature indexed for the same device and window.','support-observability-enterprise'],
+        ],
+        lab:'splunk-edge-hub-telemetry',
+        reference:'https://help.splunk.com/en/splunk-cloud-platform/ot-intelligence/administer-splunk-edge-hub-os/2.6/get-started/installation-and-configuration-overview-for-splunk-edge-hub-os',
+      },
+      {
+        name:'AppDynamics transaction and downstream dependency',
+        story:'Follow the slow shipping quote beyond the entry tier, then compare application processing with the same-window network measurements.',
+        nodes:[
+          ['Warehouse request','Shipping Quote and Label Status','Compare the customer’s request time with a healthy neighboring request through the same fabric.'],
+          ['Instrumented API','Business Transaction and exit call','Find where the extra time first appears, then follow the correlated snapshot into Fulfillment.','appdynamics'],
+          ['Fabric path','Independent TCP latency and loss','Check whether transport delay could account for the backend slowdown before selecting a standby path.','nexus9300'],
+          ['Fulfillment dependency','Scoped rollback and application verification','Restore the approved endpoint, repeat the affected quote and the control lookup, and check the active release policy.','appdynamics'],
+        ],
+        lab:'appdynamics-dependency-triage',
+        reference:'https://help.splunk.com/en/appdynamics-saas/application-performance-monitoring/25.8.0/business-transactions/troubleshoot-business-transaction-performance-with-transaction-snapshots/view-transaction-snapshots',
+      },
+      {
+        name:'ITSI service health from entity measurements',
+        story:'See why an application can look unhealthy in a dashboard when its service model includes a test host.',
+        nodes:[
+          ['Production and load-test hosts','Indexed response measurements','Read the contributing rows, comparing the highest latency sample with the host names and environment.','support-observability-enterprise'],
+          ['Splunk IT Service Intelligence','Service entity rules and KPI filter','Preview the matched aliases. Keep both production members and exclude the unrelated test harness from the production KPI.','support-observability-itsi'],
+          ['Service Analyzer','Health indicator and isolated replay','Refresh the expected service state. Replay a genuinely slow production sample and verify the original threshold still detects it.','support-observability-itsi'],
+          ['Independent checkout probe','Synthetic customer path','Check the customer transaction separately from the service model and preserve the unrelated Load Test service.','support-observability-synthetics'],
+        ],
+        lab:'splunk-itsi-service-health',
+        reference:'https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/visualize-and-assess-service-health/5.0/create-services/define-entity-rules-for-a-service-in-itsi',
+      },
+    ],
+    supporting:['Splunk Observability Cloud','Application, infrastructure, and digital experience tools provide their own measurement paths. Compare the signal they collect and the vantage point used by the investigation.','splunk-observability'],
+  },
+  {
     name:'Network visibility and assurance',
     track:['network-assurance','Network visibility and assurance learning path'],
     flows:[
