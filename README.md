@@ -6,7 +6,7 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
-The homepage links to [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and puts the steps in order. Select a track to bookmark or share its direct link.
+The homepage links to the [CCNA practice track](outputs/labs.html#learning-paths/ccna), with exercises grouped by infrastructure, switching, routing, services and security, and network operations. Switch tracks to explore other [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and has a bookmarkable link.
 
 The [Cisco device guide](outputs/device-guide.html) groups products by network domain, product family, and product. Select an interface or open a network map to follow traffic across a campus, wireless network, branch WAN, data center, industrial cell, provider network, small office, storage fabric, or voice network. The maps link to product illustrations and practice tickets. The 3D figures illustrate major connections and form factors. Use the linked Cisco references and A–Z index for exact port layouts, SKUs, and lifecycle details.
 
@@ -107,6 +107,8 @@ The [network automation and change control track](outputs/labs.html#learning-pat
 The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
 
 The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.
+
+The [CCNA practice track](outputs/labs.html#learning-paths/ccna) includes a switch SSH console, an IPv4 floating static route exercise, an OSPFv3 branch, an IPv4 extended ACL, and Dynamic ARP Inspection. The [CCNA network map](outputs/device-guide.html#network-maps) traces the corresponding traffic. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
 
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
