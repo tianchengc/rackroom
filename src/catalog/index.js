@@ -337,6 +337,10 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {iosxe:'Cisco IOS XE · Device operations and configuration',
+    'iosxe-bgp-path-policy':'BGP path policy · Neighbor-specific route attributes',
+    'iosxe-bgp-prefix-limit':'BGP prefix protection · Limit and recovery',
+    'iosxe-policy-based-routing':'Tracked PBR · Flow classification and fallback'},
   {c9800:'Catalyst 9800 · Controller interfaces and model selector',
     c9800cl:'Catalyst 9800-CL · Virtual interfaces and DMZ attachment',
     'c9800-mobility':'Guest anchoring · Campus-to-DMZ mobility',
