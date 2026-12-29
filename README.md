@@ -92,6 +92,8 @@ The [firewall operations track](outputs/labs.html#learning-paths/firewall-operat
 
 The [identity and network access track](outputs/labs.html#learning-paths/identity-access) starts with wired 802.1X, then covers profiling and targeted reauthentication for a headless endpoint, RADIUS backup and critical access, inline TrustSec group tags, and TACACS+ command authorization, accounting, and emergency access.
 
+The [cloud and web security track](outputs/labs.html#learning-paths/cloud-web-security) covers public and private DNS routing with Umbrella, a Duo Trusted Endpoints pilot, a private application served by two Secure Access Resource Connectors, and a physical patch and browser cutover to a replacement Secure Web Appliance.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls

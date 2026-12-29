@@ -148,6 +148,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'cloud-web-security',
+    title:'Cloud and web security',
+    objective:'Verify which service receives a request, which policy controls it, and whether the approved destination is reachable.',
+    steps:[
+      ['Verify protected public DNS and local private DNS','Cisco Umbrella','umbrella','umbrella-roaming-dns-policy'],
+      ['Pilot device trust for one finance application','Cisco Duo','duo','duo-trusted-endpoints-payroll-pilot'],
+      ['Restore access through the private app connector group','Cisco Secure Access','secure-access','secure-access-private-app-connector'],
+      ['Repatch and commission an explicit web proxy','Cisco Secure Web Appliance','series-security-web-security-appliance','secure-web-explicit-proxy-staging'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

@@ -45,6 +45,10 @@ import { iseDeviceAdminLab } from './ise-device-admin-lab.js';
 import { iseProfilingLab } from './ise-profiling-lab.js';
 import { iseRadiusResilienceLab } from './ise-radius-resilience-lab.js';
 import { iseTrustSecLab } from './ise-trustsec-lab.js';
+import { duoTrustedEndpointLab } from './duo-trusted-endpoint-lab.js';
+import { secureAccessPrivateAppLab } from './secure-access-private-app-lab.js';
+import { secureWebProxyLab } from './secure-web-proxy-lab.js';
+import { umbrellaDnsSecurityLab } from './umbrella-dns-security-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -99,6 +103,10 @@ export const scenarios = [
   iseRadiusResilienceLab,
   iseTrustSecLab,
   iseDeviceAdminLab,
+  umbrellaDnsSecurityLab,
+  duoTrustedEndpointLab,
+  secureAccessPrivateAppLab,
+  secureWebProxyLab,
 ];
 
 function diagnosticResult(definition, state, history) {
