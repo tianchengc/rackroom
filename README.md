@@ -228,6 +228,8 @@ The [Catalyst 9800 wireless operations track](outputs/labs.html#learning-paths/c
 
 The [IOS XE enterprise routing track](outputs/labs.html#learning-paths/iosxe-enterprise-routing) covers using local preference to move one destination prefix, recovering a BGP session after maximum-prefix protection activates, and steering one branch flow through a tracked next hop. The [IE9300 recorder ticket](outputs/labs.html#lab/ie9300-ptp-access-port) adds a 3D copper patch exercise. Move the recorder to a port with PTP support, then check fresh event timestamps and the adjacent camera’s service.
 
+The [Catalyst IE3500 access track](outputs/labs.html#learning-paths/ie3500-access) covers moving 100BASE-FX telemetry to a supported expansion SFP, moving an X-coded M12 camera lead to the prepared 4-pair PoE port, and closing an IE3505 High-availability Seamless Redundancy ring. Verify fresh field reads, camera diagnostics, or ring counters alongside the protected connections.
+
 The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco devices to foundational tickets across infrastructure, switching, routing, services, security, and network operations. Troubleshoot for real outcomes such as dual-stack HTTPS, DNS mail delivery, a scoped WPA2-Personal WLAN, storm-control recovery, and a switch port change guided by current evidence. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
 
 The [campus resilience track](outputs/labs.html#learning-paths/campus-resilience) covers Root Guard, one-way BPDU loss and Loop Guard, broadcast OSPF designated-router election, and gateway recovery with HSRP and VRRP. Verify the control-plane state and the application path during each change.

@@ -1509,6 +1509,49 @@ const environments = [
     lab:'industrial-cell-segmentation',
   },
   {
+    name:'Catalyst IE3500 access operations',
+    track:['ie3500-access','Catalyst IE3500 access operations learning path'],
+    flows:[
+      {
+        name:'Bring a legacy optical recorder into a new cabinet',
+        story:'Follow a 100BASE-FX field lead through an expansion optic and the cabinet’s independent 10 GbE plant uplink.',
+        nodes:[
+          ['Temperature recorder','Duplex LC multimode','The recorder has a fixed 100BASE-FX handoff. Identify the compatible receiver at the cabinet.'],
+          ['IE3500 expansion','100 Mb/s SFP and VLAN assignment','Find the supported optics in the module and connect the recorder to the port assigned to its telemetry VLAN.','iem-3500-8s'],
+          ['IE3500 base','Side expansion connector and 1/10 GbE uplinks','Traffic moves from the expansion through the base switch. Trace the working plant uplink and the independent line terminal.','ie-3500-8t3x-e'],
+          ['Plant distribution','Existing trunk and service path','Verify that the plant still forwards the terminal traffic and carries fresh recorder telemetry.','c9500-48y4c'],
+        ],
+        lab:'ie3500-expansion-handoff',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/ie3500-rugged-series/ie3500-rugged-series-ds.html',
+      },
+      {
+        name:'Recover the full power grant for an M12 camera',
+        story:'Follow an X-coded M12 lead from a low-power camera session to the port that supplies its full power requirement.',
+        nodes:[
+          ['Yard camera','X-coded M12 copper','The camera can stream in a low-power mode. Its self-test adds the heater and PTZ load.'],
+          ['Sealed IE3500H','PoE+ and 4-pair PoE port banks','Match the keyed lead to the prepared high-power port, then confirm the port state and allocated watts.','ie-3500h-12p2mu2xa'],
+          ['Video network','Access VLAN and optical uplink','Trace the assigned VLAN to the video recorder. The staging port can supply power in a different VLAN.'],
+          ['Video recorder','New video and camera diagnostic','Test full yard service and confirm that the adjacent overview camera continues to stream.'],
+        ],
+        lab:'ie3500h-camera-power',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/ie3500-heavy-duty-series/ie3500-heavy-duty-series-ds.html',
+      },
+      {
+        name:'Close a ring and rehearse one failed leg',
+        story:'Trace the two directions of an HSR ring and the single Ethernet attachment of the maintenance workstation.',
+        nodes:[
+          ['Maintenance workstation','Ordinary Ethernet attachment','A single Ethernet lead connects to the RedBox interlink. The workstation sends ordinary Ethernet frames.'],
+          ['IE3505 RedBox','HSR ports Gi1/4 and Gi1/5','The RedBox handles HSR framing for the workstation and suppresses duplicate replies before they cross the interlink.','ie-3505-8t3s-e'],
+          ['Industrial ring','Two directions around the ring','Connect the second ring lead. Observe which ingress counters increment before, during, and after the replayed fault.','ie3505'],
+          ['Remote controller','Native HSR endpoint','Verify one delivered reply per request while each surviving ring path can carry the return traffic.'],
+        ],
+        lab:'ie3505-hsr-ring-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/IIOT/switches/ie35xx/sw-config-guide/26-1-1/ie3500-262x-cg/m-hsr-ie9300.html',
+      },
+    ],
+    supporting:['Plant aggregation','An IE9300 can collect optical and copper handoffs from the cabinet and field switches into the rest of the plant.','ie9300'],
+  },
+  {
     name:'Installed industrial switching',
     track:['installed-industrial-switching','Installed industrial switching learning path'],
     flows:[

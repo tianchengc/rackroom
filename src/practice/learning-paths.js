@@ -229,6 +229,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'ie3500-access',
+    title:'Catalyst IE3500 access operations',
+    objective:'Check media compatibility in a cabinet, restore full power to a sealed field camera, and verify delivery through a single ring fault.',
+    steps:[
+      ['Move a legacy fiber lead to the supported expansion SFP','IEM-3500-8S expansion module','iem-3500-8s','ie3500-expansion-handoff'],
+      ['Move an X-coded M12 camera lead and verify the 4-pair PoE grant','Cisco IE-3500H-12P2MU2XA','ie-3500h-12p2mu2xa','ie3500h-camera-power'],
+      ['Close an HSR ring and test one broken leg','Cisco IE-3505-8T3S-E','ie-3505-8t3s-e','ie3505-hsr-ring-recovery'],
+    ],
+  },
+  {
     id:'installed-industrial-switching',
     title:'Installed industrial switching',
     objective:'Restore redundant cell paths, recover a precision clock, and expose two machines with overlapping addresses to the same monitoring station.',

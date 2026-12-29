@@ -65,6 +65,9 @@ import { iosxeBgpLocalPrefLab } from './iosxe-bgp-local-pref-lab.js';
 import { iosxeBgpMaxPrefixLab } from './iosxe-bgp-max-prefix-lab.js';
 import { iosxePbrTrackingLab } from './iosxe-pbr-tracking-lab.js';
 import { ie9300PtpAccessLab } from './ie9300-ptp-access-lab.js';
+import { ie3500ExpansionLab } from './ie3500-expansion-lab.js';
+import { ie3500hCameraPowerLab } from './ie3500h-camera-power-lab.js';
+import { ie3505HsrRingLab } from './ie3505-hsr-ring-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -259,6 +262,9 @@ export const scenarios = [
   iosxeBgpMaxPrefixLab,
   iosxePbrTrackingLab,
   ie9300PtpAccessLab,
+  ie3500ExpansionLab,
+  ie3500hCameraPowerLab,
+  ie3505HsrRingLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,

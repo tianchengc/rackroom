@@ -6,6 +6,7 @@ export function createPatchView(host,renderer,control,activate,close) {
   const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
   const hdmi = control.medium === 'hdmi';
+  const m12 = control.medium === 'm12-x';
   const drive = control.medium === 'drive';
   const dac = control.medium === 'dac';
   const stackwise = control.medium === 'stackwise';
@@ -81,7 +82,8 @@ export function createPatchView(host,renderer,control,activate,close) {
   for (const [index,port] of ports.entries()) {
     const x = (index-(ports.length-1)/2)*1.42;
     block('shell',[drive ? 1.08 : analog ? .67 : .82,drive ? .48 : .59,.11],[x,.28,.087]);
-    const jack = hdmi ? hdmiConnector('metal',.68,.28,.10,x,.28,.15)
+    const jack = m12 ? fastener('metal',.31,.14,x,.28,.12)
+      : hdmi ? hdmiConnector('metal',.68,.28,.10,x,.28,.15)
       : block('opening',[drive ? .96 : analog ? .50 : .65,drive ? .34 : .44,.16],[x,.28,.12]);
     jack.userData.port = port.value;
     if (drive) {
@@ -89,6 +91,12 @@ export function createPatchView(host,renderer,control,activate,close) {
     } else if (fiber) {
       block('metal',[simplex ? .31 : .56,.28,.035],[x,.28,.191]);
       for (const offset of simplex ? [0] : [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
+    } else if (m12) {
+      fastener('opening',.24,.13,x,.28,.16);
+      for (const angle of [-Math.PI/4,Math.PI/4]) {
+        const divider = block('metal',[.32,.025,.016],[x,.28,.234]);
+        divider.rotation.z = angle;
+      }
     } else if (hdmi) {
       hdmiConnector('opening',.57,.19,.024,x,.28,.202);
       block('contact',[.34,.023,.012],[x,.28,.222]);
@@ -112,10 +120,12 @@ export function createPatchView(host,renderer,control,activate,close) {
     overlay.append(button);
     sockets.push({port,x,button,jack});
   }
-  const plug = hdmi ? hdmiConnector('plug',.53,.18,.46,0,0,0)
+  const plug = m12 ? fastener('metal',.25,.46,0,0,0)
+    : hdmi ? hdmiConnector('plug',.53,.18,.46,0,0,0)
     : drive ? block('metal',[.87,.28,.74],[0,0,0])
     : block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack || dac ? .22 : .29,.46],[0,0,0]);
-  const boot = block('shell',drive ? [.76,.164,.06] : [simplex ? .17 : .29,.22,.24],[0,0,0]);
+  const boot = m12 ? fastener('plug',.17,.24,0,0,0)
+    : block('shell',drive ? [.76,.164,.06] : [simplex ? .17 : .29,.22,.24],[0,0,0]);
   const pullTab = control.medium==='stack' || dac ? block('plug',[.20,.04,.32],[0,0,0]) : null;
   const stackScrews = stackwise ? [-.35,.35].map(offset => ({
     offset,

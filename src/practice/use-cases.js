@@ -2,7 +2,7 @@ export const useCases = [
   {
     id:'trace-and-patch', title:'Trace and patch a link',
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
-    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations'],
+    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Catalyst IE3500 access operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
@@ -78,7 +78,7 @@ export const useCases = [
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
     description:'Bring up industrial, embedded, broadband, and mobile connectivity, then check the service at its source.',
-    areas:['Industrial networks','Installed industrial switching','Embedded system networking','Broadband access','Mobile networks'],
+    areas:['Industrial networks','Installed industrial switching','Embedded system networking','Broadband access','Mobile networks','Catalyst IE3500 access operations'],
   },
   {
     id:'rehearse-failover', title:'Rehearse failover and recovery',
@@ -90,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
