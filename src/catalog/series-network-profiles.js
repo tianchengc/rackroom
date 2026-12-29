@@ -422,13 +422,17 @@ export const networkProfiles = {
      ['Output connection','Model-specific optical or RF path','Follow the output to the next stage and compare the appropriate level and signal measurements.']],
     ['Headend equipment','Optoelectronic component','Optical or RF distribution','Access node'],
   ),
-  'prime-network-control-system-series-appliances': profile(
-    'Recognize a legacy Prime Network Control System appliance used to manage wired and wireless infrastructure. It sits on the management network and reports on devices that carry client traffic.',
-    'server',
-    [['Management attachment','Ethernet management network','Connect the management server to the network from which it can reach the managed devices.'],
-     ['Infrastructure data','Monitoring and device-management protocols','Check discovery and collection between the appliance and each switch or wireless controller.']],
-    ['Network administrator','Prime NCS appliance','Wired or wireless infrastructure'],
-  ),
+  'prime-network-control-system-series-appliances': {
+    ...profile(
+      'Recognize PRIME-NCS-APL-K9, the first-generation appliance for installed Prime Network Control System and older Prime Infrastructure deployments.',
+      'service',
+      [['Management attachment','Ethernet management network','Trace the server’s network to the switches, routers, and wireless controllers it monitors.'],
+       ['Infrastructure data','Inventory and management protocols','Check which devices the legacy system can collect before planning an inventory transfer.'],
+       ['Appliance and release compatibility','First-generation hardware lifecycle','Record the installed appliance PID and release. Cisco’s Prime Infrastructure 3.10 compatibility list begins with the second-generation Prime appliance.']],
+      ['Network administrator','Prime NCS appliance','Wired or wireless infrastructure'],
+    ),
+    reference:'https://www.cisco.com/c/en/us/products/collateral/wireless/prime-network-control-system-series-appliances/eos-eol-notice-c51-733312.html',
+  },
   'prisma-d-pon': profile(
     'Identify a legacy Prisma D-PON deployment combining fiber access with distributed cable services. Trace the passive optical path and where it delivers service to subscriber equipment.',
     'optical',

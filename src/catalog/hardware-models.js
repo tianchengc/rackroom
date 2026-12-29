@@ -12,6 +12,7 @@ import { installedCompactCatalystModels } from './hardware-catalyst-compact-inst
 import { catalystBuildingEdgeModels } from './hardware-catalyst-building-edge.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
+import { primeInfrastructureHardwareModels } from './hardware-prime-infrastructure.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { catalyst9400ExpansionModels } from './hardware-catalyst9400.js';
 import { catalyst9600ExpansionModels } from './hardware-catalyst9600.js';
@@ -457,6 +458,7 @@ export const hardwareModels = [
   ...iseHardwareModels,
   ...networkAnalyticsHardwareModels,
   ...catalystCenterHardwareModels,
+  ...primeInfrastructureHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,
   ...merakiMrHardwareModels,
