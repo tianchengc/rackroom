@@ -5,6 +5,7 @@ import { asr9000ModularModels } from './hardware-asr9000-modular.js';
 import { asr9000SatelliteModels } from './hardware-asr9000-satellites.js';
 import { ata190HardwareModels } from './hardware-ata190.js';
 import { c1000Models } from './hardware-c1000.js';
+import { ciscoMediaPlayerModels } from './hardware-cisco-media-players.js';
 import { installedCompactCatalystModels } from './hardware-catalyst-compact-installed.js';
 import { catalystBuildingEdgeModels } from './hardware-catalyst-building-edge.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
@@ -395,6 +396,7 @@ export const hardwareModels = [
   ...ethernetSfpModels,
   ...ethernetQsfpModels,
   ...c1000Models,
+  ...ciscoMediaPlayerModels,
   ...installedCompactCatalystModels,
   ...catalystBuildingEdgeModels,
   ...modelsFor('c9200',catalog9200,installation9200),

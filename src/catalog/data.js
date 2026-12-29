@@ -1496,6 +1496,48 @@ export const domains = [
         ]},
     ]),
   ]),
+  domain('video-signage','Video & signage','Deliver managed content and live video from a source to a display.',[
+    family('vision-signage','Cisco Vision digital signage','Venue content, live channels, players, and displays','service',[
+      service('Management network','Content, channel, and player operations','Verify connectivity and the assigned player and channel separately from live video delivery.'),
+      service('Wired video delivery','IP multicast and access switching','Follow the channel from its source to the receiver VLAN. Inspect membership, querier state, and the upstream path when playback fails.'),
+      service('Display connection','Local HDMI output','Trace the output on the player to the active input on the display. Use a locally stored test sample to check this segment.'),
+    ],['Content or video headend','Venue network','Cisco Vision digital media player','Display'],
+      'https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/design-guides/CV-SignageSolution-NetworkReq/CiscoVisionSolutionDIGv1-2-newTemplate.html',[
+      {id:'cisco-vision-director',name:'Cisco Vision Dynamic Signage Director',
+        purpose:'Assign content and live channels to venue players, check their status, and compare management and playback observations across displays.',
+        path:['Content operator','Cisco Vision Director','Assigned player and location','Display verification'],interfaces:[
+          service('Content and channel assignment','Playlists, scripts, and live channels','Identify what the chosen location should show before comparing its playback with another screen.'),
+          service('Player status','Management Dashboard and device checks','Check the player’s identity and reachability. A responding player can have a separate multicast or HDMI fault.'),
+          service('Local verification','Display path and reference player','Compare a locally stored sample, the live channel, and a second display to locate the failure.'),
+        ],
+        source:'https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/operations-guides/6-2/cv-ops-gd-6-2/opsguide-10.html'},
+      {id:'cisco-vision-media-players',name:'Cisco Vision Digital Media Players',variant:'compact',
+        purpose:'Compare Cisco Vision Series 2, 3, and 4 models. Identify their wired network, local power and storage, display outputs, and model-specific input ports for video sources.',
+        source:'https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/design-guides/cv-deploy-guide-dmps/6-4/cv-dsd-deploy-guide-dmp-6-4.pdf'},
+    ]),
+    family('digital-media-suite','Cisco Digital Media Suite','Installed Cisco Digital Signs management and playback','service',[
+      service('Content publishing','Digital Media Manager and scheduled playback','Identify the existing content assignment and the player that receives it.'),
+      service('Player network','Wired Ethernet and model-specific local management','Verify the configured address and how the player receives management and media. Check the installed chassis for power requirements.'),
+      service('Screen connection','Digital or analog video and audio by model','Trace the player output to a supported display input and test the selected interface.'),
+    ],['Content operator','Digital Media Manager','Legacy Digital Media Player','Display'],
+      'https://www.cisco.com/c/en/us/td/docs/video/digital_media_systems/dmp/user/guide/5_x/5_3_x/dmpdm/dmpspecs.html',[
+      {id:'cisco-digital-media-manager',name:'Cisco Digital Media Manager',
+        purpose:'Recognize the central management application in an installed Digital Media Suite deployment. Trace content publishing and playback schedules to the assigned Digital Media Players.',
+        source:'https://www.cisco.com/site/us/en/products/video/digital-media-manager/index.html'},
+      {id:'cisco-digital-media-players',name:'Cisco Digital Media Players',variant:'compact',
+        purpose:'Inspect installed Digital Media Suite players before replacing a display or a network lead. Compare their Ethernet rate, display connector, local management, and power inlet.',
+        source:'https://www.cisco.com/c/en/us/td/docs/video/digital_media_systems/dmp/user/guide/5_x/5_3_x/dmpdm/dmpspecs.html'},
+    ]),
+    family('video-multicast','Campus IP multicast','Forward one video source to subscribed receivers','service',[
+      service('Source and channel','Source IP and multicast group','Record the transmitting address and destination group. An SSM receiver subscribes to both values.'),
+      service('Receiver VLAN','IGMP reports, queries, and switch port state','Read subscriptions at the last-hop router and the learned forwarding ports on the access switch. Confirm query refresh over time.'),
+      service('Routed forwarding','PIM and reverse-path forwarding','Compare the expected incoming interface and outgoing receiver VLAN. Check the source reverse path as well as reachability to the source over unicast.'),
+      service('Playback verification','Fresh video and a nonmember comparison','Verify the intended player receives new packets or frames. Check a port or receiver outside the scope as well.'),
+    ],['Video source','First-hop router','PIM-enabled transit','Receiver VLAN and access switch','Subscribed display or client'],
+      'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9500_cg/configuring_pim.html',[
+      ['campus-video-multicast','Cisco IOS XE multicast video delivery','Follow a live video channel through routed multicast and the receiver VLAN. Diagnose the join, network path, and local playback separately.'],
+    ]),
+  ]),
   domain('operations','Operations & observability','Manage devices and investigate service health.', [
     family('campus-ops','Campus management','Intent, configuration, and assurance','service',[
       service('Automation interface','HTTPS and APIs','Operators discover devices, define intended configuration, or make controlled changes.'),

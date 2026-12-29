@@ -317,6 +317,13 @@ const productPractice = {
 };
 const relatedProducts = [
   {
+    'cisco-vision-director':'Cisco Vision Director · Venue display management',
+    'cisco-vision-media-players':'Cisco Vision Players · Network video and HDMI output',
+    'campus-video-multicast':'Cisco IOS XE · Multicast forwarding and membership',
+    'cisco-digital-media-manager':'Digital Media Manager · Digital Media Suite publishing',
+    'cisco-digital-media-players':'Digital Media Players · Installed signage hardware',
+  },
+  {
     sdwan:'Catalyst SD-WAN · Fabric overview',
     'sdwan-manager':'SD-WAN Manager · Provisioning and monitoring',
     'sdwan-controller':'SD-WAN Controller · OMP route and TLOC distribution',
