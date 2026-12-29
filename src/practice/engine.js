@@ -64,6 +64,12 @@ import { ccnaSshManagementLab } from './ccna-ssh-management-lab.js';
 import { ccnaOspfv3Lab } from './ccna-ospfv3-lab.js';
 import { ccnaDynamicArpInspectionLab } from './ccna-dynamic-arp-inspection-lab.js';
 import { ccnaIpv4AclLab } from './ccna-ipv4-acl-lab.js';
+import { ccnaRoutedEtherChannelLab } from './ccna-routed-etherchannel-lab.js';
+import { ccnaIpv6StaticLab } from './ccna-ipv6-static-lab.js';
+import { ccnaRaGuardLab } from './ccna-ra-guard-lab.js';
+import { ccnaSecureConfigBackupLab } from './ccna-secure-config-backup-lab.js';
+import { ccnaAnsibleAuditLab } from './ccna-ansible-audit-lab.js';
+import { ccnaPortSecurityLab } from './ccna-port-security-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -137,6 +143,12 @@ export const scenarios = [
   ccnaOspfv3Lab,
   ccnaIpv4AclLab,
   ccnaDynamicArpInspectionLab,
+  ccnaRoutedEtherChannelLab,
+  ccnaIpv6StaticLab,
+  ccnaRaGuardLab,
+  ccnaSecureConfigBackupLab,
+  ccnaAnsibleAuditLab,
+  ccnaPortSecurityLab,
 ];
 
 function diagnosticResult(definition, state, history) {
