@@ -88,6 +88,8 @@ The [network visibility and assurance track](outputs/labs.html#learning-paths/ne
 
 The [firewall operations track](outputs/labs.html#learning-paths/firewall-operations) covers restoring a dedicated management link and deploying a pending policy, tuning one intrusion signature on a narrowly scoped access rule, and rejoining a Firepower 9300 cluster member after verifying its control-link MTU and production EtherChannels under load.
 
+The [identity and network access track](outputs/labs.html#learning-paths/identity-access) starts with wired 802.1X, then covers profiling and targeted reauthentication for a headless endpoint, RADIUS backup and critical access, inline TrustSec group tags, and TACACS+ command authorization, accounting, and emergency access.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls

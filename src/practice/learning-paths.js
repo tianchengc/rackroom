@@ -136,6 +136,18 @@ export const learningPaths = [
     ],
   },
   {
+    id:'identity-access',
+    title:'Identity and network access',
+    objective:'Authorize wired clients, stage resilient access policy, and verify restricted administrator access on a switch.',
+    steps:[
+      ['Restore a managed laptop’s wired access','Catalyst 9300 access switch','c9300','dot1x-onboarding'],
+      ['Reauthorize a profiled headless scanner','Identity Services Engine','ise','ise-mab-profile-coa'],
+      ['Verify backup RADIUS and restricted critical access','Identity Services Engine','ise','ise-radius-psn-resilience'],
+      ['Preserve identity tags through the enforcement point','Catalyst 9300 service switch','c9300','ise-trustsec-inline-enforcement'],
+      ['Stage and audit operator command authorization','Cisco IOS XE','iosxe','ise-tacacs-operator-approval'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

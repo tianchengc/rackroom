@@ -41,6 +41,10 @@ import { thousandEyesIncidentLab } from './thousandeyes-incident-lab.js';
 import { firewallClusterLab } from './firewall-cluster-lab.js';
 import { firewallIntrusionTuning } from './firewall-intrusion-tuning.js';
 import { firewallManagerRecovery } from './firewall-manager-recovery.js';
+import { iseDeviceAdminLab } from './ise-device-admin-lab.js';
+import { iseProfilingLab } from './ise-profiling-lab.js';
+import { iseRadiusResilienceLab } from './ise-radius-resilience-lab.js';
+import { iseTrustSecLab } from './ise-trustsec-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -91,6 +95,10 @@ export const scenarios = [
   firewallManagerRecovery,
   firewallIntrusionTuning,
   firewallClusterLab,
+  iseProfilingLab,
+  iseRadiusResilienceLab,
+  iseTrustSecLab,
+  iseDeviceAdminLab,
 ];
 
 function diagnosticResult(definition, state, history) {
