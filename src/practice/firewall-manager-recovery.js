@@ -45,10 +45,10 @@ export const firewallManagerRecovery = lab({
   ],
   nodes:[
     node('client','BRANCH CLIENT','Application traffic on the live data LAN'),
-    node('firewall','BRANCH 06 FIREWALL','Secure Firewall 220 with a dedicated management interface','sf200'),
+    node('firewall','BRANCH 06 FIREWALL','Secure Firewall 220 with a dedicated management interface','csf220'),
     node('app','BRANCH APPLICATION','Production forwarding probe'),
     node('ops','OPERATIONS SWITCH','Management VLAN and approved peer ACL','c9300'),
-    node('fmc','FIREWALL MANAGEMENT CENTER','Registration, deployment jobs, and connection events','fmc'),
+    node('fmc','FIREWALL MANAGEMENT CENTER','Registration, deployment jobs, and connection events','fmc1800-k9'),
   ],
   links:[
     link('client','firewall','Existing inside data link'),

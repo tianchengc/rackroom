@@ -22,7 +22,7 @@ export const firewallIntrusionTuning = lab({
   ],
   nodes:[
     node('runner','APPROVED JOB RUNNER','Source of the reviewed import stream'),
-    node('firewall','INLINE SECURE FIREWALL','Access policy and Snort 3 inspection decisions','sf3100'),
+    node('firewall','INLINE SECURE FIREWALL','Access policy and Snort 3 inspection decisions','fpr3130'),
     node('importer','IMPORT TARGET','Approved application and service port'),
     node('control','CONTROL FLOW','Separate allowed connection with a matching test marker'),
     node('fmc','FIREWALL MANAGEMENT CENTER','Rule binding and intrusion event correlation','fmc'),

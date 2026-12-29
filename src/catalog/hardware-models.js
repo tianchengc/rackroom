@@ -9,6 +9,8 @@ import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
 import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
+import { firepower9300HardwareModels } from './hardware-firepower9300.js';
+import { firewallManagerHardwareModels } from './hardware-firewall-manager.js';
 import { industrialAggregationModels } from './hardware-industrial-aggregation.js';
 import { industrialEdgeModels } from './hardware-industrial-edge.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
@@ -34,6 +36,7 @@ import { providerHardwareModels } from './hardware-provider.js';
 import { remotePhyHardwareModels } from './hardware-remote-phy.js';
 import { roomVideoHardwareModels } from './hardware-room-video.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
+import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
 import { smbHardwareModels } from './hardware-smb.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
@@ -346,6 +349,9 @@ export const hardwareModels = [
   ...mdsHardwareModels,
   ...mdsDirectorHardwareModels,
   ...secureFirewallModels,
+  ...secureFirewallNewModels,
+  ...firepower9300HardwareModels,
+  ...firewallManagerHardwareModels,
   ...networkAnalyticsHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,

@@ -20,6 +20,8 @@ The Cisco enterprise Secure Router guide covers 27 Cisco 8100 through 8600 IOS X
 
 The MDS 9100, 9200 and 9300 guides cover ten fabric switches from Cisco's recommended-release table. The Firepower 1000 and Secure Firewall 1200, 3100 and 4200 guides cover 19 appliances. Compare native Fibre Channel and Ethernet storage links, and distinguish firewall data ports from dedicated management.
 
+The firewall operations guides add 30 exhibits for the Secure Firewall 200 and 6100, Firepower 9300 chassis and modules, and six Firewall Management Center appliances. Compare dedicated management with production ports, trace how FXOS assigns chassis interfaces to a security module, and inspect the optical or copper primary management port on different FMC generations.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

@@ -85,6 +85,59 @@ const environments = [
     lab:'secure-sdwan-validated-cutover',
   },
   {
+    name:'Firewall operations',
+    track:['firewall-operations','Firewall operations learning path'],
+    flows:[
+      {
+        name:'Dedicated firewall management',
+        story:'Follow policy and event traffic over a dedicated management connection while the branch application continues to pass through the firewall data interfaces.',
+        nodes:[
+          ['Branch Secure Firewall','Dedicated RJ-45 management','The registered Threat Defense device initiates the management connection from the secured operations VLAN in this example.','csf220'],
+          ['Operations switch','Management routing and ACL','The approved path permits TCP 8305 to the registered peer. Compare the session status with a basic ping.','c9300'],
+          ['Firewall Management Center','Policy deployment and events','Send the pending revision to the registered firewall. Verify the job result and a new connection event from that appliance.','fmc1800-k9'],
+        ],
+        lab:'secure-firewall-management-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/get-started-device-registration.html',
+      },
+      {
+        name:'Access rule and intrusion action',
+        story:'Trace an approved import connection through both policy decisions and correlate its outcome with the event seen by the operator.',
+        nodes:[
+          ['Import job runner','Approved source network','Opens an HTTP transfer to the authorized importer. A session can establish before the inspection engine examines its content.'],
+          ['Secure Firewall 3130','Access rule and inline Snort policy','An access rule can allow a connection while its assigned intrusion policy blocks matching content. Isolate the intended application scope when tuning a rule.','fpr3130'],
+          ['Importer','Completed application transfer','Verify the transfer can finish under the reviewed policy, then test the separate flow that still requires blocking.'],
+          ['Firewall Management Center','Intrusion event view','Correlate the rule and action with the application sample. Verify both the intended alert and the separate block event.','fmc'],
+        ],
+        lab:'secure-firewall-scoped-intrusion-tuning',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/access-intrusion.html',
+      },
+      {
+        name:'Firepower 9300 data path',
+        story:'Follow a production flow through a Firepower 9300 chassis and its assigned Threat Defense logical device.',
+        nodes:[
+          ['Production switch','Spanned data EtherChannel','Sends traffic toward the firewall cluster over the production bundle. Check which members actually collect and distribute frames.','nexus9300'],
+          ['Firepower 9300 chassis','Assigned front-panel interface','A fixed Supervisor port or an installed network module connects the chassis fabric to the adjacent switches.','fpr-c9300-ac'],
+          ['Security module','Internal chassis fabric','The SM-40 runs the firewall application. FXOS connects its logical interfaces to the allocated chassis ports.','fpr9k-sm-40'],
+          ['Protected service','End-to-end workload','Check application response and flow ownership under load after the maintenance change.'],
+        ],
+        lab:'secure-firewall-cluster-rejoin',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/firepower/9300/hw/guide/b_install_guide_9300/b_install_guide_9300_chapter_01.html',
+      },
+      {
+        name:'Cluster control link',
+        story:'Follow inter-member traffic between device-local control bundles on an isolated Layer 2 network.',
+        nodes:[
+          ['First Firepower 9300','100 GbE control link','The configured CCL member uses a chassis network module port. It can carry cluster state and redirected flow traffic.','fpr9k-nm-2x100g'],
+          ['CCL switch','Dedicated network and jumbo profile','Confirm the intended port channel and sufficient MTU. A lit link or joined member can still fail the full-size CCL probe.','nexus9300'],
+          ['Returning Firepower 9300','Device-local CCL bundle','Verify the node status and full-size reachability after reconnecting. Check the public-facing and protected network bundles separately.','fpr-c9300-ac'],
+        ],
+        lab:'secure-firewall-cluster-rejoin',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/firepower/fxos/clustering/ftd-4100-9300-cluster.html',
+      },
+    ],
+    supporting:['Secure Firewall 6100','High-capacity boundaries can use fixed optical ports or supported network modules. Check the exact 6100 model and its supported firewall software before choosing the management workflow.','sf6100'],
+  },
+  {
     name:'Meraki branch',
     track:['meraki','Meraki branches learning path'],
     flows:[

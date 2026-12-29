@@ -416,12 +416,12 @@ export const domains = [
   domain('security','Security','Control access and protect traffic across trust boundaries.', [
     family('secure-firewall','Cisco Secure Firewall','Stateful inspection at zone boundaries','firewall','firewall',edge,'/security/firewalls/index.html',[
       ['firepower1000','Firepower 1000 Series','Recognize a compact firewall you may encounter at existing branches. Check operating mode and lifecycle for the specific model before planning replacements.','compact'],
-      ['firepower9300','Firepower 9300 Series','Recognize a high-capacity modular security chassis. Identify the chassis interfaces and installed service modules before troubleshooting.','coreChassis'],
-      ['sf200','Secure Firewall 200 Series','Protect smaller locations or distributed edges with a compact security appliance.','compact'],
+      ['firepower9300','Firepower 9300 Series','Trace traffic from fixed or modular Ethernet ports through the FXOS chassis fabric to the assigned security module. Inspect the chassis and the logical firewall separately.','coreChassis'],
+      ['sf200','Secure Firewall 200 Series','Protect smaller sites with a compact firewall. Compare the 220 and the PoE-capable 240P, with separate data and dedicated management ports.','compact'],
       ['sf1200','Secure Firewall 1200 Series','Inspect traffic at branch and small-campus boundaries. Trace inside and outside interfaces, policy, and translation separately.'],
       ['sf3100','Secure Firewall 3100 Series','Secure higher-capacity campus or data-center traffic. Validate stateful flows and failover behavior.'],
       ['sf4200','Secure Firewall 4200 Series','Inspect high-volume traffic at large data-center or enterprise boundaries.'],
-      ['sf6100','Secure Firewall 6100 Series','Recognize a high-capacity firewall platform. Check software availability and throughput separately for the intended model.','coreChassis'],
+      ['sf6100','Secure Firewall 6100 Series','Inspect fixed high-speed Ethernet and two modular I/O slots. Cisco lists the 6120 and 6130 for ASA and the 6160 and 6170 for ASA or Threat Defense.','coreChassis'],
       ['ftdv','Secure Firewall Threat Defense Virtual','Protect networks using software in a virtual or cloud environment and connect it through virtual NICs.','virtualRouter'],
     ]),
     family('identity','Identity & network access','Authentication and authorization','service',[
@@ -460,7 +460,14 @@ export const domains = [
       ['xdr','Cisco XDR','Correlate security detections and coordinate response actions across integrated systems.'],
       ['secure-endpoint','Cisco Secure Endpoint','Collect endpoint security events and help detect and respond to threats on hosts.'],
       ['secure-workload','Cisco Secure Workload','Observe workload dependencies and build segmentation policies around application flows.'],
-      ['fmc','Firewall Management Center','Administer policies and review events for supported Secure Firewall deployments.'],
+      {id:'fmc',name:'Firewall Management Center',variant:'service',
+        purpose:'Register supported Threat Defense firewalls, deploy policy, and collect device events. Compare each firewall’s applied policy and management reachability with the current configuration in FMC.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/x800-series-ds.html',
+        path:['Security operator','Firewall Management Center','Dedicated management network','Threat Defense device'],interfaces:[
+          ['Primary FMC management','eth0','Connect to the administrative network and check reachability to registered peers. Copper or optical media depends on the appliance generation.'],
+          ['Events and additional management','eth1 through eth3 on physical appliances','Assign a secondary interface for supported management or event traffic if the design separates those services.'],
+          ['Chassis hardware management','Cisco IMC','Access the physical appliance’s hardware management independently of the FMC application.'],
+        ]},
     ]),
   ]),
   domain('collaboration','Collaboration','Connect phones, rooms, calling, and meetings.', [

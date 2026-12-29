@@ -130,9 +130,9 @@ export const learningPaths = [
     title:'Firewall operations',
     objective:'Restore a firewall’s management path, tune one inspection decision, and return a cluster member to service under load.',
     steps:[
-      ['Restore a dedicated management path and deploy policy','Firewall Management Center','fmc','secure-firewall-management-recovery'],
-      ['Tune a scoped inspection rule and keep its alert','Secure Firewall 3100','sf3100','secure-firewall-scoped-intrusion-tuning'],
-      ['Rejoin a cluster member and verify its control link','Firepower 9300','firepower9300','secure-firewall-cluster-rejoin'],
+      ['Restore a dedicated management path and deploy policy','Firewall Management Center 1800','fmc1800-k9','secure-firewall-management-recovery'],
+      ['Tune a scoped inspection rule and keep its alert','Secure Firewall 3130','fpr3130','secure-firewall-scoped-intrusion-tuning'],
+      ['Rejoin a cluster member and verify its control link','Firepower 9300 AC chassis','fpr-c9300-ac','secure-firewall-cluster-rejoin'],
     ],
   },
   {

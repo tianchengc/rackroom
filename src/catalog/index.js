@@ -17,6 +17,7 @@ byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177')
 byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
 byId.set('series-collaboration-endpoints-webex-room-navigator',byId.get('room-navigator'));
 byId.set('series-interfaces-modules-nexus-smartnic',byId.get('nexus-smartnic'));
+byId.set('support-security-defense-center',byId.get('fmc'));
 const productPractice = {
   c1000:'poe-budget',
   c1200:'small-office-managed-uplink',
@@ -42,6 +43,10 @@ const productPractice = {
   mds9700:'mds-director-maintenance-drain',
   sf1200:'firewall-dmz-static-nat',
   sf3100:'firewall-asymmetric-return',
+  fpr3130:'secure-firewall-scoped-intrusion-tuning',
+  sf200:'secure-firewall-management-recovery',
+  fmc:'secure-firewall-management-recovery',
+  firepower9300:'secure-firewall-cluster-rejoin',
   cw9172:'wallplate-ap-refresh',
   cw9166:'six-ghz-enterprise-pilot',
   catalyst9100:'flexconnect-wan-outage',
