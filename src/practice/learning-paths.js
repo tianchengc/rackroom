@@ -49,6 +49,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'collaboration',
+    title:'Voice and video',
+    objective:'Connect phones and room systems, then diagnose registration, media, and access policy separately.',
+    steps:[
+      ['Phone boot and registration','Catalyst 9300 access switch','c9300','phone-registration'],
+      ['Shared desk access','Cisco Desk Phone 9800','phone9800','desk-phone-pass-through'],
+      ['Room controls and media paths','Cisco Room Bar','room-bar','room-navigator-turnup'],
+      ['One-way call audio','Unified Communications Manager','cucm','one-way-call-audio'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
     objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',

@@ -139,7 +139,7 @@ const voiceIp = state => state.voice === 'vlan40';
 const provisioned = state => voiceIp(state) && state.tftp === 'approved';
 const phone = lab({
   id: 'phone-registration',
-  area: 'Collaboration',
+  area: 'Collaboration and voice',
   title: 'Restore a desk phone after a closet migration',
   level: 'Associate',
   kind: 'Incident',
@@ -149,10 +149,10 @@ const phone = lab({
   constraints: ['Keep the workstation on data VLAN 10.', 'Use voice VLAN 40.', 'Publish only the approved TFTP address in voice DHCP Option 150.'],
   nodes: [
     node('pc','Desk workstation','Data VLAN 10'),
-    node('phone','Cisco desk phone','Voice endpoint and PC pass-through'),
-    node('sw','Access switch','PoE and voice VLAN advertisement'),
+    node('phone','Cisco desk phone','Voice endpoint and PC pass-through','phone9800'),
+    node('sw','Access switch','PoE and voice VLAN advertisement','c9300'),
     node('dhcp','DHCP server','Voice and workstation scopes'),
-    node('cucm','Call control','TFTP provisioning and SIP registration'),
+    node('cucm','Call control','TFTP provisioning and SIP registration','cucm'),
   ],
   links: [
     link('pc','phone','Untagged data',upIf(state => state.data === 'vlan10')),

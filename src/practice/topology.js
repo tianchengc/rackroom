@@ -18,7 +18,27 @@ function modelFor(node, materials) {
   const {metal, dark, light, led, base, screen} = materials;
   const role = node.role.toLowerCase();
   box(group,base,[0,.07,0],[1.5,.14,1.1]);
-  if (/access point|wireless ap|\bap\b/.test(role)) {
+  if (node.productId==='phone9800' || node.productId?.startsWith('dp-')) {
+    box(group,metal,[0,.24,0],[1.03,.19,.72]);
+    box(group,screen,[.17,.36,-.12],[.48,.035,.29]);
+    box(group,dark,[-.36,.38,0],[.15,.12,.63]);
+    for (const z of [-.25,.25]) box(group,dark,[-.36,.36,z],[.23,.15,.19]);
+    for (const x of [.03,.16,.29]) {
+      for (const z of [.08,.17,.26]) box(group,light,[x,.35,z],[.065,.04,.055]);
+    }
+  } else if (node.productId==='room-navigator') {
+    const tablet = box(group,metal,[0,.42,0],[.85,.10,.62]);
+    tablet.rotation.x = .58;
+    const display = box(group,screen,[0,.46,.03],[.72,.035,.49]);
+    display.rotation.x = .58;
+  } else if (node.productId==='room-bar' || node.productId?.startsWith('room-bar-')) {
+    box(group,metal,[0,.28,0],[1.24,.24,.38]);
+    box(group,dark,[0,.28,.20],[1.15,.18,.04]);
+    const lens = new T.Mesh(new T.CylinderGeometry(.063,.063,.035,18),screen);
+    lens.rotation.x = Math.PI/2;
+    lens.position.set(0,.28,.24);
+    group.add(lens);
+  } else if (/access point|wireless ap|\bap\b/.test(role)) {
     const cap = new T.Mesh(new T.CylinderGeometry(.46,.48,.14,28),light);
     cap.position.y = .29;
     group.add(cap);
