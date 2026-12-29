@@ -23,6 +23,8 @@ import { storageChangeLabs } from './storage-change-labs.js';
 import { ucsXFabricLab } from './ucs-x-fabric-lab.js';
 import { providerTransportLabs } from './provider-transport-labs.js';
 import { iosXrDrainLab } from './ios-xr-isis-drain.js';
+import { secureBranchLabs } from './secure-branch-labs.js';
+import { secureBranchBreakout } from './secure-branch-breakout.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -55,6 +57,8 @@ export const scenarios = [
   ucsXFabricLab,
   ...providerTransportLabs,
   iosXrDrainLab,
+  ...secureBranchLabs,
+  secureBranchBreakout,
 ];
 
 function diagnosticResult(definition, state, history) {

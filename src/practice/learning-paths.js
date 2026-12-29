@@ -83,6 +83,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'secure-branch',
+    title:'Secure branch WAN',
+    objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',
+    steps:[
+      ['Patch and verify a cellular backup','Cisco 8200 Series Secure Router','secure8200','secure-branch-5g-essential'],
+      ['Stage and roll back an SD-WAN pilot','Cisco 8300 Series Secure Router','secure8300','secure-sdwan-validated-cutover'],
+      ['Scope direct Internet access and its fallback','Cisco 8500 Series Secure Router','secure8500','secure-branch-scoped-breakout'],
+    ],
+  },
+  {
     id:'provider-core',
     title:'Provider core operations',
     objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',
