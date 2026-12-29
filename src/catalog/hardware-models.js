@@ -93,6 +93,8 @@ import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
 import { secureWebHardwareModels } from './hardware-secure-web.js';
 import { smbHardwareModels } from './hardware-smb.js';
 import { smartCampusHardwareModels } from './hardware-smart-campus.js';
+import { c9350UplinkModels } from './hardware-c9350-uplink-modules.js';
+import { c9610ModuleModels } from './hardware-c9610-modules.js';
 import { splunkEdgeHubModels } from './hardware-splunk-edge-hub.js';
 import { c9300UplinkHardwareModels } from './hardware-c9300-uplinks.js';
 import { legacyCatalystAccessModels } from './hardware-catalyst-legacy-access.js';
@@ -489,6 +491,8 @@ export const hardwareModels = [
   ...cisco8800ChassisHardwareModels,
   ...smbHardwareModels,
   ...smartCampusHardwareModels,
+  ...c9350UplinkModels,
+  ...c9610ModuleModels,
   ...splunkEdgeHubModels,
   ...c9300UplinkHardwareModels,
   ...legacyCatalystAccessModels,

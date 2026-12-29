@@ -10,6 +10,7 @@ function sizeFor({panel}) {
   }
   const faceplate = panel?.faceplate;
   if (faceplate) {
+    if (faceplate.approximateDimensions) return 'Schematic enclosure proportions';
     const {rackUnits,widthInches,depthInches,heightInches,mounting} = faceplate;
     const values = [];
     if (Number.isInteger(rackUnits)) values.push(rackUnits + ' RU');

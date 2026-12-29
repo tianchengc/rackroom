@@ -259,8 +259,24 @@ export const domains = [
     ]),
     family('c9000-smart','Cisco C9000 Smart Switches','Unified campus access, aggregation, and core','switch','access',access,cisco+'/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-faq.html',[
       {id:'c9350',name:'C9350 Series Smart Switches',purpose:'Use a stackable campus access switch for wired users, high-power APs, and fiber-fed endpoints. Check the downlink media, PoE budget, and installed uplink module on the selected model.',source:'https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html',path:['Endpoint or access point','C9350 downlink','Modular uplink','Campus distribution']},
+      {id:'c9350-uplink-modules',name:'C9350 uplink modules',variant:'service',
+        purpose:'Choose the optional uplink module that matches the access switch, its software release, and the upstream network’s speed and media. Compare five module faces in the model selector.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000-switches/c9350-series-smart-switches-og.html',
+        path:['C9350 downlink traffic','Fitted network module','Supported optical or copper uplink','Distribution switch'],interfaces:[
+          service('Network-module slot','Model and release compatibility','Check the chassis product ID and IOS XE release before selecting a module. The C9350-NM-4C and C9350-NM-8L fit specific high-bandwidth chassis.'),
+          service('Mode and port map','C9350-NM-8Y 50 GbE mode','The mode is set for the module. At 50 GbE the four upper cages carry traffic and the four lower cages are inactive. Compare the C9350-NM-8L when eight 50 GbE links are needed.'),
+          service('Distribution handoff','Transceiver, copper cable, or direct attach','Validate the selected media and link on both ends, then verify that the intended VLAN traffic crosses the live uplink.'),
+        ]},
       {id:'c9550',name:'C9550 Series Smart Switches',variant:'aggregation',purpose:'Consolidate building uplinks in a fixed aggregation, campus core, or fabric border role. Compare port-group speed options when sizing the switch for normal traffic and path loss.',source:'https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9550-series-smart-switches/index.html',path:['Building access switch','C9550 aggregation port','Core uplink or fabric handoff','Campus core or external network']},
       {id:'c9610',name:'C9610 Series Smart Switches',variant:'coreChassis',purpose:'Build a modular campus core. Place diverse links on separate line cards and account for supervisor, power, and cooling redundancy.',source:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-aag.html',path:['Campus distribution','C9610 line card','Chassis switching fabric','Other building or service network']},
+      {id:'c9610-modules',name:'C9610 supervisors, line cards, and adapter',variant:'service',
+        purpose:'Compare the service connections on the supervisors with the network ports on native line cards. Trace how the adapter lets a supported Catalyst 9600 card attach to a C9610R.',
+        source:'https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9610-series-smart-switches/c9610-series-smart-switches-ds.html',
+        path:['Line card or slot adapter','C9610R backplane','Matched supervisors','Campus network'],interfaces:[
+          service('Supervisor bays','Slots 5 and 6','Use matching supervisors for redundancy. Trace local console access and dedicate the chosen management interface to the management network.'),
+          service('Native line card slots','Slots 1–4 and 7–10','Compare the speeds and shared port groups of the native optical cards. Place independent paths on separate slots when the design requires it.'),
+          service('Retained card support','C9610-LC-ADPT and exact Catalyst 9600 PIDs','Match the card to the supported list for the installed IOS XE release. Seat the adapter in the chassis before installing the retained card.'),
+        ]},
     ]),
     family('meraki-switching','Meraki switching','Cloud-managed LAN access','switch','access',access,meraki+'/switches/',[
       ['ms130','Meraki MS130','Use cloud-managed access switching for small sites and branches. Policy and monitoring are administered through Meraki Dashboard.'],

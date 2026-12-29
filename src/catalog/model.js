@@ -244,7 +244,10 @@ function faceplateDevice(device,faceplate,layerParts) {
   const [width,height,enclosureDepth] = faceplateSize(faceplate);
   const depth = faceplate.touchPanel ? enclosureDepth*.33 : enclosureDepth;
   const points = [];
-  if (faceplate.cameraShape) {
+  if (faceplate.openCarrier) {
+    piece(device,[width,height*.12,depth],[0,-height*.44,0],colors.body);
+    for (const end of [-1,1]) piece(device,[width*.06,height,depth],[end*width*.47,0,0],colors.metal);
+  } else if (faceplate.cameraShape) {
     cameraHousing(device,faceplate.cameraShape,width,height,depth);
   } else if (faceplate.sensorShell) {
     roundedHousing(device,width,height,depth,0xc6d0d2);
@@ -437,7 +440,7 @@ function faceplateDevice(device,faceplate,layerParts) {
   }
   for (const [side,direction] of [['front',1],['rear',-1]]) {
     const z = direction*depth/2;
-    if (!faceplate.cameraShape && !faceplate.sensorShell && (!faceplate.videoBar || side==='rear')) {
+    if (!faceplate.openCarrier && !faceplate.cameraShape && !faceplate.sensorShell && (!faceplate.videoBar || side==='rear')) {
       piece(device,[width*.98,height*.92,.08],[0,0,z],side === 'front' ? colors.face : colors.frame);
     }
     buildFace(device,indexedBanks.filter(bank=>bank.side===side),side,direction,height,z);
@@ -1156,6 +1159,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const phoneSize = deskPhone && deskPhoneSize(deskPhone);
     const portableSize = handheld && handheldSize(handheld);
     const plateSize = faceplate && faceplateSize(faceplate);
+    const standaloneModule = faceplate?.standaloneModule;
     const sensor = layout==='sensor' && plateSize;
     const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
       : phoneSize ? Math.max(.69,phoneSize[0]/3.85,phoneSize[2]/3.85)
@@ -1164,12 +1168,14 @@ export function createDeviceModel(container, onInspect, onView) {
       : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
       : opticalModule ? .82
       : sensor ? Math.max(.36,plateSize[0]/3.15,plateSize[1]/2.7,plateSize[2]/2.75)
+      : standaloneModule ? Math.max(.25,plateSize[0]/3.1,plateSize[1]/1.55,plateSize[2]/4.15)
       : faceplate?.mounting ? Math.max(.52,plateSize[0]/3.6,plateSize[1]/2.6,plateSize[2]/3)
       : plateSize ? Math.max(.72,plateSize[0]/4.2,plateSize[1]/2.35,plateSize[2]/3.65) : 1;
     const viewScale = side==='bottom' ? (deskPhone ? 1.36 : 1.08) : 1;
     const distance = Math.max(1,1.32/camera.aspect) * fit * viewScale;
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
     const front = handheld ? [1.05,.55,5.75] : deskPhone ? [2.5,4.1,5.6]
+      : standaloneModule ? [1.7,1.26,5.62]
       : faceplate?.mounting ? [1.7,1.5,5.8] : [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
     const profile = embedded ? [.8,5.9,2.85] : accessPoint || deskPhone ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
@@ -1178,7 +1184,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const left = [-right[0],right[1],right[2]];
     camera.position.fromArray({front,rear,profile,bottom,left,right}[side]).multiplyScalar(distance);
     controls.target.set(0,accessPoint || deskPhone || handheld || embedded || sensor ? 0 : -.10,0);
-    controls.minDistance = sensor ? 1.25 : 2.7;
+    controls.minDistance = standaloneModule ? 1 : sensor ? 1.25 : 2.7;
     controls.maxDistance = Math.max(chassis || faceplate ? 21 : 13,camera.position.distanceTo(controls.target)*1.45);
     camera.far = Math.max(50,controls.maxDistance+15);
     camera.updateProjectionMatrix();
@@ -1221,6 +1227,7 @@ export function createDeviceModel(container, onInspect, onView) {
       if (faceplate) {
         const bank = faceplate.banks[index];
         marker.scale.setScalar(bank?.markerScale ?? Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
+        if (faceplate.standaloneModule) marker.scale.multiplyScalar(.58);
         marker.visible = !bank?.layer;
       }
       if (handheld) marker.scale.setScalar(.48);

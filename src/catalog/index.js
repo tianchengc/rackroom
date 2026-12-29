@@ -350,6 +350,11 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {c9350:'C9350 · Access switch faceplates',
+    'c9350-uplink-modules':'C9350 modules · Uplink media and modes',
+    c9550:'C9550 · Fixed optical aggregation and management',
+    c9610:'C9610R · Chassis slots and redundant hardware',
+    'c9610-modules':'C9610 modules · Supervisors, line cards, and adapter'},
   {'wireless-phone':'Cisco Wireless Phone · Wi-Fi handsets and accessories',
     'wireless-ip-phone-8821':'Cisco 8821 and 8821-EX · Installed portable Wi-Fi phones',
     dect6800:'Cisco IP DECT · Handsets, bases, and repeaters'},
