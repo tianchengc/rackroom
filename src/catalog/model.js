@@ -257,7 +257,17 @@ function faceplateDevice(device,faceplate,layerParts) {
           for (const offset of [-.24,.24]) {
             piece(device,[blockWidth*.23,.065,.022],[x+blockWidth*offset,portY,z+.105*direction],colors.dark);
           }
-        } else if (connector==='IEC C20') {
+        } else if (connector==='UCH.8') {
+          const blockWidth = Math.min(pitch*.91,.43);
+          const blockHeight = Math.min(rowSpacing*.81,.20);
+          piece(device,[blockWidth,blockHeight,.066],[x,portY,z+.055*direction],colors.tray);
+          for (const dx of [-.30,-.10,.10,.30]) {
+            for (const dy of [-.22,.22]) {
+              const radius = Math.min(blockWidth*.080,blockHeight*.19);
+              piece(device,[radius,.035],[x+dx*blockWidth,portY+dy*blockHeight,z+.091*direction],colors.metal,10).rotation.x = Math.PI/2;
+            }
+          }
+        } else if (connector==='IEC C20' || connector==='IEC C16') {
           const inletWidth = Math.min(pitch*.80,.21);
           piece(device,[inletWidth,.14,.044],[x,portY,z+.060*direction],colors.dark);
           for (const offset of [-.26,0,.26]) {
@@ -335,6 +345,10 @@ function faceplateDevice(device,faceplate,layerParts) {
       const slotWidth = bank.role==='sim' ? .078 : .14;
       piece(device,[.030,slotHeight,slotWidth],[x+.017*direction,y,z],colors.metal);
       piece(device,[.025,slotHeight*.61,slotWidth*.79],[x+.034*direction,y,z],colors.dark);
+    } else if (/^(Coax|Fiber entry)/i.test(bank.connector)) {
+      const radius = Math.min(.20,depth*(bank.span ?? .12)*.46);
+      piece(device,[radius,.072],[x+.029*direction,y,z],colors.metal,18).rotation.z = Math.PI/2;
+      piece(device,[radius*.61,.040],[x+.069*direction,y,z],colors.dark,18).rotation.z = Math.PI/2;
     } else if (bank.connector==='DC' || bank.role==='ground') {
       const ground = bank.role==='ground';
       const radius = ground ? .039 : .066;

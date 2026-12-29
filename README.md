@@ -32,6 +32,8 @@ The industrial router guides cover ten IR1000, IR1100, IR1800, IR8100, and IR830
 
 The Cisco 8000 provider guides cover 12 fixed IOS XR 8100 and 8200 routers and four modular 8800 chassis. Inspect the fixed routers’ optical, management, and timing connections. On an 8800, select the rear fabric bays to see the two positions behind one fan tray. The service-provider map links the 400G optical path, IS-IS maintenance path, and MPLS Layer 3 VPN path to their practice tickets.
 
+The broadband guide covers the Cisco cBR-8 chassis and six rear interface cards, Remote PHY node modules and shelves, ASR 9902 and 9903 subscriber-edge routers, and both ASR 9903 port expansion cards. Compare integrated coax interfaces with digital Ethernet cards, inspect the plant side of a Remote PHY shelf, and use the broadband map to trace DOCSIS, IPoE, PPPoE IPv6, and disaggregated subscriber control.
+
 The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Cisco's current data sheets. Compare desktop and rack models, uplink media, PoE capabilities, and stacking ports. The optical guides cover seven NCS 1000 Series chassis variants from Cisco's hardware guides. Inspect fixed optical ports, empty line-card bays, common fiber ports, and the separate timing and management connections.
 
 The collaboration guides cover five Cisco Desk Phone 9800 base models and four NR variants, plus eight Cisco room endpoints and controllers. Inspect the underside LAN and PC connections on a desk phone, then trace separate LAN, control, and AV connections on room hardware. In the Webex meeting-room map, switch between HTTPS setup and the UDP media path.

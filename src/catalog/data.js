@@ -267,18 +267,28 @@ export const domains = [
     ]),
   ]),
   domain('broadband','Broadband & mobile','Connect subscriber access networks to shared provider services.',[
-    family('provider-broadband','Broadband access & subscriber edge','Cable access and IP subscriber termination','router',[
-      ['Access side','Aggregation or RF access','Traffic reaches the provider from cable, fiber, or another access technology. Match the physical plant and handoff to the service design.'],
-      ['Network side','Provider core transport','Forward subscriber traffic into the IP network after it reaches the service edge.'],
-      management,power,
-    ],['Subscriber device','Access network','Subscriber edge','Provider IP services'],'https://www.cisco.com/c/en/us/support/video/index.html',[
+    family('provider-broadband','Cable broadband headend','DOCSIS MAC, access transport, and core routing','router','wan',
+      ['Cable modem','Cable access plant','DOCSIS headend','Provider IP network'],'https://www.cisco.com/c/en/us/support/video/cbr-series-converged-broadband-routers/series.html',[
       ['cbr8','Cisco cBR-8 Converged Broadband Router','Recognize a cable access platform that terminates DOCSIS services and connects subscribers to the provider IP network.','coreChassis',[
         ['Cable access','DOCSIS cable services','The platform serves cable modem traffic. Investigate RF or remote PHY issues separately from upstream IP routing.'],
         ['IP uplink','Provider Ethernet','Forward aggregated traffic to the provider network. Verify the core handoff alongside subscriber-side service health.'],
         management,power,
       ]],
-      ['remote-phy','Remote PHY Compact Nodes','Move physical-layer cable functions toward the subscriber in a distributed cable design. Trace the coaxial access side separately from the digital Ethernet backhaul.','rugged'],
-      ['cloud-bng','Cloud Native Broadband Network Gateway','Terminate and manage broadband subscriber sessions in a cloud-native BNG design. Compare session state, address assignment, and upstream transport.','virtualRouter'],
+    ]),
+    family('remote-phy-access','Remote PHY modules, nodes, and shelves','Digital Ethernet to DOCSIS RF','optical',[
+      ['Core-facing transport','Ethernet over fiber','Check the RPD’s core association and phase timing as well as its Ethernet interface.'],
+      ['Plant-facing path','Forward and return RF','Trace the downstream and upstream RF assignments to the modem’s service group.'],
+    ],['Cable headend','Ethernet CIN','Remote PHY device','Coax segment','Modem'],'https://www.cisco.com/c/en/us/support/video/remote-phy-devices/series.html',[
+      ['remote-phy','Remote PHY node modules','Convert between DOCSIS RF and Ethernet inside a compatible field node. Identify the optical module handoff and internal RF connections before tracing the coax distribution.','rugged'],
+      ['support-video-gs7000-node','GS7000 nodes and optical hub','Trace fiber and coax through a GS7000 node. Verify whether the node uses analog optics or a compatible Remote PHY module.'],
+      ['support-video-remote-phy-devices','Remote PHY shelves','Use a rack-mounted shelf for the physical-layer conversion between Ethernet and the local RF plant. The cBR-8 retains DOCSIS MAC and control functions.','chassis'],
+    ]),
+    family('broadband-subscribers','Broadband subscriber edge','Subscriber control, addressing, and forwarding','virtualRouter',[
+      ['Subscriber onboarding','PPPoE or IPoE session','Identify the subscriber circuit, resolve authorization, and assign the approved address or prefix.'],
+      ['Control to user plane','State control and packet redirect','In a disaggregated deployment the control plane installs forwarding state on the user plane.'],
+      ['Provider transit','Subscriber IP traffic','The user plane forwards active subscriber traffic and advertises or exports the expected routes into the provider core.'],
+    ],['Home router','Access aggregation','BNG user plane','Provider IP services'],'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cloud-native-bng/configuration/guide/b-cnbng-user-plane-cg-asr9000-26xx/cloud-native-bng-overview.html',[
+      ['cloud-bng','Cloud Native Broadband Network Gateway','Separate subscriber management on the control plane from packet forwarding on the user plane. Check both roles when existing subscribers and new activations behave differently.'],
     ]),
     family('mobile-core','Mobile packet core','Mobile sessions and subscriber policy','service',[
       ['Access-side tunnel','Packet core transport','Receive subscriber traffic from the mobile access network through applicable transport and tunnel interfaces.'],

@@ -214,6 +214,61 @@ const environments = [
     lab:'ir1101-serial-telemetry',
   },
   {
+    name:'Broadband subscriber access',
+    track:['broadband','Broadband subscriber access learning path'],
+    flows:[
+      {
+        name:'DOCSIS over Remote PHY',
+        story:'Follow a cable modem’s upstream signal from coax to the DOCSIS headend over a digital interconnect.',
+        nodes:[
+          ['Cable modem','Customer coax','Acquires a downstream channel, ranges upstream, and completes registration before passing subscriber data.'],
+          ['Remote PHY shelf','Coax to Ethernet','Combines the physical-layer RF connection with a digital Ethernet backhaul. The shelf needs synchronized timing and the correct RF service assignment.','rphyshlf-3x6ac'],
+          ['Converged Interconnect Network','Digital transport','Carries Remote PHY traffic between the shelf and the cBR-8. Verify core discovery, control association, and PTP phase independently.'],
+          ['cBR-8 DOCSIS core','Digital interface card','Terminates DOCSIS control and forwards subscriber traffic through its provider uplink. A digital interface card faces the RPD.','cbr-dpic-8x10g'],
+        ],
+        lab:'remote-phy-cin-turnup',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cable/remote-phy-devices/configuration/guide/b_rphy_system_startup_config_10_x/bring_up_rpd.html',
+      },
+      {
+        name:'IPoE activation',
+        story:'Follow a home gateway’s DHCP request through a double-tagged access network and verify who is authorized for service.',
+        nodes:[
+          ['Home gateway','DHCP subscriber','Sends a DHCP discover to request an address and initiate its IPoE service.'],
+          ['Access shelf','Customer and service tags','Preserves the customer VLAN, adds the provider service tag, and identifies the trusted access circuit in Option 82.'],
+          ['Subscriber edge','BNG session and policy','Matches the service tags and authorizes the access circuit. Installs the approved profile and subscriber binding.','asr-9902'],
+          ['Provider IP service','Routed test destination','Replies when the customer has a valid lease and can forward traffic in its subscriber session.'],
+        ],
+        lab:'bng-ipoe-circuit-activation',
+      },
+      {
+        name:'PPPoE downstream IPv6',
+        story:'Follow an IPv6 client’s routed path when its home gateway receives a delegated prefix over an active subscriber session.',
+        nodes:[
+          ['Home LAN client','Downstream /64','Learns the gateway and the advertised LAN subnet from an IPv6 router advertisement.'],
+          ['Home gateway','Delegated /56','Receives a prefix from DHCPv6 and assigns a /64 from it to the LAN. A WAN-only address leaves the LAN without its delegated block.'],
+          ['Subscriber edge','PPPoE session','Terminates the subscriber session and installs the route toward the home gateway for the delegated block.','asr-9902'],
+          ['Provider core','Return route','Learns the planned prefix aggregate toward the BNG. Check replies from a client on the downstream LAN.'],
+        ],
+        lab:'bng-pppoe-prefix-delegation',
+      },
+      {
+        name:'Cloud BNG session control',
+        story:'Trace a fresh activation request through a split BNG. Established subscriber traffic follows the user plane’s installed state.',
+        nodes:[
+          ['Subscriber gateway','Session-start packets','Requests service from the access network. Compare its first attachment with a test from a customer who is already online.'],
+          ['BNG user plane','Packet redirect and forwarding','Relays subscriber control packets and forwards active sessions using installed state.','asr-9903'],
+          ['Dedicated control path','Packet redirect and PFCP','Carries subscriber control packets to the control plane and state programming back to the user plane. Check both exchanges.'],
+          ['BNG control plane','Subscriber authorization and state','Coordinates addressing and policy with the backend systems and installs subscriber state on the user plane.','cloud-bng'],
+        ],
+        lab:'cnbng-control-path-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/cnBNG/cnBNG-CP/2026-04-x/config-guide/b_cnbng-cp-config-guide-2026-04-0/cp-up-association.html',
+      },
+    ],
+    supporting:['Integrated RF alternative','When the cBR-8 performs both DOCSIS MAC and PHY in the headend, the RF Through PIC connects downstream and upstream coax. The Digital PIC serves a different installation.','cbr-rf-pic'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/bng/configuration/guide/b-bng-cg-asr9000-26xx/establishing-subscriber-sessions.html',
+    lab:'remote-phy-cin-turnup',
+  },
+  {
     name:'Service provider',
     track:['provider-core','Provider core operations learning path'],
     flows:[

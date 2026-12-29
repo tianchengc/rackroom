@@ -1,6 +1,9 @@
+import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
+import { cbrHardwareModels } from './hardware-cbr.js';
+import { cbrCardModels } from './hardware-cbr-cards.js';
 import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
 import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
@@ -20,6 +23,7 @@ import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
 import { nexusHardwareModels } from './hardware-nexus.js';
 import { opticalHardwareModels } from './hardware-optical.js';
 import { providerHardwareModels } from './hardware-provider.js';
+import { remotePhyHardwareModels } from './hardware-remote-phy.js';
 import { roomVideoHardwareModels } from './hardware-room-video.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { smbHardwareModels } from './hardware-smb.js';
@@ -345,6 +349,10 @@ export const hardwareModels = [
   ...industrialEdgeModels,
   ...industrialAggregationModels,
   ...providerHardwareModels,
+  ...asr9000CompactModels,
+  ...cbrHardwareModels,
+  ...cbrCardModels,
+  ...remotePhyHardwareModels,
   ...cisco8000FixedHardwareModels,
   ...cisco8800ChassisHardwareModels,
   ...smbHardwareModels,

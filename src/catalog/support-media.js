@@ -23,24 +23,14 @@ export const videoSupport = {
   source: `${supportBase}video/category.html`,
   rows: [
     existing('cBR Series Converged Broadband Routers', video('cbr-series-converged-broadband-routers'), 'cbr8', sale),
-    guide('GS7000 Nodes and Optical Hub', video('gs7000-node'), 'support-video-gs7000-node', 'optical',
-      'Trace the handoff between fiber and the coaxial distribution plant. GS7000 nodes can use analog optical modules or a compatible Remote PHY device, depending on the installed model.',
-      ['Headend or optical hub', 'Fiber span', 'GS7000 node', 'Coax distribution', 'Subscriber modem'], [
-        ['Optical side', 'Analog optical path or digital Ethernet fiber', 'Identify the installed optical or Remote PHY module before measuring or replacing a fiber link.'],
-        ['Coaxial side', 'Forward and return RF', 'Trace the actual coax segment and check the frequency split and signal levels at the correct port.'],
-      ], sale),
+    existing('GS7000 Nodes and Optical Hub', video('gs7000-node'), 'support-video-gs7000-node', sale),
     guide('Prisma II Products', video('prisma-ii'), 'support-video-prisma-ii', 'optical',
       'Identify the Prisma II modules in a cable headend or hub. A transmitter sends a broadband RF signal over fiber, and a receiver recovers RF from an incoming optical signal.',
       ['Headend RF source', 'Prisma II optical transmitter', 'Fiber span', 'Field node'], [
         ['Headend interfaces', 'Model-specific RF input or output', 'Locate the forward or return receiver or transmitter by its module label and match it to the channel plan.'],
         ['Optical interfaces', 'Transmit or receive fiber', 'Confirm the module direction, wavelength, and optical levels before reconnecting a span.'],
       ], sale),
-    guide('Remote PHY Shelves', video('remote-phy-devices'), 'support-video-remote-phy-devices', 'chassis',
-      'Place the physical-layer function of cable access in a remote shelf. The broadband core handles DOCSIS control, and the shelf converts between packet transport and the RF plant.',
-      ['Cable broadband core', 'Ethernet transport', 'Remote PHY shelf', 'Coax plant', 'Cable modem'], [
-        ['Core-facing transport', 'Ethernet over fiber', 'Check reachability to the core and verify the Remote PHY device has a synchronized clock.'],
-        ['Plant-facing connections', 'Coaxial RF', 'Match the module and port to the configured downstream and upstream RF paths.'],
-      ], sale),
+    existing('Remote PHY Shelves', video('remote-phy-devices'), 'support-video-remote-phy-devices', sale),
     guide('RF Gateway Series', video('rf-gateway-series'), 'support-video-rf-gateway-series', 'chassis',
       'Follow a digital video service from an IP transport stream into a cable channel. RF Gateway platforms convert incoming MPEG transport streams into downstream QAM signals.',
       ['Video source', 'IP transport network', 'RF Gateway', 'RF combiner', 'Coax distribution'], [
