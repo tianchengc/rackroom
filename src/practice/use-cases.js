@@ -2,7 +2,7 @@ export const useCases = [
   {
     id:'trace-and-patch', title:'Trace and patch a link',
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
-    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Catalyst IE3500 access operations','Campus smart switch operations'],
+    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Installed optical transport','Catalyst IE3500 access operations','Campus smart switch operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
@@ -31,7 +31,7 @@ export const useCases = [
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
     description:'Connect a remote access shelf or customer circuit, verify Ethernet maintenance endpoints, and check performance with concurrent traffic.',
     areas:['Carrier Ethernet operations'],
-    labs:['provider-evc-handoff','crosswork-service-health-probe'],
+    labs:['provider-evc-handoff','crosswork-service-health-probe','ncs4000-odu0-handoff'],
   },
   {
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
@@ -72,7 +72,7 @@ export const useCases = [
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery',
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery','ons15454-osc-recovery',
       'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery'],
   },
   {
@@ -96,7 +96,7 @@ export const useCases = [
     id:'design-a-network', title:'Design or size a network',
     description:'Compare equipment, capacity, addressing, and recovery requirements before committing to a design.',
     areas:['Architecture and design'],
-    labs:['catalyst9600-400g-port-group'],
+    labs:['catalyst9600-400g-port-group','ncs4000-srlg-diversity'],
     kind:'Design',
   },
   {

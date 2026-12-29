@@ -2208,6 +2208,49 @@ const environments = [
     lab:'optical-wavelength-handoff',
   },
   {
+    name:'Installed optical transport',
+    track:['installed-optical-transport','Installed optical transport learning path'],
+    flows:[
+      {
+        name:'Restore an ODU0 client on a healthy OTU4 trunk',
+        story:'Trace one Gigabit Ethernet handoff through the carrier shelf, the assigned optical data unit, and the far-end dispatch port.',
+        nodes:[
+          ['West Gigabit client','SFP faceplate and local Ethernet carrier','Trace the port where the lead lands and compare it with the approved client assignment.','ncs4k-24lr-o-s'],
+          ['NCS 4016 fabric','Local permanent ODU0 connection','Read which client the programmed connection binds to the trunk subchannel and update the one affected mapping.','ncs4016-sa-ac'],
+          ['Shared OTN trunk','OTU4 framing over matching CPAK optics','Read line framing separately from the lower-rate service and protect the independent metering subchannel.','ncs4k-2h-o-k'],
+          ['East NCS 4009','Fixed remote client mapping','Compare the dispatch test in both directions with a fresh metering record on the shared trunk.','ncs4009-sa-ac'],
+        ],
+        lab:'ncs4000-odu0-handoff',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ncs4000/software/configure/guide/configurationguide/configure-circuits-ctc.html',
+      },
+      {
+        name:'Restore the optical supervisory neighbor',
+        story:'Follow the 1510 nm supervisory signal from the line into the local controller while customer wavelengths stay in service.',
+        nodes:[
+          ['Remote ANSI shelf','Shared incoming optical span','The protected Ethernet circuit still forwards while the remote shelf is missing in CTC.','15454-sa-hd'],
+          ['OPT-BST-E','LINE RX and OSC TX','Follow the incoming OSC signal to the booster’s local OSC output. The C-band payload continues through the original optical path.','15454-opt-bst-e'],
+          ['ONS 15454 M6 TNCE','Primary physical SFP1 receiver','Use the labeled receive jumper and verify the distinction between the controller faceplate and CTC’s provisioning port numbers.','15454-m-tnce-k9'],
+          ['Cisco Transport Controller and customer endpoints','Management and payload evidence','Refresh the remote shelf and current alarms. Independently run a new bidirectional Ethernet test.','15454-m6-sa'],
+        ],
+        lab:'ons15454-osc-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/optical/r11/dwdm/linecard-config/guide/b-ons-line-card-configuration-r11/b-ons-line-card-configuration-r11_chapter_011.html',
+      },
+      {
+        name:'Commission an ODU circuit on a diverse duct',
+        story:'Compare the routed fiber records for two proposed paths and see which links share a physical risk.',
+        nodes:[
+          ['Existing ODU tunnel','Original service on the River duct','Read the established 1+0 circuit’s head node, recorded route, and shared-risk group.','ncs4016-sa-ac'],
+          ['Universal OTN card','Second circuit and CTC route record','Request diversity against the existing circuit and verify the new route’s available capacity and recorded shared-risk groups.','ncs4k-4h-opw-qc2'],
+          ['River and Ridge conduits','Independent physical failure domains','Simulate loss of the River duct. Check which optical paths actually fail together.'],
+          ['East OTN terminal','Separate service probes','Compare both ODU circuits and the independent meter before, during, and after the rehearsal.','ncs4009-sa-ac'],
+        ],
+        lab:'ncs4000-srlg-diversity',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ncs4000/software/configure/guide/configurationguide/configure-circuits-ctc.html',
+      },
+    ],
+    supporting:['Optical receiver and amplifier ports','Compare the ONS 15454 booster’s span, local payload, monitor, and supervisory connections.','15454-opt-bst-e'],
+  },
+  {
     name:'Optical transport operations',
     track:['optical-operations','Optical transport operations learning path'],
     flows:[

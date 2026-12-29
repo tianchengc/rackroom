@@ -136,6 +136,9 @@ import { appDynamicsDependencyLab } from './appdynamics-dependency-lab.js';
 import { splunkItsiServiceLab } from './splunk-itsi-service-lab.js';
 import { ncsOpticalReflectometryLab } from './ncs-optical-reflectometry-lab.js';
 import { ncs2000RoadmDropLab } from './ncs2000-roadm-drop-lab.js';
+import { ncs4000Odu0HandoffLab } from './ncs4000-odu0-handoff-lab.js';
+import { ncs4000SrlgDiversityLab } from './ncs4000-srlg-diversity-lab.js';
+import { ons15454OscRecoveryLab } from './ons15454-osc-recovery-lab.js';
 import { coherentZrpTurnupLab } from './coherent-zrp-turnup-lab.js';
 import { pluggableOlsCommissionLab } from './pluggable-ols-commission-lab.js';
 import { crossworkSrPolicyLab } from './crosswork-sr-policy-lab.js';
@@ -344,6 +347,9 @@ export const scenarios = [
   splunkItsiServiceLab,
   ncsOpticalReflectometryLab,
   ncs2000RoadmDropLab,
+  ncs4000Odu0HandoffLab,
+  ncs4000SrlgDiversityLab,
+  ons15454OscRecoveryLab,
   coherentZrpTurnupLab,
   pluggableOlsCommissionLab,
   crossworkSrPolicyLab,

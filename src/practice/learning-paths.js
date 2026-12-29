@@ -678,6 +678,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-optical-transport',
+    title:'Installed optical transport',
+    objective:'Restore client service and separate shelf visibility while shared optics stay in use, then prove two OTN circuits use diverse ducts.',
+    steps:[
+      ['Recover a Gigabit client ODU0 on an active OTU4 trunk','Cisco NCS4K-24LR-O-S','ncs4k-24lr-o-s','ncs4000-odu0-handoff'],
+      ['Restore an OSC neighbor while protecting the served wavelength','Cisco ONS 15454 TNCE','15454-m-tnce-k9','ons15454-osc-recovery'],
+      ['Verify a diverse ODU route with an independent duct-loss rehearsal','Cisco NCS4K-4H-OPW-QC2','ncs4k-4h-opw-qc2','ncs4000-srlg-diversity'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
     objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',
