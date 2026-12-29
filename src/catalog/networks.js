@@ -14,6 +14,70 @@ const environments = [
     lab:'inter-vlan',
   },
   {
+    name:'CCNA practice',
+    track:['ccna','CCNA practice track'],
+    flows:[
+      {
+        name:'SSH switch management',
+        story:'Follow an operator’s remote session into a switch management VLAN while office traffic uses separate switch ports.',
+        nodes:[
+          ['Operations jump host','Management network','Test reachability to the switch management address before attempting an SSH login.'],
+          ['Management gateway','Routed return path','The switch needs a gateway to send its response back to a jump host on another subnet.','c8200-1n-4t'],
+          ['Catalyst access switch','SVI and virtual terminal lines','The SVI gives the switch a management address. Configure SSH transport and a local login on the VTY lines.','c9300-24t'],
+          ['Office workstation','Independent traffic check','Open the office application while checking management reachability and the SSH-only setting.'],
+        ],
+        lab:'ccna-ssh-switch-management',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html',
+      },
+      {
+        name:'Static route selection and failover',
+        story:'See how the router chooses a matching destination prefix before testing a standby route.',
+        nodes:[
+          ['Branch client','Destination address','The destination address can match a host route, a subnet route, and a less specific summary at the same time.'],
+          ['Catalyst branch router','Installed routing table','The longest installed prefix wins a forwarding lookup. Administrative distance helps choose among route sources for the same prefix.','c8200-1n-4t'],
+          ['Primary and standby routers','Dynamic route and floating static route','The higher-distance static route takes over after the preferred route for the same prefix is removed. Verify the application before, during, and after the outage.','c8300-1n1s-4t2x'],
+        ],
+        lab:'ccna-route-selection-backup',
+        reference:'https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html',
+      },
+      {
+        name:'OSPFv3 adjacency and IPv6 routes',
+        story:'Trace an IPv6 packet from HQ to an application in a branch subnet advertised by OSPFv3.',
+        nodes:[
+          ['HQ client','IPv6 default gateway','Sends traffic to its router when the application address is outside the local prefix.'],
+          ['HQ router','OSPFv3 forwarding lookup','Checks which interface leads to the neighbor and uses the neighbor’s link-local address as the next hop.','c8300-1n1s-4t2x'],
+          ['Branch router','Router ID and passive LAN','Forms an adjacency across the transit link and advertises the LAN prefix without sending Hellos on the passive interface.','c8200-1n-4t'],
+          ['Branch application','IPv6 response','Returns through the branch router and its installed route back to the HQ client subnet.'],
+        ],
+        lab:'ccna-ospfv3-branch',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html',
+      },
+      {
+        name:'IPv4 extended access list',
+        story:'Follow a client request through an inbound ACL and check which rule matches before the packet reaches its destination.',
+        nodes:[
+          ['Lab workstation','Source address, destination address, and port','HTTPS, SSH, and DNS have different match criteria. Test the approved destination and at least one path that should be denied.'],
+          ['Catalyst Layer 3 switch','First matching rule on ingress','The ACL evaluates routed traffic as it enters from the lab VLAN. Use the sequence numbers to find the first rule the client’s packet matches.','c9300-48p'],
+          ['Approved application','Independent traffic check','Verify HTTPS from the lab workstation and check that the unaffected staff path still works.'],
+        ],
+        lab:'ccna-ipv4-extended-acl',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv4_acls.html',
+      },
+      {
+        name:'Dynamic ARP Inspection',
+        story:'Trace how a campus access switch validates a leased host and an approved static endpoint.',
+        nodes:[
+          ['Staff laptop','DHCP lease','A leased address creates a binding that the switch can check when it inspects ARP.'],
+          ['Access switch','DAI on the selected VLAN','Validate ARP on untrusted ports. On the lab VLAN, a narrow ARP ACL permits the static printer and other legitimate leases use the DHCP binding database.','c9300-24t'],
+          ['Distribution gateway','Trusted infrastructure uplink','Identify the approved infrastructure trust boundary and check that endpoint-facing ports still inspect ARP.','c9500-48y4c'],
+        ],
+        lab:'ccna-dynamic-arp-inspection',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_dynamic_arp_inspection.html',
+      },
+    ],
+    supporting:['Physical rack practice','Start with a switch access port and a patch lead, then verify the workstation’s VLAN assignment and connectivity.','c9300'],
+  },
+  {
     name:'Campus smart switches',
     story:'Follow campus traffic across fixed access and aggregation switches into a modular core. Compare connector and failure boundaries at each layer.',
     nodes:[
