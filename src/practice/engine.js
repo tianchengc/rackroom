@@ -29,6 +29,8 @@ import { industrialEdgeLabs } from './industrial-edge-labs.js';
 import { industrialFleetLab } from './industrial-fleet-lab.js';
 import { broadbandSubscriberLabs } from './broadband-subscriber-labs.js';
 import { remotePhyLab } from './remote-phy-lab.js';
+import { mobileCoreLabs } from './mobile-core-labs.js';
+import { mobileFronthaulLab } from './mobile-fronthaul-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -67,6 +69,8 @@ export const scenarios = [
   industrialFleetLab,
   remotePhyLab,
   ...broadbandSubscriberLabs,
+  mobileFronthaulLab,
+  ...mobileCoreLabs,
 ];
 
 function diagnosticResult(definition, state, history) {

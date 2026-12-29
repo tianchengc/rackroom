@@ -62,6 +62,8 @@ The [provider core track](outputs/labs.html#learning-paths/provider-core) covers
 
 The [broadband subscriber access track](outputs/labs.html#learning-paths/broadband) covers Remote PHY phase lock and modem registration, circuit authorization and DHCP for a new IPoE subscriber, IPv6 prefix delegation and return routing for a PPPoE home LAN, and control-path recovery on a Cloud Native BNG user plane with live traffic.
 
+The [mobile access and packet core track](outputs/labs.html#learning-paths/mobile) covers commissioning an eCPRI fronthaul with a loaded traffic replay, restoring a private 5G data session, repairing user traffic after a cell handover, and admitting a dedicated VoLTE media bearer while preserving signaling and data service.
+
 The small-office and optical tickets cover an unmanaged-to-managed switch replacement, Meraki cloud management recovery with local forwarding in service, and commissioning a wavelength while an adjacent channel stays live.
 
 The voice and video track covers desk phone registration, separate admission for a phone and a workstation on one switch port, Room Navigator turn-up with a Webex media check, and diagnosis of one-way audio after call setup succeeds.

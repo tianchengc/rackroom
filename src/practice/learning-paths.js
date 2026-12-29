@@ -115,6 +115,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'mobile',
+    title:'Mobile access and packet core',
+    objective:'Connect a radio, establish a 5G data session, preserve it through handover, and verify LTE voice media under load.',
+    steps:[
+      ['Patch and verify the radio fronthaul','Cisco NCS 540','ncs540','mobile-fronthaul-turnup'],
+      ['Establish a private 5G data session','Cisco Ultra Cloud Core SMF','support-wireless-ultra-cloud-core-session-management-function','five-g-private-pdu-session'],
+      ['Recover subscriber traffic through a cell handover','Cisco Ultra Cloud Core UPF','support-wireless-ultra-cloud-core-user-plane-function','five-g-handover-n3-transport'],
+      ['Activate a dedicated LTE voice bearer','Cisco Policy Suite for Mobile','mobile-policy','volte-dedicated-voice-bearer'],
+    ],
+  },
+  {
     id:'provider-core',
     title:'Provider core operations',
     objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',
