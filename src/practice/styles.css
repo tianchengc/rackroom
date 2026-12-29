@@ -65,6 +65,13 @@ main { max-width: 1500px; margin: auto; padding: clamp(22px, 4.5vw, 64px) clamp(
 .learning-steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .learning-references { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--sky); font-size: 13px; }
 .learning-references:empty { display: none; }
+.task-browser { margin: 24px 0 12px; }
+.task-browser h2 { font-size: clamp(23px,2.5vw,33px); letter-spacing: -.03em; scroll-margin-top: 12px; }
+.task-choices { flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.task-choices a { display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); font-size: 13px; }
+.task-choices a:hover, .task-choices a[aria-current] { border-color: var(--sky); color: var(--sky); }
+.task-choices a[aria-current] { background: #21394c; }
+.task-description { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 .filterbar { display: grid; grid-template-columns: minmax(205px, 1.2fr) minmax(130px,.65fr) minmax(115px,.5fr) minmax(115px,.5fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .filterbar label, .control-field label { color: var(--muted); font-size: 12px; display: grid; gap: 5px; }
 input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px solid #486076; background: var(--bg); border-radius: 5px; padding: 6px 8px; }

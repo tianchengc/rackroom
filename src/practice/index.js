@@ -2,6 +2,7 @@ import { scenarios, createRun } from './engine.js';
 import { createTopology } from './topology.js';
 import { createTerminal } from './terminal.js';
 import { learningPaths } from './learning-paths.js';
+import { matchesUseCase, useCases } from './use-cases.js';
 
 const main = document.querySelector('main');
 const lessons = Array.from(scenarios);
@@ -15,6 +16,7 @@ const distinctValues = key => Array.from(new Set(lessons.map(scenario => scenari
 let topology;
 let disposeLab;
 let activeLearningPath = learningPaths[0];
+let libraryHash = '#library';
 
 function tags(scenario) {
   return [
@@ -56,7 +58,7 @@ function renderLearningPath() {
     `<a href="${escape(href)}" target="_blank" rel="noopener">${escape(label)} ↗</a>`).join('');
 }
 
-function showLibrary() {
+function showLibrary(useCase) {
   document.title = 'Practice labs · Rackroom';
   main.classList.remove('scenario-page');
   main.innerHTML = `
@@ -82,6 +84,14 @@ function showLibrary() {
       <div class="learning-plan"></div>
       <div class="learning-references"></div>
     </section>
+    <section class="task-browser" aria-labelledby="practice-tasks">
+      <h2 id="practice-tasks" tabindex="-1">Find a lab by task</h2>
+      <nav class="task-choices" aria-label="Practice tasks">
+        <a href="#practice-tasks"${useCase ? '' : ' aria-current="true"'}>All tasks</a>
+        ${useCases.map(task => '<a href="#practice-tasks/' + escape(task.id) + '"' + (task===useCase ? ' aria-current="true"' : '') + '>' + escape(task.title) + '</a>').join('')}
+      </nav>
+      ${useCase ? '<p class="task-description">' + escape(useCase.description) + '</p>' : ''}
+    </section>
     <div class="filterbar" role="search" aria-label="Filter practice labs">
       <label>Search labs<input type="search" name="query" placeholder="OSPF, fiber, failover…"></label>
       ${filterMarkup('area','Network area')}
@@ -100,9 +110,10 @@ function showLibrary() {
   });
   renderLearningPath();
   for (const input of filterbar.querySelectorAll('input,select')) input.value = filters[input.name];
+  const available = useCase ? lessons.filter(scenario=>matchesUseCase(useCase,scenario)) : lessons;
   function update() {
     const query = filters.query.toLocaleLowerCase().trim();
-    const matches = lessons.filter(scenario =>
+    const matches = available.filter(scenario =>
       ['area','level','kind'].every(key => !filters[key] || filters[key] === scenario[key]) &&
       (!query || [scenario.title,scenario.area,scenario.summary,scenario.ticket].join(' ').toLocaleLowerCase().includes(query))
     );
@@ -111,7 +122,7 @@ function showLibrary() {
       if (!groups.has(scenario.area)) groups.set(scenario.area,[]);
       groups.get(scenario.area).push(scenario);
     }
-    main.querySelector('#results-count').textContent = matches.length + ' of ' + lessons.length + ' scenario labs';
+    main.querySelector('#results-count').textContent = matches.length + ' of ' + available.length + ' scenario labs';
     main.querySelector('#lab-results').innerHTML = groups.size
       ? Array.from(groups,([area,group]) => `<section class="lab-group"><h2>${escape(area)} <span class="group-count">${group.length}</span></h2>
           <div class="lab-cards">${group.map(scenario => `<a class="lab-card" href="${hashFor(scenario.id)}">
@@ -169,7 +180,7 @@ function showScenario(scenario) {
   const constraints = (scenario.constraints ?? []).map(item => '<li>' + escape(item) + '</li>').join('');
 
   main.innerHTML = `
-    <a class="breadcrumb" href="#library">← Practice labs</a>
+    <a class="breadcrumb" href="${escape(libraryHash)}">← Practice labs</a>
     <div class="lab-title">
       <h1>${escape(scenario.title)}</h1>
       <div class="lab-heading-meta"><span class="tag">${escape(scenario.area)}</span>${tags(scenario)}<button id="reset-lab" class="button" type="button">Reset lab</button></div>
@@ -492,6 +503,8 @@ function navigate(focus) {
   topology = undefined;
   const match = /^#lab\/(.+)$/.exec(location.hash);
   const pathRoute = /^#learning-paths(?:\/([a-z-]+))?$/.exec(location.hash);
+  const taskRoute = /^#practice-tasks(?:\/([a-z-]+))?$/.exec(location.hash);
+  const useCase = useCases.find(task=>task.id===taskRoute?.[1]);
   let scenario;
   if (match) {
     try { scenario = scenarioById.get(decodeURIComponent(match[1])); }
@@ -499,9 +512,12 @@ function navigate(focus) {
   }
   if (pathRoute?.[1]) activeLearningPath = learningPaths.find(path=>path.id===pathRoute[1]) ?? activeLearningPath;
   if (scenario) showScenario(scenario);
-  else showLibrary();
-  if (pathRoute) {
-    const heading = document.getElementById('learning-paths');
+  else {
+    libraryHash = taskRoute ? (useCase ? '#practice-tasks/' + useCase.id : '#practice-tasks') : '#library';
+    showLibrary(useCase);
+  }
+  if (pathRoute || taskRoute) {
+    const heading = document.getElementById(pathRoute ? 'learning-paths' : 'practice-tasks');
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:'start'});
   } else if (focus) {
