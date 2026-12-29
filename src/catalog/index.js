@@ -364,6 +364,11 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {ncs4000:'NCS 4000 · Chassis, slots, and shelf management',
+    'ncs4000-line-cards':'NCS 4000 line cards · Client ODU and transport ports',
+    ons15454:'ONS 15454 · Optical shelf chassis',
+    'ons15454-control-cards':'ONS 15454 control cards · Management and OSC',
+    'ons15454-amplifiers':'ONS 15454 optical amplifiers · Line, payload, and OSC paths'},
   {nexus9800:'Nexus 9800 · Chassis and rear fabric bays',
     'nexus9800-line-cards':'Nexus 9800 line cards · QSFP-DD, QSFP28, and OSFP',
     'nexus9800-internal-modules':'Nexus 9800 internal modules · Supervisors and fabric planes'},

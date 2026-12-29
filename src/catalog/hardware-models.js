@@ -75,6 +75,9 @@ import { mobileTransportModels } from './hardware-mobile-transport.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { networkAnalyticsHardwareModels } from './hardware-network-analytics.js';
 import { ncs2000HardwareModels } from './hardware-ncs2000.js';
+import { ncs4000HardwareModels } from './hardware-ncs4000.js';
+import { ons15454HardwareModels } from './hardware-ons15454.js';
+import { ons15454AmplifierModels } from './hardware-ons15454-amplifiers.js';
 import { ncs560HardwareModels } from './hardware-ncs560.js';
 import { ncsFixedHardwareModels } from './hardware-ncs-fixed.js';
 import { ncsModularHardwareModels } from './hardware-ncs-modular.js';
@@ -505,6 +508,9 @@ export const hardwareModels = [
   ...legacyCatalystAccessModels,
   ...opticalHardwareModels,
   ...ncs2000HardwareModels,
+  ...ncs4000HardwareModels,
+  ...ons15454HardwareModels,
+  ...ons15454AmplifierModels,
   ...ncs560HardwareModels,
   ...ncsFixedHardwareModels,
   ...ncsModularHardwareModels,
