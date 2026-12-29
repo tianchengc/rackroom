@@ -83,6 +83,8 @@ import { splunkEdgeHubModels } from './hardware-splunk-edge-hub.js';
 import { c9300UplinkHardwareModels } from './hardware-c9300-uplinks.js';
 import { legacyCatalystAccessModels } from './hardware-catalyst-legacy-access.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
+import { installedUcsRackModels } from './hardware-ucs-installed-rack.js';
+import { ucsVicHardwareModels } from './hardware-ucs-vic.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
 import { ucsBSeriesHardwareModels } from './hardware-ucs-b-series.js';
 import { ucsInstalledFabricModels } from './hardware-ucs-fabric-interconnects.js';
@@ -433,6 +435,8 @@ export const hardwareModels = [
   ...nexusLowLatencyModels,
   ...nexusSmartModels,
   ...ucsHardwareModels,
+  ...installedUcsRackModels,
+  ...ucsVicHardwareModels,
   ...ucsXComputeHardwareModels,
   ...ucsAcceleratedHardwareModels,
   ...ucsFabricHardwareModels,

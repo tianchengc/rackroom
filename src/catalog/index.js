@@ -282,6 +282,8 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {'ucs-c220':'UCS C220 · Rack servers','ucs-c240':'UCS C240 · Storage and expansion',
+    'ucs-vic':'UCS VIC · Host adapters','ucs-c245':'UCS C245 · Rack compute'},
   {phone7800:'Cisco 7800 · Installed audio phones',phone8800:'Cisco 8800 · Audio and video variants',
     phone8875:'Cisco 8875 · Video phone',phone9800:'Cisco 9800 · Desk phones',ata190:'Cisco ATA · Analog lines'},
   {'room-kit':'Room Kit · Codecs and room systems','room-cameras':'Conferencing cameras · Video and control',
