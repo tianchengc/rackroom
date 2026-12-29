@@ -100,6 +100,8 @@ The small-office and optical tickets cover an unmanaged-to-managed switch replac
 
 The voice and video track covers desk phone registration, separate admission for a phone and a workstation on one switch port, Room Navigator turn-up with a Webex media check, and diagnosis of one-way audio after call setup succeeds.
 
+The [voice edge and contact center track](outputs/labs.html#learning-paths/voice-edge) covers scoped called-number normalization on Cisco CUBE, connecting an analog handset through a VG410, rehearsing branch call control through a WAN outage, and fixing a Webex Contact Center queue-to-agent handoff. Each ticket includes a comparison call outside the change.
+
 The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers cloud management, a staged SmartPorts change with a camera rollback, a second WAN circuit with failback, scoped Auto VPN routes, and pilot sizing. The sizing ticket compares separate Cisco benchmark columns and requires a concurrent Internet and VPN replay with intrusion prevention enabled.
 
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.

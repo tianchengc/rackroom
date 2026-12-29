@@ -177,6 +177,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'voice-edge',
+    title:'Voice edge and contact center',
+    objective:'Follow calls across the carrier edge, connect an analog handset, rehearse branch call control, and trace the handoff from a customer queue to an agent.',
+    steps:[
+      ['Restore inbound carrier calls without disturbing the existing number','Cisco Unified Border Element','cube','webex-local-gateway-pstn'],
+      ['Patch an analog handset and verify both call directions','Cisco VG Series Gateway','series-unified-communications-vg-series-gateways','vg410-analog-handset'],
+      ['Verify branch survivability and return to Unified CM','Catalyst 8300 Edge Platform','c8300-1n1s-4t2x','cucm-branch-srst-rehearsal'],
+      ['Restore the queue-to-agent handoff','Webex Contact Center','webex-cc','webex-contact-center-queue'],
+    ],
+  },
+  {
     id:'meraki',
     title:'Meraki branches',
     objective:'Trace management, Internet access, and Auto VPN, then verify a branch design under failure and load.',

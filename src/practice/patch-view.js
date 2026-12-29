@@ -3,6 +3,7 @@ import * as T from 'three';
 export function createPatchView(host,renderer,control,activate,close) {
   const ports = control.options.filter(option => option.value !== null);
   const fiber = control.medium === 'fiber';
+  const analog = control.medium === 'analog';
   const width = Math.max(3.6,ports.length*1.5+.55);
   const scene = new T.Scene();
   scene.background = new T.Color(0x142536);
@@ -31,7 +32,8 @@ export function createPatchView(host,renderer,control,activate,close) {
 
   const materials = Object.fromEntries(Object.entries({
     body:0x2c475c, face:0x678393, shell:0x283c4a, opening:0x12202a, metal:0xb8c8cc,
-    contact:0xc79358, plug:fiber ? 0x517da7 : 0xe3a34e, cable:fiber ? 0x42a4e5 : 0xe9b562,
+    contact:0xc79358, plug:fiber ? 0x517da7 : analog ? 0xbfc6c9 : 0xe3a34e,
+    cable:fiber ? 0x42a4e5 : analog ? 0xd7dadb : 0xe9b562,
   }).map(([name,color]) => [name,new T.MeshStandardMaterial({color,roughness:.67,metalness:.14})]));
   function block(material,size,position) {
     const mesh = new T.Mesh(new T.BoxGeometry(...size),materials[material]);
@@ -49,15 +51,16 @@ export function createPatchView(host,renderer,control,activate,close) {
   const sockets = [];
   for (const [index,port] of ports.entries()) {
     const x = (index-(ports.length-1)/2)*1.42;
-    block('shell',[.82,.59,.11],[x,.28,.087]);
-    const jack = block('opening',[.65,.44,.16],[x,.28,.12]);
+    block('shell',[analog ? .67 : .82,.59,.11],[x,.28,.087]);
+    const jack = block('opening',[analog ? .50 : .65,.44,.16],[x,.28,.12]);
     jack.userData.port = port.value;
     if (fiber) {
       block('metal',[.56,.28,.035],[x,.28,.191]);
       for (const offset of [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
     } else {
-      block('metal',[.60,.06,.035],[x,.50,.186]);
-      for (let pin=0;pin<4;pin++) block('contact',[.041,.054,.012],[x-.135+pin*.09,.43,.208]);
+      block('metal',[analog ? .45 : .60,.06,.035],[x,.50,.186]);
+      const pins = analog ? [-.045,.045] : [-.135,-.045,.045,.135];
+      for (const offset of pins) block('contact',[.041,.054,.012],[x+offset,.43,.208]);
     }
     const button = document.createElement('button');
     button.className = 'button scene-port';
@@ -67,7 +70,7 @@ export function createPatchView(host,renderer,control,activate,close) {
     overlay.append(button);
     sockets.push({port,x,button,jack});
   }
-  const plug = block('plug',fiber ? [.52,.22,.46] : [.42,.29,.46],[0,0,0]);
+  const plug = block('plug',[fiber ? .52 : analog ? .34 : .42,fiber ? .22 : .29,.46],[0,0,0]);
   const boot = block('shell',[.29,.22,.24],[0,0,0]);
   const ray = new T.Raycaster();
   const projected = new T.Vector3();

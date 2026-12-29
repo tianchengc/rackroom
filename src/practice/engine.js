@@ -85,6 +85,10 @@ import { industrialUrwbHandoffLab } from './industrial-urwb-handoff-lab.js';
 import { secureEmailQuarantineLab } from './secure-email-quarantine-lab.js';
 import { secureEndpointConnectorLab } from './secure-endpoint-connector-lab.js';
 import { ciscoXdrIncidentLab } from './cisco-xdr-incident-lab.js';
+import { webexLocalGatewayLab } from './webex-local-gateway-lab.js';
+import { vg410AnalogHandsetLab } from './vg410-analog-handset-lab.js';
+import { cucmSrstRehearsalLab } from './cucm-srst-rehearsal-lab.js';
+import { webexContactCenterLab } from './webex-contact-center-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -179,6 +183,10 @@ export const scenarios = [
   secureEmailQuarantineLab,
   secureEndpointConnectorLab,
   ciscoXdrIncidentLab,
+  webexLocalGatewayLab,
+  vg410AnalogHandsetLab,
+  cucmSrstRehearsalLab,
+  webexContactCenterLab,
 ];
 
 function diagnosticResult(definition, state, history) {
