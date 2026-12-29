@@ -130,6 +130,9 @@ import { asr9000SatelliteIclLab } from './asr9000-satellite-icl-lab.js';
 import { nexusFexRecoveryLab } from './nexus-fex-recovery-lab.js';
 import { nexusFcoeTrunkLab } from './nexus-fcoe-trunk-lab.js';
 import { nexusVdcPortGroupLab } from './nexus-vdc-port-group-lab.js';
+import { catalyst4500PoeApLab } from './catalyst4500-poe-ap-lab.js';
+import { catalyst4500xVslRepairLab } from './catalyst4500x-vsl-repair-lab.js';
+import { catalyst6500RspanLab } from './catalyst6500-rspan-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -269,6 +272,9 @@ export const scenarios = [
   nexusFexRecoveryLab,
   nexusFcoeTrunkLab,
   nexusVdcPortGroupLab,
+  catalyst4500PoeApLab,
+  catalyst4500xVslRepairLab,
+  catalyst6500RspanLab,
 ];
 
 function diagnosticResult(definition, state, history) {

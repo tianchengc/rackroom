@@ -167,6 +167,49 @@ const environments = [
     supporting:['Physical rack practice','Start with a switch access port and a patch lead, then verify the workstation’s VLAN assignment and connectivity.','c9300'],
   },
   {
+    name:'Installed Catalyst operations',
+    track:['installed-catalyst','Installed Catalyst operations track'],
+    flows:[
+      {
+        name:'Trace power to a reduced-capacity access point',
+        story:'Compare the AP’s power state with the chassis capacity and the limits on the actual access port.',
+        nodes:[
+          ['Catalyst 9120AXI','Controller registration and radio profile','The AP can join using legacy PoE with reduced radios. Check the reported power level and use traffic from a fresh Wi-Fi session.','c9120axi'],
+          ['Classic 4500 line card','802.3af PoE in slot 2','The original RJ-45 port provides legacy PoE. A working Ethernet link or spare chassis power does not raise the card’s per-port capability.','ws-x4548-gb-rj45v'],
+          ['4500-E PoE+ line card','802.3at and IOS XE port limit in slot 5','The alternate card can offer PoE+. Verify both the provisioned trunk and the administrative power limit before confirming the negotiated result.','ws-x4748-rj45v+e'],
+          ['4507R+E power system','Usable budget with redundant supplies','Read the power budget in the existing redundancy mode. Verify client association and an independent voice call after transferring the AP.','ws-c4507r+e'],
+        ],
+        lab:'catalyst4500-poe-ap-move',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/hardware/configuration/notes/OL_25315.html',
+      },
+      {
+        name:'Restore a Virtual Switch Link member',
+        story:'Follow a cross-chassis request while the pair uses one surviving interconnect, then restore the second physical path.',
+        nodes:[
+          ['4500-X active member','Fixed optical banks and VSS control role','Read the logical VSL status and the per-port bundle membership. An up bundle can have lost redundancy.','ws-c4500x-40x-es'],
+          ['4500-X standby member','Approved optical cage on the matching peer','Follow the standby end of the fiber to its intended VSL member. Preserve the live member so cross-chassis forwarding stays available.','ws-c4500x-40x-es'],
+          ['Independent detection link','Fast Hello between the pair','Check both ends of the dedicated detection link independently of the VSL and the downstream EtherChannel.','c4kx-nm-8sfp+'],
+          ['Access and inventory devices','Downstream bundle and cross-chassis service','Verify the two VSL peers, active and standby roles, and fresh requests through the transit and access paths.','c9300'],
+        ],
+        lab:'catalyst4500x-vsl-member-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst4500/XE3-11-0E/configuration/guide/xe-311-cg/vss.html',
+      },
+      {
+        name:'Restore a remote packet capture',
+        story:'Follow a synthetic application request and the separate path that carries its monitoring copy.',
+        nodes:[
+          ['Catalyst 6509-E source switch','RX-only copy of the approved test port','Verify the source port and the RSPAN VLAN assigned to the copy. Observe the application request separately.','ws-c6509-e'],
+          ['Layer 2 transit trunk','Dedicated forwarding VLAN for packet copies','Confirm both switches designate the intended RSPAN VLAN and forward it on the trunk. A working application VLAN does not verify an analyzer session.'],
+          ['Supervisor 2T collector','Destination session and receive-only analyzer port','Match the collector session to the source RSPAN VLAN. Keep the assigned destination port and the independent reference session intact.','vs-s2t-10g'],
+          ['Packet analyzer','Fresh marked request and comparison capture','Send a new request after the update. Match its marker in the analyzer and check that the comparison session still receives its own capture.'],
+        ],
+        lab:'catalyst6500-rspan-destination',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-5SY/config_guide/sup2T/15_4_sy_swcg_2T/span_rspan_erspan.html',
+      },
+    ],
+    supporting:['Modular campus aggregation','Compare the Catalyst 6807-XL supervisor and line-card slots, power entry, and supported uplinks with a fixed optical distribution switch.','c6807-xl'],
+  },
+  {
     name:'Campus resilience and refresh',
     track:['campus-resilience','Campus resilience learning path'],
     flows:[

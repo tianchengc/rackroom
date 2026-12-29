@@ -5,7 +5,8 @@ export const useCases = [
     areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
-      'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation'],
+      'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
+      'catalyst4500x-vsl-member-recovery'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -28,7 +29,7 @@ export const useCases = [
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
     description:'Configure APs and controllers, validate client VLANs and roaming, and troubleshoot mesh or radio behavior.',
     areas:['Wireless','Wireless site operations'],
-    labs:['poe-budget','industrial-urwb-vehicle-handoff'],
+    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move'],
   },
   {
     id:'secure-access', title:'Control and verify access',
@@ -53,7 +54,8 @@ export const useCases = [
     description:'Compare counters, captures, logs, and monitoring vantage points before changing the network.',
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
-      'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos'],
+      'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
+      'catalyst6500-rspan-destination'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
@@ -67,7 +69,8 @@ export const useCases = [
       'dhcp-hot-standby','wireless-controller-ha','flexconnect-wan-outage','cbw-primary-ap-rehearsal','firewall-stateful-failover',
       'wan-failover','secure-branch-5g-essential','san-fabric-failover','vpc-peer-link-drill','ucs-imc-dedicated','ucs-nutanix-redundant-uplink',
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
-      'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage'],
+      'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
+      'catalyst4500x-vsl-member-recovery'],
   },
   {
     id:'design-a-network', title:'Design or size a network',

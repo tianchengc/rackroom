@@ -68,6 +68,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-catalyst',
+    title:'Installed Catalyst operations',
+    objective:'Trace endpoint power through a line card, restore a member of an inter-chassis bundle, and recover a remote capture without affecting production forwarding.',
+    steps:[
+      ['Move an AP to the qualified PoE+ card and verify the resulting radio profile','Catalyst 4500 PoE+ line card','ws-x4748-rj45v+e','catalyst4500-poe-ap-move'],
+      ['Recover one VSL member while the neighboring path stays up','Catalyst 4500-X with uplink module','ws-c4500x-40x-es','catalyst4500x-vsl-member-recovery'],
+      ['Restore the analyzer’s RSPAN session and capture a fresh request','Catalyst 6500 Supervisor Engine 2T','vs-s2t-10g','catalyst6500-rspan-destination'],
+    ],
+  },
+  {
     id:'campus-resilience',
     title:'Campus resilience',
     objective:'Verify what stays reachable when a spanning-tree update, shared routing segment, or gateway loses part of its path.',

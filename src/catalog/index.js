@@ -32,6 +32,13 @@ byId.set('support-switches-catalyst-6500-series-switches',byId.get('c6500'));
 byId.set('support-switches-catalyst-6500-virtual-switching-system-1440',byId.get('c6500-vss-1440'));
 byId.set('support-switches-catalyst-6800-series-switches',byId.get('c6800'));
 const productPractice = {
+  c4500:'catalyst4500-poe-ap-move',
+  'c4500-modules':'catalyst4500-poe-ap-move',
+  c4500x:'catalyst4500x-vsl-member-recovery',
+  c6500:'catalyst6500-rspan-destination',
+  'c6500-modules':'catalyst6500-rspan-destination',
+  'c6500-vss-1440':'catalyst4500x-vsl-member-recovery',
+  c6800:'catalyst4500x-vsl-member-recovery',
   ms150:'meraki-ms150-stack-ring',
   ms350:'meraki-named-vlan-profile',
   'meraki-catalyst-9300':'catalyst-cloud-config-source',

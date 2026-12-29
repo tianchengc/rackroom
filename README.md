@@ -178,6 +178,8 @@ The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco 
 
 The [campus resilience track](outputs/labs.html#learning-paths/campus-resilience) covers Root Guard, one-way BPDU loss and Loop Guard, broadcast OSPF designated-router election, and gateway recovery with HSRP and VRRP. Verify the control-plane state and the application path during each change.
 
+The [installed Catalyst operations track](outputs/labs.html#learning-paths/installed-catalyst) covers restoring full AP radio operation on a PoE+ line card, repatching one member of a 4500-X Virtual Switch Link while the other member stays up, and recovering a 6500 remote SPAN capture without changing application forwarding. The network map links each path to its hardware and practice ticket.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 The [installed WAN edge track](outputs/labs.html#learning-paths/installed-wan-edge) covers diagnosing an ISR4331 forwarding limit, staging and testing an uncommitted ISR4351 IOS XE release, and observing an ASR1006-X route processor switchover while its forwarding processor stays active. The ISR tickets use a simulated IOS XE console, and the ASR ticket replays the intervals before, during, and after BGP convergence.
