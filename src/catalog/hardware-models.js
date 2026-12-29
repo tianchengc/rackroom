@@ -1,6 +1,9 @@
 import { analogVoiceGatewayModels } from './hardware-vg400.js';
 import { installedApicModels } from './hardware-apic-installed.js';
 import { asr1000HardwareModels } from './hardware-asr1000.js';
+import { asr900ChassisModels } from './hardware-asr900-chassis.js';
+import { asr900InterfaceModuleModels } from './hardware-asr900-interface-modules.js';
+import { asr900RouteProcessorModels } from './hardware-asr900-route-processors.js';
 import { asr920HardwareModels } from './hardware-asr920.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { asr9000ModularModels } from './hardware-asr9000-modular.js';
@@ -444,6 +447,9 @@ export const hardwareModels = [
   ...isrG2HardwareModels,
   ...isr4000HardwareModels,
   ...asr1000HardwareModels,
+  ...asr900ChassisModels,
+  ...asr900InterfaceModuleModels,
+  ...asr900RouteProcessorModels,
   ...asr920HardwareModels,
   ...enterpriseSecureEdgeModels,
   ...enterpriseSecureHighModels,

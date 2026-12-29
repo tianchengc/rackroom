@@ -398,6 +398,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    'series-routers-asr-903-series-aggregation-services-routers':'ASR 900 · Compare modular chassis',
+    'asr900-route-processors':'ASR 900 · Route processors and timing ports',
+    'asr900-interface-modules':'ASR 900 · Ethernet and TDM interface modules',
+    'iosxe-asr900-cem':'ASR 900 · TDM circuit emulation',
+    'iosxe-asr900-link-oam':'ASR 900 · Ethernet link OAM',
+    'iosxe-asr900-ptp-reference':'ASR 900 · External PTP reference',
+  },
   {'iosxe-stateless-dhcpv6':'Stateless DHCPv6 · Address, default route, and DNS options',
     'iosxe-ipv6-first-hop-security':'IPv6 first-hop security · Router and DHCPv6 source roles',
     'iosxe-ipv6-pmtud':'IPv6 Path MTU Discovery · Packet Too Big feedback',
