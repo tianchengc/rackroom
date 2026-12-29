@@ -109,13 +109,6 @@ const profiles = {
       ['Management and control','SD-WAN Manager and controllers','Confirm managed identity and route exchange when the attached WAN circuit itself is reachable.'],
     ],
     ['Branch LAN','vEdge router','SD-WAN overlay','Shared enterprise service']),
-  'xe-sd-wan-routers': profile('support-router-iosxe-sdwan','virtualRouter',
-    'Identify the Cisco IOS XE SD-WAN software role on supported routing platforms. The edge forms WAN overlay connections and forwards per-service traffic according to its routes and policy.',
-    [
-      ['Underlay','Physical or virtual WAN interfaces','Validate transport addressing and tunnel health for each provider path.'],
-      ['Overlay service','Service VPN routing and policies','Verify the intended branch prefixes and path selection. Test the actual app traffic rather than relying on controller reachability.'],
-    ],
-    ['Branch service VPN','IOS XE SD-WAN edge','WAN tunnel overlay','Remote service']),
   '5000-series-enterprise-network-compute-system': profile('support-router-encs5000','server',
     'Recognize Cisco 5000 Enterprise Network Compute System hardware deployed as a virtualized branch appliance. NFVIS runs network functions in guests sharing local compute and connectivity.',
     [
@@ -296,7 +289,7 @@ const listings = [
   ["SD-WAN", "routers/sd-wan/series.html", "", "sdwan"],
   ["SD-WAN Cloud OnRamp for Co-Location", "routers/sd-wan-network-hub/series.html", "End of Sale"],
   ["vEdge Router", "routers/vedge-router-model/model.html", "End of Sale"],
-  ["XE SD-WAN Routers", "routers/xe-sd-wan-routers/series.html", ""],
+  ["XE SD-WAN Routers", "routers/xe-sd-wan-routers/series.html", "", "support-router-iosxe-sdwan"],
   ["5000 Enterprise Network Compute", "routers/5000-series-enterprise-network-compute-system/series.html", "End of Sale"],
   ["Cloud Services 1000V", "routers/cloud-services-router-1000v/model.html", "End of Support"],
   ["Enterprise NFV Infrastructure Software", "routers/enterprise-nfv-infrastructure-software/series.html", "", "series-routers-enterprise-nfv-infrastructure-software"],

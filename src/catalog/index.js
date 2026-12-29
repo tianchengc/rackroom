@@ -307,6 +307,15 @@ const productPractice = {
 };
 const relatedProducts = [
   {
+    sdwan:'Catalyst SD-WAN · Fabric overview',
+    'sdwan-manager':'SD-WAN Manager · Provisioning and monitoring',
+    'sdwan-controller':'SD-WAN Controller · OMP route and TLOC distribution',
+    'sdwan-validator':'SD-WAN Validator · Fabric admission and discovery',
+    'support-router-iosxe-sdwan':'IOS XE WAN Edge · Transport, tunnels, and service VPNs',
+    'sdwan-analytics':'SD-WAN Analytics · Application and transport visibility',
+    c8000v:'Catalyst 8000V · Virtual WAN edge',
+  },
+  {
     'support-switches-catalyst-2960-c-series-switches':'Catalyst 2960-C · Legacy compact Layer 2 access',
     'support-switches-catalyst-2960-cx-series-switches':'Catalyst 2960-CX · Fanless Gigabit access',
     'support-switches-catalyst-3560-c-series-switches':'Catalyst 3560-C · Compact routing and power options',

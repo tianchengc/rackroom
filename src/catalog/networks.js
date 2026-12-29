@@ -797,6 +797,47 @@ const environments = [
     lab:'sdwan-sla',
   },
   {
+    name:'Catalyst SD-WAN roles',
+    flows:[
+      {
+        name:'Join the fabric and provision an edge',
+        story:'Follow a new router from its first WAN connection through fabric admission, discovery, and management. Each step can succeed or fail independently.',
+        nodes:[
+          ['Branch WAN edge','Bootstrap transport in VPN 0','Identify the physical WAN port and verify that the edge can reach its assigned Validator.','c8300-1n1s-4t2x'],
+          ['SD-WAN Validator','Fabric admission and control component discovery','Confirm the enrolled device identity and discover the assigned Manager and Controllers.','sdwan-validator'],
+          ['SD-WAN Manager','Configuration and monitoring','Verify the managed device and which configuration is deployed. Review the result on the intended edge.','sdwan-manager'],
+          ['SD-WAN Controller','OMP neighbor and route exchange','Once admitted, the edge establishes its OMP adjacency. Follow the route to confirm what is advertised or learned.','sdwan-controller'],
+        ],
+        lab:'secure-sdwan-validated-cutover',
+        reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
+      },
+      {
+        name:'Publish a route and transport locator',
+        story:'Follow a service prefix from the edge where it originates, through an OMP advertisement, to the receiving edge’s routing table.',
+        nodes:[
+          ['Hub WAN edge','Local service VRF and OMP advertisement','Verify that the source prefix is present in the intended service VRF before looking for its OMP advertisement.','c8500-12x'],
+          ['SD-WAN Controller','OMP routes and centralized control policy','Check the VPN, prefix, site scope, and advertised transport locator after policy.','sdwan-controller'],
+          ['Branch WAN edge','Received route and forwarding context','Compare OMP route state with the corresponding service routing table and selected data tunnel.','support-router-iosxe-sdwan'],
+        ],
+        lab:'sdwan-sla',
+        reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
+      },
+      {
+        name:'Forward and observe application traffic',
+        story:'Follow a user packet through the edge-to-edge data path, then follow operational measurements to the separate management and analytics views.',
+        nodes:[
+          ['Branch edge','Service-side VRF and tunnel selection','Confirm the gateway and service routing table that selected the overlay path.','c8300-1n1s-4t2x'],
+          ['Hub edge','Data tunnel terminates at the peer','Match the selected transport and VPN to the observed application path. Check the response through its own routing context.','c8500-12x'],
+          ['SD-WAN Manager','Device monitoring and collection','Identify which site, transport, and measurement window the observations cover.','sdwan-manager'],
+          ['SD-WAN Analytics','Application and path trends','Compare measured loss, latency, and jitter with the reported time and site. Verify current service separately.','sdwan-analytics'],
+        ],
+        lab:'sdwan-sla',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/vAnalytics/vAnalytics-book/vAnalytics.html',
+      },
+    ],
+    supporting:['Virtual edge option','A Catalyst 8000V uses virtual NICs for the transport and service attachments. Follow the hosting network as well as the overlay.','c8000v'],
+  },
+  {
     name:'Secure branch WAN',
     track:['secure-branch','Secure branch WAN learning path'],
     flows:[
