@@ -57,6 +57,10 @@ import { aciL3OutBgpBringupLab } from './aci-l3out-bgp-bringup-lab.js';
 import { aciL3OutReturnRouteLab } from './aci-l3out-return-route-lab.js';
 import { aciL3OutExternalEpgLab } from './aci-l3out-external-epg-lab.js';
 import { aciSharedL3OutDnsLab } from './aci-shared-l3out-dns-lab.js';
+import { catalyst9800GuestAnchorLab } from './catalyst9800-guest-anchor-lab.js';
+import { catalyst9800AaaVlanLab } from './catalyst9800-aaa-vlan-lab.js';
+import { catalyst9800ApServicePackLab } from './catalyst9800-ap-service-pack-lab.js';
+import { catalyst9800MdnsLab } from './catalyst9800-mdns-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -243,6 +247,10 @@ export const scenarios = [
   aciL3OutReturnRouteLab,
   aciL3OutExternalEpgLab,
   aciSharedL3OutDnsLab,
+  catalyst9800GuestAnchorLab,
+  catalyst9800AaaVlanLab,
+  catalyst9800ApServicePackLab,
+  catalyst9800MdnsLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,

@@ -136,6 +136,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'catalyst9800-operations',
+    title:'Catalyst 9800 wireless operations',
+    objective:'Operate a controller-managed WLAN. Verify how guests reach a DMZ, how ISE assigns a VLAN, how an AP update affects one site, and which Bonjour records a client can see.',
+    steps:[
+      ['Restore guest internet through the established DMZ anchor','Catalyst 9800 guest anchoring','c9800-mobility','catalyst9800-guest-anchor'],
+      ['Apply ISE authorization to one client’s VLAN','Catalyst 9800 AAA and WLAN policy','c9800-aaa-policy','catalyst9800-aaa-vlan'],
+      ['Stage and verify an AP Service Pack on one site tag','Catalyst 9800 AP image lifecycle','c9800-ap-lifecycle','catalyst9800-ap-service-pack'],
+      ['Restore scoped printer discovery on the pilot WLAN','Catalyst 9800 Bonjour discovery','c9800-mdns','catalyst9800-mdns-discovery'],
+    ],
+  },
+  {
     id:'wireless-site-operations',
     title:'Wireless site operations',
     objective:'Follow the AP management connection, client VLAN, mesh backhaul, and RF settings separately. Verify how a small site keeps service during a controller-role change.',

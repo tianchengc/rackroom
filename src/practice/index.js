@@ -505,7 +505,7 @@ function navigate(focus) {
   topology?.dispose();
   topology = undefined;
   const match = /^#lab\/(.+)$/.exec(location.hash);
-  const pathRoute = /^#learning-paths(?:\/([a-z-]+))?$/.exec(location.hash);
+  const pathRoute = /^#learning-paths(?:\/([a-z0-9-]+))?$/.exec(location.hash);
   const taskRoute = /^#practice-tasks(?:\/([a-z-]+))?$/.exec(location.hash);
   const useCase = useCases.find(task=>task.id===taskRoute?.[1]);
   let scenario;

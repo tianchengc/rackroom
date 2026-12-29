@@ -218,6 +218,8 @@ The [controller-managed fabrics track](outputs/labs.html#learning-paths/controll
 
 The [Cisco ACI external routing track](outputs/labs.html#learning-paths/aci-external-routing) covers patching and commissioning a routed-port eBGP L3Out, restoring one bridge-domain return advertisement, classifying a single external HTTPS client, and sharing an external DNS resolver between VRFs. Use simulated APIC controls and read-only leaf and router diagnostics to compare routing, classification, and fresh application results.
 
+The [Catalyst 9800 wireless operations track](outputs/labs.html#learning-paths/catalyst9800-operations) covers guest anchoring through a DMZ, per-client VLAN assignment through ISE, AP Service Pack rollout by site tag, and printer discovery on one WLAN. Each ticket ends with a fresh client test and a comparison outside the intended change.
+
 The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco devices to foundational tickets across infrastructure, switching, routing, services, security, and network operations. Troubleshoot for real outcomes such as dual-stack HTTPS, DNS mail delivery, a scoped WPA2-Personal WLAN, storm-control recovery, and a switch port change guided by current evidence. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
 
 The [campus resilience track](outputs/labs.html#learning-paths/campus-resilience) covers Root Guard, one-way BPDU loss and Loop Guard, broadcast OSPF designated-router election, and gateway recovery with HSRP and VRRP. Verify the control-plane state and the application path during each change.

@@ -783,6 +783,61 @@ const environments = [
     supporting:['Controller comparison','Inspect AireOS network, service, and redundancy connectors, then compare them with the target controller’s hardware guide.','aireos-wlc'],
   },
   {
+    name:'Catalyst 9800 wireless operations',
+    track:['catalyst9800-operations','Catalyst 9800 wireless operations learning path'],
+    flows:[
+      {
+        name:'Guest mobility and DMZ egress',
+        story:'Follow a new guest session from a campus AP through the foreign controller to an anchor in the DMZ.',
+        nodes:[
+          ['Campus AP','Guest WLAN and AP policy tag','The AP advertises the visitor WLAN and maps it to the guest policy on the foreign controller.','cw9166i'],
+          ['Foreign controller','Guest profile and selected mobility peer','After guest authentication, export the client session to the approved anchor. Check the session role even when the mobility peer is up.','cw9800m'],
+          ['DMZ anchor','Export Anchor and DMZ guest VLAN','The virtual controller terminates the mobility data tunnel and hands guest traffic to the DMZ network.','c9800cl'],
+          ['Guest gateway','DMZ lease, egress, and isolation','Verify addressing and a new public HTTPS session, then confirm that the internal staff service is denied to guests.'],
+        ],
+        lab:'catalyst9800-guest-anchor',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/m_pol_guest_foreign_vewlc.html',
+      },
+      {
+        name:'ISE authorization and per-client VLAN',
+        story:'Compare an accepted 802.1X session with the VLAN installed by the controller, then renew the client connection and lease.',
+        nodes:[
+          ['Pilot AP','WLAN and AP policy tag','Identify the serving AP and use its tag to find the correct pilot policy profile.','cw9166i'],
+          ['Catalyst 9800-L','Central switching and AAA Override','The profile provides the default VLAN and determines whether incoming RADIUS attributes can override it.','c9800-l-c-k9'],
+          ['Cisco ISE','RADIUS Access-Accept','Inspect the tunnel attributes for the pilot identity and compare with a second accepted client without VLAN attributes.','sns-3715-k9'],
+          ['Client gateway','VLAN and lease evidence','After a fresh connection, compare the two leases and application results. The regular client should still use the default VLAN.','c9500-48y4c'],
+        ],
+        lab:'catalyst9800-aaa-vlan',
+        reference:'https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wlan-security/217043-configure-dynamic-vlan-assignment-with-c.html',
+      },
+      {
+        name:'AP Service Pack pilot',
+        story:'Follow the selected package from the controller’s bootflash to the AP’s standby image, then check the resulting running image after rejoin.',
+        nodes:[
+          ['Catalyst 9800-40','Controller install state and site filter','Check the package’s base release and AP image family. Select only the approved pilot site tag.','c9800-40-k9'],
+          ['Pilot AP','Predownload, activation, and rejoin','Complete predownload before activation. After reload, confirm the AP rejoins the controller with the intended running image.','cw9166i'],
+          ['Adjacent AP','Client service during the reload','Exercise the overlapping 5 GHz radio coverage with a fresh scanner transaction while the pilot AP is reloading.','support-wireless-industrial-wireless-3700-series'],
+          ['Reference site','Original image and service','Compare a matched AP in an excluded site tag and verify it retains its running image and client service.','cw9166i'],
+        ],
+        lab:'catalyst9800-ap-service-pack',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/m_smu_ewlc.html',
+      },
+      {
+        name:'Printer discovery with a Bonjour service policy',
+        story:'Trace the printer advertisement, the discovery response to a wireless client, and the separate IP path used to print.',
+        nodes:[
+          ['Wireless client','Discovery query','Compare a fresh printer lookup with a successful IPP request sent directly to the printer address.'],
+          ['Catalyst 9800-80','mDNS cache and WLAN policy','Check the learned service record. The wireless policy’s egress service list determines which service responses this WLAN receives.','c9800-80-k9'],
+          ['Catalyst 9300','Bonjour service discovery gateway','Learn the wired service advertisements in the services VLAN and exchange records with the controller over the service-routing peer.','c9300-48p'],
+          ['Wired services','IPP printer and excluded AirPlay display','Confirm the client discovers and prints to the approved printer. Repeat the checks for the display and the separate WLAN.','c9800-mdns'],
+        ],
+        lab:'catalyst9800-mdns-discovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-15/config-guide/b_wl_17_15_cg/m_conf_la_bonjour_lmode.html',
+      },
+    ],
+    supporting:['Controller connection guide','Compare a hardware controller’s cabling with a 9800-CL virtual deployment. Trace the wireless management, operator, and client paths independently.','c9800'],
+  },
+  {
     name:'Branch WAN',
     story:'Follow a branch user to an application at a hub over a Catalyst SD-WAN overlay.',
     nodes:[

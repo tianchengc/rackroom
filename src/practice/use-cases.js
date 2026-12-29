@@ -35,8 +35,8 @@ export const useCases = [
   },
   {
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
-    description:'Configure APs and controllers, validate client VLANs and roaming, and troubleshoot mesh or radio behavior.',
-    areas:['Wireless','Wireless site operations','Installed Aironet operations'],
+    description:'Configure APs and controllers, validate client VLANs and guest access, and troubleshoot roaming, mesh, or service discovery.',
+    areas:['Wireless','Wireless site operations','Installed Aironet operations','Catalyst 9800 wireless operations'],
     labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move'],
   },
   {
@@ -44,7 +44,8 @@ export const useCases = [
     description:'Work with identity, segmentation, firewall rules, remote access, and scoped incident response.',
     areas:['Security and identity','Identity and network access','Firewall operations','Cloud and web security','Security operations','Secure Firewall perimeter and VPN operations'],
     labs:['ccna-port-security-move','desk-phone-pass-through','industrial-cell-segmentation','sea-vendor-maintenance-window',
-      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing','aci-l3out-external-epg','aci-shared-l3out-dns'],
+      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing','aci-l3out-external-epg','aci-shared-l3out-dns',
+      'catalyst9800-guest-anchor','catalyst9800-aaa-vlan'],
   },
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
@@ -105,7 +106,8 @@ export const useCases = [
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
-      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration'],
+      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
+      'catalyst9800-ap-service-pack'],
   },
 ];
 
