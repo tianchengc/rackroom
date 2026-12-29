@@ -13,6 +13,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 const hashFor = id => '#lab/' + encodeURIComponent(id);
 const distinctValues = key => Array.from(new Set(lessons.map(scenario => scenario[key]).filter(Boolean)));
 let topology;
+let disposeLab;
 let activeLearningPath = learningPaths[0];
 
 function tags(scenario) {
@@ -143,6 +144,11 @@ function showScenario(scenario) {
   main.classList.add('scenario-page');
   const run = createRun(scenario.id);
   const terminals = new Map();
+  function disposeTerminals() {
+    for (const terminal of terminals.values()) terminal.dispose();
+    terminals.clear();
+  }
+  disposeLab = disposeTerminals;
   let selected = scenario.nodes[0]?.id;
   let panel = 'inspect';
   let use3d = true;
@@ -206,6 +212,10 @@ function showScenario(scenario) {
     if (!terminals.has(id)) terminals.set(id,createTerminal(lookup(id).label,specification,{
       state:() => run.state,
       apply:(controlId,value) => applyChange(controlFor(controlId),value),
+      inspect:diagnosticId => inspectDevice(diagnosticId).text,
+      refresh:() => {
+        if (panel==='console' && selected===id) syncTerminal(terminals.get(id));
+      },
     }));
     return terminals.get(id);
   }
@@ -240,6 +250,12 @@ function showScenario(scenario) {
       (goal.pass ? 'Complete">✓' : 'Pending">·') + '</span><span>' + escape(goal.label) + '</span></li>').join('');
     el('lab-completion').classList.toggle('pass',run.complete);
     el('lab-completion').textContent = run.complete ? 'Ticket complete' : 'In progress';
+    for (const button of el('action-panel').querySelectorAll('[data-check]')) {
+      const status = button.querySelector('.check-status');
+      const value = resultStatus(button.dataset.check);
+      status.textContent = value;
+      status.className = 'check-status ' + ({Passed:'pass',Failed:'fail'}[value] ?? '');
+    }
   }
 
   function renderPanels() {
@@ -259,7 +275,7 @@ function showScenario(scenario) {
       const devices = scenario.nodes.filter(node => scenario.consoles[node.id]).map(node => node.label);
       const terminal = terminalFor(selected);
       box.innerHTML = heading + (terminal ? `
-        <div class="device-terminal">
+        <div class="device-terminal${specification.stackPrompt ? ' stacked-prompt' : ''}">
           <pre id="terminal-log" role="log" aria-label="${escape(deviceType)} output" tabindex="0"></pre>
           <form id="terminal-form">
             <label id="terminal-prompt" for="terminal-input"></label>
@@ -283,7 +299,8 @@ function showScenario(scenario) {
         '<div class="action-row"><button class="button" type="button" data-inspect="' + escape(diagnostic.id) + '">' + escape(diagnostic.label) + '</button></div>'
       ).join('') + '</div>' : '<p class="section-note">Select a device with diagnostic readings.</p>');
     } else {
-      const controls = scenario.controls.filter(control => control.node === selected || !control.node);
+      const consoleControls = scenario.controls.filter(control => control.node === selected && control.consoleOnly);
+      const controls = scenario.controls.filter(control => !control.consoleOnly && (control.node === selected || !control.node));
       const state = run.state;
       box.innerHTML = heading + (controls.length ? '<div class="action-list">' + controls.map(control => control.patch
         ? patchMarkup(control,state[control.id],use3d)
@@ -291,7 +308,9 @@ function showScenario(scenario) {
           <label>${escape(control.label)}<select name="setting">${control.options.map(option =>
             '<option value="' + escape(option.value) + '"' + (option.value === state[control.id] ? ' selected' : '') +
             '>' + escape(option.label) + '</option>').join('')}</select></label><button class="button" type="submit">Apply</button></form>`
-      ).join('') + '</div>' : '<p class="section-note">Select a device you can change.</p>');
+      ).join('') + '</div>' : consoleControls.length
+        ? '<p class="section-note">Open Console to configure this device.</p>'
+        : '<p class="section-note">Select a device you can change.</p>');
     }
   }
 
@@ -360,6 +379,12 @@ function showScenario(scenario) {
       label: result.label ?? label, text: result.text, kind, stale:false,
     },...evidence].slice(0,30);
   }
+  function inspectDevice(id) {
+    const result = run.inspect(id);
+    record(result,result.label,'observation');
+    renderEvidence();
+    return result;
+  }
   function applyChange(control,value) {
     const result = run.apply(control.id,value);
     if (result.changed) {
@@ -399,12 +424,13 @@ function showScenario(scenario) {
     }
     const diagnostic = button.dataset.inspect;
     const check = button.dataset.check;
-    record(diagnostic ? run.inspect(diagnostic) : run.verify(check),button.textContent.trim(),'observation');
+    if (diagnostic) {
+      inspectDevice(diagnostic);
+      return;
+    }
     if (check) {
+      record(run.verify(check),button.textContent.trim(),'observation');
       renderProgress();
-      const status = button.querySelector('.check-status');
-      status.textContent = resultStatus(check);
-      status.className = 'check-status ' + (run.results[check]?.pass ? 'pass' : 'fail');
     }
     renderEvidence();
   });
@@ -435,8 +461,8 @@ function showScenario(scenario) {
   });
   el('reset-lab').addEventListener('click',() => {
     topology?.closePatch();
+    disposeTerminals();
     run.reset();
-    terminals.clear();
     evidence = [];
     selected = scenario.nodes[0]?.id;
     panel = 'inspect';
@@ -447,6 +473,8 @@ function showScenario(scenario) {
 }
 
 function navigate(focus) {
+  disposeLab?.();
+  disposeLab = undefined;
   topology?.dispose();
   topology = undefined;
   const match = /^#lab\/(.+)$/.exec(location.hash);

@@ -1,9 +1,6 @@
-export function createTerminal(hostname,specification,api) {
+function iosSession(hostname,specification,api) {
   const suffix = {user:'>',privileged:'#',config:'(config)#',interface:'(config-if)#'};
-  const commands = [];
-  const log = ['Type ? for available commands.'];
   let mode = 'user';
-  let cursor = 0;
   const prompt = () => hostname + suffix[mode];
 
   function interpret(command) {
@@ -49,23 +46,38 @@ export function createTerminal(hostname,specification,api) {
     }
     return specification.execute(command,mode,api);
   }
+  return {prompt,interpret};
+}
+
+export function createTerminal(hostname,specification,api) {
+  const commands = [];
+  const log = ['Type ? for available commands.'];
+  let cursor = 0;
+  const session = specification.openSession ? specification.openSession(hostname,{
+    ...api,
+    notify(text) {
+      log.push(text);
+      api.refresh();
+    },
+  }) : iosSession(hostname,specification,api);
 
   return {
-    get prompt() { return prompt(); },
+    get prompt() { return session.prompt(); },
     get text() { return log.join('\n'); },
     submit(value) {
       const line = value.trim();
       if (!line) return;
       commands.push(line);
       cursor = commands.length;
-      log.push(prompt() + ' ' + line);
+      log.push(session.prompt() + ' ' + line);
       const command = line.toLowerCase().replace(/\s+/g,' ');
-      const output = interpret(command);
+      const output = session.interpret(command);
       if (output) log.push(output);
     },
     recall(offset) {
       cursor = Math.max(0,Math.min(commands.length,cursor+offset));
       return commands[cursor] ?? '';
     },
+    dispose() { session.dispose?.(); },
   };
 }

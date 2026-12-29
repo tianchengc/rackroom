@@ -21,6 +21,8 @@ import { merakiSwitchStaging } from './meraki-switch-staging.js';
 import { merakiLabs } from './meraki-labs.js';
 import { storageChangeLabs } from './storage-change-labs.js';
 import { ucsXFabricLab } from './ucs-x-fabric-lab.js';
+import { providerTransportLabs } from './provider-transport-labs.js';
+import { iosXrDrainLab } from './ios-xr-isis-drain.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -51,6 +53,8 @@ export const scenarios = [
   merakiSizing,
   ...storageChangeLabs,
   ucsXFabricLab,
+  ...providerTransportLabs,
+  iosXrDrainLab,
 ];
 
 function diagnosticResult(definition, state, history) {

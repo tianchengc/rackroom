@@ -83,6 +83,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'provider-core',
+    title:'Provider core operations',
+    objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',
+    steps:[
+      ['Commission a 400G span','Cisco 8100 router','cisco8100xr','provider-400g-fr4-turnup'],
+      ['Drain one path with an IOS XR trial','Cisco 8800 alternate core','cisco8800','ios-xr-confirmed-drain'],
+      ['Repair a customer VPN return route','Cisco 8100 provider edge','cisco8100xr','provider-l3vpn-return-target'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
     objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',
