@@ -299,6 +299,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    'support-switches-catalyst-2960-c-series-switches':'Catalyst 2960-C · Legacy compact Layer 2 access',
+    'support-switches-catalyst-2960-cx-series-switches':'Catalyst 2960-CX · Fanless Gigabit access',
+    'support-switches-catalyst-3560-c-series-switches':'Catalyst 3560-C · Compact routing and power options',
+    'support-switches-catalyst-3560-cx-series-switches':'Catalyst 3560-CX · Multigigabit and PoE pass-through',
+    'support-switches-catalyst-digital-building-series-switches':'Catalyst Digital Building · Network-powered controls',
+    'support-switches-catalyst-micro-switches':'Catalyst Micro · Desk and wall-jack switching',
+  },
   {'ucs-c220':'UCS C220 · Rack servers','ucs-c240':'UCS C240 · Storage and expansion',
     'ucs-vic':'UCS VIC · Host adapters','ucs-c245':'UCS C245 · Rack compute'},
   {phone7800:'Cisco 7800 · Installed audio phones',phone8800:'Cisco 8800 · Audio and video variants',
@@ -426,6 +434,7 @@ for (const entry of catalog) {
   modelFamilies.get(entry.parentId).push(entry);
 }
 const relatedPractice = {
+  'compact-campus-switches':'trunk-allow-list',
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',
   'catalyst-edge': 'static-branch-route',
