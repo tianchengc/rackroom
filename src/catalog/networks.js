@@ -852,6 +852,49 @@ const environments = [
     lab:'sdwan-sla',
   },
   {
+    name:'IOS XE enterprise routing',
+    track:['iosxe-enterprise-routing','IOS XE enterprise routing learning path'],
+    flows:[
+      {
+        name:'BGP local preference for one destination',
+        story:'Trace an exact prefix match through BGP best-path selection, the forwarding table, and fresh application traffic.',
+        nodes:[
+          ['Transit neighbors','Established eBGP sessions','Both peers offer the same two prefixes. The Transit A path is shorter in AS hops.'],
+          ['Enterprise edge','Neighbor-specific inbound route policy','The edge changes local preference for the application prefix learned from Transit B. A scoped route refresh reevaluates the received paths.','c8500-12x'],
+          ['BGP and forwarding','Best path and installed CEF next hop','Check the selected attributes and the operational next hop for both destination prefixes.','iosxe-bgp-path-policy'],
+          ['Application client','Fresh application and telemetry sessions','Both requests should succeed. Only the application egress changes to Transit B.'],
+        ],
+        lab:'iosxe-bgp-local-preference',
+        reference:'https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html',
+      },
+      {
+        name:'Partner BGP maximum-prefix recovery',
+        story:'Identify why a partner session went down, contain excess advertisements, then verify the peer and approved routes after recovery.',
+        nodes:[
+          ['Partner router','Outbound prefix policy','Compare the exported routes with the agreed prefixes and scope the partner advertisements before recovery.','asr1001-x'],
+          ['Enterprise edge','Neighbor-specific maximum-prefix guard','Check the peer failure reason. Keep the approved limit and recover only the affected neighbor.','c8500-12x'],
+          ['Control plane','Accepted prefix count and routing state','Read the state of the recovered peer and the separate transit, along with the installed route inventory.','iosxe-bgp-prefix-limit'],
+          ['Service clients','Partner and comparison tests','Start fresh sessions to the partner and the reference service to confirm the intended paths.'],
+        ],
+        lab:'iosxe-bgp-max-prefix',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-max-prefix.html',
+      },
+      {
+        name:'Branch PBR with a tracked service next hop',
+        story:'Follow an HTTPS upload through the LAN ingress policy, then trace the same flow during a remote service failure and recovery.',
+        nodes:[
+          ['Backup client','Approved source, destination, and destination port','Only the backup worker’s upload should be selected. Its status request and the staff browser serve as references.'],
+          ['Branch router','Ingress route map on Gi0/0/0','Match the approved backup flow and attach the route map on the interface receiving it.','c8300-1n1s-6t'],
+          ['Object tracking','SLA probe on the preferred circuit','A reachable local peer can coexist with an upstream outage. Verify the remote target through that circuit.','iosxe-policy-based-routing'],
+          ['Backup service','Preferred path, fallback, and return','Compare new transactions and traffic paths during each replay phase.'],
+        ],
+        lab:'iosxe-pbr-tracking',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_iri-pbr-mult-track-0.html',
+      },
+    ],
+    supporting:['Execution environment','Autonomous IOS XE applies neighbor or interface policy on the device. Verify both the control-plane state and the path a new flow takes.','iosxe'],
+  },
+  {
     name:'Catalyst SD-WAN roles',
     flows:[
       {
@@ -1504,6 +1547,18 @@ const environments = [
         ],
         lab:'industrial-ptp-boundary-domain',
         reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie4000/software/release/15-2_4_e/b_ptp_ie4k.html',
+      },
+      {
+        name:'Restore timing on an IE9320 recorder port',
+        story:'Trace why a healthy Ethernet link and working PoE can coexist with an unsynchronized industrial recorder.',
+        nodes:[
+          ['Plant grandmaster','GNSS and IEEE 1588 domain 0','This fiber model can take timing from its built-in GNSS receiver and advertise PTP across an eligible Ethernet link.','ie-9320-22s2c4x-a'],
+          ['IE9320 cabinet switch','1 GbE PoE+ and 2.5 GbE 4PPoE','Use the reserved 1 GbE PoE+ port for the recorder. The 2.5 GbE port bank can carry data and power, including the adjacent inspection camera.','ie-9320-16p8u4x-a'],
+          ['Line recorder','One moved copper lead','Confirm the recorder reconnects in its original VLAN and synchronizes to the same clock domain.'],
+          ['Event collector','Fresh timestamps and an independent camera check','Compare a new event against the site clock and confirm the reference camera still has power and a live stream.'],
+        ],
+        lab:'ie9300-ptp-access-port',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-ie9300-rugged-series/catalyst-ie9300-rugged-series-ds.html',
       },
       {
         name:'Reach two machines with overlapping addresses',

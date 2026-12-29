@@ -61,6 +61,10 @@ import { catalyst9800GuestAnchorLab } from './catalyst9800-guest-anchor-lab.js';
 import { catalyst9800AaaVlanLab } from './catalyst9800-aaa-vlan-lab.js';
 import { catalyst9800ApServicePackLab } from './catalyst9800-ap-service-pack-lab.js';
 import { catalyst9800MdnsLab } from './catalyst9800-mdns-lab.js';
+import { iosxeBgpLocalPrefLab } from './iosxe-bgp-local-pref-lab.js';
+import { iosxeBgpMaxPrefixLab } from './iosxe-bgp-max-prefix-lab.js';
+import { iosxePbrTrackingLab } from './iosxe-pbr-tracking-lab.js';
+import { ie9300PtpAccessLab } from './ie9300-ptp-access-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -251,6 +255,10 @@ export const scenarios = [
   catalyst9800AaaVlanLab,
   catalyst9800ApServicePackLab,
   catalyst9800MdnsLab,
+  iosxeBgpLocalPrefLab,
+  iosxeBgpMaxPrefixLab,
+  iosxePbrTrackingLab,
+  ie9300PtpAccessLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,

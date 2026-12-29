@@ -236,6 +236,7 @@ export const learningPaths = [
       ['Restore a secondary REP edge and verify telemetry from both cells','Cisco IE 2000 ring edge and IE 3000 cell switches','ie-2000-16tc-g-e','industrial-rep-secondary-edge'],
       ['Reconnect redundant LAN B and verify delivery through either path','Cisco IE 4000 PRP RedBox','ie-4000-8gt4g-e','industrial-prp-redbox-lan-b'],
       ['Restore the boundary clock domain and compare fresh timestamps','Cisco IE 5000 timing aggregation','ie-5000-12s12p-10g','industrial-ptp-boundary-domain'],
+      ['Restore a recorder’s timing by moving its copper lead','Cisco IE-9320-16P8U4X-A','ie-9320-16p8u4x-a','ie9300-ptp-access-port'],
       ['Change one cell’s published address and verify both machines','Cisco IE 2000 Layer 2 NAT switch','ie-2000-16tc-g-n','industrial-l2nat-overlap'],
     ],
   },
@@ -473,6 +474,16 @@ export const learningPaths = [
       ['Claim a factory-new Catalyst switch','Cisco Catalyst Center DN4 appliance','dn4-hw-apl','catalyst-center-pnp-branch-switch'],
       ['Stage and confirm a device-level configuration change','Cisco IOS XE','iosxe','iosxe-netconf-candidate-change'],
       ['Reconcile drift and deploy a multi-device service change','Cisco Crosswork NSO','crosswork-nso','nso-service-drift-change'],
+    ],
+  },
+  {
+    id:'iosxe-enterprise-routing',
+    title:'IOS XE enterprise routing',
+    objective:'Verify BGP attributes and forwarding, recover a peer after a prefix-limit shutdown, and rehearse a tracked branch policy through a service failure.',
+    steps:[
+      ['Prefer one application prefix through the alternate transit','Cisco IOS XE BGP path policy','iosxe-bgp-path-policy','iosxe-bgp-local-preference'],
+      ['Contain excess partner routes and recover one BGP peer','Cisco IOS XE BGP prefix protection','iosxe-bgp-prefix-limit','iosxe-bgp-max-prefix'],
+      ['Steer an approved branch flow with a tracked fallback','Cisco IOS XE tracked policy-based routing','iosxe-policy-based-routing','iosxe-pbr-tracking'],
     ],
   },
   {

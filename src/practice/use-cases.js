@@ -22,7 +22,7 @@ export const useCases = [
   {
     id:'route-and-forward', title:'Route traffic between networks',
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
-    areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
+    areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations','IOS XE enterprise routing'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return',
       'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns'],
@@ -72,7 +72,8 @@ export const useCases = [
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery'],
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery',
+      'iosxe-bgp-max-prefix','ie9300-ptp-access-port'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
@@ -89,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
