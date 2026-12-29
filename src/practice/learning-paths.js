@@ -242,6 +242,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'service-observability',
+    title:'Service observability',
+    objective:'Follow network events, edge sensor metrics, and application transactions to their collection and analysis tools. Check that dashboards reflect the right devices and service.',
+    steps:[
+      ['Trace Cisco IOS events from syslog to the production index','Splunk Enterprise','support-observability-enterprise','splunk-network-log-pipeline'],
+      ['Patch an Edge Hub and verify a fresh sensor metric','Splunk Edge Hub','support-observability-edge-hub','splunk-edge-hub-telemetry'],
+      ['Find the dependency responsible for a slow transaction','Splunk AppDynamics','appdynamics','appdynamics-dependency-triage'],
+      ['Repair which hosts a service health indicator measures','Splunk IT Service Intelligence','support-observability-itsi','splunk-itsi-service-health'],
+    ],
+  },
+  {
     id:'firewall-operations',
     title:'Firewall operations',
     objective:'Restore a firewall’s management path, tune one inspection decision, and return a cluster member to service under load.',

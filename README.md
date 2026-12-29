@@ -112,6 +112,8 @@ The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanc
 
 The [network visibility and assurance track](outputs/labs.html#learning-paths/network-assurance) covers comparing branch and cloud ThousandEyes probes during a SaaS incident, recovering bidirectional application flow records in Secure Network Analytics, and reviewing an ACI policy in Nexus Dashboard before applying it and testing live application access.
 
+The [service observability track](outputs/labs.html#learning-paths/service-observability) covers correcting which Splunk index receives a Cisco switch’s syslog, patching an Edge Hub and verifying a fresh sensor sample, localizing a slow application transaction with AppDynamics, and correcting which hosts contribute to an ITSI service health indicator.
+
 The [firewall operations track](outputs/labs.html#learning-paths/firewall-operations) covers restoring a dedicated management link and deploying a pending policy, tuning one intrusion signature on a narrowly scoped access rule, and rejoining a Firepower 9300 cluster member after verifying its control-link MTU and production EtherChannels under load.
 
 The [identity and network access track](outputs/labs.html#learning-paths/identity-access) starts with wired 802.1X, then covers profiling and targeted reauthentication for a headless endpoint, RADIUS backup and critical access, inline TrustSec group tags, and TACACS+ command authorization, accounting, and emergency access.

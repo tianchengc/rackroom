@@ -89,6 +89,10 @@ import { webexLocalGatewayLab } from './webex-local-gateway-lab.js';
 import { vg410AnalogHandsetLab } from './vg410-analog-handset-lab.js';
 import { cucmSrstRehearsalLab } from './cucm-srst-rehearsal-lab.js';
 import { webexContactCenterLab } from './webex-contact-center-lab.js';
+import { splunkNetworkLogsLab } from './splunk-network-logs-lab.js';
+import { splunkEdgeHubTelemetryLab } from './splunk-edge-hub-telemetry-lab.js';
+import { appDynamicsDependencyLab } from './appdynamics-dependency-lab.js';
+import { splunkItsiServiceLab } from './splunk-itsi-service-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -187,6 +191,10 @@ export const scenarios = [
   vg410AnalogHandsetLab,
   cucmSrstRehearsalLab,
   webexContactCenterLab,
+  splunkNetworkLogsLab,
+  splunkEdgeHubTelemetryLab,
+  appDynamicsDependencyLab,
+  splunkItsiServiceLab,
 ];
 
 function diagnosticResult(definition, state, history) {
