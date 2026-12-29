@@ -303,6 +303,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'mobile-voice',
+    title:'Mobile voice access',
+    objective:'Check call audio and queue markings on a Wi-Fi phone. Trace DECT radio coverage, base synchronization, and a live handset handoff.',
+    steps:[
+      ['Restore downstream voice priority under load','Cisco Wireless Phone 9821','wp-9821-bun-k9','wireless-phone-downstream-qos'],
+      ['Recover the west DECT cell and keep one call through the handoff','Cisco DBS210 multicell base','dbs-210-3pc-na-k9','dect-multicell-sync'],
+      ['Extend a single DECT cell into a hallway with a repeater','Cisco RPT110 DECT repeater','rpt-110-3pc-na-k9','dect-repeater-placement'],
+    ],
+  },
+  {
     id:'installed-collaboration',
     title:'Installed collaboration endpoints',
     objective:'Trace line provisioning, local video, and analog fax media separately, then verify each repair with a fresh far-end test.',

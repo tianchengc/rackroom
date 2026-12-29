@@ -68,6 +68,9 @@ import { ie9300PtpAccessLab } from './ie9300-ptp-access-lab.js';
 import { ie3500ExpansionLab } from './ie3500-expansion-lab.js';
 import { ie3500hCameraPowerLab } from './ie3500h-camera-power-lab.js';
 import { ie3505HsrRingLab } from './ie3505-hsr-ring-lab.js';
+import { wifiPhoneQosLab } from './wifi-phone-qos-lab.js';
+import { dectMulticellSyncLab } from './dect-multicell-sync-lab.js';
+import { dectRepeaterPlacementLab } from './dect-repeater-placement-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -265,6 +268,9 @@ export const scenarios = [
   ie3500ExpansionLab,
   ie3500hCameraPowerLab,
   ie3505HsrRingLab,
+  wifiPhoneQosLab,
+  dectMulticellSyncLab,
+  dectRepeaterPlacementLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,

@@ -2501,6 +2501,49 @@ const environments = [
     supporting:['Room and desk peripherals','Compare the Room Kit’s codec and peripherals with an integrated Board Pro that has its own display, camera, and microphones.','board-pro-75-g2'],
   },
   {
+    name:'Mobile voice access',
+    track:['mobile-voice','Mobile voice access learning path'],
+    flows:[
+      {
+        name:'Follow downstream wireless voice priority',
+        story:'Trace one side of the call from the wired RTP stream to the access point’s wireless voice queue.',
+        nodes:[
+          ['Far-end test phone','Wired RTP marked EF','Confirm that RTP reaches the controller with the intended marking and that call setup has already succeeded.'],
+          ['Catalyst 9800-L','WLAN egress QoS and CAPWAP','Check the output policy for the assigned WLAN profile. Compare the marking received from the wire with the marking sent toward the AP.','c9800-l-c-k9'],
+          ['CW9166I radio','User priority and wireless access category','Follow the DSCP mapping into the wireless queue. Compare test voice and ordinary best-effort traffic.','cw9166i'],
+          ['Cisco 9821','Fresh two-way audio while other traffic is active','Test the repaired phone and the independent reference handset. Compare the direction that was affected.','wp-9821-bun-k9'],
+        ],
+        lab:'wireless-phone-downstream-qos',
+        reference:'https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/222241-configure-validate-and-troubleshoot-wire.html',
+      },
+      {
+        name:'Restore a DECT multicell branch',
+        story:'Follow a live call from one DECT cell to the next and confirm the serving base changes while the call stays active.',
+        nodes:[
+          ['Roving handset','Paired DECT device with an active call','Start at the working East cell and walk through the overlap at the corridor toward the West cell.','cp-6825-rgd-na-k9'],
+          ['Replacement DBS210','PoE uplink and multicell chain ID','The base can reach the LAN while it waits for DECT synchronization. Confirm the intended chain settings and verify the secondary becomes ready.','dbs-210-3pc-na-k9'],
+          ['Voice access switch','Existing Ethernet and SIP path','Verify the base still has power and LAN connectivity through the scoped reboot and after the handoff.','c9300'],
+          ['Remote call peer','Live two-way media and a stationary reference call','Check the same call survives the movement and that the stationary East handset still works.'],
+        ],
+        lab:'dect-multicell-sync',
+        reference:'https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/MPP/6800-DECT/adminguide/p685_b_dect-phone-6800-administration-guide/p685_b_dect-phone-6825-administration-guide_chapter_0101.html',
+      },
+      {
+        name:'Extend coverage with a DECT repeater',
+        story:'Plan the overlap between the serving base and a locally powered repeater, then place a new call from the extended coverage area.',
+        nodes:[
+          ['Hall base','Serving DECT cell and wired IP uplink','Use the base’s Repeaters page to register the supported repeater. Account for the temporary base reboot during registration.','dbs-210-3pc-na-k9'],
+          ['Hall repeater','Local DC and DECT backhaul','Use a location the serving base can reach that also extends coverage to the hallway. Verify the registered DECT sync source.','rpt-110-3pc-na-k9'],
+          ['Hallway handset','Coverage survey and live audio','Take a new survey reading and place a fresh call from the previously uncovered location.','cp-6825-rgd-na-k9'],
+          ['Office base','Independent DECT cell','Compare a fresh office reference call to confirm the scoped change did not affect the separate serving base.','dbs-110-3pc-na-k9'],
+        ],
+        lab:'dect-repeater-placement',
+        reference:'https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cuipph/MPP/6800-DECT/adminguide/p685_b_dect-phone-6800-administration-guide/p685_b_dect-phone-6825-administration-guide_chapter_0101.html',
+      },
+    ],
+    supporting:['Calling and network verification','Trace endpoint registration, media flow, and radio coverage as separate observations from the affected device.','dect6800'],
+  },
+  {
     name:'Voice edge and contact center',
     track:['voice-edge','Voice edge and contact center learning path'],
     flows:[

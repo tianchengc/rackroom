@@ -37,7 +37,7 @@ export const useCases = [
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
     description:'Configure APs and controllers, validate client VLANs and guest access, and troubleshoot roaming, mesh, or service discovery.',
     areas:['Wireless','Wireless site operations','Installed Aironet operations','Catalyst 9800 wireless operations'],
-    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move'],
+    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move','wireless-phone-downstream-qos'],
   },
   {
     id:'secure-access', title:'Control and verify access',
@@ -56,7 +56,7 @@ export const useCases = [
   {
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
-    areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints'],
+    areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints','Mobile voice access'],
     labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation'],
   },
   {
@@ -73,7 +73,7 @@ export const useCases = [
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery',
-      'iosxe-bgp-max-prefix','ie9300-ptp-access-port'],
+      'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
@@ -90,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync'],
   },
   {
     id:'design-a-network', title:'Design or size a network',

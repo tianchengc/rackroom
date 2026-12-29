@@ -184,6 +184,8 @@ The voice and video track covers desk phone registration, separate admission for
 
 The [installed collaboration endpoints track](outputs/labs.html#learning-paths/installed-collaboration) covers applying a shared Webex Calling line to one 8851, tracing Quad Camera control and HDMI video independently, and recovering analog fax delivery through an ATA 191. Each ticket compares a fresh end-to-end result with an unaffected line or media path.
 
+The [mobile voice access track](outputs/labs.html#learning-paths/mobile-voice) covers tracing downstream WLAN QoS for a 9821 call, restoring a DBS210 multicell branch and carrying one call through the handoff, and placing an RPT110 repeater where it can extend a working cell. Each ticket uses fresh audio and radio observations alongside a reference handset.
+
 The [voice edge and contact center track](outputs/labs.html#learning-paths/voice-edge) covers scoped called-number normalization on Cisco CUBE, connecting an analog handset through a VG410, rehearsing branch call control through a WAN outage, and fixing a Webex Contact Center queue-to-agent handoff. Each ticket includes a comparison call outside the change.
 
 The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers cloud management, a staged SmartPorts change with a camera rollback, a second WAN circuit with failback, scoped Auto VPN routes, and pilot sizing. The sizing ticket compares separate Cisco benchmark columns and requires a concurrent Internet and VPN replay with intrusion prevention enabled.

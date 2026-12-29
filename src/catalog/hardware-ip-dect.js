@@ -50,6 +50,7 @@ function station({ name, kind, purpose }, code) {
     product: product(name + '-' + code + '-K9', purpose + ' This regional model is for ' + market + ' (' + band + ').',
       code === 'TW' ? orderingGuide : hardwareGuide),
     layout: 'phone',
+    ...(repeater ? { lab: 'dect-repeater-placement' } : {}),
     path: repeater
       ? ['Handset', 'DECT radio repeater', 'Compatible DECT base station', 'Voice LAN and calling service']
       : ['Handset', 'DECT radio', 'IP DECT base station', 'Voice LAN', 'Calling service'],
