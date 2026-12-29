@@ -126,6 +126,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'controller-fabrics',
+    title:'Controller-managed fabrics',
+    objective:'Verify an endpoint’s fabric registration, connect an isolated campus network to a shared service, and deploy a scoped VXLAN attachment.',
+    steps:[
+      ['Put an authorized endpoint in its assigned virtual network','Cisco Catalyst Center','catalyst-center','sda-edge-endpoint-registration'],
+      ['Verify the campus border handoff and routes in both directions','Catalyst 9500 fabric border','c9500-48y4c','sda-campus-l3-handoff'],
+      ['Preview and deploy one network on two Nexus leaves','Nexus Dashboard Fabric Controller','ndfc','ndfc-staged-vxlan-attachment'],
+    ],
+  },
+  {
     id:'network-assurance',
     title:'Network visibility and assurance',
     objective:'Localize a SaaS failure, restore flow collection, and validate a fabric policy with the right baseline and live evidence.',

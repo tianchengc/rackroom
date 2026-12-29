@@ -56,6 +56,9 @@ import { catalystCenterPnpLab } from './catalyst-center-pnp-lab.js';
 import { cmlReplayLab } from './cml-replay-lab.js';
 import { iosxeNetconfChangeLab } from './iosxe-netconf-change-lab.js';
 import { nsoServiceChangeLab } from './nso-service-change-lab.js';
+import { sdaBorderHandoffLab } from './sda-border-handoff-lab.js';
+import { sdaEdgeLab } from './sda-edge-lab.js';
+import { ndfcVxlanAttachmentLab } from './ndfc-vxlan-attachment-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -121,6 +124,9 @@ export const scenarios = [
   catalystCenterPnpLab,
   iosxeNetconfChangeLab,
   nsoServiceChangeLab,
+  sdaEdgeLab,
+  sdaBorderHandoffLab,
+  ndfcVxlanAttachmentLab,
 ];
 
 function diagnosticResult(definition, state, history) {

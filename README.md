@@ -104,6 +104,8 @@ The [network automation and change control track](outputs/labs.html#learning-pat
 
 The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
 
+The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls
