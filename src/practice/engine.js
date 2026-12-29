@@ -31,6 +31,8 @@ import { broadbandSubscriberLabs } from './broadband-subscriber-labs.js';
 import { remotePhyLab } from './remote-phy-lab.js';
 import { mobileCoreLabs } from './mobile-core-labs.js';
 import { mobileFronthaulLab } from './mobile-fronthaul-lab.js';
+import { merakiCameraLabs } from './meraki-camera-labs.js';
+import { merakiSensorLab } from './meraki-sensor-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -71,6 +73,8 @@ export const scenarios = [
   ...broadbandSubscriberLabs,
   mobileFronthaulLab,
   ...mobileCoreLabs,
+  merakiSensorLab,
+  ...merakiCameraLabs,
 ];
 
 function diagnosticResult(definition, state, history) {

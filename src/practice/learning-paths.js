@@ -94,6 +94,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'physical-monitoring',
+    title:'Camera and sensor operations',
+    objective:'Verify sensor reporting, secure the local viewing path, compare two recording sources, and deliver aggregate telemetry to an application.',
+    steps:[
+      ['Commission a leak sensor and its after-hours alert','Meraki MT sensor','mt','meraki-mt12-leak-alert'],
+      ['Trace direct and cloud-proxy video','Meraki MV camera','mv','meraki-mv-direct-stream'],
+      ['Preserve recording through WAN isolation','Meraki MV camera','mv','meraki-mv-archive-outage'],
+      ['Deliver aggregate camera counts to an authorized app','Meraki MV camera','mv','meraki-mv-sense-counts'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

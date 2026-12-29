@@ -72,6 +72,8 @@ The voice and video track covers desk phone registration, separate admission for
 
 The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers cloud management, a staged SmartPorts change with a camera rollback, a second WAN circuit with failback, scoped Auto VPN routes, and pilot sizing. The sizing ticket compares separate Cisco benchmark columns and requires a concurrent Internet and VPN replay with intrusion prevention enabled.
 
+The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls
