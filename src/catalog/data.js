@@ -179,6 +179,16 @@ export const domains = [
       ['c9800','Catalyst 9800 Series','Manage APs and WLAN policy through a controller. A broken controller path can affect AP join even when the AP has power.'],
       ['c9800cl','Catalyst 9800-CL','Deploy the Catalyst wireless controller as a VM. Connect its virtual interfaces to the networks relevant to management and wireless traffic.','virtualRouter'],
     ]),
+    family('legacy-wireless-control','AireOS wireless controllers','Installed controllers and Catalyst 9800 migration','router','controller',['Aironet access point','Routed CAPWAP path','AireOS controller','Client network'],'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html',[
+      {id:'aireos-wlc',name:'Cisco AireOS wireless controllers',variant:'router',
+        purpose:'Compare older Cisco controllers found in existing wireless networks. Trace network, service, and peer redundancy ports when inventorying a controller before migration.',
+        source:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html',
+        interfaces:[
+          ['Controller network links','CAPWAP and WLAN traffic','Check the installed model, AP compatibility, and switch configuration before moving controllers.'],
+          ['Service and management paths','Controller and appliance access','Depending on model, the service port handles controller administration and Cisco IMC handles the underlying appliance. Inspect the labels on the model.'],
+          ['Redundancy port','Model-specific HA pairing','Verify the applicable port and controller HA design before touching the connection between peers.'],
+        ]},
+    ]),
     family('meraki-dashboard','Meraki Dashboard','Cloud management plane','service',[
       service('Operations','HTTPS dashboard or API','Operators view status and deploy configuration from the cloud.'),
       service('Device telemetry','Internet connection','Managed devices connect to the cloud service for configuration and monitoring. The dashboard is distinct from the path their user traffic takes.'),
@@ -630,6 +640,14 @@ export const domains = [
           ['Enterprise interface','Management network for devices and tools','Confirm which controller address the managed switch can reach. Use the documented enterprise interface when planning the PnP discovery path.'],
           ['Cluster interface','Separate control path for supported cluster designs','Use the appliance installation guide to plan the intracluster connections for the hardware and release.'],
           ['Operator and hardware access','Catalyst Center UI or appliance CIMC','Manage sites, templates, jobs, and inventory from Catalyst Center. The dedicated CIMC interface on supported appliances handles chassis management.'],
+        ]},
+      {id:'catalyst-center-ai-assistant',name:'Cisco Catalyst Center AI Assistant',variant:'service',
+        purpose:'Ask for help investigating network and client health. Validate recommendations against current Catalyst Center observations and independent device evidence before approving a change.',
+        source:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/articles/cisco-catalyst-center-ai-assistant.html',
+        path:['Operator prompt','Catalyst Center context','Assistant recommendation','Device evidence and service test'],interfaces:[
+          ['Operator prompt','Approved input and troubleshooting scope','Name the affected device or site and the time range. Request evidence and read-only checks for the next investigation step.'],
+          ['Catalyst Center context','Assurance, inventory, and reported events','Match the cited evidence to the affected device and current incident. Compare with Client 360 or live counters where appropriate.'],
+          ['Validated recommendation','Operator review and application test','Distinguish a hypothesis from a confirmed fault. Apply the scoped, approved change and verify the original service independently.'],
         ]},
       {id:'sd-access',name:'Cisco Software-Defined Access',variant:'service',
         purpose:'Provision a campus fabric and place endpoints into isolated virtual networks. Trace a client through access authorization, fabric forwarding, and the border to an external service.',

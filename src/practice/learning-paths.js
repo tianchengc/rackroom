@@ -57,7 +57,7 @@ export const learningPaths = [
         ['Correlate syslog events with synchronized time','Cisco IOS XE','iosxe','ntp-syslog'],
         ['Back up the running configuration over SCP','Catalyst 9300 access switch','c9300-24t','ccna-secure-config-backup'],
         ['Run a scoped Ansible audit with the IOS collection','Cisco IOS XE','iosxe','ccna-ansible-pilot-audit'],
-        ['Validate an AI assistant’s recommendation against current evidence','Cisco Catalyst Center','catalyst-center','ccna-ai-assurance-review'],
+        ['Validate an AI assistant’s recommendation against current evidence','Cisco Catalyst Center AI Assistant','catalyst-center-ai-assistant','ccna-ai-assurance-review'],
         ['Provision a switch with a controller','Cisco Catalyst Center','catalyst-center','catalyst-center-pnp-branch-switch'],
         ['Review and verify a model-driven change','Cisco IOS XE','iosxe','iosxe-netconf-candidate-change'],
       ]},
@@ -70,6 +70,8 @@ export const learningPaths = [
     steps:[
       ['Wired AP connections and power','CW9172H wall-plate AP','cw9172h','wallplate-ap-refresh'],
       ['Controller discovery and AP join','Catalyst 9800 controller','c9800','ap-join'],
+      ['Configure and verify a secure pilot WLAN','Catalyst 9800-L wireless controller','c9800-l-c-k9','ccna-wlan-personal'],
+      ['Move one pilot AP off the legacy controller','Cisco 5520 AireOS controller','air-ct5520-k9','wireless-controller-migration'],
       ['Wireless redundancy','CW9800M controller','cw9800m','wireless-controller-ha'],
     ],
   },

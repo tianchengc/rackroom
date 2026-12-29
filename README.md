@@ -34,6 +34,8 @@ The campus smart switch guides show C9350 access switches, C9550 fixed aggregati
 
 The [Catalyst 9300 uplink guide](outputs/device-guide.html#c9300-uplink-modules) shows eleven C9300 and C9300X exhibits, including copper and optical modules and blank covers. Compare host compatibility and connector counts. Select the CCNA network map to trace a routed EtherChannel through the applicable optical module or follow the IPv6, access protection, backup, and automation tickets.
 
+The [AireOS controller guide](outputs/device-guide.html#aireos-wlc) compares the 2504, 3504, 5508, 5520, and 8540. Inspect the model-specific data, console, service, and redundancy connections, then use the wireless deployment map to follow a pilot WLAN or migrate an AP to Catalyst 9800. The [Prime Network Registrar guide](outputs/device-guide.html#series-cloud-systems-management-prime-network-registrar) connects authoritative and caching DNS to the new web and mail troubleshooting tickets.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

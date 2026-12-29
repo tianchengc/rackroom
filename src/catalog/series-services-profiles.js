@@ -575,14 +575,20 @@ export const servicesProfiles = {
     ],
     ['Application logic','Nexus FDK build','Compatible FPGA platform','Line-rate validation'],
   ),
-  'prime-network-registrar': service(
-    'Operate centralized IP provisioning with Cisco Prime Network Registrar’s supported DHCP, DNS, and address-management capabilities.',
-    [
-      ['Address allocation','DHCP scope, relay, and client record','Inspect which pool and policy produced a lease. Verify lease options and renewal from the test client segment.'],
-      ['Name resolution','Authoritative DNS or configured DNS service','Confirm required forward or reverse records and delegation. Check whether a failure is due to addressing, name lookup, or stale DNS data.'],
-    ],
-    ['Client segment','DHCP relay or DNS query','Prime Network Registrar','Allocated address or resolved name'],
-  ),
+  'prime-network-registrar': {
+    ...service(
+      'Operate DHCP, authoritative DNS, and caching DNS. Trace which component assigned an address, which zone owns a record, and which resolver supplied the answer the client actually used.',
+      [
+        ['Address allocation','DHCP scope, relay, and client lease','Inspect which pool and policy produced a lease. Verify lease options and renewal from the client segment.'],
+        ['Authoritative DNS','Forward and reverse zones','Use a CNAME to point an alias at its canonical owner, then check that owner’s A and AAAA records. Follow NS delegation to the correct child authority before editing MX or other records.'],
+        ['Caching DNS','Recursive lookup and remaining TTL','Compare the client resolver’s answer with the current authority. A previously cached answer can stay in use until it expires.'],
+        ['Mail DNS','MX selection and reverse PTR','Resolve the mail exchanger’s hostname to its address. Check the reverse zone for the origin IP when a receiver checks consistency between forward and reverse answers.'],
+      ],
+      ['Client segment','Caching DNS resolver','Authoritative zone','Resolved result and service connection'],
+    ),
+    reference:'https://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/network_registrar/11-4/dns/guide/DNS_Guide/DNS_Guide_appendix_01111.html',
+    lab:'ccna-dns-dual-stack',
+  },
   'provisioning-monitoring-management': service(
     'Provision and measure quality-of-service policy in Cisco IOS networks. Combine intended per-interface policy with proof from observed traffic behavior.',
     [

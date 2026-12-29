@@ -18,6 +18,17 @@ const environments = [
     track:['ccna','CCNA practice track'],
     flows:[
       {
+        name:'Access-port broadcast storm control',
+        story:'Trace a burst at one access interface, the switch’s suppression decision, and the traffic it continues to forward.',
+        nodes:[
+          ['Test endpoint','Ingress packet-rate sample','Compare ordinary broadcast rates with the brief burst and its recovery interval.'],
+          ['Catalyst access switch','Rising and falling thresholds','Limit the affected traffic class on the ingress port. Check when suppression starts and when forwarding resumes.','c9300-24t'],
+          ['Monitoring collector','Storm notification','Verify the SNMP trap while traffic is being suppressed. Compare established unicast and a separate user port during the same interval.'],
+        ],
+        lab:'ccna-storm-control',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_port_based_traffic_control.html',
+      },
+      {
         name:'Routed EtherChannel and fiber uplinks',
         story:'Trace two physical connections through the module ports into one routed interface, then verify service on the surviving member.',
         nodes:[
@@ -128,6 +139,18 @@ const environments = [
         ],
         lab:'ccna-ansible-pilot-audit',
         reference:'https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_command_module.html',
+      },
+      {
+        name:'AI-assisted client troubleshooting',
+        story:'Compare an assistant’s proposed action with current radio and Ethernet evidence before touching a network connection.',
+        nodes:[
+          ['Catalyst Center AI Assistant','Scoped prompt and evidence review','Specify the affected AP, time window, and request for read-only checks. Compare the cited events with current observations.','catalyst-center-ai-assistant'],
+          ['Meeting-room AP','Client and radio state','Verify whether the affected client associated, received a lease, and had matching radio problems in this interval.','cw9172i'],
+          ['Catalyst access switch','Current ingress counters and approved spare','Compare the active AP link’s CRC delta with application failures. Test the prepared alternate path and observe the counters again.','c9300-48p'],
+          ['Meeting-room client','Service verification','Repeat the portal test after the port move and compare it with an unaffected client.'],
+        ],
+        lab:'ccna-ai-assurance-review',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/articles/cisco-catalyst-center-ai-assistant.html',
       },
       {
         name:'Dynamic ARP Inspection',
@@ -399,6 +422,68 @@ const environments = [
     supporting:['Authentication','Cisco ISE can act as the RADIUS server for an enterprise WLAN. Identity messages support admission, while client application traffic follows the path above.','ise'],
     reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html',
     lab:'ssid-vlan',
+  },
+  {
+    name:'DNS operations',
+    track:['ccna','CCNA practice track'],
+    flows:[
+      {
+        name:'Dual-stack application lookup',
+        story:'Follow the CNAME alias to the canonical name, then compare the IPv4 and IPv6 answers clients actually receive.',
+        nodes:[
+          ['Branch client','DNS and address-family probes','Check both A and AAAA, then test IPv4 and IPv6 separately. One family can connect while the other times out.'],
+          ['Caching resolver','Remaining TTL','Read the answer served to the client, then compare it with the authority. The old record can remain cached after the authoritative correction.','series-cloud-systems-management-prime-network-registrar'],
+          ['Authoritative DNS','CNAME, A, and AAAA','Update the record where the canonical target’s address is defined. Keep the healthy address family available.','series-cloud-systems-management-prime-network-registrar'],
+          ['Portal','Service reachability','Verify the known server addresses and confirm the portal responds using both families.'],
+        ],
+        lab:'ccna-dns-dual-stack',
+        reference:'https://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/network_registrar/11-4/dns/guide/DNS_Guide/DNS_Guide_appendix_01111.html',
+      },
+      {
+        name:'Delegated mail domain',
+        story:'Follow an NS referral to a delegated child zone, resolve its mail exchanger, and compare the sender’s reverse and forward names.',
+        nodes:[
+          ['Parent DNS','NS delegation','Return the intended child authority. Check its answer directly when a resolving client receives a referral to an old server.','series-cloud-systems-management-prime-network-registrar'],
+          ['Child DNS','MX and mail exchanger address','Return the exchanger hostname via MX. Resolve that host’s address separately before testing SMTP.','series-cloud-systems-management-prime-network-registrar'],
+          ['Reverse DNS','PTR for the sender’s IP','Resolve the relay’s IP to a name, then look up that name’s address. A receiver can compare those results with its view of the sender.','series-cloud-systems-management-prime-network-registrar'],
+          ['Test mail receiver','Independent SMTP result','Check inbound delivery and the validation receiver’s outbound delivery policy using fresh DNS lookups.'],
+        ],
+        lab:'ccna-dns-mail-delegation',
+        reference:'https://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/network_registrar/11-4/dns/guide/DNS_Guide/DNS_Guide_chapter_01010.html',
+      },
+    ],
+    supporting:['Lease and DNS link','A DHCP lease can supply a resolver address. Check the actual client lease before deciding where its DNS queries go.','series-cloud-systems-management-prime-network-registrar'],
+  },
+  {
+    name:'Wireless deployment and migration',
+    track:['wireless','Wireless access learning path'],
+    flows:[
+      {
+        name:'WPA2-Personal pilot WLAN',
+        story:'Follow a client from its pilot WLAN authentication to the policy profile, assigned VLAN, and enrollment portal.',
+        nodes:[
+          ['Pilot client','Managed pre-shared key','Verify the client authenticates on the expected 5 GHz pilot WLAN. Test addressing separately.'],
+          ['Pilot AP','Assigned policy tag','Confirm the intended WLAN is available only on the APs in the pilot scope.','cw9172i'],
+          ['Catalyst 9800-L','WLAN and policy profile','The WLAN defines WPA2-Personal security. The policy profile defines VLAN and central switching. The AP’s policy tag maps them together.','c9800-l-c-k9'],
+          ['Client gateway','DHCP and application access','Verify the onboarding VLAN’s lease and the enrollment portal. Test the separate corporate WLAN as well.','c9500-48y4c'],
+        ],
+        lab:'ccna-wlan-personal',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-18/config-guide/b_wl_17_18_cg/m_config_model.html',
+      },
+      {
+        name:'AireOS to Catalyst 9800 migration',
+        story:'Follow an AP from its existing AireOS join path to a staged Catalyst 9800 pilot and verify service after the move.',
+        nodes:[
+          ['AireOS controller','Existing AP join and WLANs','Inventory the hardware, join path, network interfaces, and WLAN-to-VLAN mapping before changing the pilot AP.','air-ct5520-k9'],
+          ['Catalyst 9800-L','New join path and policy','Stage the intended WLAN and policy profiles before redirecting the pilot AP. Check the new controller’s wired port media.','c9800-l-c-k9'],
+          ['Pilot AP','Controlled AP move','Check model and release compatibility, then confirm AP registration and the intended client WLAN and VLAN after migration.','catalyst9100'],
+          ['Test client','Service and rollback evidence','Run a fresh client test on the pilot and verify the rest of the APs before completing the ticket.'],
+        ],
+        lab:'wireless-controller-migration',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html',
+      },
+    ],
+    supporting:['Controller comparison','Inspect AireOS network, service, and redundancy connectors, then compare them with the target controller’s hardware guide.','aireos-wlc'],
   },
   {
     name:'Branch WAN',

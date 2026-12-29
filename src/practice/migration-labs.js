@@ -91,7 +91,8 @@ const wirelessMigration = lab({
   ],
   level:'Professional',kind:'Change',minutes:13,
   nodes:[
-    node('legacy','WLC-OLD','AireOS wireless controller'),node('target','WLC-NEW','Catalyst 9800 controller'),
+    node('legacy','WLC-OLD','AireOS 5520 wireless controller','air-ct5520-k9'),
+    node('target','WLC-NEW','Catalyst 9800-L wireless controller','c9800-l-c-k9'),
     node('pilot','PILOT-AP','Compatibility-approved access point'),node('prod','PRODUCTION-AP','Existing production access point'),
     node('client','TEST-CLIENT','Employee and guest client probes'),
   ],
