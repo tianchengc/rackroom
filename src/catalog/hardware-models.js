@@ -41,6 +41,8 @@ import { industrialEdgeModels } from './hardware-industrial-edge.js';
 import { industrialSecurityHardwareModels } from './hardware-industrial-security.js';
 import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urwb.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
+import { ie3500HardwareModels } from './hardware-ie3500.js';
+import { ie3500HeavyDutyModels } from './hardware-ie3500-heavy-duty.js';
 import { ie9300HardwareModels } from './hardware-ie9300.js';
 import { installedIndustrialClassicModels } from './hardware-industrial-classic.js';
 import { installedIndustrialRackModels } from './hardware-industrial-installed.js';
@@ -458,6 +460,8 @@ export const hardwareModels = [
   ...ucsBSeriesHardwareModels,
   ...ucsInstalledFabricModels,
   ...industrialHardwareModels,
+  ...ie3500HardwareModels,
+  ...ie3500HeavyDutyModels,
   ...ie9300HardwareModels,
   ...installedIndustrialClassicModels,
   ...installedIndustrialRackModels,

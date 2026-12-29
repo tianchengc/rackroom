@@ -341,6 +341,9 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {ie3500:'Catalyst IE3500 · Modular DIN-rail access',ie3505:'Catalyst IE3505 · Redundant industrial access',
+    'ie3500-expansion':'IE3500 expansions · Copper, optical, and powered ports',
+    'series-switches-catalyst-ie3500-heavy-duty-series':'IE3500 Heavy Duty · Sealed field connections'},
   {iosxe:'Cisco IOS XE · Device operations and configuration',
     'iosxe-bgp-path-policy':'BGP path policy · Neighbor-specific route attributes',
     'iosxe-bgp-prefix-limit':'BGP prefix protection · Limit and recovery',

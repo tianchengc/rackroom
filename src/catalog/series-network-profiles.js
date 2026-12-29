@@ -143,14 +143,7 @@ export const networkProfiles = {
      ['External IP side','Gi packet network interface','Trace packets to the selected external data network and confirm the address and return route.']],
     ['Mobile station','SGSN','GGSN','External packet network'],
   ),
-  'catalyst-ie3500-heavy-duty-series': profile(
-    'Use the heavy-duty IE3500 family for industrial Ethernet access where the enclosure and connectors must meet the site environment. Check the installed model’s port types and PoE support.',
-    'rugged',
-    [['Equipment network','Sealed industrial Ethernet','Connect a machine or powered endpoint with the specified cable and connector.'],
-     ['Upstream plant link','Model-specific uplink','Connect toward the site aggregation switch and verify the chosen media and speed.'],
-     consoleAccess,ruggedPower],
-    ['Industrial endpoint','IE3500 Heavy Duty','Industrial distribution','Plant application'],
-  ),
+  'catalyst-ie3500-heavy-duty-series': existing('series-switches-catalyst-ie3500-heavy-duty-series'),
   'catalyst-ie3500-rugged-series': existing('ie3500'),
   'ios-xrd': profile(
     'Run Cisco IOS XRd as a containerized IOS XR instance. Use it where the supported software environment and interfaces match the routing or development workflow.',
