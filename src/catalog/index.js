@@ -278,6 +278,21 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {phone7800:'Cisco 7800 · Installed audio phones',phone8800:'Cisco 8800 · Audio and video variants',
+    phone8875:'Cisco 8875 · Video phone',phone9800:'Cisco 9800 · Desk phones',ata190:'Cisco ATA · Analog lines'},
+  {'room-kit':'Room Kit · Codecs and room systems','room-cameras':'Conferencing cameras · Video and control',
+    'board-pro':'Board Pro · Integrated collaboration displays','desk-series':'Desk Series · Personal collaboration',
+    'room-navigator':'Room Navigator · Room controls'},
+  {'series-collaboration-endpoints-unified-ip-phone-7800-series':'Cisco 7800 · Unified CM',
+    'series-collaboration-endpoints-ip-phone-7800-series-multiplatform-firmware':'Cisco 7800 · Multiplatform',
+    phone7800:'Cisco 7800 · Hardware models'},
+  {'series-collaboration-endpoints-unified-ip-phone-8800-series':'Cisco 8800 · Unified CM',
+    'series-collaboration-endpoints-ip-phone-8800-series-multiplatform-firmware':'Cisco 8800 · Multiplatform',
+    phone8800:'Cisco 8800 · Hardware models'},
+  {'series-unified-communications-ata-190-series-analog-telephone-adapters':'Cisco ATA 190 · Series overview',ata190:'Cisco ATA 190 · Hardware models'},
+  {'series-collaboration-endpoints-webex-board':'Cisco Board · Series overview','board-pro':'Cisco Board Pro · Hardware models'},
+  {'series-collaboration-endpoints-webex-desk-series':'Cisco Desk · Series overview','desk-series':'Cisco Desk · Hardware models'},
+  {'support-collaboration-endpoints-conferencing-cameras':'Cisco conferencing cameras · Support overview','room-cameras':'Cisco cameras · Hardware models'},
   {c9400:'Catalyst 9400 · Access chassis','c9400-modules':'Catalyst 9400 · Supervisors and line cards',
     c9500:'Catalyst 9500 · Fixed campus aggregation',c9600:'Catalyst 9600 · Core chassis','c9600-modules':'Catalyst 9600 · Supervisors and line cards'},
   {

@@ -1203,7 +1203,9 @@ export const domains = [
       service('Calling registration','SIP or managed calling','The phone registers with a supported calling service. A live switch link alone does not prove registration.'),
     ],['Desk phone','Access switch','Calling service','Remote party'],cisco+'/c/en/us/products/collateral/collaboration-endpoints/ip-phones/desk-phone-9800-series-ds.html',[
       ['phone9800','Cisco Desk Phone 9800 Series','Connect a physical user endpoint to an enterprise calling system. Learn to distinguish network, registration, and media problems.'],
-      ['phone7800','Cisco IP Phone 7800 Series','Recognize a wired enterprise voice endpoint in existing deployments. Inspect switchport configuration and call registration separately.'],
+      {id:'phone7800',name:'Cisco IP Phone 7800 Series',variant:'phone',
+        source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-phone-7800-series/data-sheet-c78-729488.html',
+        purpose:'Compare wired office handsets and tabletop conferencing hardware. Trace the network and any downstream workstation connection separately, then identify the deployed firmware and calling platform.'},
       ['wireless-phone','Cisco Wireless Phone 840 & 860','Provide enterprise calling across Wi-Fi. Confirm WLAN roaming and voice QoS as well as registration.','phone',[
         ['Wi-Fi access','Wireless station','Associate the handset to the voice-capable WLAN. Validate signal and roaming at the actual work locations.'],
         ['Call registration','Supported calling service','The phone needs network reachability and credentials for the calling platform.'],
@@ -1216,7 +1218,20 @@ export const domains = [
         ['Analog device','FXS telephone port','Connect the supported analog endpoint with the appropriate telephone wiring.'],
         ['IP uplink','Ethernet','Connect the adapter to the LAN so it can register with the calling service.'],
       ]],
-      ['phone8800','Cisco IP Phone 8800 Series','Recognize a widely deployed enterprise desk-phone family and verify the specific model’s PoE and calling support.'],
+      {id:'phone8800',name:'Cisco IP Phone 8800 Series',variant:'phone',
+        source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-phone-8800-series/ip-phone_8800-multiplatform-firmware-ds.html',
+        purpose:'Compare wired, video, multiplatform, and non-radio variants used in installed calling networks. Verify the model and firmware before changing its calling profile.',
+        interfaces:[
+          ['Network and PC ports','Model-specific Ethernet switch and PoE','Trace the phone’s network jack separately from a workstation connected through the phone. Check power and registration independently.'],
+          ['Line keys and firmware','Unified CM or a supported multiplatform service','Follow the deployed signaling platform. A registered phone can still need a specific shared line assignment and device resync.'],
+        ]},
+      {id:'phone8875',name:'Cisco Video Phone 8875',variant:'phone',
+        source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-phone-8800-series/video-phone-8875-ds.html',
+        purpose:'Join an enterprise call or meeting from an integrated camera desk phone. Compare the camera and shutter, touchscreen line controls, and variant-specific connections.',
+        path:['Desk user','Video phone and camera','Calling or meeting service','Remote participant'],interfaces:[
+          ['Network attachment','Gigabit Ethernet, PoE, and model-specific wireless','Follow the power source, IP network, and supported call-control registration for the installed version.'],
+          ['Integrated video','1080p camera and privacy shutter','Verify the local self-view and shutter before checking what the other participant receives.'],
+        ]},
     ]),
     family('room','Cisco room devices','Room video, audio, and presentation','room',[
       service('Conference connection','IP network','The room device reaches its calling or meeting services over the network.'),
@@ -1229,6 +1244,13 @@ export const domains = [
         service('Touch controls','Paired or standalone mode','Choose paired room controls, room booking, or a supported standalone workspace workflow. The room endpoint handles meeting media.'),
       ]],
       ['room-kit','Cisco Room Kit','Build a meeting room with a room collaboration system and supported peripherals.'],
+      {id:'room-cameras',name:'Cisco conferencing cameras',variant:'camera',
+        source:'https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/camera/precisionhd/user_guide/cisco-conferencing-camera-guide.pdf',
+        purpose:'Match the room camera, codec, and connection guide. Compare cameras with separate Ethernet control and HDMI video with models that can carry video and control over IP.',
+        path:['Room participants','Conferencing camera','Room codec and selected input','Meeting service','Remote viewer'],interfaces:[
+          ['Local video','HDMI or supported IP video path','Check which codec input or network stream carries the camera feed. Inspect the actual source selected in the meeting.'],
+          ['Camera control and power','Ethernet, PoE, or dedicated power by model','A powered camera can respond to control while its video cable is disconnected or on the wrong input. Verify the physical connection for the installed model.'],
+        ]},
       ['board-pro','Cisco Board Pro','Equip a collaboration space with an integrated room display and meeting device.'],
     ]),
     family('calling','Webex & enterprise calling','Voice, meetings, and collaboration services','service',[

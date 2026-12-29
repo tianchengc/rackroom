@@ -3,6 +3,7 @@ import { asr1000HardwareModels } from './hardware-asr1000.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { asr9000ModularModels } from './hardware-asr9000-modular.js';
 import { asr9000SatelliteModels } from './hardware-asr9000-satellites.js';
+import { ata190HardwareModels } from './hardware-ata190.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
@@ -21,6 +22,7 @@ import { ciscoBusinessWirelessModels } from './hardware-cisco-business-wireless.
 import { coherentOpticalModels } from './hardware-coherent-optics.js';
 import { crossworkAssuranceHardwareModels } from './hardware-crosswork-assurance.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
+import { installedPhoneModels } from './hardware-installed-phones.js';
 import { embeddedRoutingModels } from './hardware-embedded-routing.js';
 import { embeddedSwitchingModels } from './hardware-embedded-switching.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
@@ -70,6 +72,7 @@ import { opticalHardwareModels } from './hardware-optical.js';
 import { providerHardwareModels } from './hardware-provider.js';
 import { remotePhyHardwareModels } from './hardware-remote-phy.js';
 import { roomVideoHardwareModels } from './hardware-room-video.js';
+import { roomExpansionModels } from './hardware-room-expansion.js';
 import { secureEmailHardwareModels } from './hardware-secure-email.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
@@ -467,8 +470,11 @@ export const hardwareModels = [
   ...coherentOpticalModels,
   ...crossworkAssuranceHardwareModels,
   ...deskPhoneHardwareModels,
+  ...installedPhoneModels,
+  ...ata190HardwareModels,
   ...analogVoiceGatewayModels,
   ...roomVideoHardwareModels,
+  ...roomExpansionModels,
   ...merakiSwitchHardwareModels,
   ...merakiCampusSwitchModels,
   ...merakiCatalystHardwareModels,

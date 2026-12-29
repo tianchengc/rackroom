@@ -814,11 +814,19 @@ function deskPhoneDevice(device,phone) {
     piece(deck,[screenWidth*span,.006,.025],
       [screenX-screenWidth*(.43-span/2),top+.039,screenZ+(index-1)*screenDepth*.24],colors.light);
   }
-  for (const side of [-1,1]) {
-    for (let index=0;index<phone.lineKeys/2;index++) {
-      piece(deck,[.088,.026,.054],
-        [screenX+side*(screenWidth/2+.105),top+.018,
-          screenZ+(.5+index-phone.lineKeys/4)*screenDepth*2/phone.lineKeys],keyColor);
+  if (phone.lineKeySide==='right') {
+    for (let index=0;index<phone.lineKeys;index++) {
+      piece(deck,[.088,.026,.054],[width*.415,top+.018,depth*(-.40+(index+.5)*.77/phone.lineKeys)],keyColor);
+    }
+  } else {
+    const sides = phone.lineKeySide==='left' ? [-1] : [-1,1];
+    const keysPerSide = phone.lineKeys/sides.length;
+    for (const side of sides) {
+      for (let index=0;index<keysPerSide;index++) {
+        piece(deck,[.088,.026,.054],
+          [screenX+side*(screenWidth/2+.105),top+.018,
+            screenZ+(.5+index-keysPerSide/2)*screenDepth/keysPerSide],keyColor);
+      }
     }
   }
   for (let row=0;row<4;row++) {
@@ -848,6 +856,11 @@ function deskPhoneDevice(device,phone) {
     const position = new T.Vector3(x*width*.46,0,z*depth*.46);
     if (side==='top') {
       position.y = top+.027;
+      if (kind==='camera') {
+        rounded(deck,[.23,.043,.12],[position.x,top+.034,position.z],colors.dark,.018);
+        piece(deck,[.044,.014],[position.x,top+.061,position.z],colors.metal,18);
+        piece(deck,[.028,.011],[position.x,top+.071,position.z],0x182c42,16);
+      }
     } else {
       if (side==='bottom') position.y = -bodyHeight*.50;
       if (side==='right') position.x = width*.50;
