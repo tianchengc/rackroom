@@ -269,6 +269,74 @@ const environments = [
     lab:'remote-phy-cin-turnup',
   },
   {
+    name:'Mobile access and packet core',
+    track:['mobile','Mobile access and packet core learning path'],
+    flows:[
+      {
+        name:'Radio fronthaul',
+        story:'Follow packet-based eCPRI from a radio unit to its distributed unit. Test delay and sequence loss while the transport carries competing traffic.',
+        nodes:[
+          ['Radio unit','Ethernet optics','Sends the eCPRI stream to the assigned Ethernet-capable cage. Radio management can be working before this data path is connected.'],
+          ['Cell-site router','Fronthaul VLAN','Classifies the permitted Ethernet service and places the eCPRI stream into the bounded priority queue.','n540-fh-csr-sys'],
+          ['Aggregation router','Packet fronthaul','Aggregates the individual radio paths. Keep maintenance traffic on its own service.','n540-fh-agg-sys'],
+          ['Distributed unit','eCPRI receiver','Receives the test stream and measures sequence delivery and one-way latency under load.'],
+        ],
+        lab:'mobile-fronthaul-turnup',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/fronthaul/BestPracticesGuide-CiscoFrontHaul.html',
+      },
+      {
+        name:'5G registration and session programming',
+        story:'Trace the control exchanges needed before a registered device can send telemetry to a factory service.',
+        nodes:[
+          ['gNodeB','N2 signaling','Carries registration and session-related control information between radio access and the core.'],
+          ['Access and Mobility Management Function','Registration and mobility','Terminates N2 and coordinates registration. A registered device can still lack an authorized data session.','support-wireless-ultra-cloud-core-access-mobility-management-function'],
+          ['Session Management Function','DNN and slice selection','Uses the requested data network and the subscriber entitlement to select the correct user plane.','support-wireless-ultra-cloud-core-session-management-function'],
+          ['User Plane Function','N4 PFCP programming','Receives session forwarding rules from the session manager. Confirm the installed tunnel and data-network rules before testing the data path.','support-wireless-ultra-cloud-core-user-plane-function'],
+        ],
+        lab:'five-g-private-pdu-session',
+      },
+      {
+        name:'5G subscriber application traffic',
+        story:'Follow an application packet from the radio network through the selected user plane into the approved data network.',
+        nodes:[
+          ['Sensor','5G radio access','Uses its established private data session to send the measurement.'],
+          ['gNodeB','N3 GTP-U transport','Encapsulates subscriber packets and sends them to the session’s UPF.'],
+          ['User Plane Function','N6 network attachment','Applies the installed forwarding rules and sends traffic into the approved factory data network.','support-wireless-ultra-cloud-core-user-plane-function'],
+          ['Factory application','Bidirectional test','Acknowledges the request. Confirm the reply and packet counters on the authorized session.'],
+        ],
+        lab:'five-g-private-pdu-session',
+      },
+      {
+        name:'5G handover traffic',
+        story:'Trace the same device session after it moves to a neighboring cell and the user plane updates its access tunnel.',
+        nodes:[
+          ['Mobile test device','Same PDU session','Keeps its session and address as it moves from the source cell to the target.'],
+          ['Target gNodeB','Target N3 tunnel endpoint','Provides the new downlink tunnel information in path switch signaling.'],
+          ['Radio transport','Routed GTP-U delivery','Permits the target and UPF pair to exchange subscriber packets. A healthy ping only verifies the health-probe path.','ncs540'],
+          ['User Plane Function','Unchanged session anchor','Forwards through the new radio tunnel after the N4 update. Verify real packets in both directions.','support-wireless-ultra-cloud-core-user-plane-function'],
+        ],
+        lab:'five-g-handover-n3-transport',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/ucc/smf/b_SMF/SMF_chapter_01000.html',
+      },
+      {
+        name:'VoLTE voice bearer',
+        story:'Trace the voice media path after a dedicated LTE bearer is admitted. SIP signaling has its own bearer treatment.',
+        nodes:[
+          ['LTE phone','Negotiated voice media','Starts the voice flow using the media information negotiated by the call.'],
+          ['Pilot eNodeB','Dedicated radio bearer','Applies the admitted voice bearer on the radio and sends packets into the LTE transport.'],
+          ['Serving gateway','S1-U and S5/S8 user plane','Forwards the bearer between the radio and packet gateway.','support-wireless-ultra-cloud-core-serving-gateway-function'],
+          ['Packet gateway','Policy enforcement','Applies the PCRF’s matching voice-flow rule on the StarOS gateway. The same flow must retain its service priority under load.','asr55-chs-sys'],
+          ['Call peer','Voice test destination','Receives and returns the test media. Check ordinary data separately to detect an overly broad voice policy.'],
+        ],
+        lab:'volte-dedicated-voice-bearer',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/quantum-policy-suite/R24-2-0/CPS-MobileConfigurationGuide/cps24-2-0mobileconfigurationguide/m_rxservices_1910.html',
+      },
+    ],
+    supporting:['LTE voice policy','The IMS application function requests media authorization over Rx. The policy function sends the rule to the packet gateway over Gx. These exchanges prepare the bearer that carries the voice media.','mobile-policy'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/wireless/ucc/smf/2026-04/config-and-admin/ucc-5g-smf-configuration-and-administration-guide-release-2026-04/m_5g-smf-overview.html',
+    lab:'five-g-private-pdu-session',
+  },
+  {
     name:'Service provider',
     track:['provider-core','Provider core operations learning path'],
     flows:[

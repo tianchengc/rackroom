@@ -34,6 +34,8 @@ The Cisco 8000 provider guides cover 12 fixed IOS XR 8100 and 8200 routers and f
 
 The broadband guide covers the Cisco cBR-8 chassis and six rear interface cards, Remote PHY node modules and shelves, ASR 9902 and 9903 subscriber-edge routers, and both ASR 9903 port expansion cards. Compare integrated coax interfaces with digital Ethernet cards, inspect the plant side of a Remote PHY shelf, and use the broadband map to trace DOCSIS, IPoE, PPPoE IPv6, and disaggregated subscriber control.
 
+The mobile guide covers two NCS 540 fronthaul routers, the legacy ASR 5000 and ASR 5500 chassis, and two ASR 5500 rear cards. Inspect CPRI and Ethernet port modes, StarOS management and packet processing, and the different paths used by Ultra Cloud Core registration, session control, and subscriber packets.
+
 The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Cisco's current data sheets. Compare desktop and rack models, uplink media, PoE capabilities, and stacking ports. The optical guides cover seven NCS 1000 Series chassis variants from Cisco's hardware guides. Inspect fixed optical ports, empty line-card bays, common fiber ports, and the separate timing and management connections.
 
 The collaboration guides cover five Cisco Desk Phone 9800 base models and four NR variants, plus eight Cisco room endpoints and controllers. Inspect the underside LAN and PC connections on a desk phone, then trace separate LAN, control, and AV connections on room hardware. In the Webex meeting-room map, switch between HTTPS setup and the UDP media path.

@@ -40,8 +40,8 @@ export const mobileFronthaulLab = lab({
   nodes:[
     node('ru','PILOT-RU','Radio unit with a 10GbE eCPRI port'),
     node('bench','OPTICAL BENCH','Isolated test patch and link monitor'),
-    node('site','SITE-NCS','NCS 540 cell-site fronthaul router','ncs540'),
-    node('aggregation','DU-AGG','NCS 540 fronthaul aggregation router','ncs540'),
+    node('site','SITE-NCS','NCS 540 cell-site fronthaul router','n540-fh-csr-sys'),
+    node('aggregation','DU-AGG','NCS 540 fronthaul aggregation router','n540-fh-agg-sys'),
     node('du','PILOT-DU','Distributed unit and bidirectional eCPRI analyzer'),
     node('replay','LOAD TEST','Isolated representative eCPRI and background replay'),
     node('management','RADIO OAM','Existing radio management path'),

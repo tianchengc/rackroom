@@ -1,3 +1,5 @@
+import { mobileCoreSupportRows } from './support-wireless.js';
+
 export const officialCatalog = 'https://www.cisco.com/site/us/en/products/index.html';
 export const officialSeriesIndex = 'https://www.cisco.com/c/en/us/products/a-to-z-series-index.html';
 
@@ -46,12 +48,23 @@ function family(id, name, role, layout, interfaces, path, link, entries) {
   return {
     id, name, role, layout, interfaces: Array.isArray(interfaces) ? interfaces : rackProfiles[interfaces],
     path, link: source(link),
-    products: entries.map(([id, name, purpose, variant, interfaces]) => ({id, name, purpose, variant, interfaces})),
+    products: entries.map(entry => {
+      if (!Array.isArray(entry)) return entry;
+      const [id, name, purpose, variant, interfaces] = entry;
+      return {id, name, purpose, variant, interfaces};
+    }),
   };
 }
 function domain(id, name, problem, families) {
   return {id, name, problem, families};
 }
+
+const mobileCoreProducts = mobileCoreSupportRows.map(({id,name,purpose,layout,interfaces,path,url})=>
+  ({id,name,purpose,variant:layout,interfaces,path,source:url}));
+const lteSoftware = new Set([
+  'support-wireless-ultra-cloud-core-serving-gateway-function',
+  'support-wireless-virtual-packet-core',
+]);
 
 export const domains = [
   domain('campus','Campus & branch','Connect employees, offices, and WAN services.', [
@@ -290,13 +303,28 @@ export const domains = [
     ],['Home router','Access aggregation','BNG user plane','Provider IP services'],'https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/cloud-native-bng/configuration/guide/b-cnbng-user-plane-cg-asr9000-26xx/cloud-native-bng-overview.html',[
       ['cloud-bng','Cloud Native Broadband Network Gateway','Separate subscriber management on the control plane from packet forwarding on the user plane. Check both roles when existing subscribers and new activations behave differently.'],
     ]),
-    family('mobile-core','Mobile packet core','Mobile sessions and subscriber policy','service',[
+    family('radio-transport','Mobile radio transport','Fronthaul Ethernet, timing, and aggregation','router',[
+      ['Radio-facing transport','Ethernet eCPRI or supported CPRI','Follow the radio traffic to the optical port and match its configured interface mode to the service.'],
+      ['Upstream handoff','Fronthaul Ethernet aggregation','Verify the authorized VLAN attachment, loss, and latency before relying on this path for the radio.'],
+      ['Timing and management','Timing inputs and management interfaces','Trace the timing and operations paths separately from subscriber transport.'],
+    ],['Radio unit','Cell-site transport','Fronthaul aggregation','Distributed unit'],'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/fronthaul/BestPracticesGuide-CiscoFrontHaul.html',[
+      ['ncs540-fronthaul','NCS 540 Fronthaul Routers','Connect radio units and distributed units across a fronthaul fabric. Select the intended Ethernet or legacy radio interface mode and verify transport independently of the mobile core.','aggregation'],
+    ]),
+    family('mobile-cloud-core','Ultra Cloud Core network functions','Cloud-native registration, sessions, policy, and user traffic','service',[
+      ['Mobile signaling','Service-based control interfaces','Trace registration and the selected data session through their owning functions.'],
+      ['User plane','N3 and N6 forwarding','Follow the programmed subscriber tunnel to the serving data network.'],
+    ],['User equipment','Radio access network','Cloud-native core','Data network'],'https://www.cisco.com/c/en/us/support/wireless/index.html',
+    mobileCoreProducts.filter(({id})=>!lteSoftware.has(id))),
+    family('mobile-core','LTE packet core and policy','StarOS platforms, LTE gateways, and subscriber policy','service',[
       ['Access-side tunnel','Packet core transport','Receive subscriber traffic from the mobile access network through applicable transport and tunnel interfaces.'],
       ['Policy or session','Subscriber control service','Apply subscriber identity and session rules separately from forwarding user packets.'],
     ],['Mobile user','Radio access network','Mobile packet core','Internet or private service'],'https://www.cisco.com/c/en/us/support/wireless/index.html',[
-      ['asr5000','ASR 5000 Series','Recognize an established mobile packet-core platform in a carrier network. Identify its role using the live function and software, because the same hardware line can host different services.','coreChassis'],
+      ['asr5000','ASR 5000 Series','Recognize an established physical StarOS mobile packet-core platform. Match front packet processing cards to the corresponding rear interfaces and check the installed gateway role.','coreChassis'],
+      {id:'asr5500',name:'ASR 5500 Series',variant:'coreChassis',source:cisco+'/c/dam/en/us/td/docs/wireless/asr_5000/platform/ASR5500-Install.pdf',
+        purpose:'Inspect the physical StarOS chassis used for mobile gateway workloads. Identify the front fabric and storage cards, then trace rear management, network interfaces, and data processing cards.'},
       ['mobile-policy','Cisco Policy Suite for Mobile','Use subscriber policy and charging interfaces to control allowed service behavior.'],
       ['mobile-epdg','Cisco evolved Packet Data Gateway','Recognize an interworking function that can connect suitable untrusted access such as Wi-Fi to a mobile packet core.'],
+      ...mobileCoreProducts.filter(({id})=>lteSoftware.has(id)),
     ]),
   ]),
   domain('industrial','Industrial & IoT','Connect machines, remote sites, and rugged environments.', [
@@ -471,7 +499,7 @@ export const domains = [
 
 export const catalog = domains.flatMap(domain => domain.families.flatMap(family => family.products.map(product => ({
   domain, family, product,
-  path: ['catalyst-switching','c9000-smart'].includes(family.id) && ['aggregation','coreChassis'].includes(product.variant) ? campus : family.path,
+  path: product.path ?? (['catalyst-switching','c9000-smart'].includes(family.id) && ['aggregation','coreChassis'].includes(product.variant) ? campus : family.path),
   layout: product.variant || family.layout,
   interfaces: product.interfaces ?? (product.variant === 'virtualRouter' ? [
     service('Data interface','Virtual Ethernet NIC','Connect the VM to the intended virtual network. Confirm the platform’s interface mapping before applying policy.'),

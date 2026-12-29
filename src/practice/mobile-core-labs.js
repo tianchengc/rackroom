@@ -194,7 +194,7 @@ const volte = lab({
   nodes:[
     node('ue','LTE TEST PHONE','VoLTE pilot subscriber'),
     node('cell','PILOT LTE CELL','Radio bearer admission and replay scheduler'),
-    node('pgw','PACKET GATEWAY','StarOS packet gateway and policy enforcement','asr5000'),
+    node('pgw','PACKET GATEWAY','StarOS packet gateway and policy enforcement','asr55-chs-sys'),
     node('pcrf','POLICY CONTROL','Authorization for a dedicated voice bearer','mobile-policy'),
     node('ims','IMS SIGNALING','P-CSCF signaling and media description'),
     node('peer','CALL TEST PEER','RTP loopback measurement'),

@@ -866,8 +866,9 @@ export function createDeviceModel(container, onInspect, onView) {
       const marker = new T.Mesh(markerGeometry,normal);
       marker.position.fromArray(position);
       if (faceplate) {
-        marker.scale.setScalar(Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
-        marker.visible = !faceplate.banks[index]?.layer;
+        const bank = faceplate.banks[index];
+        marker.scale.setScalar(bank?.markerScale ?? Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
+        marker.visible = !bank?.layer;
       }
       if (accessPoint || deskPhone) marker.scale.setScalar(.67);
       marker.userData.index = index;
