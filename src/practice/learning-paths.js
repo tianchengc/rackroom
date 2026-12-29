@@ -140,8 +140,8 @@ export const learningPaths = [
     objective:'Recover passive visibility, verify a reporting path during cabinet maintenance, and keep telemetry working as a vehicle moves between radios.',
     steps:[
       ['Separate passive capture from sensor collection','Cisco Cyber Vision','cyber-vision','cyber-vision-embedded-sensor'],
-      ['Verify an isolated power-loss rehearsal and return to inspection','Cisco ISA 3000','isa3000','isa3000-hardware-bypass-rehearsal'],
-      ['Verify a moving vehicle’s wireless backhaul','Cisco Catalyst IW9165E','series-wireless-catalyst-iw9165-rugged-series','industrial-urwb-vehicle-handoff'],
+      ['Verify an isolated power-loss rehearsal and return to inspection','Cisco ISA 3000 copper FTD model','isa-3000-4c-ftd','isa3000-hardware-bypass-rehearsal'],
+      ['Verify a moving vehicle’s wireless backhaul','Cisco Catalyst IW9165E','iw9165e-b-urwb','industrial-urwb-vehicle-handoff'],
       ['Authorize one scheduled remote session path','Cisco Secure Equipment Access','sea','sea-vendor-maintenance-window'],
     ],
   },

@@ -905,6 +905,49 @@ const environments = [
     lab:'industrial-cell-segmentation',
   },
   {
+    name:'Industrial operations and security',
+    track:['industrial-operations','Industrial operations and security learning path'],
+    flows:[
+      {
+        name:'Embedded Cyber Vision capture and collection',
+        story:'Follow the original cell exchange and the sensor’s copy as they take different paths through the same switch.',
+        nodes:[
+          ['Packaging PLC and historian','Original read-only exchange','A working PLC read confirms that production forwarding is available. It does not establish whether passive monitoring works.'],
+          ['Catalyst IE3400','Scoped local mirror','Copy the approved packaging VLAN to the local sensor path while keeping the engineering VLAN outside this capture.','ie-3400-8t2s-e'],
+          ['Embedded sensor','Capture and collection interfaces','Read a fresh local sample. Verify the separate collection connection sends metadata to the Center.','cyber-vision'],
+          ['Cyber Vision Center','Current observations','Verify the sensor is online, find the expected new cell conversation, and confirm the known engineering exchange is excluded.','cyber-vision'],
+        ],
+        lab:'cyber-vision-embedded-sensor',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/cyber_vision/deploy-cisco-cyber-vision-sensor-on-switches-and-routers/deploy-cisco-cyber-vision-sensors/pr-setting-up-traffic-mirroring-and-inspection.html',
+      },
+      {
+        name:'ISA 3000 reporting path during power loss',
+        story:'Follow a historian connection over a supported copper relay during a power rehearsal and through the inspected path after startup.',
+        nodes:[
+          ['Cell switch','Approved reporting access port','Both sides of the firewall connect to switch access ports in the prepared reporting network.','ie-3400-8t2s-e'],
+          ['ISA 3000','Copper hardware pair','Match the cables to a single approved relay pair. A live relay carries frames at Layer 1 while the firewall is without power.','isa-3000-4c-ftd'],
+          ['Independent zone gateway','Boundary remains enforced','Verify the separate boundary’s deny case during the test. After power returns, read the ISA 3000 state before closing the ticket.'],
+          ['Historian','New application connection','Start a fresh request before, during, and after the power rehearsal to verify service and post-recovery inspection.'],
+        ],
+        lab:'isa3000-hardware-bypass-rehearsal',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/Firewalls/ISA3000/hardware/b-isa-3000-hardware-installation-guide/m-hardware-bypass.html',
+      },
+      {
+        name:'Vehicle URWB handoff',
+        story:'Follow telemetry from the vehicle’s Ethernet device through a radio handoff to the wired collector.',
+        nodes:[
+          ['Vehicle radio','Onboard Ethernet and Vehicle mode','The application stays on the onboard Ethernet network. Verify the mobile radio’s attachment as the cart changes aisles.','iw9165e-b-urwb'],
+          ['Infrastructure radio','Fixed RF point and wired uplink','An available radio signal does not confirm the wired pilot transport. Check the radio’s Ethernet jack and its path to the Mesh End.','iw9167eh-b-urwb'],
+          ['Mesh End','Bridge to the application network','Trace the Layer 2 backhaul into the wired collector and keep the test within the same pilot network.','cisco-urwb'],
+          ['Telemetry collector','Sequence and reply checks','Compare the received sample and acknowledgments before the move, at the new location, and after returning.'],
+        ],
+        lab:'industrial-urwb-vehicle-handoff',
+        reference:'https://www.cisco.com/c/en/us/support/docs/wireless/ultra-reliable-wireless-backhaul/223260-configure-fluidity-parameters-on.html',
+      },
+    ],
+    supporting:['Standalone OT sensor option','An installed IC3000 can run a Cyber Vision sensor with a separate mirrored-traffic feed and collection attachment. Inspect the data ports and management port before moving cables.','ic3000-2c2f-k9'],
+  },
+  {
     name:'Industrial field edge',
     track:['industrial-edge','Industrial edge and field routing learning path'],
     flows:[

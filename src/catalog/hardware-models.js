@@ -14,6 +14,8 @@ import { firepower9300HardwareModels } from './hardware-firepower9300.js';
 import { firewallManagerHardwareModels } from './hardware-firewall-manager.js';
 import { industrialAggregationModels } from './hardware-industrial-aggregation.js';
 import { industrialEdgeModels } from './hardware-industrial-edge.js';
+import { industrialSecurityHardwareModels } from './hardware-industrial-security.js';
+import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urwb.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { ir1000Models } from './hardware-ir1000.js';
 import { iseHardwareModels } from './hardware-ise.js';
@@ -380,6 +382,8 @@ export const hardwareModels = [
   ...industrialHardwareModels,
   ...ir1000Models,
   ...industrialEdgeModels,
+  ...industrialSecurityHardwareModels,
+  ...industrialUrwbHardwareModels,
   ...industrialAggregationModels,
   ...providerHardwareModels,
   ...mobileTransportModels,

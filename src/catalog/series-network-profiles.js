@@ -338,6 +338,7 @@ export const networkProfiles = {
     [['Wired attachment','Industrial Ethernet','Connect and power the device using the documented outdoor connection and enclosure precautions.'],
      ['Wireless path','Directional Wi-Fi or wireless backhaul','Check antenna alignment and sight lines between nodes. The operating mode determines how the device serves or bridges clients.']],
     ['Field device or access cell','IW9165 Heavy Duty','Wireless path','Industrial network'],
+    'industrial-urwb-vehicle-handoff',
   ),
   'catalyst-iw9165-rugged-series': profile(
     'Place a compact IW9165 Rugged unit in a cabinet or mobile asset as a wireless bridge or supported AP. Its role can differ from the directional outdoor variant.',
@@ -345,6 +346,7 @@ export const networkProfiles = {
     [['Local wired device','Industrial Ethernet attachment','Attach the equipment that needs wireless connectivity, and verify which port provides the upstream or local network role.'],
      ['Wireless backhaul','External antenna path','Use supported antennas and orient them for the deployment. Measure link quality along the real movement path.']],
     ['Vehicle or equipment','IW9165 Rugged','Industrial wireless network','Operations application'],
+    'industrial-urwb-vehicle-handoff',
   ),
   'cloud-native-broadband-network-gateway-bng': existing('cloud-bng'),
   'compact-nodes': profile(

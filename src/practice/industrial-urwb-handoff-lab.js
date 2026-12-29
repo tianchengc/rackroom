@@ -29,11 +29,11 @@ export const industrialUrwbHandoffLab = lab({
   ],
   nodes:[
     node('onboard','CART-LOGGER',`Onboard Ethernet telemetry source · ${pilotAddress}`),
-    node('vehicle','URWB-VEHICLE','Mobile IW9165E Mesh Point in Vehicle mode','series-wireless-catalyst-iw9165-rugged-series'),
-    node('west','RADIO-WEST','Fixed IW9167E infrastructure Mesh Point','iw9167'),
-    node('east','RADIO-EAST','Fixed IW9167E infrastructure Mesh Point','iw9167'),
+    node('vehicle','URWB-VEHICLE','Mobile IW9165E Mesh Point in Vehicle mode','iw9165e-b-urwb'),
+    node('west','RADIO-WEST','Fixed IW9167E infrastructure Mesh Point','iw9167eh-b-urwb'),
+    node('east','RADIO-EAST','Fixed IW9167E infrastructure Mesh Point','iw9167eh-b-urwb'),
     node('transport','PILOT-IE','Catalyst IE3400 with separate pilot and staging ports','ie3400'),
-    node('mesh','MESH-END','IW9167E ending the pilot mesh and bridging telemetry to the wired service','iw9167'),
+    node('mesh','MESH-END','IW9167E ending the pilot mesh and bridging telemetry to the wired service','iw9167eh-b-urwb'),
     node('collector','TELEMETRY','Wired collector that records sequences and sends application acknowledgments'),
   ],
   links:[

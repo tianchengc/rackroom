@@ -35,7 +35,7 @@ export const isa3000BypassRehearsalLab = lab({
   ],
   nodes:[
     node('cell','CELL-SW','Industrial Ethernet reporting access port','ie3400'),
-    node('firewall','ISA3000','Copper ISA3000 transparent firewall and relay pairs','isa3000'),
+    node('firewall','ISA3000','Copper ISA3000 transparent firewall and relay pairs','isa-3000-4c-ftd'),
     node('boundary','ZONE-GATEWAY','Independent boundary policy for the reporting segment'),
     node('historian','HISTORIAN','Approved reporting application probe'),
     node('ops','CABINET-OPS','Separate management and simulated power controls'),

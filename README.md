@@ -36,6 +36,8 @@ The [Catalyst 9300 uplink guide](outputs/device-guide.html#c9300-uplink-modules)
 
 The [AireOS controller guide](outputs/device-guide.html#aireos-wlc) compares the 2504, 3504, 5508, 5520, and 8540. Inspect the model-specific data, console, service, and redundancy connections, then use the wireless deployment map to follow a pilot WLAN or migrate an AP to Catalyst 9800. The [Prime Network Registrar guide](outputs/device-guide.html#series-cloud-systems-management-prime-network-registrar) connects authoritative and caching DNS to the new web and mail troubleshooting tickets.
 
+The [ISA 3000 guide](outputs/device-guide.html#isa3000) compares all-copper and hybrid models and their ASA and FTD ordering options. Separate exhibits show the [IC3000 sensor appliance](outputs/device-guide.html#ic3000-2c2f-k9) and IW9165E, IW9165D, and IW9167E radio configurations. The industrial operations map links passive monitoring, a cabinet power-loss rehearsal, and a mobile radio handoff to their practice tickets.
+
 The Catalyst 2960-S, 2960-X, and 2960-XR guides add six schematic models for comparing fixed uplinks, PoE access, FlexStack, and power options. The campus resilience and refresh map connects them to the [access switch replacement ticket](outputs/labs.html#lab/campus-switch-replacement) and traces the spanning-tree, OSPF, and VRRP exercises.
 
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.

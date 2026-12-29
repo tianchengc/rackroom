@@ -94,6 +94,10 @@ const productPractice = {
   intersight:'intersight-server-profile-pilot',
   ie3300:'industrial-mrp-ring',
   ie3400:'industrial-mrp-ring',
+  'cyber-vision':'cyber-vision-embedded-sensor',
+  isa3000:'isa3000-hardware-bypass-rehearsal',
+  iw9167:'industrial-urwb-vehicle-handoff',
+  'cisco-urwb':'industrial-urwb-vehicle-handoff',
   ir1000:'ir1101-serial-telemetry',
   ir1101:'ir1101-serial-telemetry',
   ir1800:'ir1800-fleet-ignition',
@@ -444,6 +448,7 @@ export function mountCatalog(root) {
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
       : current.layout==='sensor' && current.panel?.faceplate ? 'Sensor and connections · Drag to rotate'
+      : current.layout==='outdoorAp' && current.panel?.faceplate ? 'Radio enclosure and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
       : current.panel?.faceplate?.mounting ? 'Cabinet hardware · Drag to rotate'
       : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'
