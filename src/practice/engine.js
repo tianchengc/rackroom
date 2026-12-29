@@ -136,6 +136,10 @@ import { asr9000SatelliteIclLab } from './asr9000-satellite-icl-lab.js';
 import { nexusFexRecoveryLab } from './nexus-fex-recovery-lab.js';
 import { nexusFcoeTrunkLab } from './nexus-fcoe-trunk-lab.js';
 import { nexusVdcPortGroupLab } from './nexus-vdc-port-group-lab.js';
+import { catalyst9400SupervisorUplinkLab } from './catalyst9400-supervisor-uplink-lab.js';
+import { catalyst9400BtPowerLab } from './catalyst9400-bt-power-lab.js';
+import { catalyst9600DadRepairLab } from './catalyst9600-dad-repair-lab.js';
+import { catalyst9600400gPortGroupLab } from './catalyst9600-400g-port-group-lab.js';
 import { catalyst4500PoeApLab } from './catalyst4500-poe-ap-lab.js';
 import { catalyst4500xVslRepairLab } from './catalyst4500x-vsl-repair-lab.js';
 import { catalyst6500RspanLab } from './catalyst6500-rspan-lab.js';
@@ -287,6 +291,10 @@ export const scenarios = [
   nexusFexRecoveryLab,
   nexusFcoeTrunkLab,
   nexusVdcPortGroupLab,
+  catalyst9400SupervisorUplinkLab,
+  catalyst9400BtPowerLab,
+  catalyst9600DadRepairLab,
+  catalyst9600400gPortGroupLab,
   catalyst4500PoeApLab,
   catalyst4500xVslRepairLab,
   catalyst6500RspanLab,

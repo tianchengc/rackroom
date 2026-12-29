@@ -210,6 +210,61 @@ const environments = [
     supporting:['Older StackWise and X2 hardware','Compare the 3750-E’s X2 uplinks and rear data stack with the removable uplink modules and separate power connections introduced on the 3750-X.','ws-c3750e-48pd-s'],
   },
   {
+    name:'Catalyst modular campus operations',
+    track:['modular-campus','Catalyst modular campus operations track'],
+    flows:[
+      {
+        name:'Reclaim a standby-supervisor uplink',
+        story:'Follow the two links of a distribution bundle through separate supervisors in one chassis.',
+        nodes:[
+          ['Catalyst 9407R','In-chassis supervisor redundancy','Identify the active and hot standby slots. Read SSO and IOMD readiness before transferring control.','c9407r'],
+          ['Supervisor 2XL','100 GbE uplink groups','Trace the second jumper from the port unavailable with two supervisors to the prepared port 5 on the standby card.','c9400x-sup-2xl'],
+          ['Distribution peer','Two-member LACP EtherChannel','Confirm each 100 GbE link joins the same bundle. Check the bundle again after the supervisor handoff.','c9500'],
+          ['Inventory service','Through-traffic and independent local check','Measure fresh requests across the distribution bundle during the replay and verify the separate local service.'],
+        ],
+        lab:'catalyst9400-sso-uplink-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-12/configuration_guide/int_hw/b_1712_int_and_hw_9400_cg/configuring_interface_characteristics.html',
+      },
+      {
+        name:'Convert one access line card to IEEE 802.3bt',
+        story:'Trace camera power from the chassis budget through two different line-card types and check how the pilot restart affects service.',
+        nodes:[
+          ['Catalyst 9407R','Module inventory and power budget','Confirm adequate chassis capacity and identify the one slot whose power mode the change covers.','c9407r'],
+          ['Catalyst 9400 48UX','Configurable Type 3 PoE','Switch the approved 48UX card to its supported IEEE mode. The slot restarts, so observe the pilot outage and recovery.','c9400-lc-48ux'],
+          ['Catalyst 9400 48HX','Reference card with native Type 4 PoE','Verify the independent lobby camera remains powered and can start a new stream during the restart.','c9400-lc-48hx'],
+          ['Pilot camera','Four-pair power and full camera load','Check the recovered Class 6 allocation and run a simultaneous pan and heater test with live video.'],
+        ],
+        lab:'catalyst9400-bt-power-mode',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-17/configuration_guide/int_hw/b_1717_int_and_hw_9400_cg/configuring_poe.html',
+      },
+      {
+        name:'Restore the direct Fast Hello protection circuit',
+        story:'Trace Fast Hello protection and the two forwarding links between the same pair of core chassis.',
+        nodes:[
+          ['Catalyst 9606R switch 1','StackWise Virtual supervisor and live forwarding','Record both SVL members, peer roles, and the current direct detection status.','c9606r'],
+          ['Catalyst 9600 24C','Dedicated native 40 GbE DAD port','Repatch the second end to the configured Fast Hello port on the slot 1 card and verify the circuit on both ends.','c9600-lc-24c'],
+          ['Catalyst 9606R switch 2','SSO standby and operational data interfaces','Confirm the second chassis remains Standby Hot and both independently cabled interchassis members keep forwarding.','c9606r'],
+          ['Campus clients','Cross-chassis request and access bundle','Run fresh tests across one SVL path and through the separate distribution multichassis EtherChannel.'],
+        ],
+        lab:'catalyst9600-direct-dad-repair',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-14/configuration_guide/ha/b_1714_ha_9600_cg/configuring_cisco_stackwise_virtual.html',
+      },
+      {
+        name:'Commission a 400 GbE group beside live 100 GbE links',
+        story:'Trace the group that can be converted for an analytics pilot and account for the interfaces removed by the change.',
+        nodes:[
+          ['Catalyst 9600 Supervisor 2','Matching chassis forwarding hardware','Verify the C9606R has a compatible supervisor and check which slot contains the port group to change.','c9600x-sup-2'],
+          ['Catalyst 9600X 32CD','Group 2 and native 400 GbE port 31','Inventory both groups. Convert the cleared group, then reapply the approved routed interface template after its settings reset.','c9600x-lc-32cd'],
+          ['400GBASE-LR4 optic','Duplex single-mode fiber pair','Seat the prepared jumper on port 31. Verify the negotiated line rate and peer reachability in both directions.','qdd-400g-lr4-s'],
+          ['Analytics pilot and campus clients','Independent 400 GbE and 100 GbE transactions','Send fresh traffic through the pilot and check the protected production interfaces in group 1.'],
+        ],
+        lab:'catalyst9600-400g-port-group',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-16/configuration_guide/int_hw/b_1716_int_and_hw_9600_cg/configuring_interface_characteristics.html',
+      },
+    ],
+    supporting:['Modular campus comparison','Compare the Catalyst 9400’s supervisor-based uplinks with Catalyst 9600 line-card uplinks and local management.','c9600-modules'],
+  },
+  {
     name:'Installed Catalyst operations',
     track:['installed-catalyst','Installed Catalyst operations track'],
     flows:[

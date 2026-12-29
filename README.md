@@ -192,6 +192,8 @@ The [campus resilience track](outputs/labs.html#learning-paths/campus-resilience
 
 The [installed Catalyst operations track](outputs/labs.html#learning-paths/installed-catalyst) covers restoring full AP radio operation on a PoE+ line card, repatching one member of a 4500-X Virtual Switch Link while the other member stays up, and recovering a 6500 remote SPAN capture without changing application forwarding. The network map links each path to its hardware and practice ticket.
 
+The [Catalyst modular campus operations track](outputs/labs.html#learning-paths/modular-campus) covers recovering a standby-supervisor uplink before an SSO rehearsal, enabling IEEE 802.3bt on one 9400 line card, repairing a 9600 direct Fast Hello circuit, and commissioning one 400 GbE port group without interrupting neighboring 100 GbE links.
+
 The [installed access stack track](outputs/labs.html#learning-paths/installed-access-stacks) covers restoring one supply’s worth of StackPower reserve, preparing and cabling a 3850 replacement at the original member number, and reconciling a version-mismatched 3650 without rebooting the working members. Each ticket verifies a fresh result through the affected path and a separate service.
 
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.

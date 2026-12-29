@@ -7,7 +7,8 @@ export const useCases = [
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
-      'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
+      'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
+      'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -72,12 +73,13 @@ export const useCases = [
       'wan-failover','secure-branch-5g-essential','san-fabric-failover','vpc-peer-link-drill','ucs-imc-dedicated','ucs-nutanix-redundant-uplink',
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
-      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve'],
+      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
     description:'Compare equipment, capacity, addressing, and recovery requirements before committing to a design.',
     areas:['Architecture and design'],
+    labs:['catalyst9600-400g-port-group'],
     kind:'Design',
   },
   {
@@ -87,7 +89,8 @@ export const useCases = [
     labs:['safe-config-rollout','firmware-staged','ccna-secure-config-backup','ccna-ansible-pilot-audit','ios-xr-confirmed-drain',
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
-      'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery'],
+      'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
+      'catalyst9600-400g-port-group'],
   },
 ];
 

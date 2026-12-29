@@ -78,6 +78,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'modular-campus',
+    title:'Catalyst modular campus operations',
+    objective:'Identify which supervisor or line card owns a link and verify the effect of a change on adjacent services.',
+    steps:[
+      ['Recover an uplink on the standby supervisor and rehearse SSO','Catalyst 9400 Supervisor 2XL','c9400x-sup-2xl','catalyst9400-sso-uplink-recovery'],
+      ['Enable four-pair PoE and verify another card through the restart','Catalyst 9400 48UX line card','c9400-lc-48ux','catalyst9400-bt-power-mode'],
+      ['Restore a dedicated Fast Hello link and verify both SVLs','Catalyst 9600 24C line card','c9600-lc-24c','catalyst9600-direct-dad-repair'],
+      ['Commission a 400 GbE port group while preserving neighboring 100 GbE links','Catalyst 9600X 32CD line card','c9600x-lc-32cd','catalyst9600-400g-port-group'],
+    ],
+  },
+  {
     id:'installed-catalyst',
     title:'Installed Catalyst operations',
     objective:'Trace endpoint power through a line card, restore a member of an inter-chassis bundle, and recover a remote capture without affecting production forwarding.',
