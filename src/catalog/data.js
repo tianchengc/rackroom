@@ -11,6 +11,7 @@ const merakiSwitchDocs = 'https://documentation.meraki.com/Switching/MS_-_Switch
 const merakiMxDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/MX';
 const merakiZDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/Z-Series_Teleworker_Gateways';
 const vmxDocs = merakiMxDocs+'/Install_and_Get_Started/Installation_Guides';
+const hyperfabricDocs = cisco+'/c/en/us/td/docs/dcn/hyperfabric/software';
 const source = (path) => path.startsWith('https:') ? path : products + path;
 
 const access = ['Workstation or AP', 'Access switch', 'Distribution switch', 'Application'];
@@ -770,7 +771,23 @@ export const domains = [
     family('nexus','Nexus Ethernet fabrics','Data-center leaf, spine, and fabric switching','switch','fabric',fabric,'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nb-06-nexus-9000-series-switches-so-cte-en.pdf',[
       ['nexus9300','Nexus 9300 Series','Use fixed switches as leaf or spine roles when the selected model and design fit. Learn which ports face servers and which face the fabric.','aggregation'],
       ['nexus9500','Nexus 9500 Series','Use a modular switching platform in designs that need chassis scale. Verify role and capabilities for the installed line cards.','coreChassis'],
-      ['nexus9100','N9100 Series','Connect data-center workloads with a fixed switching platform. Check the specific model’s network operating system, port capabilities, and management workflow.','aggregation'],
+      {id:'nexus9100',name:'Cisco N9100 Series',variant:'aggregation',
+        purpose:'Use high-density fixed switches in a scale-out AI fabric. Inspect the installed switch’s Ethernet cages, management interfaces, airflow, and replaceable modules before staging work.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9164e-ns4-o-switch-ds.html',
+        path:['Accelerator or leaf interface','N9100 OSFP link','Scale-out Ethernet fabric','Destination leaf or server'],
+        interfaces:[
+          ['Front OSFP data ports','Qualified Ethernet speeds, breakout and reach by model','Match the configured link modes and transceivers across both endpoints.'],
+          ['Management and console','Dedicated connections by platform','Confirm the installed operating and management environment before changing the fabric.'],
+          ['Rear service modules','Cooling and power on the N9164E','Identify the exact fan model and power inputs. The N9164E draws air through the port face.'],
+        ]},
+      {id:'n9164f-ns6-ml',name:'Cisco N9164F-NS6-ML architecture reference',variant:'service',
+        purpose:'Place Cisco’s Spectrum-6 N9100 design in an east–west accelerator network. The Vera Rubin NVL72 reference architecture describes a 2RU leaf or spine with 64 × 1.6 TbE OSFP connectivity.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/data-center-networking/vr-nvl72-cra.html',
+        path:['Accelerator network interface','N9164F-NS6-ML leaf','East–west spine','Remote accelerator network interface'],
+        interfaces:[
+          ['Compute-facing Ethernet','Reference-architecture leaf role','Select the link and aggregate capacity for the accelerator attachment.'],
+          ['Fabric-facing Ethernet','Reference-architecture spine role','Trace the leaf-to-spine links and compare capacity for normal and degraded paths.'],
+        ]},
       ['nexus9400','N9400 Series','Use a modular data-center switch with replaceable expansion modules. Plan host-facing and fabric-facing connectivity around those modules.','chassis'],
       {id:'nexus9800',name:'Nexus 9800 Series',variant:'coreChassis',
         purpose:'Use a modular spine for high-speed data-center traffic. Compare the chassis, then check which line cards, supervisors, and rear fabric modules form a supported system.',
@@ -931,7 +948,6 @@ export const domains = [
           ['Preview and deployment','Pending device configuration','Inspect the generated commands for each leaf. Select the reviewed network deployment scope before applying the pending commands.'],
           ['Leaf forwarding','Local VLAN and remote VTEP','Read the running attachment and EVPN/VXLAN state. Prove that hosts on different leaves can exchange traffic.'],
         ]},
-      ['nexus-hyperfabric','Nexus Hyperfabric','Use a managed fabric workflow to design, deploy, and operate supported distributed Nexus fabrics.'],
       ['nexus-nd-insights','Nexus Dashboard Insights','Use network telemetry to identify operational anomalies and fabric issues in supported deployments.'],
       ['nexus-data-broker','Nexus Dashboard Data Broker','Direct mirrored network traffic to appropriate monitoring tools. Verify the copy path without assuming it follows the application’s live path.'],
       {id:'nexus-dashboard',name:'Nexus Dashboard',variant:'service',
@@ -943,6 +959,46 @@ export const domains = [
           ['Server hardware management','Cisco IMC','Use the dedicated CIMC connection on physical appliances to provision and inspect the server independently of the Dashboard application.'],
         ]},
       ['nxos','Nexus NX-OS','Recognize the network operating system on Nexus switches. Its interfaces, commands, and operational patterns differ from IOS XE.'],
+    ]),
+    family('hyperfabric-cloud','Cisco Nexus Hyperfabric','Cloud-managed fabric design, cabling, and verified changes','service',[
+      service('Fabric blueprint','Topology, roles, and switch positions','Select the supported devices and link roles, then review the intended configuration before pushing it.'),
+      service('Fabric operations','Management and data-plane observations','Read device management reachability and physical adjacencies separately. Test workload traffic after committing a change.'),
+    ],['Fabric operator','Cloud portal','Bound switch','Leaf, spine, and host links'],hyperfabricDocs+'/cisco-nexus-hyperfabric-getting-started.html',[
+      {id:'nexus-hyperfabric',name:'Nexus Hyperfabric',variant:'service',
+        purpose:'Design and operate a cloud-managed data-center fabric. Bind hardware to defined positions in a blueprint, apply the reviewed change, and verify actual neighbors and workload traffic.',
+        source:hyperfabricDocs+'/cisco-nexus-hyperfabric-getting-started.html',
+        path:['Cloud organization','Fabric blueprint','Bound switch','Expected peer','Live fabric traffic'],
+        interfaces:[
+          ['Device inventory','Claimed switch and assigned blueprint position','Claiming adds a device to the organization. Binding maps it to a named fabric position.'],
+          ['Configuration workflow','Running state, draft, and deployment','Review the changed ports and peers before pushing a new revision.'],
+          ['Deployment verification','Port role, link state, and assertions','Compare the live peer against the expected cable plan. Verify a new application request behind the switch.'],
+        ]},
+      {id:'hyperfabric-6000',name:'Cisco 6000 Series Hyperfabric switches',variant:'aggregation',
+        purpose:'Inspect the fixed Hyperfabric platforms for 1–50 GbE host ports, QSFP-DD fabrics, and OSFP800 data networks. Use the matching overview to find each model’s management interface.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/6000-series-switches/6000-series-switches-ds.html',
+        path:['Server or storage port','Hyperfabric host attachment','Fabric link','Spine and application network'],
+        interfaces:[
+          ['Host and fabric links','SFP56, QSFP-DD, or OSFP800 by model','Match the blueprint role, speed, and qualified optic to the documented cage and peer.'],
+          ['Out-of-band management','Dedicated Ethernet path by chassis','Use temporary independent cloud reachability when the initial fabric ports cannot establish adjacency at their default mode.'],
+          ['Port groups','Shared speed within selected pairs on HF6100-60L4D','Check which neighboring port follows a speed change before publishing the new configuration.'],
+        ]},
+      {id:'hyperfabric-device-onboarding',name:'Hyperfabric device onboarding',variant:'service',
+        purpose:'Follow a secondary switch from its first management connection through claim, bind, peer configuration, and validation.',
+        source:hyperfabricDocs+'/cisco-nexus-hyperfabric-bringing-up-100g-fabric-non-seed-switches.html',
+        path:['Independent device management','Claimed switch','Bound blueprint position','Configured fabric link','Verified cloud and application paths'],
+        interfaces:[
+          ['First management path','Independent access during 100 GbE bring-up','Reach the cloud locally while the QSFP-DD adjacency still needs its new speed and role.'],
+          ['Peer assignment','Matching Fabric roles at both ends','Set both approved peer ports, then push and cable the specified pair.'],
+          ['Live topology','Peer verification and continued cloud access','Verify the exact adjacency and application traffic before relying on the existing exit node for cloud reachability.'],
+        ]},
+      {id:'hyperfabric-port-roles',name:'Hyperfabric port roles and speed groups',variant:'service',
+        purpose:'Compare Host, Fabric, Routed, Port channel, and Unused roles. Trace the impact of changing a port in a shared speed group.',
+        source:hyperfabricDocs+'/cisco-nexus-hyperfabric-configure-switches.html',
+        path:['Pending port change','Paired or independent sockets','Reviewed update','Operational link and workload'],
+        interfaces:[
+          ['Port roles','Host, Fabric, Routed, Port channel, or Unused','Choose the role according to whether the port serves an endpoint, switch adjacency, routed peer, or bundle.'],
+          ['Port groups','Shared hardware rate','Read the speed applied to both ports in an affected pair. Use a separate position when a neighboring endpoint needs its existing rate.'],
+        ]},
     ]),
     family('ucs','UCS servers & fabrics','Compute, chassis, and server connectivity','server','server',['Application','UCS host','Fabric Interconnect or leaf','Network'],'/computing/servers-unified-computing-systems/index.html',[
       {id:'ucs-c220',name:'UCS C220 Rack Server',variant:'serverChassis',

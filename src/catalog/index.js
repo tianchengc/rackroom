@@ -375,6 +375,13 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {nexus9100:'Cisco N9100 · Fixed high-speed fabrics',
+    'n9164f-ns6-ml':'N9164F-NS6-ML · Compute fabric architecture reference',
+    nexus9300:'Nexus 9300 · Fixed models and 100G attachments',
+    'nexus-hyperfabric':'Nexus Hyperfabric · Cloud-managed fabric design',
+    'hyperfabric-6000':'Cisco 6000 · Hyperfabric leaf and spine hardware',
+    'hyperfabric-device-onboarding':'Device onboarding · Independent management, claim, and bind',
+    'hyperfabric-port-roles':'Port roles and groups · Host, fabric, and shared speeds'},
   {mx:'Meraki MX · Current physical branch and hub hardware',
     'meraki-z-series':'Meraki Z-Series · Teleworker gateways',
     'meraki-mx-installed':'Installed Meraki MX · Branch security appliances',

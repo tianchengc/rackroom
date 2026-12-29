@@ -84,6 +84,9 @@ import { ncs560HardwareModels } from './hardware-ncs560.js';
 import { ncsFixedHardwareModels } from './hardware-ncs-fixed.js';
 import { ncsModularHardwareModels } from './hardware-ncs-modular.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
+import { nexus9100HardwareModels } from './hardware-nexus-9100.js';
+import { nexus9336Se1HardwareModels } from './hardware-nexus-9336-se1.js';
+import { nexusHyperfabricHardwareModels } from './hardware-nexus-hyperfabric.js';
 import { nexus9800InternalHardwareModels } from './hardware-nexus-9800-internal.js';
 import { nexus9800LineCardHardwareModels } from './hardware-nexus-9800-linecards.js';
 import { installedNexusChassisModels } from './hardware-nexus-7000.js';
@@ -460,6 +463,9 @@ export const hardwareModels = [
   ...ciscoBusinessWirelessModels,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,
+  ...nexus9100HardwareModels,
+  ...nexus9336Se1HardwareModels,
+  ...nexusHyperfabricHardwareModels,
   ...nexus9800InternalHardwareModels,
   ...nexus9800LineCardHardwareModels,
   ...installedNexusChassisModels,
