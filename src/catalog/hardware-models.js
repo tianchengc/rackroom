@@ -1,6 +1,7 @@
 import { analogVoiceGatewayModels } from './hardware-vg400.js';
 import { installedApicModels } from './hardware-apic-installed.js';
 import { asr1000HardwareModels } from './hardware-asr1000.js';
+import { asr920HardwareModels } from './hardware-asr920.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { asr9000ModularModels } from './hardware-asr9000-modular.js';
 import { asr9000SatelliteModels } from './hardware-asr9000-satellites.js';
@@ -113,6 +114,7 @@ import { c9350UplinkModels } from './hardware-c9350-uplink-modules.js';
 import { c9610ModuleModels } from './hardware-c9610-modules.js';
 import { splunkEdgeHubModels } from './hardware-splunk-edge-hub.js';
 import { c9300UplinkHardwareModels } from './hardware-c9300-uplinks.js';
+import { c9500UplinkHardwareModels } from './hardware-c9500-uplinks.js';
 import { legacyCatalystAccessModels } from './hardware-catalyst-legacy-access.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { installedUcsRackModels } from './hardware-ucs-installed-rack.js';
@@ -442,6 +444,7 @@ export const hardwareModels = [
   ...isrG2HardwareModels,
   ...isr4000HardwareModels,
   ...asr1000HardwareModels,
+  ...asr920HardwareModels,
   ...enterpriseSecureEdgeModels,
   ...enterpriseSecureHighModels,
   ...catalystCellularModels,
@@ -521,6 +524,7 @@ export const hardwareModels = [
   ...c9610ModuleModels,
   ...splunkEdgeHubModels,
   ...c9300UplinkHardwareModels,
+  ...c9500UplinkHardwareModels,
   ...legacyCatalystAccessModels,
   ...opticalHardwareModels,
   ...ncs2000HardwareModels,

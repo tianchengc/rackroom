@@ -394,6 +394,10 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {'iosxe-stateless-dhcpv6':'Stateless DHCPv6 · Address, default route, and DNS options',
+    'iosxe-ipv6-first-hop-security':'IPv6 first-hop security · Router and DHCPv6 source roles',
+    'iosxe-ipv6-pmtud':'IPv6 Path MTU Discovery · Packet Too Big feedback',
+    'iosxe-nat64-dns64':'NAT64 and DNS64 · Reach an IPv4 service from IPv6'},
   {'catalyst-center':'Catalyst Center · Appliance and inventory',
     'catalyst-center-swim':'Software Image Management · Readiness, distribution, activation',
     'catalyst-center-device-discovery':'Device discovery · Brownfield inventory and credentials',
@@ -519,7 +523,8 @@ const relatedProducts = [
   {'series-collaboration-endpoints-webex-desk-series':'Cisco Desk · Series overview','desk-series':'Cisco Desk · Hardware models'},
   {'support-collaboration-endpoints-conferencing-cameras':'Cisco conferencing cameras · Support overview','room-cameras':'Cisco cameras · Hardware models'},
   {c9400:'Catalyst 9400 · Access chassis','c9400-modules':'Catalyst 9400 · Supervisors and line cards',
-    c9500:'Catalyst 9500 · Fixed campus aggregation',c9600:'Catalyst 9600 · Core chassis','c9600-modules':'Catalyst 9600 · Supervisors and line cards'},
+    c9500:'Catalyst 9500 · Fixed campus aggregation','c9500-uplink-modules':'Catalyst 9500 · Removable 1/10 and 40 GbE uplinks',
+    c9600:'Catalyst 9600 · Core chassis','c9600-modules':'Catalyst 9600 · Supervisors and line cards'},
   {
     c3750:'Catalyst 3750 · Classic access stacks',
     c3750x:'Catalyst 3750-X · StackWise Plus and StackPower',

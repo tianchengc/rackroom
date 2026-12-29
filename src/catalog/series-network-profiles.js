@@ -29,13 +29,19 @@ export const networkProfiles = {
      ['Carrier network side','Mobile service or infrastructure link','Forward traffic to the appropriate carrier function after validating gateway security and routing.']],
     ['Handset','Femtocell','Small Cell Gateway','Carrier core'],
   ),
-  'asr-920-series-aggregation-services-router': profile(
-    'Aggregate Metro Ethernet services at an access site with a fixed rack router. Inspect the subscriber handoff separately from the uplink that carries services into the provider network.',
-    'aggregation',
-    [['Customer handoff','Ethernet service interface','Verify incoming frames match the configured service and VLAN tagging.'],
-     metroUplink,consoleAccess,power],
-    ['Customer access','ASR 920','Provider aggregation','Metro core'],
-  ),
+  'asr-920-series-aggregation-services-router': {
+    ...profile(
+      'Aggregate Metro Ethernet services and route IPv4 and IPv6 at an access site. Compare compact and high-density ASR 920 interfaces, timing connectors, power options, and models with an interface-module slot.',
+      'aggregation',
+      [['Customer handoff','Native copper or optical Ethernet by chassis','Verify the installed physical port, line rate, and expected Ethernet service or routed handoff.'],
+       metroUplink,
+       ['Timing and service access','Dedicated clock, alarm, and management connections','Identify the connector by its label. The console and management paths serve the router independently of the subscriber data connections.'],
+       ['Optional interface module','Expansion slot on designated IM models','Read the exact chassis PID and installed module before counting usable links or assigning any service port.'],
+       power],
+      ['Customer access','ASR 920 service or routed port','Metro aggregation','Provider core'],
+    ),
+    reference:'https://www.cisco.com/c/en/us/products/collateral/routers/asr-920-series-aggregation-services-router/datasheet-c78-732079.html',
+  },
   'asr-903-series-aggregation-services-routers': profile(
     'Recognize modular ASR 900 aggregation routers in carrier sites. Interface modules, route processors, and power feeds differ across chassis and deployments.',
     'coreChassis',
