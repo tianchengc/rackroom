@@ -38,6 +38,9 @@ import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
 import { thousandEyesIncidentLab } from './thousandeyes-incident-lab.js';
+import { firewallClusterLab } from './firewall-cluster-lab.js';
+import { firewallIntrusionTuning } from './firewall-intrusion-tuning.js';
+import { firewallManagerRecovery } from './firewall-manager-recovery.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -85,6 +88,9 @@ export const scenarios = [
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,
   nexusPrechangeLab,
+  firewallManagerRecovery,
+  firewallIntrusionTuning,
+  firewallClusterLab,
 ];
 
 function diagnosticResult(definition, state, history) {

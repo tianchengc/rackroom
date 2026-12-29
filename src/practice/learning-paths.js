@@ -126,6 +126,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'firewall-operations',
+    title:'Firewall operations',
+    objective:'Restore a firewall’s management path, tune one inspection decision, and return a cluster member to service under load.',
+    steps:[
+      ['Restore a dedicated management path and deploy policy','Firewall Management Center','fmc','secure-firewall-management-recovery'],
+      ['Tune a scoped inspection rule and keep its alert','Secure Firewall 3100','sf3100','secure-firewall-scoped-intrusion-tuning'],
+      ['Rejoin a cluster member and verify its control link','Firepower 9300','firepower9300','secure-firewall-cluster-rejoin'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

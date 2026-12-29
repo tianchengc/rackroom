@@ -84,6 +84,8 @@ The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanc
 
 The [network visibility and assurance track](outputs/labs.html#learning-paths/network-assurance) covers comparing branch and cloud ThousandEyes probes during a SaaS incident, recovering bidirectional application flow records in Secure Network Analytics, and reviewing an ACI policy in Nexus Dashboard before applying it and testing live application access.
 
+The [firewall operations track](outputs/labs.html#learning-paths/firewall-operations) covers restoring a dedicated management link and deploying a pending policy, tuning one intrusion signature on a narrowly scoped access rule, and rejoining a Firepower 9300 cluster member after verifying its control-link MTU and production EtherChannels under load.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls
