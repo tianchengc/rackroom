@@ -27,6 +27,8 @@ import { secureBranchLabs } from './secure-branch-labs.js';
 import { secureBranchBreakout } from './secure-branch-breakout.js';
 import { industrialEdgeLabs } from './industrial-edge-labs.js';
 import { industrialFleetLab } from './industrial-fleet-lab.js';
+import { broadbandSubscriberLabs } from './broadband-subscriber-labs.js';
+import { remotePhyLab } from './remote-phy-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -63,6 +65,8 @@ export const scenarios = [
   secureBranchBreakout,
   ...industrialEdgeLabs,
   industrialFleetLab,
+  remotePhyLab,
+  ...broadbandSubscriberLabs,
 ];
 
 function diagnosticResult(definition, state, history) {

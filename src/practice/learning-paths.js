@@ -104,6 +104,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'broadband',
+    title:'Broadband subscriber access',
+    objective:'Bring a cable access node into service, authorize a subscriber, restore downstream IPv6, and diagnose a split BNG control path.',
+    steps:[
+      ['Commission a DOCSIS service group over Remote PHY','Cisco cBR-8','cbr8','remote-phy-cin-turnup'],
+      ['Authorize the correct IPoE circuit','Cisco ASR 9000','asr9000','bng-ipoe-circuit-activation'],
+      ['Delegate and route a customer IPv6 prefix','Cisco ASR 9000','asr9000','bng-pppoe-prefix-delegation'],
+      ['Restore new session activation while preserving forwarding','Cisco Cloud Native BNG','cloud-bng','cnbng-control-path-recovery'],
+    ],
+  },
+  {
     id:'provider-core',
     title:'Provider core operations',
     objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',

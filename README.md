@@ -58,6 +58,8 @@ The [industrial edge track](outputs/labs.html#learning-paths/industrial-edge) co
 
 The [provider core track](outputs/labs.html#learning-paths/provider-core) covers a 400G FR4 turn-up, an IS-IS drain using the IOS XR candidate configuration and confirmed commit, and a customer VPN return route with separate tenant isolation checks.
 
+The [broadband subscriber access track](outputs/labs.html#learning-paths/broadband) covers Remote PHY phase lock and modem registration, circuit authorization and DHCP for a new IPoE subscriber, IPv6 prefix delegation and return routing for a PPPoE home LAN, and control-path recovery on a Cloud Native BNG user plane with live traffic.
+
 The small-office and optical tickets cover an unmanaged-to-managed switch replacement, Meraki cloud management recovery with local forwarding in service, and commissioning a wavelength while an adjacent channel stays live.
 
 The voice and video track covers desk phone registration, separate admission for a phone and a workstation on one switch port, Room Navigator turn-up with a Webex media check, and diagnosis of one-way audio after call setup succeeds.
