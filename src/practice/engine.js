@@ -124,6 +124,9 @@ import { ethernetBidiLinkLab } from './ethernet-bidi-link-lab.js';
 import { ethernetFecRecoveryLab } from './ethernet-fec-recovery-lab.js';
 import { ethernetBreakoutLab } from './ethernet-breakout-lab.js';
 import { ucs5108UplinkLab } from './ucs5108-uplink-lab.js';
+import { ucsCimcVirtualMediaLab } from './ucs-cimc-virtual-media-lab.js';
+import { ucsC240RaidDriveLab } from './ucs-c240-raid-drive-lab.js';
+import { ucsVicUplinkPairLab } from './ucs-vic-uplink-pair-lab.js';
 import { ucsmSanProfileMoveLab } from './ucsm-san-profile-move-lab.js';
 import { ucs6454UnifiedSanLab } from './ucs6454-unified-san-lab.js';
 import { ncs5500LdpRecoveryLab } from './ncs5500-ldp-recovery-lab.js';
@@ -282,6 +285,9 @@ export const scenarios = [
   ethernetFecRecoveryLab,
   ethernetBreakoutLab,
   ucs5108UplinkLab,
+  ucsCimcVirtualMediaLab,
+  ucsC240RaidDriveLab,
+  ucsVicUplinkPairLab,
   ucsmSanProfileMoveLab,
   ucs6454UnifiedSanLab,
   ncs5500LdpRecoveryLab,
@@ -349,7 +355,9 @@ export function createRun(scenarioId) {
     const before = state[controlId];
     if (before === option.value) return { changed: false, text: setting.label + ' is already ' + option.label + '.' };
     if (setting.patch && before !== null && option.value !== null) {
-      return { changed: false, text: 'Unplug the lead from its current port before reconnecting it.' };
+      return { changed: false, text: setting.medium==='drive'
+        ? 'Remove the drive from its current position before inserting it.'
+        : 'Unplug the lead from its current port before reconnecting it.' };
     }
     const restriction = setting.blockReason?.(state, value);
     if (restriction) return { changed: false, text: restriction };

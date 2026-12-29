@@ -153,9 +153,12 @@ function resourcesMarkup(resources = []) {
 }
 
 function patchMarkup(control,value,show3d) {
+  const instruction = control.medium==='drive'
+    ? value===null ? 'Drive removed. Select the destination.' : 'Select the occupied position to remove the tray.'
+    : value===null ? 'Lead is unplugged. Select a port to connect it.' : 'Select the connected port to unplug the lead.';
   return `<fieldset class="patch-control">
     <legend>${escape(control.label)}</legend>
-    <p aria-live="polite">${value === null ? 'Lead is unplugged. Select a port to connect it.' : 'Select the connected port to unplug the lead.'}</p>
+    <p aria-live="polite">${instruction}</p>
     <div class="patch-ports">${control.options.filter(option => option.value !== null).map(option =>
       `<button class="button" type="button" data-patch="${escape(control.id)}" data-port="${escape(option.value)}" aria-pressed="${option.value === value}">${escape(option.label)}</button>`
     ).join('')}</div>

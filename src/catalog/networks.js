@@ -1785,6 +1785,49 @@ const environments = [
     lab:'ucs-x9508-fabric-b',
   },
   {
+    name:'Installed UCS rack operations',
+    track:['installed-ucs-rack','Installed UCS rack operations learning path'],
+    flows:[
+      {
+        name:'Boot a diagnostic image once through Cisco IMC',
+        story:'Trace the remote console and one-time boot device through the dedicated management path, then verify the installed system over the separate host network.',
+        nodes:[
+          ['Operations station','Independent management access and approved image','Verify the dedicated management route and the staged diagnostic image before interrupting the server.'],
+          ['Cisco IMC','vKVM and temporary virtual DVD','Open virtual KVM, map the approved image and verify the one-time vDVD override alongside the saved boot order.','cimc'],
+          ['UCS C220 M6S','UEFI, local storage, and installed system','Boot the read-only diagnostic, capture the volume report, and unmap the image before resetting to the existing system disk.','ucsc-c220-m6s'],
+          ['Inventory client','Application access over the original host link','Run a fresh request from the workload network and verify the management path still responds.'],
+        ],
+        lab:'ucs-cimc-virtual-media-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/sw/gui/config/guide/4_2/b_cisco_ucs_c-series_gui_configuration_guide_42/b_Cisco_UCS_C-series_GUI_Configuration_Guide_41_chapter_0111.html',
+      },
+      {
+        name:'Recover a degraded local RAID 1 mirror',
+        story:'Follow a physical-drive alarm from the management plane to its slot, through rebuild and back to an optimal local volume.',
+        nodes:[
+          ['Cisco IMC','Controller alarm and chassis identification','Read the original virtual drive and the failed member’s slot. Turn on the target chassis Locator LED and verify the workload is still serving.','cimc'],
+          ['UCS C240 M6SX','Numbered front SAS drive bays','Confirm the amber drive indicator at the expected slot. Remove the authorized failed member and seat the approved spare in the same bay.','ucsc-c240-m6sx'],
+          ['Local RAID controller','Rebuild of the existing mirrored volume','Observe the rebuild in progress and confirm the original volume becomes optimal with both members online.'],
+          ['Application client','Independent network and storage check','Write a fresh order canary and read it back through the server workload network during and after the rebuild.'],
+        ],
+        lab:'ucs-c240-m6-raid-drive-rebuild',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c240m6/install/b-c240-m6-install-guide/m-maintaining-the-server.html',
+      },
+      {
+        name:'Fail over between two independent VIC hardware groups',
+        story:'Match two host vNICs to separate physical port groups and prove the serving path actually changes during a planned link fault.',
+        nodes:[
+          ['UCS C240 M6SX','Host active-backup bond','Read the preferred and standby vNICs. Cisco IMC remains available through its dedicated management interface.','ucsc-c240-m6sx'],
+          ['UCS VIC 1467','Two hardware uplink groups','Trace the existing and proposed 25 GbE connections to the installed port pairs. Preserve the adapter configuration and move only the standby DAC.','ucsc-m-v25-04'],
+          ['Nexus top-of-rack switches','Two distinct workload attachments','Enable the approved standby switchport, verify both host arms, and briefly isolate the assigned preferred port.','n9k-c93180yc-fx3'],
+          ['Application client','Failover, management, and preferred-path recovery','Check a new application transaction over the standby group, confirm management reachability, and verify return to the original preferred group.'],
+        ],
+        lab:'ucs-vic-1467-uplink-pair',
+        reference:'https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/ucs-c-series-rack-servers/214564-vic-14xx-in-standalone-and-ucsm-integra.html',
+      },
+    ],
+    supporting:['Rack server connection comparison','Compare dedicated Cisco IMC, onboard Ethernet, and optional adapter slots across C220 rack-server generations.','ucs-c220'],
+  },
+  {
     name:'Compute and fabric operations',
     track:['compute-fabric','Compute and fabric operations learning path'],
     flows:[

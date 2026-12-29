@@ -9,7 +9,7 @@ export const useCases = [
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
       'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
-      'room-camera-signal-path','ata191-fax-relay'],
+      'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -45,7 +45,7 @@ export const useCases = [
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
     description:'Trace server connections through a leaf, chassis, or fabric interconnect, then prove that the host can reach its data.',
-    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations'],
+    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations','Installed UCS rack operations'],
   },
   {
     id:'network-services', title:'Restore shared services',
@@ -74,7 +74,8 @@ export const useCases = [
       'wan-failover','secure-branch-5g-essential','san-fabric-failover','vpc-peer-link-drill','ucs-imc-dedicated','ucs-nutanix-redundant-uplink',
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
-      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair'],
+      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
+      'ucs-vic-1467-uplink-pair'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -91,7 +92,7 @@ export const useCases = [
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
-      'catalyst9600-400g-port-group'],
+      'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery'],
   },
 ];
 

@@ -6,6 +6,8 @@ export function createPatchView(host,renderer,control,activate,close) {
   const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
   const hdmi = control.medium === 'hdmi';
+  const drive = control.medium === 'drive';
+  const dac = control.medium === 'dac';
   const stackwise = control.medium === 'stackwise';
   const stack = stackwise || control.medium === 'stack';
   const width = Math.max(3.6,ports.length*1.5+.55);
@@ -19,7 +21,7 @@ export function createPatchView(host,renderer,control,activate,close) {
   const overlay = document.createElement('div');
   overlay.className = 'patch-scene';
   overlay.setAttribute('role','group');
-  overlay.setAttribute('aria-label',control.label + ' patch panel');
+  overlay.setAttribute('aria-label',control.label + (drive ? ' drive service view' : ' patch panel'));
   const title = document.createElement('strong');
   title.className = 'patch-scene-title';
   title.textContent = control.label;
@@ -36,8 +38,8 @@ export function createPatchView(host,renderer,control,activate,close) {
 
   const materials = Object.fromEntries(Object.entries({
     body:0x2c475c, face:0x678393, shell:0x283c4a, opening:0x12202a, metal:0xb8c8cc,
-    contact:0xc79358, plug:stack ? 0x9bb0bd : fiber ? 0x517da7 : analog ? 0xbfc6c9 : hdmi ? 0x889cac : 0xe3a34e,
-    cable:stack ? 0x68869a : fiber ? 0x42a4e5 : analog ? 0xd7dadb : hdmi ? 0x788b98 : 0xe9b562,
+    contact:0xc79358, plug:stack || dac ? 0x9bb0bd : fiber ? 0x517da7 : analog ? 0xbfc6c9 : hdmi ? 0x889cac : 0xe3a34e,
+    cable:stack ? 0x68869a : fiber ? 0x42a4e5 : analog ? 0xd7dadb : hdmi || dac ? 0x788b98 : 0xe9b562,
   }).map(([name,color]) => [name,new T.MeshStandardMaterial({color,roughness:.67,metalness:.14})]));
   function block(material,size,position) {
     const mesh = new T.Mesh(new T.BoxGeometry(...size),materials[material]);
@@ -78,20 +80,22 @@ export function createPatchView(host,renderer,control,activate,close) {
   const sockets = [];
   for (const [index,port] of ports.entries()) {
     const x = (index-(ports.length-1)/2)*1.42;
-    block('shell',[analog ? .67 : .82,.59,.11],[x,.28,.087]);
+    block('shell',[drive ? 1.08 : analog ? .67 : .82,drive ? .48 : .59,.11],[x,.28,.087]);
     const jack = hdmi ? hdmiConnector('metal',.68,.28,.10,x,.28,.15)
-      : block('opening',[analog ? .50 : .65,.44,.16],[x,.28,.12]);
+      : block('opening',[drive ? .96 : analog ? .50 : .65,drive ? .34 : .44,.16],[x,.28,.12]);
     jack.userData.port = port.value;
-    if (fiber) {
+    if (drive) {
+      for (const offset of [-.43,.43]) block('metal',[.045,.31,.03],[x+offset,.28,.212]);
+    } else if (fiber) {
       block('metal',[simplex ? .31 : .56,.28,.035],[x,.28,.191]);
       for (const offset of simplex ? [0] : [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
     } else if (hdmi) {
       hdmiConnector('opening',.57,.19,.024,x,.28,.202);
       block('contact',[.34,.023,.012],[x,.28,.222]);
-    } else if (stack) {
+    } else if (stack || dac) {
       block('metal',[.59,.28,.047],[x,.28,.20]);
       block('opening',[.49,.19,.021],[x,.28,.229]);
-      block('shell',[.36,.036,.018],[x,.34,.243]);
+      block('shell',[.36,.036,.018],[x,dac ? .22 : .34,.243]);
       if (stackwise) {
         for (const offset of [-.35,.35]) fastener('opening',.038,.02,x+offset,.28,.20);
       }
@@ -109,9 +113,10 @@ export function createPatchView(host,renderer,control,activate,close) {
     sockets.push({port,x,button,jack});
   }
   const plug = hdmi ? hdmiConnector('plug',.53,.18,.46,0,0,0)
-    : block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack ? .22 : .29,.46],[0,0,0]);
-  const boot = block('shell',[simplex ? .17 : .29,.22,.24],[0,0,0]);
-  const pullTab = control.medium==='stack' ? block('plug',[.20,.04,.32],[0,0,0]) : null;
+    : drive ? block('metal',[.87,.28,.74],[0,0,0])
+    : block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack || dac ? .22 : .29,.46],[0,0,0]);
+  const boot = block('shell',drive ? [.76,.164,.06] : [simplex ? .17 : .29,.22,.24],[0,0,0]);
+  const pullTab = control.medium==='stack' || dac ? block('plug',[.20,.04,.32],[0,0,0]) : null;
   const stackScrews = stackwise ? [-.35,.35].map(offset => ({
     offset,
     mesh:fastener('metal',.055,.26,0,0,0),
@@ -129,8 +134,19 @@ export function createPatchView(host,renderer,control,activate,close) {
     }
     const socket = sockets.find(item => item.port.value === value);
     const end = socket ? new T.Vector3(socket.x,.28,.51) : new T.Vector3(0,-.88,.25);
-    plug.position.copy(end).z -= .17;
-    boot.position.copy(end).z += .12;
+    plug.position.copy(end).z -= drive ? .56 : .17;
+    boot.position.copy(plug.position).z += drive ? .391 : .29;
+    connected = value;
+    for (const {port,button} of sockets) button.setAttribute('aria-pressed',String(value===port.value));
+    if (drive) {
+      if (!socket) {
+        plug.position.z += .50;
+        boot.position.z += .50;
+      }
+      status.textContent = socket ? 'Drive seated in ' + socket.port.label + '. Select it to remove the tray.'
+        : 'Drive removed. Select the destination.';
+      return;
+    }
     if (pullTab) pullTab.position.copy(end).add(new T.Vector3(0,-.07,.29));
     for (const {mesh,offset} of stackScrews) mesh.position.set(end.x+offset,end.y,end.z-.22);
     const path = socket
@@ -139,8 +155,6 @@ export function createPatchView(host,renderer,control,activate,close) {
     path.push(new T.Vector3(-width*.34,-1.21,.56));
     cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),24,simplex ? .043 : .066,9,false),materials.cable);
     scene.add(cable);
-    connected = value;
-    for (const {port,button} of sockets) button.setAttribute('aria-pressed',String(value===port.value));
     status.textContent = socket ? 'Lead connected to ' + socket.port.label + '. Select it to unplug.'
       : 'Lead unplugged. Select the destination port.';
   }

@@ -188,6 +188,8 @@ The [network automation and change control track](outputs/labs.html#learning-pat
 
 The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
 
+The [installed UCS rack operations track](outputs/labs.html#learning-paths/installed-ucs-rack) covers one-time Cisco IMC virtual media boot, a front-drive RAID 1 rebuild with a serving application, and moving a standby VIC DAC before exercising host failover and failback. The network maps trace management, local storage, and workload Ethernet into their respective tickets.
+
 The [UCS blade and fabric operations track](outputs/labs.html#learning-paths/classic-ucs) covers routing a 5108 I/O module lead to the assigned server port, moving an existing UCS Manager service profile between compatible blades while retaining its SAN boot identity, and commissioning a native FC uplink on a 6454. Verify port-channel membership, the active boot LUN, and independent storage and Ethernet service during the relevant changes.
 
 The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.

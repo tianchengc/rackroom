@@ -157,6 +157,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-ucs-rack',
+    title:'Installed UCS rack operations',
+    objective:'Trace independent management, host Ethernet, and local storage on an installed rack server. Verify the workload through each maintenance action.',
+    steps:[
+      ['Mount diagnostic media, boot it once, and restore the regular startup','Cisco UCS C220 M6S','ucsc-c220-m6s','ucs-cimc-virtual-media-recovery'],
+      ['Replace a confirmed failed member and observe the local RAID rebuild','Cisco UCS C240 M6SX','ucsc-c240-m6sx','ucs-c240-m6-raid-drive-rebuild'],
+      ['Commission an independent uplink and prove host failover and recovery','Cisco UCS VIC 1467','ucsc-m-v25-04','ucs-vic-1467-uplink-pair'],
+    ],
+  },
+  {
     id:'compute-fabric',
     title:'Compute and fabric operations',
     objective:'Deploy a pilot host profile, prove storage and guest traffic on a standby uplink, and trace a 400G GPU fabric rail.',
