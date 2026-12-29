@@ -16,6 +16,8 @@ Use the hardware model selector in the Catalyst 1000, 9200, 9200CX, 9300, 9400, 
 
 The Catalyst 8200 and 8300 guides cover six base branch router models. The Catalyst 9800 guide covers eight physical controllers. Inspect the front and rear connections to distinguish native data ports, local console, expansion bays, power, and controller redundancy and management ports.
 
+The Cisco enterprise Secure Router guide covers 27 Cisco 8100 through 8600 IOS XE models and two Meraki OS variants. Inspect DSL and embedded 5G branches, modular expansion bays, the UCS XE9305 router node, and hub optical port groups. The Catalyst Cellular Gateway guide covers the CG418-E LTE and CG522-E 5G models. The secure branch WAN map links the cellular backup, SD-WAN onboarding, and inspected Internet paths to their practice tickets. Guides with similar series names link to nearby Catalyst, Secure Router, and provider IOS XR families.
+
 The MDS 9100, 9200 and 9300 guides cover ten fabric switches from Cisco's recommended-release table. The Firepower 1000 and Secure Firewall 1200, 3100 and 4200 guides cover 19 appliances. Compare native Fibre Channel and Ethernet storage links, and distinguish firewall data ports from dedicated management.
 
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.

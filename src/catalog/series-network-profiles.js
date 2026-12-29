@@ -1,4 +1,4 @@
-const profile = (purpose, layout, interfaces, path) => ({purpose, layout, interfaces, path});
+const profile = (purpose, layout, interfaces, path, lab) => ({purpose, layout, interfaces, path, lab});
 const existing = existingId => ({existingId});
 
 const consoleAccess = ['Management or console','Out-of-band access','Use the documented management network or serial interface. Keep its recovery path independent of the service links where the design permits.'];
@@ -86,6 +86,7 @@ export const networkProfiles = {
     [['Router connection','Ethernet WAN handoff','Connect the gateway’s wired link to the WAN edge. Confirm link and correct handoff addressing before investigating the cellular carrier.'],
      ['Wireless transport','LTE or 5G antenna path','Validate SIM and carrier service, supported bands, and signal at the installation point.']],
     ['Branch network','WAN router','Cellular gateway','Carrier network'],
+    'secure-branch-5g-essential',
   ),
   'catalyst-ess9300-embedded-series': existing('ess9300'),
   'catalyst-ie9300-rugged-series': existing('ie9300'),

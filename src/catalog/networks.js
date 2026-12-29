@@ -42,6 +42,49 @@ const environments = [
     lab:'sdwan-sla',
   },
   {
+    name:'Secure branch WAN',
+    track:['secure-branch','Secure branch WAN learning path'],
+    flows:[
+      {
+        name:'5G backup for essential service',
+        story:'Follow an order request after the branch’s wired ISP stops forwarding upstream but its Ethernet handoff stays up.',
+        nodes:[
+          ['Order terminal','Branch LAN','Sends transactions to the order service through its WAN gateway.'],
+          ['Branch Secure Router','Tracked WAN exit','Detects loss of upstream reachability and uses the cellular path for the allowed application. Check which traffic is eligible before simulating the failure.','secure8200'],
+          ['Catalyst Cellular Gateway','Ethernet to 5G','Presents the carrier connection to the WAN router over Ethernet. Install the gateway where the serving signal is usable.','cg522-e'],
+          ['Order service','Internet or hosted service','Verify a real application response over the backup. After restoring the wired path, check whether the session uses the primary again.'],
+        ],
+        lab:'secure-branch-5g-essential',
+        reference:'https://www.cisco.com/c/en/us/support/docs/routers/catalyst-cellular-gateways/222733-configure-day-zero-cellular-gateway-522.html',
+      },
+      {
+        name:'SD-WAN control and pilot cutover',
+        story:'Trace onboarding from the candidate edge through its transport VPN. Separately verify traffic from a pilot client over the overlay.',
+        nodes:[
+          ['Candidate Secure Router','Identity and trust','Confirm the intended controller mode, device authorization, and approved trust before adding branch traffic.','secure8300'],
+          ['WAN transport','VPN 0','Provides reachability to the control components. The underlay and the user’s service VPN have separate routing roles.'],
+          ['SD-WAN control components','Authenticated control sessions','Check the validator, Controller, and Manager connections required by the deployment before cutting over a pilot.','sdwan-manager'],
+        ],
+        lab:'secure-sdwan-validated-cutover',
+      },
+      {
+        name:'Inspected Internet breakout',
+        story:'Follow staff HTTPS traffic through the local ISP when the inspected exit is healthy. Payment traffic goes through the inspected hub.',
+        nodes:[
+          ['Staff client','Service VPN 10','Enters the branch router in the service VPN eligible for direct Internet access.'],
+          ['Branch Secure Router','Scoped NAT policy','Matches the staff VPN, inspects the session, and uses the local transport’s NAT exit while its tracker reports reachability.','secure8300'],
+          ['Local provider','Internet handoff','Carries the translated traffic. A carrier-up handoff can still lose upstream reachability.'],
+          ['Public application','HTTPS','Returns through the chosen NAT exit. When the local path fails, replay the application through the inspected hub and check the egress.'],
+        ],
+        lab:'secure-branch-scoped-breakout',
+        reference:'https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/222299-configure-and-verify-dia-nat-tracker-and.html',
+      },
+    ],
+    supporting:['WAN hub','The hub terminates overlay tunnels and routes traffic toward enterprise services. Its inspected Internet exit can serve payment traffic and approved staff fallback.','secure8500'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
+    lab:'secure-sdwan-validated-cutover',
+  },
+  {
     name:'Meraki branch',
     track:['meraki','Meraki branches learning path'],
     flows:[

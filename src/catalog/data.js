@@ -87,6 +87,7 @@ export const domains = [
       ['secure8300','8300 Series Secure Routers','Support larger branch designs that need more interfaces or throughput.'],
       ['secure8400','8400 Series Secure Routers','Connect high-demand sites with modular WAN connectivity and integrated security. Check the selected network modules, software mode, and service throughput.'],
       ['secure8500','8500 Series Secure Routers','Terminate high-capacity secure site connectivity at aggregation or hub locations.'],
+      ['support-router-secure8600','8600 Series Secure Routers','Aggregate high-capacity VPN and routed traffic for large enterprise sites and data centers. Verify the 10, 40, or 100 GbE interface mode and the installed optic.','aggregation'],
     ]),
     family('meraki-edge','Meraki MX & MG','Cloud-managed WAN and cellular access','router','routing',branch,meraki+'/',[
       ['mx','Meraki MX','Apply branch security and connect sites using a dashboard-managed appliance. The LAN and WAN sides have different responsibilities.'],

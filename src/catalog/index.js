@@ -28,6 +28,14 @@ const productPractice = {
   cw9800m:'wireless-controller-ha',
   c8200:'branch-edge-refresh',
   c8300:'branch-edge-refresh',
+  secure8100:'secure-branch-5g-essential',
+  secure8200:'secure-branch-5g-essential',
+  secure8300:'secure-sdwan-validated-cutover',
+  secure8400:'secure-branch-scoped-breakout',
+  secure8500:'secure-branch-scoped-breakout',
+  'support-router-secure8600':'secure-branch-scoped-breakout',
+  'c8355-g2-mx':'meraki-auto-vpn-subnets',
+  'c8455-g2-mx':'meraki-auto-vpn-subnets',
   mds9100:'san-npiv-guest-login',
   mds9300:'san-vsan-trunk',
   mds9700:'mds-director-maintenance-drain',
@@ -65,6 +73,12 @@ const productPractice = {
   cucm:'one-way-call-audio',
   c8500:'sdwan-sla',
 };
+const routerNames = [
+  {secure8100:'8100 Secure · Enterprise edge',cisco8100xr:'Cisco 8100 · Provider IOS XR'},
+  {secure8200:'8200 Secure · Enterprise edge',c8200:'Catalyst 8200 · Branch edge',cisco8200xr:'Cisco 8200 · Provider IOS XR'},
+  {secure8300:'8300 Secure · Enterprise edge',c8300:'Catalyst 8300 · Branch edge'},
+  {secure8500:'8500 Secure · Secure hub',c8500:'Catalyst 8500 · WAN aggregation'},
+];
 const modelFamilies = new Map();
 for (const entry of catalog) {
   if (!entry.parentId) continue;
@@ -75,7 +89,7 @@ const relatedPractice = {
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',
   'catalyst-edge': 'static-branch-route',
-  'secure-routers': 'vpn-routing',
+  'secure-routers': 'secure-sdwan-validated-cutover',
   'meraki-edge': 'wan-failover',
   'wan-policy': 'sdwan-sla',
   'campus-aps': 'ap-join',
@@ -171,6 +185,7 @@ export function mountCatalog(root) {
           <a data-ui="source" target="_blank" rel="noopener"></a>
           <a data-ui="practice" href="labs.html">Find a practice lab</a>
         </footer>
+        <nav class="article-links" data-ui="routerNames" aria-label="Similarly named router families"></nav>
       </article>
     </div>
   `;
@@ -336,6 +351,15 @@ export function mountCatalog(root) {
       productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
+    const similarlyNamed = routerNames.find(group => modelFamily in group) ?? {};
+    ui.routerNames.replaceChildren(...Object.entries(similarlyNamed).filter(([id]) => id !== modelFamily).map(([id,label]) => {
+      const link = document.createElement('a');
+      link.href = '#' + id;
+      link.dataset.mapProduct = '';
+      link.textContent = label + ' ↑';
+      return link;
+    }));
+    ui.routerNames.hidden = !ui.routerNames.childElementCount;
     const accessPoint = current.panel?.accessPoint;
     const deskPhone = current.panel?.deskPhone;
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';

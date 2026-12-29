@@ -1,8 +1,11 @@
 import { c1000Models } from './hardware-c1000.js';
+import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
 import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
+import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
+import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
@@ -321,6 +324,9 @@ export const hardwareModels = [
   ...modelsFor('c9500',catalog9500,installation9500),
   ...modularHardwareModels,
   ...catalystEdgeModels,
+  ...enterpriseSecureEdgeModels,
+  ...enterpriseSecureHighModels,
+  ...catalystCellularModels,
   ...wirelessControllerHardwareModels,
   ...mdsHardwareModels,
   ...mdsDirectorHardwareModels,

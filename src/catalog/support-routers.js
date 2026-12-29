@@ -36,14 +36,6 @@ const profiles = {
       ['Management','Console and configured management path','Save device and module inventory before removing a chassis from a serving site.'],
     ],
     ['Users and phones','Cisco 3900 ISR G2','WAN aggregation or voice network','Enterprise service']),
-  '8600-series-secure-routers': profile('support-router-secure8600','aggregation',
-    'Aggregate high-capacity VPN and routed traffic for large enterprise sites or data centers. The Cisco 8650-G2 combines 1/10GbE and 40/100GbE interfaces with hardware-accelerated services.',
-    [
-      ['Service links','1/10GbE SFP+','Connect approved service-facing links and check the installed optic or cable.'],
-      ['Aggregation','40/100GbE QSFP28','Verify reach, supported speed and the far-end interface when connecting higher-speed uplinks.'],
-      ['VPN verification','Routed interfaces and service counters','Check encrypted traffic and underlying link behavior separately when validating the aggregate path.'],
-    ],
-    ['Branch or VPN peer','Cisco 8600 Secure Router','Data-center fabric','Protected application']),
   'asr-901-series-aggregation-services-routers': profile('support-router-asr901','aggregation',
     'Recognize a hardened ASR 901 serving mobile backhaul and Carrier Ethernet access. It can connect older and Ethernet-based radio networks while providing site timing.',
     [
@@ -288,7 +280,7 @@ const listings = [
   ["8300 Secure", "routers/8300-series-secure-routers/series.html", "", "secure8300"],
   ["8400 Secure", "routers/8400-series-secure-routers/series.html", "", "secure8400"],
   ["8500 Secure", "routers/8500-series-secure-routers/series.html", "", "secure8500"],
-  ["8600 Secure", "routers/8600-series-secure-routers/series.html", ""],
+  ["8600 Secure", "routers/8600-series-secure-routers/series.html", "", "support-router-secure8600"],
   ["Meraki MX", "routers/meraki-mx/series.html", "", "mx"],
   ["Secure Console Servers", "routers/secure-console-servers/series.html", "", "series-routers-secure-console-servers"],
   ["ASR 900", "routers/asr-903-series-aggregation-services-routers/series.html", "", "series-routers-asr-903-series-aggregation-services-routers"],
