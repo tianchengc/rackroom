@@ -110,6 +110,8 @@ The data-center tickets cover vPC peer-link failure, scoped EVPN Type 5 route ex
 
 The [Fibre Channel storage track](outputs/labs.html#learning-paths/storage) covers host multipathing, Fibre Channel credit-loss troubleshooting, and a director maintenance drain. The UCS X9508 ticket asks you to commission Fabric B and verify application and SAN boot volume access during a simulated loss of Fabric A.
 
+The [installed Nexus operations track](outputs/labs.html#learning-paths/installed-nexus) covers restoring a fabric extender by moving its parent-side fiber, recovering Fibre Channel over Ethernet on a working server trunk, and moving a pilot fiber to an unused hardware port group before assigning it to a virtual device context. The device guide maps each workflow from the physical connection to the application or storage check.
+
 The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet handoff VLAN mapping, and separate verification of SyncE frequency and PTP phase.
 
 The [industrial edge track](outputs/labs.html#learning-paths/industrial-edge) covers forwarding serial cabinet reports over a routed WAN, preserving a vehicle’s locally buffered telemetry through shutdown, putting copper and fiber backup on independent routed interfaces, and granting a vendor scheduled access to one equipment status page.

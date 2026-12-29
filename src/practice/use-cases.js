@@ -5,7 +5,7 @@ export const useCases = [
     areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
-      'asr9000-satellite-icl'],
+      'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -40,7 +40,7 @@ export const useCases = [
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
     description:'Trace server connections through a leaf, chassis, or fabric interconnect, then prove that the host can reach its data.',
-    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations'],
+    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations'],
   },
   {
     id:'network-services', title:'Restore shared services',
@@ -81,7 +81,8 @@ export const useCases = [
     areas:['Network automation and change control','Installed WAN edge operations','Provider automation'],
     labs:['safe-config-rollout','firmware-staged','ccna-secure-config-backup','ccna-ansible-pilot-audit','ios-xr-confirmed-drain',
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
-      'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging'],
+      'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
+      'nexus-vdc-port-group-allocation'],
   },
 ];
 

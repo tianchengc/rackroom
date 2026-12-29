@@ -1267,6 +1267,49 @@ const environments = [
     supporting:['Route processor role','Inspect dedicated management, console, and timing connections separately from the line-card traffic and the internal fabric.','nc55-rp2-e'],
   },
   {
+    name:'Installed Nexus operations',
+    track:['installed-nexus','Installed Nexus operations track'],
+    flows:[
+      {
+        name:'Restore a fabric extender’s server connection',
+        story:'Trace a server through the remote shelf to the parent switch that owns its Ethernet interface.',
+        nodes:[
+          ['Pilot server','Copper host link','The server connects to a host-facing port. Its application can still be down while the physical circuit at the parent reports a link.'],
+          ['Nexus 2248TP-E','Host ports and separate fabric uplinks','Identify the extender by shelf label. Trace its optical fabric cable independently of the server’s copper connection.','n2k-c2248tp-e'],
+          ['Nexus 5548UP parent','Discovery and assigned FEX ID','The parent maps the approved fabric port to a FEX ID. Once the extender is online, the parent exposes the remote host interface for configuration and inspection.','n5k-c5548up'],
+          ['Application and reference server','Independent connection checks','Send a fresh request from the repaired server and a separate server on the reference extender.'],
+        ],
+        lab:'nexus-fex-fabric-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus5500/sw/layer2/7x/b_5500_Layer2_Config_7x/configuring_the_fabric_extender.html',
+      },
+      {
+        name:'Restore storage on a converged Ethernet trunk',
+        story:'Follow an application control request and a storage read that leave the server over the same physical adapter.',
+        nodes:[
+          ['Backup server','Converged network adapter','The adapter sends ordinary Ethernet and Fibre Channel over Ethernet. Its multipath driver can continue using the separate healthy SAN path.'],
+          ['Nexus 5672UP-16G','Ethernet trunk, dedicated FCoE VLAN, and vFC','The allowed VLAN list must include the FCoE tag. Compare it with the mapped VSAN, the bound virtual Fibre Channel port, and the initiator’s fabric login.','n5k-c5672up-16g'],
+          ['MDS storage switch','Native Fibre Channel','The Nexus uses a separate native Fibre Channel uplink to the SAN. Keep that established path and its zoning intact while restoring the server trunk.','mds9300'],
+          ['Backup coordinator and storage volume','Separate LAN and SAN checks','Verify the LAN connection, then send a read pinned to each SAN path to identify which fabric delivered the data.'],
+        ],
+        lab:'nexus-fcoe-trunk-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus5600/sw/fcoe/7x/b_5600_FCoE_Config_7x/configuring_fcoe_vlans_and_virtual_interfaces.html',
+      },
+      {
+        name:'Allocate a hardware port group to an isolated pilot',
+        story:'Trace an optical connection from its physical slot to its virtual device context before configuring the service.',
+        nodes:[
+          ['Nexus 7009 admin VDC','Chassis resources and interface assignment','Read line-card inventory and context ownership. Allocating an interface can move its whole hardware group and remove the former configuration.','n7k-c7009'],
+          ['F3 48-port line card','Six hardware groups of eight ports','Inspect which ports the requested socket shares. Use an unused group when a neighbor carries production traffic.','n7k-f348xp-25'],
+          ['Pilot virtual device context','Newly assigned interface and existing pilot VLAN','Switch into the owning context to bring up the new physical interface. A VLAN number can exist independently in both pilot and production.'],
+          ['Pilot and production services','Reachability and scope checks','Test pilot connectivity and the production backup path, then confirm that the pilot cannot reach the production service.'],
+        ],
+        lab:'nexus-vdc-port-group-allocation',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus7000/sw/vdc/config/cisco_nexus7000_vdc_config_guide_8x/managing-vdc.html',
+      },
+    ],
+    supporting:['Other installed aggregation hardware','Compare the fixed Nexus 6001 with the modular Nexus 6004. Verify installed expansion modules, media, and parent switch support before choosing a FEX connection.','nexus6000'],
+  },
+  {
     name:'Carrier Ethernet operations',
     track:['carrier-ethernet','Carrier Ethernet operations track'],
     flows:[

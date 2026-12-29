@@ -391,6 +391,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-nexus',
+    title:'Installed Nexus operations',
+    objective:'Restore a remote server interface, diagnose storage on a converged link, and allocate a spare group in a modular chassis without affecting production.',
+    steps:[
+      ['Restore a fabric extender and verify the remote server interface','Cisco Nexus 2248TP-E','n2k-c2248tp-e','nexus-fex-fabric-recovery'],
+      ['Recover an FCoE storage path alongside working LAN traffic','Cisco Nexus 5672UP-16G','n5k-c5672up-16g','nexus-fcoe-trunk-recovery'],
+      ['Allocate an unused F3 port group to a pilot virtual device context','Cisco Nexus F3 SFP+ line card','n7k-f348xp-25','nexus-vdc-port-group-allocation'],
+    ],
+  },
+  {
     id:'provider-core',
     title:'Provider core operations',
     objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',

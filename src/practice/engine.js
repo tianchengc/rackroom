@@ -127,6 +127,9 @@ import { asr9000EvcLab } from './asr9000-evc-lab.js';
 import { asr9000CfmLab } from './asr9000-cfm-lab.js';
 import { asr9000CarrierQosLab } from './asr9000-carrier-qos-lab.js';
 import { asr9000SatelliteIclLab } from './asr9000-satellite-icl-lab.js';
+import { nexusFexRecoveryLab } from './nexus-fex-recovery-lab.js';
+import { nexusFcoeTrunkLab } from './nexus-fcoe-trunk-lab.js';
+import { nexusVdcPortGroupLab } from './nexus-vdc-port-group-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -263,6 +266,9 @@ export const scenarios = [
   asr9000CfmLab,
   asr9000CarrierQosLab,
   asr9000SatelliteIclLab,
+  nexusFexRecoveryLab,
+  nexusFcoeTrunkLab,
+  nexusVdcPortGroupLab,
 ];
 
 function diagnosticResult(definition, state, history) {
