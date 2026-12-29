@@ -24,6 +24,7 @@ const productPractice = {
   c1300:'small-office-managed-uplink',
   c1300x:'small-office-managed-uplink',
   c9300:'campus-switch-replacement',
+  'c9300-uplink-modules':'ccna-routed-etherchannel',
   c9400:'chassis-uplink-failover',
   c9600:'chassis-uplink-failover',
   c9350:'poe-budget',
@@ -250,6 +251,7 @@ export function mountCatalog(root) {
         <footer class="article-links">
           <a data-ui="source" target="_blank" rel="noopener"></a>
           <a data-ui="practice" href="labs.html">Find a practice lab</a>
+          <a data-ui="uplinkModules" data-map-product href="#c9300-uplink-modules" hidden>Compare removable uplink modules ↑</a>
         </footer>
         <nav class="article-links" data-ui="routerNames" aria-label="Similarly named router families"></nav>
       </article>
@@ -417,6 +419,7 @@ export function mountCatalog(root) {
       productPractice[modelFamily] ?? relatedPractice[current.family.id];
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
+    ui.uplinkModules.hidden = modelFamily!=='c9300' || Boolean(current.parentId && !current.panel?.modularBay);
     const similarlyNamed = routerNames.find(group => modelFamily in group) ?? {};
     ui.routerNames.replaceChildren(...Object.entries(similarlyNamed).filter(([id]) => id !== modelFamily).map(([id,label]) => {
       const link = document.createElement('a');

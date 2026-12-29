@@ -18,6 +18,17 @@ const environments = [
     track:['ccna','CCNA practice track'],
     flows:[
       {
+        name:'Routed EtherChannel and fiber uplinks',
+        story:'Trace two physical connections through the module ports into one routed interface, then verify service on the surviving member.',
+        nodes:[
+          ['West switch','Routed member interfaces','Configure matching routed ports and have at least one end initiate LACP. Put the transit IP on the logical Port-channel interface.','c9300-24t'],
+          ['Optical uplink module','Two verified fiber terminations','Match the peer ports and verify that both leads are connected to members of the intended bundle.','c9300-nm-8x'],
+          ['East switch','Operational Port-channel','Check actual membership and run an application probe with both links, with one member down, and after both links are available again.','c9300-24t'],
+        ],
+        lab:'ccna-routed-etherchannel',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/lyr2/b_1718_lyr2_9300_cg/configuring_etherchannels.html',
+      },
+      {
         name:'SSH switch management',
         story:'Follow an operator’s remote session into a switch management VLAN while office traffic uses separate switch ports.',
         nodes:[
@@ -41,6 +52,17 @@ const environments = [
         reference:'https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html',
       },
       {
+        name:'IPv6 link-local static routes',
+        story:'Follow the floating default route when two separate Ethernet links have peers with the same link-local IPv6 address.',
+        nodes:[
+          ['Branch router','Fully specified IPv6 route','Include both the outgoing interface and link-local next hop. Check the installed route after the preferred path is withdrawn.','c8200-1n-4t'],
+          ['Backup peer','Separate link-local scope','Confirm the neighbor on the intended Ethernet link. Check that the peer can route the application reply to the branch LAN.','c8300-1n1s-4t2x'],
+          ['Inventory server','IPv6 application response','Check a complete request and reply across the standby path and again after restoring the primary.'],
+        ],
+        lab:'ccna-ipv6-link-local-static',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-static-xe.html',
+      },
+      {
         name:'OSPFv3 adjacency and IPv6 routes',
         story:'Trace an IPv6 packet from HQ to an application in a branch subnet advertised by OSPFv3.',
         nodes:[
@@ -62,6 +84,50 @@ const environments = [
         ],
         lab:'ccna-ipv4-extended-acl',
         reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ipv4_acls.html',
+      },
+      {
+        name:'IPv6 Router Advertisement Guard',
+        story:'Trace an authorized router advertisement through an access switch while the switch checks router advertisements from user ports.',
+        nodes:[
+          ['Campus gateway','Router-facing uplink','The approved router advertises the IPv6 prefix and default router on the client VLAN.','c8200-1n-4t'],
+          ['Catalyst access switch','RA Guard on ingress','Designate host-facing and router-facing ports. Verify that a user port cannot introduce its own router advertisement.','c9300-24t'],
+          ['New workstation','IPv6 prefix and default route','Inspect the fresh client’s address and router, then test an application using IPv6.'],
+        ],
+        lab:'ccna-ipv6-ra-guard',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_ipv6_first_hop_security.html',
+      },
+      {
+        name:'Access port security and dock replacement',
+        story:'Follow frames from an authorized replacement dock through a switch port that permits one source MAC address.',
+        nodes:[
+          ['Approved dock','Inventory and source MAC','Confirm which device should replace the retired binding before changing the secured access port.'],
+          ['Catalyst access switch','Sticky secure MAC and restrict mode','Keep the one-address limit. Verify that the expected source is forwarded and that an unexpected source is dropped and recorded.','c9300-24t'],
+          ['Helpdesk service','Positive access check','Test the application from the approved replacement after verifying the switchport policy.'],
+        ],
+        lab:'ccna-port-security-move',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/port_security.html',
+      },
+      {
+        name:'Switch configuration backup over SCP',
+        story:'Follow a snapshot of the running configuration over the management path to an approved archive.',
+        nodes:[
+          ['Catalyst access switch','Running and startup configurations','Inspect the active and saved settings before selecting which configuration to send.','c9300-24t'],
+          ['Management gateway','Routed management traffic','The switch reaches an archive server through the management gateway using SCP.','c8200-1n-4t'],
+          ['Configuration archive','Received file and content','Open the archived file and confirm it contains the expected running settings. Check the local startup file separately.'],
+        ],
+        lab:'ccna-secure-config-backup',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sys_mgmt/b_1718_sys_mgmt_9300_cg/secure_copy.html',
+      },
+      {
+        name:'Ansible inventory and pilot audit',
+        story:'Trace a read-only audit from the inventory and host preview to the command results returned by each switch.',
+        nodes:[
+          ['Ansible control node','Inventory and playbook limit','Check the approved group and its management addresses. Preview the target host names before the run.'],
+          ['IOS XE management session','Network CLI and IOS command module','Connect over the management path using the network CLI plug-in. Run the authorized show command on the selected switches.','iosxe'],
+          ['Pilot switch','Device output and unchanged settings','Validate the results for both switches, then confirm the office service independently.','c9300-48p'],
+        ],
+        lab:'ccna-ansible-pilot-audit',
+        reference:'https://docs.ansible.com/projects/ansible/latest/collections/cisco/ios/ios_command_module.html',
       },
       {
         name:'Dynamic ARP Inspection',

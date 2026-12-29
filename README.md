@@ -32,6 +32,8 @@ The UCS compute guides cover X210c, X215c, and X410c blades, the X440p PCIe node
 
 The campus smart switch guides show C9350 access switches, C9550 fixed aggregation and fabric border switches, and the C9610R modular core. Follow copper or fiber access through modular uplinks and fixed optical port groups, then inspect where redundant line cards and supervisors sit in the core. The controller-managed fabrics map links SD-Access endpoint registration, a campus border handoff, and Nexus Dashboard VXLAN attachment to their labs.
 
+The [Catalyst 9300 uplink guide](outputs/device-guide.html#c9300-uplink-modules) shows eleven C9300 and C9300X exhibits, including copper and optical modules and blank covers. Compare host compatibility and connector counts. Select the CCNA network map to trace a routed EtherChannel through the applicable optical module or follow the IPv6, access protection, backup, and automation tickets.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.
