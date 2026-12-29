@@ -170,7 +170,7 @@ function faceplateSize({widthInches=17.5,depthInches=16,heightInches,rackUnits=1
   return [widthInches*.24,heightInches ? heightInches*.24 : rackUnits*.53,depthInches*.24];
 }
 
-function faceplateDevice(device,faceplate) {
+function faceplateDevice(device,faceplate,layerParts) {
   const [width,height,enclosureDepth] = faceplateSize(faceplate);
   const depth = faceplate.touchPanel ? enclosureDepth*.33 : enclosureDepth;
   const points = [];
@@ -216,14 +216,17 @@ function faceplateDevice(device,faceplate) {
         continue;
       }
       const pitch = span/columns;
+      const spacing = bank.spread === undefined ? pitch : width*bank.spread/Math.max(1,columns-1);
       const drive = bank.role === 'drive';
       const module = drive || bank.role === 'expansion' || bank.role === 'power';
       const defaultRowSpacing = drive ? height*(side==='front' ? .82 : .48)/rows : Math.min(module ? .30 : .19,height*.70/rows);
       const rowSpacing = bank.rowSpacing === undefined ? defaultRowSpacing : height*bank.rowSpacing;
       for (let port=0;port<bank.count;port++) {
+        const covers = port===(bank.coverIndex ?? 0) ? bank.covers : undefined;
+        const firstMesh = device.children.length;
         const column = Math.floor(port/rows);
         const row = port%rows;
-        const x = (center + (column-(columns-1)/2)*pitch)*direction;
+        const x = (center + (column-(columns-1)/2)*spacing)*direction;
         const portY = y + ((rows-1)/2-row)*rowSpacing;
         const connector = bank.connectors?.[port] ?? bank.connector ?? '';
         if (bank.role==='camera') {
@@ -257,6 +260,12 @@ function faceplateDevice(device,faceplate) {
           for (const offset of [-.24,.24]) {
             piece(device,[blockWidth*.23,.065,.022],[x+blockWidth*offset,portY,z+.105*direction],colors.dark);
           }
+        } else if (connector==='IEC C20') {
+          const inletWidth = Math.min(pitch*.80,.21);
+          piece(device,[inletWidth,.14,.044],[x,portY,z+.060*direction],colors.dark);
+          for (const offset of [-.26,0,.26]) {
+            piece(device,[.020,.027,.016],[x+offset*inletWidth,portY,z+.087*direction],colors.metal);
+          }
         } else if (bank.role === 'power' && connector === 'DC') {
           piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
         } else if (module) {
@@ -283,8 +292,16 @@ function faceplateDevice(device,faceplate) {
           const portHeight = Math.min(rows > 1 ? rowSpacing*.70 : .14,optic ? .085 : usb ? .065 : .12);
           frontPort(device,x,portY,z+.064*direction,portWidth,portHeight,direction);
         }
+        if (bank.layer || covers) {
+          const part = new T.Group();
+          part.add(...device.children.slice(firstMesh));
+          part.visible = !bank.layer;
+          device.add(part);
+          layerParts.push({part,layer:bank.layer,covers});
+        }
       }
-      points[bank.index] = [center*direction,y,z+.16*direction];
+      const markerColumn = bank.covers ? Math.floor((bank.coverIndex ?? 0)/rows) : (columns-1)/2;
+      points[bank.index] = [(center+(markerColumn-(columns-1)/2)*spacing)*direction,y,z+.16*direction];
       cursor += span + .13*ratio;
     }
   }
@@ -742,6 +759,7 @@ export function createDeviceModel(container, onInspect, onView) {
   const selected = new T.MeshBasicMaterial({color:colors.amber});
   const cableMaterial = new T.MeshStandardMaterial({color:colors.amber,roughness:.48});
   const markers = [];
+  const layerParts = [];
   let layout;
   let chassis;
   let faceplate;
@@ -758,7 +776,6 @@ export function createDeviceModel(container, onInspect, onView) {
     if (!w || !h) return;
     renderer.setSize(w,h,false);
     camera.aspect=w/h;
-    camera.updateProjectionMatrix();
     pose(face);
   }
   function pose(side) {
@@ -782,6 +799,9 @@ export function createDeviceModel(container, onInspect, onView) {
     const bottom = [1.25,-5.25,2.5];
     camera.position.fromArray({front,rear,profile,bottom,left:[-6.1,1.3,2],right:[6.1,1.3,2]}[side]).multiplyScalar(distance);
     controls.target.set(0,accessPoint || deskPhone ? 0 : -.10,0);
+    controls.maxDistance = Math.max(chassis || faceplate ? 21 : 13,camera.position.distanceTo(controls.target)*1.45);
+    camera.far = Math.max(50,controls.maxDistance+15);
+    camera.updateProjectionMatrix();
     controls.update();
     render();
   }
@@ -793,6 +813,7 @@ export function createDeviceModel(container, onInspect, onView) {
     model.clear();
     markerLayer.remove(...markers);
     markers.length=0;
+    layerParts.length=0;
     layout=entry.layout;
     chassis=entry.panel?.chassis;
     faceplate=entry.panel?.faceplate;
@@ -801,16 +822,18 @@ export function createDeviceModel(container, onInspect, onView) {
     undersideLight.visible = Boolean(accessPoint || deskPhone);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
       : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : -1.23;
-    controls.maxDistance = chassis || faceplate ? 21 : 13;
     controls.maxPolarAngle = accessPoint || deskPhone ? 2.88 : 2.1;
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
       : deskPhone ? deskPhoneDevice(model,deskPhone)
-      : faceplate ? faceplateDevice(model,faceplate)
+      : faceplate ? faceplateDevice(model,faceplate,layerParts)
       : rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
       marker.position.fromArray(position);
-      if (faceplate) marker.scale.setScalar(Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
+      if (faceplate) {
+        marker.scale.setScalar(Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
+        marker.visible = !faceplate.banks[index]?.layer;
+      }
       if (accessPoint || deskPhone) marker.scale.setScalar(.67);
       marker.userData.index = index;
       markers.push(marker);
@@ -820,7 +843,13 @@ export function createDeviceModel(container, onInspect, onView) {
     pose(accessPoint ? 'profile' : 'front');
   }
   function select(index, reframe = false) {
-    for (const [markerIndex, marker] of markers.entries()) marker.material = markerIndex === index ? selected : normal;
+    const activeLayer = faceplate?.banks[index]?.layer;
+    for (const {part,layer,covers} of layerParts) part.visible = layer ? layer===activeLayer : covers!==activeLayer;
+    for (const [markerIndex, marker] of markers.entries()) {
+      marker.material = markerIndex===index ? selected : normal;
+      const bank = faceplate?.banks[markerIndex];
+      marker.visible = bank?.layer ? bank.layer===activeLayer : !bank?.covers || bank.covers!==activeLayer;
+    }
     if (cable) {
       scene.remove(cable);
       cable.geometry.dispose();
@@ -860,9 +889,9 @@ export function createDeviceModel(container, onInspect, onView) {
     const rect=renderer.domElement.getBoundingClientRect();
     pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2);
     caster.setFromCamera(pointer,camera);
-    const candidate = caster.intersectObjects(markers)[0];
+    const candidate = caster.intersectObjects(markers.filter(marker=>marker.visible))[0];
     if (!candidate) return null;
-    const occluder = caster.intersectObjects(model.children)[0];
+    const occluder = caster.intersectObjects(model.children.filter(part=>part.visible))[0];
     return occluder && occluder.distance+.05 < candidate.distance ? null : candidate;
   }
   const canvas=renderer.domElement;

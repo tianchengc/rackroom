@@ -181,12 +181,61 @@ const environments = [
     lab:'optical-wavelength-handoff',
   },
   {
+    name:'UCS X-Series',
+    track:['data-center','Data-center fabrics learning path'],
+    flows:[
+      {
+        name:'Application Ethernet',
+        story:'Follow traffic from an X-Series blade to a Nexus network through external fabric interconnects.',
+        nodes:[
+          ['Compute node','Virtual NIC','The server profile attaches a virtual NIC to a selected fabric. The traffic crosses the chassis connector to its Intelligent Fabric Module.','ucs-x410c'],
+          ['X9508 fabric module','100 GbE chassis link','The IFM sends traffic to its matching external interconnect. IFM A and IFM B use separate sets of cables.','ucs-x9508-ifm100'],
+          ['Fabric Interconnect','Server port to uplink','Discovers the chassis on a server port and forwards Ethernet toward the application network using an upstream link.','ucs-fi-6536'],
+          ['Nexus leaf','Data-center Ethernet','Forwards within the assigned network or routes to the application service. A failover test checks whether the alternate server fabric still reaches this destination.','nexus9300'],
+        ],
+      },
+      {
+        name:'SAN boot volume',
+        story:'Follow a Fibre Channel storage read across the same chassis attachment and out into a separate SAN.',
+        nodes:[
+          ['Compute node','Virtual HBA','The server uses its Fibre Channel adapter identity to access the authorized boot volume.','ucs-x410c'],
+          ['X9508 fabric module','FCoE over unified fabric','The Ethernet chassis link carries Fibre Channel traffic to the corresponding external interconnect.','ucs-x9508-ifm100'],
+          ['Fabric Interconnect','FCoE to native Fibre Channel','The interconnect sends FC frames on the configured native FC uplink. Keep the Fabric A and B SAN connections independent.','ucs-fi-6536'],
+          ['MDS switch','Fibre Channel fabric','Forwards the frames in the assigned VSAN. Zoning and target-side volume access must permit the initiator.','mds9300'],
+          ['Boot array','Storage target','Returns the requested blocks from the boot volume. An in-service read can prove access over one path without rebooting the host.'],
+        ],
+      },
+    ],
+    supporting:['PCIe expansion','X-Fabric modules use internal PCIe connectivity for compatible accelerator nodes. Inspect the lower rear module bays to see where those links are implemented.','ucs-x9508-bays'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/hitachi_adaptive_vmware_vsp_design.html',
+    lab:'ucs-x9508-fabric-b',
+  },
+  {
     name:'Storage fabric',
-    story:'Trace a host storage operation over one path of an independently redundant Fibre Channel fabric.',
-    nodes:[
-      ['Database server','Source','An application issues storage I/O. A Fibre Channel host bus adapter sends it to the storage fabric.','ucs-c240'],
-      ['SAN switch','Fibre Channel link','Forwards frames through the fabric. The active zone determines whether the host initiator can communicate with this storage target.','mds9100'],
-      ['Storage array','Target port','Presents the assigned LUN to the host. Array-side LUN permissions still matter after fabric zoning allows communication.'],
+    track:['storage','Fibre Channel storage learning path'],
+    flows:[
+      {
+        name:'Host-to-volume path',
+        story:'Trace a storage operation over one path of an independently redundant Fibre Channel SAN.',
+        nodes:[
+          ['Database server','Fibre Channel HBA','An application issues storage I/O. One of the host’s available paths carries it to the storage fabric.','ucs-c240'],
+          ['SAN edge switch','Host port','Logs in the initiator and forwards frames for the assigned fabric. The active zone determines which target the initiator can reach.','mds9100'],
+          ['SAN director','Fabric switching','Moves traffic between installed line cards. Reserve capacity on the surviving fabric before taking a director out of service.','ds-c9710'],
+          ['Storage array','Target port','Presents the assigned volume to the host. Verify the target’s volume permissions as well as fabric zoning.'],
+        ],
+      },
+      {
+        name:'Inter-switch trunk',
+        story:'Follow Fibre Channel traffic on a two-member PortChannel between switches in the same SAN.',
+        nodes:[
+          ['Host-facing switch','VSAN membership','Classifies the frames into their fabric and forwards them on a working trunk member.','mds9300'],
+          ['Inter-switch PortChannel','Trunk members','Carries the approved VSANs across both switches. Compare per-member CRC, transmit wait, and credit-loss counters under load.','mds9300'],
+          ['SAN director','Remote trunk','Receives the frames through its installed Fibre Channel card. A trunk can carry traffic on one member while the other reports physical errors.','ds-c9710'],
+          ['Storage array','Test workload','Confirms that the recovered trunk carries storage I/O. Test the approved VSANs while replaying load.'],
+        ],
+        lab:'mds-isl-credit-loss-repair',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/interfaces/cisco-mds-9000-nx-os-interfaces-configuration-guide-9x/congestion_avoidance_isolation.html',
+      },
     ],
     supporting:['Second fabric','A separate HBA, switch, and target connection can provide another path. Host multipathing and a controlled failover exercise prove whether it can carry the workload.','mds9300'],
     reference:'https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x.pdf',

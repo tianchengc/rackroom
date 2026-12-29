@@ -30,14 +30,19 @@ const productPractice = {
   c8300:'branch-edge-refresh',
   mds9100:'san-npiv-guest-login',
   mds9300:'san-vsan-trunk',
+  mds9700:'mds-director-maintenance-drain',
   sf1200:'firewall-dmz-static-nat',
   sf3100:'firewall-asymmetric-return',
   cw9172:'wallplate-ap-refresh',
   cw9166:'six-ghz-enterprise-pilot',
   catalyst9100:'flexconnect-wan-outage',
   nexus9300:'vpc-peer-link-drill',
+  nexus9500:'leaf-spine-capacity',
+  nexus9800:'leaf-spine-capacity',
   'ucs-c220':'ucs-imc-dedicated',
   'ucs-c240':'ucs-imc-dedicated',
+  'ucs-x9508':'ucs-x9508-fabric-b',
+  'ucs-fi':'ucs-x9508-fabric-b',
   ie3300:'industrial-mrp-ring',
   ie3400:'industrial-mrp-ring',
   ncs540:'provider-evc-handoff',
@@ -266,6 +271,9 @@ export function mountCatalog(root) {
     const [,type,note]=current.interfaces[index];
     ui.interfaceType.textContent=type;
     ui.interfaceNote.textContent=note;
+    ui.modelLabel.textContent=current.panel?.faceplate?.banks[index]?.layer
+      ? 'Fabric bays behind one fan tray · Drag to rotate'
+      : ui.modelLabel.dataset.defaultLabel;
     for (const [i,button] of [...ui.interfaces.children].entries()) {
       button.setAttribute('aria-pressed',String(i===activeInterface));
     }
@@ -333,7 +341,7 @@ export function mountCatalog(root) {
     const ports = deskPhone?.features ?? current.panel?.faceplate?.banks ?? [];
     ui.sideView.hidden = !ports.some(port=>port.side==='right');
     ui.leftView.hidden = !ports.some(port=>port.side==='left');
-    ui.modelLabel.textContent=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
+    ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
       : current.panel?.faceplate?.mounting ? 'Cabinet hardware · Drag to rotate'
