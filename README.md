@@ -152,6 +152,8 @@ The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers clou
 
 The [wireless site operations track](outputs/labs.html#learning-paths/wireless-site-operations) covers carrying a RADIUS-assigned client VLAN on a Meraki AP trunk, returning an outdoor mesh repeater to its intended wired gateway role, correcting a per-AP channel-width override, and rehearsing Cisco Business Wireless Primary AP failover with a fresh mesh client test.
 
+The [installed Aironet operations track](outputs/labs.html#learning-paths/installed-aironet) covers recovering 2.4 GHz service through the AireOS console, patching an active sensor’s wired reporting connection and running a fresh WLAN test, and restoring a wired camera through an outdoor mesh bridge. The corresponding network maps trace the radio, reporting, and camera paths into each ticket.
+
 The [cloud-managed campus switching track](outputs/labs.html#learning-paths/cloud-campus-switching) covers closing a physical MS150 stack ring, resolving named data and voice VLANs on one MS350 switch, and changing two Catalyst access ports through their actual configuration sources. Compare Dashboard device visibility with the controls available to an operator, and verify new client service after each change.
 
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.

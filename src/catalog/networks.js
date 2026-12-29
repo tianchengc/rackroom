@@ -2151,6 +2151,49 @@ const environments = [
     ],
     supporting:['Access-point comparison','Compare the MR36H wired room ports with the MR57’s two multigigabit uplinks. A model’s physical ports help determine the roles it can serve in a network.','mr36h-hw'],
   },
+  {
+    name:'Installed Aironet operations',
+    track:['installed-aironet','Installed Aironet operations track'],
+    flows:[
+      {
+        name:'Restore the flexible radio’s 2.4 GHz service',
+        story:'Trace the scanner, the target Aironet’s two radios, and the controller settings behind the missing WLAN.',
+        nodes:[
+          ['Packing scanner','2.4 GHz client','Check whether a fresh scan sees the approved WLAN at the affected AP.'],
+          ['Aironet 3802I','Flexible slot 0 and dedicated slot 1','Compare the band and role of each slot. Preserve established 5 GHz coverage on the dedicated radio.','air-ap3802i'],
+          ['Cisco 3504','AireOS per-AP radio configuration','Check registration, then disable only the selected radio before adjusting its band. Re-enable it and save the working profile.','air-ct3504-k9'],
+          ['Aironet 2802I','Independent reference AP','Compare fresh requests from the scanner, the dedicated 5 GHz client, and a client associated to a separate AP.','air-ap2802i'],
+        ],
+        lab:'aironet-flex-radio-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-10/config-guide/b_cg810/radio_resource_management.html',
+      },
+      {
+        name:'Recover sensor reporting and run a new WLAN test',
+        story:'Follow the sensor’s test traffic over Wi-Fi and its reporting traffic over a separate wired path.',
+        nodes:[
+          ['Aironet 1800s','Wireless client and synthetic test','The sensor joins the WLAN as a client and checks authentication, addressing, DNS, and the application.','air-ap1800s'],
+          ['Aironet 2802I','Existing production WLAN','Follow the sensor’s wireless path to its configured targets. Use a fresh run to evaluate service.','air-ap2802i'],
+          ['Catalyst access switch','PoE and sensor management network','Both switch ports can power the sensor. Trace which port carries reports from its fitted AIR-MOD-POE module to the operations network.','c9300'],
+          ['Catalyst Center','Sensor inventory and test results','Check that sensor reporting resumes, use Run Now on the existing template, and compare the fresh report with a reference workstation.','catalyst-center'],
+        ],
+        lab:'aironet-active-sensor-backhaul',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cisco-aironet-active-sensor-dg.html',
+      },
+      {
+        name:'Bridge a camera across outdoor mesh',
+        story:'Follow a wired camera across an outdoor wireless hop to the security desk.',
+        nodes:[
+          ['RAMP-CAM','Copper patch through a cabinet','Move the camera lead from the parking jack to the jack with a wired connection to the ramp AP.'],
+          ['Aironet 1562E','Mesh AP and local Ethernet bridge','Verify the wireless parent and the AP-specific Ethernet Bridging setting before changing the camera path.','air-ap1562e'],
+          ['Aironet 1562I','Root AP and wired campus uplink','The existing root AP carries the camera segment from the mesh to the campus switch.','air-ap1562i'],
+          ['Security desk','Separate ramp and gate image requests','Request a fresh image from each camera and confirm the repaired path and the independent gate circuit.'],
+        ],
+        lab:'aironet-mesh-ethernet-bridge',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/8-10/config-guide/b_cg810/connecting-mesh-aps.html',
+      },
+    ],
+    supporting:['Controller registration','Inspect the Cisco 3504 controller’s data and management connections. Compare AP registration evidence with client or camera service.','air-ct3504-k9'],
+  },
 ];
 
 export function buildNetworkMaps(deviceEntries) {

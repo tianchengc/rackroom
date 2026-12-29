@@ -6,7 +6,8 @@ export const useCases = [
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
-      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement'],
+      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
+      'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -28,7 +29,7 @@ export const useCases = [
   {
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
     description:'Configure APs and controllers, validate client VLANs and roaming, and troubleshoot mesh or radio behavior.',
-    areas:['Wireless','Wireless site operations'],
+    areas:['Wireless','Wireless site operations','Installed Aironet operations'],
     labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move'],
   },
   {
@@ -55,7 +56,7 @@ export const useCases = [
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
-      'catalyst6500-rspan-destination'],
+      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',

@@ -125,6 +125,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-aironet',
+    title:'Installed Aironet operations',
+    objective:'Trace the flexible radio, the active sensor’s reporting connection, and the wired client path through an outdoor mesh.',
+    steps:[
+      ['Restore a 2.4 GHz WLAN while preserving the dedicated 5 GHz radio','Aironet 3802I','air-ap3802i','aironet-flex-radio-recovery'],
+      ['Recover wired sensor reporting and collect a fresh WLAN test','Aironet 1800s Active Sensor','air-ap1800s','aironet-active-sensor-backhaul'],
+      ['Restore an outdoor camera path through an existing mesh','Aironet 1562E','air-ap1562e','aironet-mesh-ethernet-bridge'],
+    ],
+  },
+  {
     id:'data-center',
     title:'Data-center fabrics',
     objective:'Follow server connectivity into the fabric, then verify reachability when a link or route changes.',
