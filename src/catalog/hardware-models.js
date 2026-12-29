@@ -64,6 +64,9 @@ import { aironetIndoorModels } from './hardware-aironet-indoor.js';
 import { aironetOutdoorModels } from './hardware-aironet-outdoor.js';
 import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
 import { merakiCampusSwitchModels } from './hardware-meraki-campus-switches.js';
+import { merakiInstalledAccessModels } from './hardware-meraki-installed-access.js';
+import { merakiInstalledAggregationModels } from './hardware-meraki-installed-aggregation.js';
+import { merakiMs355Models } from './hardware-meraki-ms355.js';
 import { merakiCatalystHardwareModels } from './hardware-meraki-catalyst.js';
 import { merakiMtModels } from './hardware-meraki-mt.js';
 import { merakiMvModels } from './hardware-meraki-mv.js';
@@ -517,6 +520,9 @@ export const hardwareModels = [
   ...roomExpansionModels,
   ...merakiSwitchHardwareModels,
   ...merakiCampusSwitchModels,
+  ...merakiInstalledAccessModels,
+  ...merakiInstalledAggregationModels,
+  ...merakiMs355Models,
   ...merakiCatalystHardwareModels,
   ...merakiEdgeHardwareModels,
   ...merakiCellularHardwareModels,

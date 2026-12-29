@@ -473,6 +473,10 @@ const relatedProducts = [
     'nexus7000-modules':'Nexus 7000 and 7700 · I/O, supervisor, and fabric modules',
   },
   {ms130:'MS130 · Cloud-managed site access',ms150:'MS150 · Access and physical stacking',ms350:'MS350 · Installed stackable access'},
+  {ms210:'MS210 · Gigabit uplinks and physical stacking',ms225:'MS225 · 10 GbE uplinks and physical stacking',
+    ms250:'MS250 · Routed access and redundant power',ms355:'MS355 · Multigigabit access and 100G stack links'},
+  {ms410:'MS410 · Dedicated stack ports',ms420:'MS420 · Flexible SFP+ stacking',
+    ms425:'MS425 · Flexible SFP+ or QSFP+ stacking',ms450:'MS450 · 100 GbE aggregation and dedicated stacking'},
   {
     c9300:'Catalyst 9300 · Base hardware exhibits',
     'meraki-catalyst-9300':'Catalyst 9300-M · Modular uplinks',

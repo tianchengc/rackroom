@@ -7,6 +7,7 @@ export const officialSeriesIndex = 'https://www.cisco.com/c/en/us/products/a-to-
 const cisco = 'https://www.cisco.com';
 const products = cisco + '/site/us/en/products';
 const meraki = 'https://meraki.cisco.com/products';
+const merakiSwitchDocs = 'https://documentation.meraki.com/Switching/MS_-_Switches';
 const source = (path) => path.startsWith('https:') ? path : products + path;
 
 const access = ['Workstation or AP', 'Access switch', 'Distribution switch', 'Application'];
@@ -72,6 +73,16 @@ const lteSoftware = new Set([
   'support-wireless-ultra-cloud-core-serving-gateway-function',
   'support-wireless-virtual-packet-core',
 ]);
+
+function installedMerakiSwitch(series, purpose, forwardingPath, interfaces, reference) {
+  const id = series.toLowerCase();
+  return {id,name:`Meraki ${series} Series`,variant:'switch',purpose,path:forwardingPath,interfaces,
+    source:reference ?? `${merakiSwitchDocs}/Install_and_Get_Started/Installation_Guides/${series}_Series_Installation_Guide`};
+}
+
+const merakiLocalStatus = service('Local management','Dedicated RJ-45','Connect a laptop to the Local Status Page. The switch checks in with Dashboard through its configured management network.');
+const merakiPhysicalStack = service('Physical stacking','Dedicated rear switch-stack ports','Use a supported cable and confirm model compatibility and both neighbor links in Dashboard.');
+const merakiFlexibleStack = service('Flexible stacking','Selected front Ethernet cages','Use a matching supported link of at least 10 Gb/s on both ends. Download the assigned stack role before patching and retain a documented external uplink.');
 
 export const domains = [
   domain('campus','Campus & branch','Connect employees, offices, and WAN services.', [
@@ -292,6 +303,26 @@ export const domains = [
         purpose:'Operate a cloud-managed installed campus switch. Compare the models’ copper and multigigabit ports, uplinks, stack connections, and replaceable power supplies.',
         source:'https://documentation.meraki.com/Switching/MS_-_Switches/Product_Information/Overviews_and_Datasheets/MS350_Datasheet',
         path:['Access client or phone','Effective access and voice VLANs','MS350 uplink','Campus LAN and voice services']},
+    ]),
+    family('meraki-installed-access','Installed Meraki access','Cloud-managed edge ports, PoE, and physical stacks','switch','access',access,meraki+'/switches/',[
+      installedMerakiSwitch('MS210','Operate a Gigabit access switch with 1 GbE SFP uplinks. The MS210 and MS225 can share a physical stack.',access,
+        [copper,service('Network uplinks','1 GbE SFP','Match the upstream optic and link speed to the installed MS210.'),merakiPhysicalStack,merakiLocalStatus]),
+      installedMerakiSwitch('MS225','Connect powered and self-powered clients and use 10 GbE SFP+ uplinks to distribution. Verify the exact member model when replacing an installed MS210/MS225 stack member.',access,
+        [copper,optic,merakiPhysicalStack,merakiLocalStatus]),
+      installedMerakiSwitch('MS250','Connect campus endpoints on a Layer 3-capable Meraki access switch with redundant power options.',access,
+        [copper,optic,merakiPhysicalStack,power]),
+      installedMerakiSwitch('MS355','Connect high-speed access points and standard Ethernet clients. Compare the multigigabit port counts, 40 GbE uplinks, and independent 100G stack ports.',access,
+        [service('Edge ports','1 GbE and up to 10 GbE RJ-45','Match AP data speed and power to the selected model and port bank.'),optic,merakiPhysicalStack,power]),
+    ]),
+    family('meraki-installed-aggregation','Installed Meraki aggregation','Optical distribution and core switching','switch','aggregation',campus,meraki+'/switches/',[
+      installedMerakiSwitch('MS410','Aggregate access closets with SFP downlinks, SFP+ uplinks, and a dedicated physical stack.',campus,
+        [optic,merakiPhysicalStack,merakiLocalStatus,power]),
+      installedMerakiSwitch('MS420','Aggregate optical LANs with 10 GbE SFP+ ports. Use selected front SFP+ ports for flexible stacking where the design requires it.',campus,
+        [optic,merakiFlexibleStack,merakiLocalStatus,power], 'https://meraki.cisco.com/lib/pdf/meraki_datasheet_ms420.pdf'),
+      installedMerakiSwitch('MS425','Aggregate 10 GbE access links and connect to the core on an approved uplink. Front SFP+ or QSFP+ cages can serve as flexible stack ports.',campus,
+        [optic,merakiFlexibleStack,merakiLocalStatus,power]),
+      installedMerakiSwitch('MS450','Aggregate 40 and 100 GbE circuits and retain distinct rear physical stack links between MS450 members.',campus,
+        [optic,merakiPhysicalStack,merakiLocalStatus,power]),
     ]),
     family('catalyst-cloud-switching','Cloud-managed Catalyst switching','Catalyst access hardware and Cloud Management with IOS XE','switch','access',access,
       'https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Product_Information/Overviews_and_Datasheets/Cloud_Management_with_IOS_XE_Overview',[
