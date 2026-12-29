@@ -1419,6 +1419,47 @@ const environments = [
     supporting:['Compare high-density fabric ports','Inspect the dedicated management and PIE connections on the Cisco 6000 64-port 800 GbE platform.','hf6100-64ed'],
   },
   {
+    name:'Installed Nexus 3000 operations',
+    track:['installed-nexus-3000','Installed Nexus 3000 operations learning path'],
+    flows:[
+      {
+        name:'Restore a four-lane 25 GbE host handoff',
+        story:'Trace a fanout from a physically present but removed socket to a supported cage in the current hardware template.',
+        nodes:[
+          ['Storage workers','Four 25 GbE adapters','Their four connections meet at one switch-side QSFP28 plug. Trace its local end first.'],
+          ['Nexus 3264C-E','Mixed 25/100 GbE hardware profile','Read the active template. Ports 1–24 can expose four 25 GbE lanes, while sockets 25–28 and 33–36 are removed.','n3k-c3264c-e'],
+          ['Reserved host-facing cage','Eth1/17 and its children','Connect the plug to the assigned cage and verify a new storage exchange for each child.','nexus3200'],
+          ['Replication service','Independent native 100 GbE uplink','Verify the original application transfer through Eth1/29 after the host change.'],
+        ],
+        lab:'nexus-3264c-breakout-template',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3000/hw/installation/guide/b_n3000_hardware_install_guide/b_n3000_hardware_install_guide_chapter_01.html',
+      },
+      {
+        name:'Qualify Warp forwarding before changing a switch',
+        story:'Compare the same Nexus model in two roles, then test the forwarding profile on a switch that meets its limits.',
+        nodes:[
+          ['Shared Nexus 3548-XL','Existing route count and ECMP','Inspect the projected route load and supported features before identifying a change target.','n3k-c3548p-xl'],
+          ['Isolated Nexus 3548-XL','Projected route, host, and MAC entries','Compare each table with the reduced capacity. Measure the original fixed-load replay.','nexus3500'],
+          ['Pilot startup and active profiles','Save and reload','Confirm the hardware mode came up after reload. Rerun the same replay and the separate production request.','n3k-c3548p-xl'],
+        ],
+        lab:'nexus-3548-warp-mode-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3548/106x/configuration/sys-mgmt/cisco-nexus-3548-switch-nx-os-system-management-configuration-guide-106x/m-configuring-traffic-forwarding-modes.html',
+      },
+      {
+        name:'Capture a live stream with Warp SPAN',
+        story:'Follow the original traffic and the separate monitoring copy from the same fixed ingress.',
+        nodes:[
+          ['Lab client','Fixed ingress Eth1/36','Start a fresh request and confirm the live endpoint responds.'],
+          ['Nexus 3548-XL','Assigned group 9, Eth1/33–35','Prepare all reserved group members as monitor ports, then verify the session’s ingress and destination list.','n3k-c3548p-xl'],
+          ['Analyzer','Independent cable and captured frames','Connect to the approved member of the group and compare the fresh capture marker with the original request.'],
+        ],
+        lab:'nexus-3548-warp-span',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus3548/105x/configuration/system-mgmt/cisco-nexus-3548-switch-nx-os-system-management-configuration-guide-105x/m-configuring-warp-span.html',
+      },
+    ],
+    supporting:['Compare the installed generations','Inspect dedicated and multiplexed uplinks on the 3100-V platform before planning a port migration.','nexus3100v'],
+  },
+  {
     name:'Advanced data-center fabrics',
     track:['advanced-fabric','Advanced data-center fabrics learning path'],
     flows:[

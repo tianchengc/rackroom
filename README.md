@@ -166,6 +166,8 @@ The [Fibre Channel storage track](outputs/labs.html#learning-paths/storage) cove
 
 The [installed Nexus operations track](outputs/labs.html#learning-paths/installed-nexus) covers restoring a fabric extender by moving its parent-side fiber, recovering Fibre Channel over Ethernet on a working server trunk, and moving a pilot fiber to an unused hardware port group before assigning it to a virtual device context. The device guide maps each workflow from the physical connection to the application or storage check.
 
+The [installed Nexus 3000 operations track](outputs/labs.html#learning-paths/installed-nexus-3000) covers repatching a 25 GbE fanout into a supported cage while replication stays live, checking forwarding-table and feature limits before a 3548 pilot reload, and configuring the reserved Warp SPAN group before comparing a copied frame with a live client request.
+
 The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet handoff VLAN mapping, and separate verification of SyncE frequency and PTP phase.
 
 The [installed optical transport track](outputs/labs.html#learning-paths/installed-optical-transport) covers correcting a Gigabit ODU0 mapping on a shared OTU4 trunk, restoring an ONS 15454 supervisory receive path while protected Ethernet remains live, and commissioning a second ODU circuit that survives loss of the original duct. Follow the related network maps to connect each fault or change to its physical ports and current service checks.

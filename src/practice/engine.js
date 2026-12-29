@@ -194,6 +194,9 @@ import { nexus9800LineCardLab } from './nexus-9800-linecard-lab.js';
 import { hyperfabricSecondaryOnboardingLab } from './hyperfabric-secondary-onboarding-lab.js';
 import { hyperfabricAccessPortGroupLab } from './hyperfabric-access-port-group-lab.js';
 import { nexusN9100FanRecoveryLab } from './nexus-n9100-fan-recovery-lab.js';
+import { nexus3264cBreakoutLab } from './nexus-3264c-breakout-lab.js';
+import { nexus3548WarpModeLab } from './nexus-3548-warp-mode-lab.js';
+import { nexus3548WarpSpanLab } from './nexus-3548-warp-span-lab.js';
 import { catalyst9400SupervisorUplinkLab } from './catalyst9400-supervisor-uplink-lab.js';
 import { catalyst9400BtPowerLab } from './catalyst9400-bt-power-lab.js';
 import { catalyst9600DadRepairLab } from './catalyst9600-dad-repair-lab.js';
@@ -411,6 +414,9 @@ export const scenarios = [
   hyperfabricSecondaryOnboardingLab,
   hyperfabricAccessPortGroupLab,
   nexusN9100FanRecoveryLab,
+  nexus3264cBreakoutLab,
+  nexus3548WarpModeLab,
+  nexus3548WarpSpanLab,
   catalyst9400SupervisorUplinkLab,
   catalyst9400BtPowerLab,
   catalyst9600DadRepairLab,

@@ -420,6 +420,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-nexus-3000',
+    title:'Installed Nexus 3000 operations',
+    objective:'Read the active port template, qualify a forwarding mode against real capacity, and mirror a live stream to a separate analyzer.',
+    steps:[
+      ['Recover four 25 GbE children under the current port template','Nexus 3264C-E','n3k-c3264c-e','nexus-3264c-breakout-template'],
+      ['Size, activate, and verify Warp forwarding on an isolated pilot','Nexus 3548-XL','n3k-c3548p-xl','nexus-3548-warp-mode-pilot'],
+      ['Commission a Warp SPAN destination group and verify the capture','Nexus 3548-XL','n3k-c3548p-xl','nexus-3548-warp-span'],
+    ],
+  },
+  {
     id:'hyperfabric-and-n9100',
     title:'Hyperfabric and N9100 operations',
     objective:'Bring a secondary switch online, stage a scoped host-port change, and verify cooling and traffic on an in-service N9100.',

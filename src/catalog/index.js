@@ -63,6 +63,10 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  nexus3200:'nexus-3264c-breakout-template',
+  'n3k-c3264c-e':'nexus-3264c-breakout-template',
+  nexus3500:'nexus-3548-warp-mode-pilot',
+  'n3k-c3548p-xl':'nexus-3548-warp-span',
   nexus9100:'nexus-n9100-fan-recovery',
   'n9164e-ns4-o':'nexus-n9100-fan-recovery',
   'nexus-hyperfabric':'hyperfabric-secondary-100g',
