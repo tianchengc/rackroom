@@ -389,6 +389,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'integrated-branch-routing',
+    title:'Installed integrated branch routing',
+    objective:'Trace the branch attachment from the native or switched port to its gateway. Verify DSL packet size and inline power separately from application and call service.',
+    steps:[
+      ['Return a routed flex port to the intended customer LAN','Cisco C1111-8P','c1111-8p','isr1100-flex-lan-handoff'],
+      ['Measure the PPPoE path limit and verify a fresh HTTPS transfer','Cisco C1117-4P','c1117-4p','isr1100-dsl-pppoe-mtu'],
+      ['Restore inline power through a modular EtherSwitch port','Cisco 2911 EtherSwitch EHWIC','ehwic-4esg-p','isrg2-ehwic-poe-negotiation'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

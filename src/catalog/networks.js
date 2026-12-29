@@ -1955,6 +1955,49 @@ const environments = [
     supporting:['Duplex 400G comparison','Compare the FR4 module’s duplex LC connection and internally multiplexed wavelengths with the DR4 module’s parallel MPO and independent breakout lanes.','qdd-400g-fr4-s'],
   },
   {
+    name:'Installed integrated branch routing',
+    track:['integrated-branch-routing','Installed integrated branch routing track'],
+    flows:[
+      {
+        name:'Reclaim a routed flex port for the branch LAN',
+        story:'Follow a workstation from the patch panel to its VLAN gateway through an ISR with native routed WAN ports.',
+        nodes:[
+          ['Checkout workstation','Patch lead and client addressing','Move the lead to the designated port. Check its Ethernet link and see whether a DHCP lease arrives on VLAN 34.'],
+          ['Cisco C1111-8P','Integrated flex port and VLAN gateway','Inspect Gi0/1/6, which was left in routed mode after a pilot. Return it to switched access and use the existing gateway Vlan34.','c1111-8p'],
+          ['Native WAN handoff','Existing routed Ethernet','Follow the payment service route through GigabitEthernet0/0/0. Preserve the circuit while reclaiming the LAN port.'],
+          ['Payment simulator','Checkout and reference tests','Test a fresh checkout transaction from the recovered segment and repeat a transaction from the office PC.'],
+        ],
+        lab:'isr1100-flex-lan-handoff',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/guide/isr1100-sw-config/configuring_ethernet_switchports.html',
+      },
+      {
+        name:'Diagnose a DSL download that stalls at larger packet sizes',
+        story:'Trace packets from a branch workstation through VDSL2 and PPPoE to an HTTPS server, then compare the size limit with what the TCP sender uses.',
+        nodes:[
+          ['Cisco C1117-4P','LAN gateway, DSL modem, and PPPoE client','Read the VDSL2 state and Dialer1 MTU. The approved TCP adjustment belongs on the catalog LAN’s routed interface.','c1117-4p'],
+          ['DSL access multiplexer','Copper and Packet Transfer Mode','The DSL line carries Ethernet traffic from the branch modem. Verify sync before attributing an IP or application problem to the copper pair.'],
+          ['Broadband network gateway','PPPoE termination and IP path','Confirm the active session and probe the path at the measured size limit. Preserve the established provider session.'],
+          ['Catalog application','Fresh TCP capture and complete download','Compare the offered maximum segment size with the observed IP budget. Verify a complete transfer over a new connection.'],
+        ],
+        lab:'isr1100-dsl-pppoe-mtu',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/access/isr1100/software/configuration/guide/isr1100-sw-config/m_configuring_adsl_vdsl.html',
+      },
+      {
+        name:'Restore handset power through an ISR G2 expansion card',
+        story:'Trace the phone through the correct EtherSwitch module and then verify both inline power and end-to-end calling.',
+        nodes:[
+          ['Counter handset','Physical patch and powered device','Identify the copper lead and follow it to the slot and port that can power the handset.'],
+          ['EHWIC-4ESG-P','PoE-capable switchport and negotiation','Compare the reference port to the target and check the target speed, duplex, and inline power state.','ehwic-4esg-p'],
+          ['Cisco 2911','Compatible power supply and routed services','Confirm the card and PoE supply from inventory. The router’s native Ethernet interfaces have a different role from the EHWIC switchports.','cisco2911-k9'],
+          ['Call control','Registration and two-way media','Place fresh calls on both handsets after power returns. Verify the separate branch application stays in service.'],
+        ],
+        lab:'isrg2-ehwic-poe-negotiation',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/access/interfaces/software/feature/guide/geshwic_cfg.html',
+      },
+    ],
+    supporting:['Branch equipment refresh','Compare the ISR G2’s EHWIC and service module bays with the ISR 4000 generation’s native interfaces and module positions.','isr4331'],
+  },
+  {
     name:'Installed WAN edge operations',
     track:['installed-wan-edge','Installed WAN edge operations track'],
     flows:[

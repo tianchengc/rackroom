@@ -22,6 +22,8 @@ The installed WAN guides cover nine [ISR 4000 chassis](outputs/device-guide.html
 
 The integrated branch guide pairs [ISR 1100](outputs/device-guide.html#isr1100) Ethernet, DSL, and wireless WAN variants with the installed [1900](outputs/device-guide.html#isr1900), [2900](outputs/device-guide.html#isr2900), and [3900](outputs/device-guide.html#isr3900) ISR G2 families. Compare built-in switch ports, native routed ports, and [replaceable interface and service modules](outputs/device-guide.html#isrg2-modules) to identify the attachment behind each branch circuit.
 
+The [installed integrated branch routing track](outputs/labs.html#learning-paths/integrated-branch-routing) pairs three tickets with those device and network views. Reclaim a routed flex port for checkout, diagnose a large HTTPS transfer failure on a working DSL and PPPoE circuit, and recover PoE and calls on an ISR G2 EtherSwitch port.
+
 The MDS 9100, 9200 and 9300 guides cover ten fabric switches from Cisco's recommended-release table. The Firepower 1000 and Secure Firewall 1200, 3100 and 4200 guides cover 19 appliances. Compare native Fibre Channel and Ethernet storage links, and distinguish firewall data ports from dedicated management.
 
 The firewall operations guides add 30 exhibits for the Secure Firewall 200 and 6100, Firepower 9300 chassis and modules, and six Firewall Management Center appliances. Compare dedicated management with production ports, trace how FXOS assigns chassis interfaces to a security module, and inspect the optical or copper primary management port on different FMC generations.

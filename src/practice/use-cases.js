@@ -7,18 +7,19 @@ export const useCases = [
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
-      'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge'],
+      'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
     areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed access stack operations'],
+    labs:['isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
   },
   {
     id:'route-and-forward', title:'Route traffic between networks',
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
-    labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export'],
+    labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -48,7 +49,7 @@ export const useCases = [
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
     areas:['Network services','Collaboration and voice','Voice edge and contact center'],
-    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer'],
+    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation'],
   },
   {
     id:'assurance-and-triage', title:'Investigate with telemetry',
