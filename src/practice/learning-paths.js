@@ -25,8 +25,19 @@ export const learningPaths = [
     objective:'Follow server connectivity into the fabric, then verify reachability when a link or route changes.',
     steps:[
       ['Host data and management paths','UCS C220 rack server','ucs-c220','ucs-imc-dedicated'],
+      ['Independent UCS chassis fabrics','UCS X9508 chassis','ucs-x9508','ucs-x9508-fabric-b'],
       ['Redundant Nexus attachment','Nexus 9300 switch','nexus9300','vpc-peer-link-drill'],
       ['Layer 3 routes between sites and workloads','Nexus 9300 fabric switch','nexus9300','evpn-type5-export'],
+    ],
+  },
+  {
+    id:'storage',
+    title:'Fibre Channel storage',
+    objective:'Verify redundant host paths, isolate a faulty fabric link, and keep storage responsive through a maintenance window.',
+    steps:[
+      ['Host multipathing and zoning','Cisco MDS 9100 switch','mds9100','san-fabric-failover'],
+      ['Inter-switch trunk and member health','Cisco MDS 9300 switch','mds9300','mds-isl-credit-loss-repair'],
+      ['Director maintenance and restoration','Cisco MDS 9700 director','mds9700','mds-director-maintenance-drain'],
     ],
   },
   {

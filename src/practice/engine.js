@@ -19,6 +19,8 @@ import { collaborationLabs } from './collaboration-labs.js';
 import { merakiSizing } from './meraki-sizing.js';
 import { merakiSwitchStaging } from './meraki-switch-staging.js';
 import { merakiLabs } from './meraki-labs.js';
+import { storageChangeLabs } from './storage-change-labs.js';
+import { ucsXFabricLab } from './ucs-x-fabric-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -47,6 +49,8 @@ export const scenarios = [
   merakiSwitchStaging,
   ...merakiLabs,
   merakiSizing,
+  ...storageChangeLabs,
+  ucsXFabricLab,
 ];
 
 function diagnosticResult(definition, state, history) {
