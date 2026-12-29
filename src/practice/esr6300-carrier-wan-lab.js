@@ -55,7 +55,7 @@ export const esr6300CarrierWanLab = lab({
   ],
   nodes:[
     node('logger','CABINET LOGGER','Source of a fresh HTTPS telemetry submission over its onboard LAN'),
-    node('router','CABINET-ESR','ESR6300 board · routed combo WANs and switched LAN','esr6300'),
+    node('router','CABINET-ESR','ESR6300 board · routed combo WANs and switched LAN','esr-6300-con-k9'),
     node('carrier','HOST CARRIER','Cabinet vendor’s two optical cages and paired copper connections'),
     node('plant','PLANT COLLECTOR','Approved optical handoff and production telemetry endpoint'),
     node('bench','BENCH HANDOFF','Temporary isolated copper peer on the production logical WAN'),

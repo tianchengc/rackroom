@@ -558,9 +558,11 @@ export const domains = [
       ['Recovery access','Board-level console','Use the carrier-specific cable and pinout for management or local recovery.'],
       ['Board power','Host DC feed','The host or carrier board provides power. Check system constraints and cooling requirements before integration.'],
     ],['Embedded endpoint','Switch module','Carrier or network uplink','Industrial system'],cisco+'/c/en/us/products/collateral/switches/catalyst-ess9300-embedded-series/datasheet-c78-744825.html',[
-      ['ess3300','Embedded Services 3300 Series','Add embedded Gigabit Ethernet switching to a custom equipment enclosure. The integrator decides how to present the interfaces to the rest of the product.'],
-      ['ess9300','Catalyst ESS9300 Embedded Series','Build higher-speed switching into a rugged system using a supported board and carrier arrangement. Identify which interfaces are internal and which leave the enclosure.'],
-      ['ess9300xmc','ESS9300 XMC+ module','Recognize an ESS9300 form factor intended for a compatible carrier system. Validate the actual exported optical, copper, and management connections.'],
+      {id:'ess3300',name:'Embedded Services 3300 Series',purpose:'Connect equipment through an embedded switch. The main board offers eight Gigabit Ethernet links and two high-speed links. An optional 16-port expansion board adds carrier connections.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/embedded-service-3000-series-switches/embedded-services-3300-series-ds.html',
+        path:['Equipment endpoint','Carrier connector','Main or expansion board interface','Industrial network']},
+      ['ess9300','Catalyst ESS9300 Embedded Series','Use a custom-carrier board for up to ten 1/10 GbE links, with a console and an optional dedicated management connection exported by the carrier.'],
+      ['ess9300xmc','ESS9300 XMC+ module','Use the partner VPX carrier for switched copper, electrical backplane links, and rear optical paths. Plan local and remote management around the interfaces that build exposes.'],
     ]),
     family('embedded-routing','Cisco embedded routing','Board-level routing for rugged systems','embedded',[
       ['Switched LAN','Carrier-board Ethernet','Connect onboard endpoints to the module’s switched interfaces.'],
@@ -568,7 +570,9 @@ export const domains = [
       ['Management','Embedded console','Use the host system’s exposed console and supported management interfaces.'],
       ['Board power','Host DC feed','Power and cooling are part of the integrator’s system design.'],
     ],['Onboard endpoint','Embedded router','External WAN','Operations system'],'/networking/sdwan-routers/6300-embedded-series-router/index.html',[
-      ['esr6300','ESR6300 Embedded Series Router','Add a Cisco IOS XE router to a purpose-built system. Trace the switched LAN, routed WAN, and carrier connections separately.'],
+      {id:'esr6300',name:'ESR6300 Embedded Series Router',purpose:'Connect onboard LAN devices to a remote network through an IOS XE board. Follow Ethernet from the carrier through the switched LAN and one of two routed combo WAN interfaces.',
+        source:'https://www.cisco.com/c/en/us/td/docs/routers/embedded/6300/hardware/tech-guide/b-cisco-embedded-service-6300-series-router-hardware-technical-guide/m-product-overview.html',
+        path:['Onboard endpoint','Carrier LAN connection','ESR6300 routed WAN','Selected external copper or fiber handoff','Operations system']},
     ]),
     family('ir','Cisco industrial routers','Remote and mobile industrial routing','rugged','industrialRouter',['Remote machine','Industrial router','Cellular or wired WAN','Operations center'],cisco+'/c/en/us/products/collateral/networking/industrial-routers-gateways/industrial-router-portfolio-aag.html',[
       ['ir1000','IR1000 Rugged Secure Routers','Connect a compact field cabinet using a small rugged router. Identify the available wired or cellular handoffs on the chosen model.'],

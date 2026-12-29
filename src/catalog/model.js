@@ -639,6 +639,69 @@ const deviceSideNormals = {
   front:[0,0,1], rear:[0,0,-1], left:[-1,0,0], right:[1,0,0], top:[0,1,0], bottom:[0,-1,0],
 };
 
+function embeddedBoardDevice(device,board) {
+  const pcb = 0x286452;
+  const boardScale = .023;
+  const mainDepth = board.depthMm*boardScale;
+  const layers = [
+    {name:'main',spec:board,y:0,z:board.expansion ? mainDepth*.44 : 0},
+  ];
+  if (board.expansion) {
+    layers.push({name:'expansion',spec:board.expansion,y:.32,z:-mainDepth*.59});
+  }
+  const positions = new Array(board.features.length);
+  const forward = new T.Vector3(0,0,1);
+  for (const layer of layers) {
+    const width = layer.spec.widthMm*boardScale;
+    const depth = layer.spec.depthMm*boardScale;
+    const deck = new T.Group();
+    deck.position.set(0,layer.y,layer.z);
+    device.add(deck);
+    piece(deck,[width,.065,depth],[0,0,0],pcb);
+    for (const x of [-.43,.43]) {
+      for (const z of [-.43,.43]) {
+        piece(deck,[.068,.012],[x*width,.036,z*depth],colors.metal,18);
+        piece(deck,[.039,.016],[x*width,.042,z*depth],colors.dark,16);
+      }
+    }
+    piece(deck,[width*.20,.047,depth*.22],[0,.057,0],colors.dark);
+    for (const z of [-.24,.24]) {
+      piece(deck,[width*.16,.038,depth*.12],[width*.21,.051,depth*z],colors.frame);
+      piece(deck,[width*.11,.032,depth*.13],[-width*.28,.049,depth*z],colors.dark);
+    }
+    for (let lane=0;lane<5;lane++) {
+      piece(deck,[width*.26,.004,.012],[-width*.17,.036,depth*(lane-2)*.035],0x98a96a);
+    }
+    board.features.forEach(({board:target='main',kind,side='top',x=0,z=0,width:span=.26,depth:reach=.16},index) => {
+      if (target!==layer.name) return;
+      const outward = new T.Vector3(...deviceSideNormals[side]);
+      const position = new T.Vector3(x*width*.46,0,z*depth*.46);
+      if (outward.y) position.y = outward.y*.035;
+      if (outward.x) position.x = outward.x*width*.5;
+      if (outward.z) position.z = outward.z*depth*.5;
+      const w = width*span;
+      const d = depth*reach;
+      if (kind==='thermal') {
+        const contact = position.clone().addScaledVector(outward,.075);
+        piece(deck,[w,.14,d],contact.toArray(),colors.metal);
+      } else if (kind!=='signal') {
+        const part = new T.Group();
+        part.position.copy(position);
+        part.quaternion.setFromUnitVectors(forward,outward);
+        deck.add(part);
+        if (kind==='connector') {
+          piece(part,[w,d,.090],[0,0,.050],colors.dark);
+          for (const y of [-d*.24,d*.24]) piece(part,[w*.84,.015,.027],[0,y,.101],colors.metal);
+        } else {
+          piece(part,[.069,.031],[0,0,.024],colors.frame,16).rotation.x = Math.PI/2;
+        }
+      }
+      positions[index] = position.add(deck.position).addScaledVector(outward,kind==='thermal' ? .20 : .15).toArray();
+    });
+  }
+  return positions;
+}
+
 function accessPointSize({widthInches,depthInches,heightInches}) {
   return [widthInches*.32,heightInches*.32,depthInches*.32];
 }
@@ -976,6 +1039,7 @@ export function createDeviceModel(container, onInspect, onView) {
   let chassis;
   let faceplate;
   let accessPoint;
+  let embedded;
   let opticalModule;
   let deskPhone;
   let cable;
@@ -1000,6 +1064,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const sensor = layout==='sensor' && plateSize;
     const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
       : phoneSize ? Math.max(.69,phoneSize[0]/3.85,phoneSize[2]/3.85)
+      : embedded ? Math.max(.69,embedded.widthMm/146,embedded.depthMm/(embedded.expansion ? 87 : 122))
       : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
       : opticalModule ? .82
       : sensor ? Math.max(.36,plateSize[0]/3.15,plateSize[1]/2.7,plateSize[2]/2.75)
@@ -1011,12 +1076,12 @@ export function createDeviceModel(container, onInspect, onView) {
     const front = deskPhone ? [2.5,4.1,5.6]
       : faceplate?.mounting ? [1.7,1.5,5.8] : [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
-    const profile = accessPoint || deskPhone ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
+    const profile = embedded ? [.8,5.9,2.85] : accessPoint || deskPhone ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
     const bottom = [1.25,-5.25,2.5];
     const right = sensor ? [4.9,1.3,3.8] : [6.1,1.3,2];
     const left = [-right[0],right[1],right[2]];
     camera.position.fromArray({front,rear,profile,bottom,left,right}[side]).multiplyScalar(distance);
-    controls.target.set(0,accessPoint || deskPhone || sensor ? 0 : -.10,0);
+    controls.target.set(0,accessPoint || deskPhone || embedded || sensor ? 0 : -.10,0);
     controls.minDistance = sensor ? 1.25 : 2.7;
     controls.maxDistance = Math.max(chassis || faceplate ? 21 : 13,camera.position.distanceTo(controls.target)*1.45);
     camera.far = Math.max(50,controls.maxDistance+15);
@@ -1037,10 +1102,11 @@ export function createDeviceModel(container, onInspect, onView) {
     chassis=entry.panel?.chassis;
     faceplate=entry.panel?.faceplate;
     accessPoint=entry.panel?.accessPoint;
+    embedded=entry.panel?.embedded;
     opticalModule=entry.panel?.opticalModule;
     deskPhone=entry.panel?.deskPhone;
     const bottomPorts = faceplate?.banks.some(bank=>bank.side==='bottom');
-    const underside = accessPoint || deskPhone || bottomPorts;
+    const underside = accessPoint || deskPhone || embedded || bottomPorts;
     undersideLight.visible = Boolean(underside);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
       : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : opticalModule ? -.28 : -1.23;
@@ -1048,6 +1114,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
       : deskPhone ? deskPhoneDevice(model,deskPhone)
       : opticalModule ? opticalModuleDevice(model,opticalModule)
+      : embedded ? embeddedBoardDevice(model,embedded)
       : faceplate ? faceplateDevice(model,faceplate,layerParts)
       : rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
@@ -1058,13 +1125,14 @@ export function createDeviceModel(container, onInspect, onView) {
         marker.scale.setScalar(bank?.markerScale ?? Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
         marker.visible = !bank?.layer;
       }
-      if (accessPoint || deskPhone || opticalModule) marker.scale.setScalar(.67);
+      if (accessPoint || deskPhone || opticalModule || embedded) marker.scale.setScalar(.67);
       marker.userData.index = index;
       markers.push(marker);
       markerLayer.add(marker);
     });
     grid.visible = !underside && layout!=='sensor' && !logicalForms.has(layout);
-    pose(accessPoint ? 'profile' : faceplate?.banks[0]?.side==='bottom' ? 'bottom' : 'front');
+    const firstConnectionSide = embedded?.features[0]?.side ?? faceplate?.banks[0]?.side;
+    pose(firstConnectionSide==='bottom' ? 'bottom' : accessPoint || embedded ? 'profile' : 'front');
   }
   function select(index, reframe = false) {
     const activeLayer = faceplate?.banks[index]?.layer;
@@ -1082,12 +1150,12 @@ export function createDeviceModel(container, onInspect, onView) {
     const marker = markers[index];
     if (!marker) return;
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
-    const feature = (accessPoint ?? deskPhone)?.features[index];
+    const feature = (accessPoint ?? deskPhone ?? embedded)?.features[index];
     const bank = faceplate?.banks[index];
-    const canPatch = opticalModule ? index<opticalModule.ports
+    const canPatch = !embedded && (opticalModule ? index<opticalModule.ports
       : feature ? !['radio','mount','display','nfc','power-plug','button','disabled'].includes(feature.kind)
       : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland','disabled'].includes(bank?.role) &&
-      !passiveForms.has(layout) && (bank || !endpoint || index===0);
+      !passiveForms.has(layout) && (bank || !endpoint || index===0));
     if (canPatch) {
       const start = marker.position.clone();
       const side = feature?.side ?? bank?.side ?? (start.z < 0 ? 'rear' : 'front');

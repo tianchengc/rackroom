@@ -13,8 +13,8 @@ export const ess9300CarrierManagementLab = lab({
     'Use the reviewed VLAN 92 management profile. It sets 192.0.2.19/24 and permits the approved jump host. Leave the optical inspection VLAN 220 and its links in service.',
   ],
   nodes:[
-    node('old','PREVIOUS 10X BOARD','Custom-form-factor ESS9300 with an exported management port','ess9300'),
-    node('switch','XMC+ ESS9300','Replacement on the VPX3-623 carrier','ess9300xmc'),
+    node('old','PREVIOUS 10X BOARD','Custom-form-factor ESS9300 with an exported management port','ess-9300-10x-e'),
+    node('switch','XMC+ ESS9300','Replacement on the VPX3-623 carrier','ess-9300-8x16t-w-a'),
     node('console','LOCAL SERVICE CONSOLE','Local serial access provided by this enclosure’s carrier'),
     node('admin','OPS JUMP HOST','Approved operator source on management VLAN 92'),
     node('camera','INSPECTION SOURCE','Sends an image sample over the rear optical workload path'),

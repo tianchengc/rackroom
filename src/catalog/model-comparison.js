@@ -3,6 +3,11 @@ import { createDeviceModel } from './model.js';
 function sizeFor({panel}) {
   const enclosure = panel?.accessPoint ?? panel?.deskPhone;
   if (enclosure) return [enclosure.widthInches,enclosure.depthInches,enclosure.heightInches].join(' × ') + ' in (W × D × H)';
+  if (panel?.embedded) {
+    const {widthMm,depthMm,expansion} = panel.embedded;
+    const footprint = widthMm + ' × ' + depthMm + ' mm';
+    return expansion ? footprint + ' main board · ' + expansion.widthMm + ' × ' + expansion.depthMm + ' mm expansion' : footprint + ' (W × D)';
+  }
   const faceplate = panel?.faceplate;
   if (faceplate) {
     const {rackUnits,widthInches,depthInches,heightInches,mounting} = faceplate;
@@ -103,8 +108,8 @@ export function mountModelComparison(details) {
     views.hidden = !cards.some(card=>card.hasView());
     const panels = selected.map(id=>variants.get(id)?.panel);
     const showsUnderside = panel => panel?.deskPhone || panel?.faceplate?.banks.some(bank=>bank.side==='bottom');
-    mountSide.hidden = !panels.every(panel=>panel?.accessPoint || showsUnderside(panel));
-    mountSide.textContent = panels.every(showsUnderside) ? 'Underside' : 'Mounting side';
+    mountSide.hidden = !panels.every(panel=>panel?.accessPoint || panel?.embedded || showsUnderside(panel));
+    mountSide.textContent = panels.every(panel=>panel?.embedded || showsUnderside(panel)) ? 'Underside' : 'Mounting side';
   }
 
   details.addEventListener('toggle',render);

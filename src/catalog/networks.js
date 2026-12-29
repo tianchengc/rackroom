@@ -1631,6 +1631,50 @@ const environments = [
     lab:'room-navigator-turnup',
   },
   {
+    name:'Embedded system networking',
+    track:['embedded-systems','Embedded system networking track'],
+    flows:[
+      {
+        name:'Trace an expansion-board Ethernet jack',
+        story:'Follow a packaging scanner from the enclosure jack through the carrier and expansion board to the plant network.',
+        nodes:[
+          ['Barcode reader','External Ethernet lead','Check the enclosure label against its carrier map before assuming the printed jack number matches an IOS XE port.'],
+          ['ESS3300 expansion board','J2 network interface','The carrier forwards the external jack’s Ethernet signals to one of the expansion board interfaces. Read the port status and learned MAC to verify the mapping.','ess-3300-16t-con'],
+          ['ESS3300 assembly','Expansion J1 to main-board J2','Four QSGMII lanes carry the expansion traffic to the main switch through the carrier. The switch then forwards the scanner VLAN over its plant uplink.','ess-3300-24t-con-e'],
+          ['Plant access switch','Optical trunk','Carries the scanner VLAN and the independent console VLAN. Verify a fresh request on each path after the attachment change.','ie3300'],
+          ['Scan collector','New scan event','A fresh barcode and acknowledgement confirm that traffic traversed the correct network end to end.'],
+        ],
+        lab:'ess3300-expansion-handoff',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/embedded/ess3300/hardware/b-cisco-embedded-services-3300-series-switches-hardware-technical-guide/m-interface-connectors.html',
+      },
+      {
+        name:'Turn up the optical side of a combo WAN',
+        story:'Trace a telemetry submission from the cabinet’s switched LAN to its routed optical WAN and the collector.',
+        nodes:[
+          ['Cabinet logger','Onboard switched Ethernet','Sends a telemetry request through a carrier LAN connection to the router’s internal switched ports.'],
+          ['ESR6300','J1, switched LAN, and routed WAN','The carrier’s electrical and SFP paths each lead to a logical WAN. Confirm the interface that owns the plant address and select the approved medium.','esr-6300-con-k9'],
+          ['Host carrier','SFP cage for the selected WAN','Trace the fiber to the cage paired with Gi0/0/0. Confirm the active medium independently of the existing copper maintenance circuit on Gi0/0/1.'],
+          ['Plant collector','Fresh bidirectional application check','Confirm the new sample and its response traverse the designated optical circuit. Verify maintenance in a separate session over the second WAN.'],
+        ],
+        lab:'esr6300-carrier-wan',
+        reference:'https://www.cisco.com/c/en/us/td/docs/IIOT/routers/embedded/6300/software/config/b_ESR6300_config/b_ESR6300_config_chapter_011000.html',
+      },
+      {
+        name:'Recover management on an XMC+ carrier',
+        story:'Compare the management connections of two ESS9300 designs and trace an authorized session after the migration.',
+        nodes:[
+          ['Previous ESS9300','Dedicated management through the custom carrier','This build exported the board’s optional GigabitEthernet0/0 interface to a dedicated external jack.','ess-9300-10x-e'],
+          ['Operations jump host','Isolated management VLAN','Connects to the new switch address through the approved carrier Ethernet jack and the site operations network.'],
+          ['ESS9300 XMC+','Carrier copper port and management SVI','Use the supported switched copper path and the operations VLAN interface on this variant. Its enclosure also presents separate rear optical paths for production.','ess-9300-8x16t-w-a'],
+          ['Review service','Independent optical workload','Verify a fresh workload record and check that a host in the production VLAN lacks access to the management listener.'],
+        ],
+        lab:'ess9300-carrier-management',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/embedded/ess9300/config/b-cisco-embedded-service-9300-series-switches-configuration-guide/m-ESS9300-overview.html',
+      },
+    ],
+    supporting:['Enclosure cooling','Compare the bare ESR6300 board with the factory cooling plate version. Both use the same J1 carrier connector. The thermal implementation depends on the installed board and enclosure.','esr-6300-ncp-k9'],
+  },
+  {
     name:'Wireless site operations',
     track:['wireless-site-operations','Wireless site operations track'],
     flows:[

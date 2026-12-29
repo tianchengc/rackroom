@@ -21,6 +21,10 @@ byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 const productPractice = {
+  ess3300:'ess3300-expansion-handoff',
+  ess9300:'ess9300-carrier-management',
+  ess9300xmc:'ess9300-carrier-management',
+  esr6300:'esr6300-carrier-wan',
   'meraki-mr':'meraki-ap-vlan-handoff',
   'meraki-mr-outdoor':'meraki-mesh-gateway-recovery',
   'mr44-hw':'meraki-rf-width-override',
@@ -174,6 +178,7 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {ess3300:'ESS3300 · Embedded switching and expansion',ess9300:'ESS9300 · Custom-carrier optical switching',ess9300xmc:'ESS9300 XMC+ · VPX carrier switching',esr6300:'ESR6300 · Embedded routing'},
   {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
   {'business-ap100':'Cisco Business Wireless · Wired access points','business-mesh':'Cisco Business Wireless · Mesh extenders'},
   {secure8100:'8100 Secure · Enterprise edge',cisco8100xr:'Cisco 8100 · Provider IOS XR'},
@@ -487,15 +492,17 @@ export function mountCatalog(root) {
     }));
     ui.relatedProducts.hidden = !ui.relatedProducts.childElementCount;
     const accessPoint = current.panel?.accessPoint;
+    const embedded = current.panel?.embedded;
     const deskPhone = current.panel?.deskPhone;
-    const ports = deskPhone?.features ?? current.panel?.faceplate?.banks ?? [];
+    const ports = (deskPhone ?? embedded)?.features ?? current.panel?.faceplate?.banks ?? [];
     const bottomPorts = ports.some(port=>port.side==='bottom');
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
-    ui.mountView.textContent = deskPhone || bottomPorts ? 'Underside' : 'Mounting side';
-    ui.mountView.hidden = !accessPoint && !deskPhone && !bottomPorts;
+    ui.mountView.textContent = deskPhone || embedded || bottomPorts ? 'Underside' : 'Mounting side';
+    ui.mountView.hidden = !accessPoint && !deskPhone && !embedded && !bottomPorts;
     ui.sideView.hidden = !ports.some(port=>port.side==='right');
     ui.leftView.hidden = !ports.some(port=>port.side==='left');
     ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
+      : embedded ? (embedded.expansion ? 'Exploded board view · Drag to rotate' : 'Board and carrier connections · Drag to rotate')
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
       : current.panel?.opticalModule ? 'Host and optical connections · Drag to rotate'
@@ -525,7 +532,7 @@ export function mountCatalog(root) {
       return li;
     }));
     model?.set(current);
-    inspect(0,!accessPoint);
+    inspect(0,!accessPoint && !embedded);
     trace(0);
     renderTree();
   }

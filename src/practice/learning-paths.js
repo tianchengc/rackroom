@@ -161,9 +161,9 @@ export const learningPaths = [
     title:'Embedded system networking',
     objective:'Trace an enclosure’s exposed ports to its embedded switch or router. Verify how a change on that path affects the application and the surrounding system.',
     steps:[
-      ['Trace a carrier jack to the correct expansion-board switchport','Embedded Services 3300 switch','ess3300','ess3300-expansion-handoff'],
-      ['Turn up an optical WAN on one routed interface with two carrier media choices','ESR6300 embedded router','esr6300','esr6300-carrier-wan'],
-      ['Recover isolated operator access after a carrier migration','ESS9300 XMC+ switch','ess9300xmc','ess9300-carrier-management'],
+      ['Trace a carrier jack to the correct expansion-board switchport','ESS-3300-24T-CON-E','ess-3300-24t-con-e','ess3300-expansion-handoff'],
+      ['Turn up an optical WAN on one routed interface with two carrier media choices','ESR-6300-CON-K9','esr-6300-con-k9','esr6300-carrier-wan'],
+      ['Recover isolated operator access after a carrier migration','ESS-9300-8X16T-W-A','ess-9300-8x16t-w-a','ess9300-carrier-management'],
     ],
   },
   {

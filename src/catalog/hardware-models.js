@@ -12,6 +12,8 @@ import { ciscoBusinessWirelessModels } from './hardware-cisco-business-wireless.
 import { coherentOpticalModels } from './hardware-coherent-optics.js';
 import { crossworkAssuranceHardwareModels } from './hardware-crosswork-assurance.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
+import { embeddedRoutingModels } from './hardware-embedded-routing.js';
+import { embeddedSwitchingModels } from './hardware-embedded-switching.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
 import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
 import { firepower9300HardwareModels } from './hardware-firepower9300.js';
@@ -392,6 +394,8 @@ export const hardwareModels = [
   ...ucsAcceleratedHardwareModels,
   ...ucsFabricHardwareModels,
   ...industrialHardwareModels,
+  ...embeddedRoutingModels,
+  ...embeddedSwitchingModels,
   ...ir1000Models,
   ...industrialEdgeModels,
   ...industrialSecurityHardwareModels,

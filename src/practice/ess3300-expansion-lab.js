@@ -15,7 +15,7 @@ export const ess3300ExpansionLab = lab({
   nodes:[
     node('reader','BARCODE READER','Externally powered packaging station reader'),
     node('carrier','ENCLOSURE CARRIER','External jacks routed to the expansion board'),
-    node('board','ESS3300 SWITCH','24-port configuration with a 16-port expansion board','ess3300'),
+    node('board','ESS3300 SWITCH','24-port configuration with a 16-port expansion board','ess-3300-24t-con-e'),
     node('access','PLANT ACCESS','Upstream optical handoff carrying the scan and console VLANs','ie3300'),
     node('collector','SCAN COLLECTOR','Records barcode requests and new sequence numbers'),
     node('reference','LINE CONSOLE','Separate production endpoint on a main-board lane'),
