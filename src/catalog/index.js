@@ -320,6 +320,15 @@ const productPractice = {
 };
 const relatedProducts = [
   {
+    'support-security-asa-5500-series-next-generation-firewalls':'ASA 5500-X · Installed firewall chassis',
+    'support-security-asa-firepower-services':'ASA with FirePOWER · Separate forwarding and inspection roles',
+    'support-security-adaptive-security-appliance-asa-software':'ASA Software · Firewall, NAT, and VPN',
+    'support-security-firepower-ngfw':'Threat Defense · Integrated firewall and inspection',
+    'series-security-secure-firewall-migration-tool':'Secure Firewall Migration Tool · ASA to Threat Defense',
+    'secure-firewall-vpn':'Secure Firewall VPN · Remote user and site connectivity',
+    'secure-firewall-ha':'Secure Firewall high availability · Peer control and state synchronization',
+  },
+  {
     'cisco-vision-director':'Cisco Vision Director · Venue display management',
     'cisco-vision-media-players':'Cisco Vision Players · Network video and HDMI output',
     'campus-video-multicast':'Cisco IOS XE · Multicast forwarding and membership',
@@ -473,6 +482,8 @@ for (const entry of catalog) {
   modelFamilies.get(entry.parentId).push(entry);
 }
 const relatedPractice = {
+  'installed-asa':'acl-segmentation',
+  'secure-firewall-perimeter':'acl-segmentation',
   'classic-vedge':'static-branch-route',
   'catalyst-switching': 'trunk-allow-list',
   'meraki-switching': 'poe-budget',

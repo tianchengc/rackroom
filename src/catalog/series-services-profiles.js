@@ -615,14 +615,19 @@ export const servicesProfiles = {
     ['Firewall administrator','ASDM','Supported ASA device','Observed connection'],
   ),
   'firepower-management-center': { existingId: 'fmc' },
-  'secure-firewall-migration-tool': service(
-    'Translate a supported source firewall configuration into a candidate for Cisco Secure Firewall. Engineers review translation and test required policy before deploying to a target.',
-    [
-      ['Input and conversion','Supported configuration export','Use the appropriate source and target version and inspect all unsupported objects or rules from conversion. Check route, NAT, and VPN objects independently.'],
-      ['Review and destination','Candidate policy and management center','Resolve translation gaps and map interfaces before deployment. Compare permitted and denied flows and retain the previous path for rollback.'],
-    ],
-    ['Existing firewall config','Migration Tool conversion','Candidate Secure Firewall policy','Controlled flow validation'],
-  ),
+  'secure-firewall-migration-tool': {
+    ...service(
+      'Translate a supported ASA configuration into a candidate for Secure Firewall Threat Defense. Review the conversion reports and validate the permitted, denied, and logged flows in a pilot.',
+      [
+        ['Source and compatibility','Approved ASA configuration export','Identify the model, software, management scope, and supported source and target versions. Preserve a working source path for fallback.'],
+        ['Parse and review','Pre-migration report','Inspect unsupported and partially migrated items. Match interfaces, zones, access policy, NAT, and routing to the intended deployment.'],
+        ['Destination','Secure Firewall Management Center and Threat Defense target','Push the validated candidate to Manager, then review the post-migration report and implement any approved manual settings before deployment.'],
+        ['Cutover validation','Live policy, connectivity, and events','Verify new permitted and denied flows, compare the expected translation and logging, and confirm the rehearsed fallback outcome.'],
+      ],
+      ['Existing ASA configuration','Migration Tool and reports','Candidate in Management Center','Threat Defense deployment','Controlled flow validation'],
+    ),
+    reference:'https://www.cisco.com/c/en/us/td/docs/security/firepower/migration-tool/migration-guide/ASA2FTD-with-FP-Migration-Tool/m-asa-to-threat-defense-migration-workflow.html',
+  },
   'threat-grid': service(
     'Analyze submitted files in the Secure Malware Analytics appliance deployment. Analysts inspect observed behavior and share a verdict or investigation evidence with supported tools.',
     [
