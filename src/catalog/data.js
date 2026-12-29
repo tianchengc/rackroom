@@ -357,6 +357,34 @@ export const domains = [
       ['catalyst9100','Catalyst 9100 Series','Provide Wi-Fi in campus deployments. Identify model-specific radio generation, management mode, and power needs.'],
       ['cw9166','Catalyst 9166 Series','Deploy Wi-Fi 6E access with a management mode supported by the specific SKU and configuration.'],
     ]),
+    family('installed-aironet','Installed Aironet','Indoor access, outdoor mesh, and wireless client measurements','ap',[
+      ['Wired attachment','Ethernet and model-specific power','Trace the installed cable, power source, and controller or management reachability.'],
+      ['Wireless path','Client access, mesh backhaul, or a test radio','Identify what the radio is doing before changing the AP or interpreting a measurement.'],
+    ],wireless,'https://www.cisco.com/c/en/us/support/wireless/category.html',[
+      {id:'aironet-indoor',name:'Aironet indoor access points',variant:'ap',
+        source:'https://www.cisco.com/c/en/us/td/docs/wireless/controller/technotes/8-3/b_cisco_aironet_series_2800_3800_access_point_deployment_guide/b_cisco_aironet_series_2800_3800_access_point_deployment_guide_chapter_011.html',
+        purpose:'Identify the AP at the ceiling or wall plate. Compare Ethernet and antenna connections, and trace client traffic separately from the controller registration path.',
+        path:['Wi-Fi or in-room client','Aironet access point','PoE access switch','Client network or controller'],interfaces:[
+          ['AP uplink','PoE Ethernet','Match connector, link speed, and supported power mode to the installed model. Check the AP management address and its path to the controller.'],
+          ['Client or monitor radio','Model-specific radio assignment','On flexible-radio models, inspect slot roles and effective bands before diagnosing a missing WLAN.'],
+          ['Device attachment','Selected antenna or wall-plate port','Compare integrated and external antenna variants and trace downstream Ethernet ports on wall-plate models.'],
+        ]},
+      {id:'aironet-outdoor',name:'Aironet outdoor and mesh access points',variant:'outdoorAp',
+        source:'https://www.cisco.com/c/en/us/td/docs/wireless/access_point/1560/installation/guide/1560hig/1560_ch1.html',
+        purpose:'Compare weather-resistant enclosures, antenna patterns, and model-specific wired and power connections. Trace Ethernet and radio hops to the wired network.',
+        path:['Outdoor Wi-Fi client or wired endpoint','Mesh AP','Root AP','Wired backhaul'],interfaces:[
+          ['Wired and power entry','Model-specific copper, fiber, AC, or DC','Identify the model and power arrangement. Inspect the documented connector and cable seals before moving an outdoor link.'],
+          ['Mesh backhaul','Wireless parent and root AP','Read the AP role and current mesh parent before changing the client-facing connection.'],
+          ['Wired edge attachment','Ethernet bridging on applicable mesh APs','Verify whether the target AP is permitted to carry its local Ethernet traffic over the established mesh.'],
+        ]},
+      {id:'aironet-active-sensor',name:'Aironet 1800s Active Sensor',variant:'sensor',
+        source:'https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cisco-aironet-active-sensor-dg.html',
+        purpose:'Measure access from a specific location using a device that associates as a wireless test client and reports to Catalyst Center, called Cisco DNA Center in the installed release.',
+        path:['1800s sensor test radio','Target WLAN','DHCP, DNS, and application probes','Catalyst Center test report'],interfaces:[
+          ['Wireless test interface','Client radio','Follow the radio through association and authentication to the application check.'],
+          ['Wired management option','AIR-MOD-POE Ethernet and power module','Trace reporting traffic and power through the fitted module independently of the WLAN test.'],
+        ]},
+    ]),
     family('meraki-access-points','Meraki access points','Dashboard-managed indoor access, outdoor coverage, and mesh','ap',[
       ['Wired uplink','PoE and Ethernet','Trace the AP connection to its switch or injector. The AP management connection and the client data path can use different VLANs.'],
       ['Wireless service','SSID and RF settings','Verify association, the client VLAN or tunnel, and the AP’s effective radio settings before testing applications.'],

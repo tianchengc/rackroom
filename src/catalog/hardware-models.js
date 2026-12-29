@@ -40,6 +40,8 @@ import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
 import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
 import { merakiMrHardwareModels } from './hardware-meraki-mr.js';
+import { aironetIndoorModels } from './hardware-aironet-indoor.js';
+import { aironetOutdoorModels } from './hardware-aironet-outdoor.js';
 import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
 import { merakiCampusSwitchModels } from './hardware-meraki-campus-switches.js';
 import { merakiCatalystHardwareModels } from './hardware-meraki-catalyst.js';
@@ -409,6 +411,8 @@ export const hardwareModels = [
   ...wifi6HardwareModels,
   ...wifi7Models,
   ...merakiMrHardwareModels,
+  ...aironetIndoorModels,
+  ...aironetOutdoorModels,
   ...ciscoBusinessWirelessModels,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,

@@ -35,6 +35,22 @@ byId.set('support-switches-catalyst-3650-series-switches',byId.get('c3650'));
 byId.set('support-switches-catalyst-3750-series-switches',byId.get('c3750'));
 byId.set('support-switches-catalyst-3750-x-series-switches',byId.get('c3750x'));
 byId.set('support-switches-catalyst-3850-series-switches',byId.get('c3850'));
+const aironetSupportExhibits = {
+  'aironet-1800-access-points':'aironet-indoor',
+  'aironet-1800-series':'aironet-indoor',
+  'aironet-active-sensor':'air-ap1800s',
+  'aironet-1810w-series-access-points':'air-ap1810w',
+  'aironet-1815-series-access-points':'air-ap1815i',
+  'aironet-1830-series-access-points':'air-ap1832i',
+  'aironet-1840-series-access-points':'air-ap1840i',
+  'aironet-1850-series-access-points':'air-ap1852i',
+  'aironet-2800-series-access-points':'air-ap2802i',
+  'aironet-3800-series-access-points':'air-ap3802i',
+  'aironet-4800-series-access-points':'air-ap4800',
+  'aironet-1540-series':'air-ap1542i',
+  'aironet-1560-series':'air-ap1562i',
+  'aironet-1570-series':'air-ap1572eac',
+};
 const productPractice = {
   c3750:'catalyst3850-stack-member-replacement',
   c3750x:'catalyst-stackpower-reserve',
@@ -313,6 +329,8 @@ const relatedProducts = [
   },
   {ess3300:'ESS3300 · Embedded switching and expansion',ess9300:'ESS9300 · Custom-carrier optical switching',ess9300xmc:'ESS9300 XMC+ · VPX carrier switching',esr6300:'ESR6300 · Embedded routing'},
   {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
+  {'aironet-indoor':'Aironet · Indoor coverage','aironet-outdoor':'Aironet · Outdoor coverage and mesh',
+    'aironet-active-sensor':'Aironet · Active wireless tests','aireos-wlc':'AireOS · AP and WLAN control'},
   {'business-ap100':'Cisco Business Wireless · Wired access points','business-mesh':'Cisco Business Wireless · Mesh extenders'},
   {secure8100:'8100 Secure · Enterprise edge',cisco8100xr:'Cisco 8100 · Provider IOS XR'},
   {secure8200:'8200 Secure · Enterprise edge',c8200:'Catalyst 8200 · Branch edge',cisco8200xr:'Cisco 8200 · Provider IOS XR'},
@@ -615,7 +633,10 @@ export function mountCatalog(root) {
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     ui.uplinkModules.hidden = modelFamily!=='c9300' || Boolean(current.parentId && !current.panel?.modularBay);
-    const related = relatedProducts.find(group => modelFamily in group) ?? {};
+    const supportSlug = modelFamily.startsWith('support-wireless-') ? modelFamily.slice('support-wireless-'.length) : '';
+    const exhibit = byId.get(aironetSupportExhibits[supportSlug])?.product;
+    const related = exhibit ? {[exhibit.id]:'Explore hardware · '+exhibit.name}
+      : relatedProducts.find(group => modelFamily in group) ?? {};
     ui.relatedProducts.replaceChildren(...Object.entries(related).filter(([id]) => id !== modelFamily).map(([id,label]) => {
       const link = document.createElement('a');
       link.href = '#' + id;
