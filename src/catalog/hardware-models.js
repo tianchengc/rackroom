@@ -9,6 +9,7 @@ import { cbrCardModels } from './hardware-cbr-cards.js';
 import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
 import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { coherentOpticalModels } from './hardware-coherent-optics.js';
+import { crossworkAssuranceHardwareModels } from './hardware-crosswork-assurance.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
 import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
@@ -33,6 +34,7 @@ import { mobileTransportModels } from './hardware-mobile-transport.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { networkAnalyticsHardwareModels } from './hardware-network-analytics.js';
 import { ncs2000HardwareModels } from './hardware-ncs2000.js';
+import { ncs560HardwareModels } from './hardware-ncs560.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
 import { nexusDashboardHardwareModels } from './hardware-nexus-dashboard.js';
 import { nexusLowLatencyModels } from './hardware-nexus-low-latency.js';
@@ -407,7 +409,9 @@ export const hardwareModels = [
   ...legacyCatalystAccessModels,
   ...opticalHardwareModels,
   ...ncs2000HardwareModels,
+  ...ncs560HardwareModels,
   ...coherentOpticalModels,
+  ...crossworkAssuranceHardwareModels,
   ...deskPhoneHardwareModels,
   ...analogVoiceGatewayModels,
   ...roomVideoHardwareModels,

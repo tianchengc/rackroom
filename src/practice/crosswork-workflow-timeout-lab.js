@@ -23,7 +23,7 @@ export const crossworkWorkflowTimeoutLab = lab({
   nodes:[
     node('workflow','CROSSWORK WORKFLOW MANAGER','Versioned workflow definition and original job trail','crosswork-workflow'),
     node('nso','CROSSWORK NSO','Service model and RESTCONF responses','crosswork-nso'),
-    node('west','PE-WEST','Provider attachment with the approved warehouse VLAN','ncs560'),
+    node('west','PE-WEST','Provider attachment with the approved warehouse VLAN','n560-4-sys'),
     node('east','PE-EAST','Remote attachment for VLAN 250','ncs5500'),
     node('probe','ETHERNET SERVICE PROBE','Independent pilot and reference circuit tests'),
     node('replay','WORKFLOW REPLAY','Training fixtures for committed, missing, and conflicting records'),

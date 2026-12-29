@@ -24,10 +24,10 @@ export const crossworkDataGatewayLab = lab({
     'Preserve the dedicated rule for the neighboring router and the default denial for other sources. The sample interval and traffic replay are simulated.',
   ],
   nodes:[
-    node('router','PE-WEST','IOS XR gNMI server and live uplink counters','ncs560'),
-    node('reference','PE-REFERENCE','Neighbor router with its independent collection rule','ncs560'),
+    node('router','PE-WEST','IOS XR gNMI server and live uplink counters','n560-4-sys-e'),
+    node('reference','PE-REFERENCE','Neighbor router with its independent collection rule','n560-7-sys-e'),
     node('filter','MANAGEMENT EDGE','Source-scoped gNMI access to PE-WEST'),
-    node('collector','CROSSWORK DATA GATEWAY','Dial-in client running the scheduled collection job','crosswork-automation'),
+    node('collector','CROSSWORK DATA GATEWAY','Dial-in client running the scheduled collection job','crosswork-data-gateway'),
     node('sink','CAPACITY STREAM','Operations Kafka destination and recent interface samples'),
     node('probe','CUSTOMER PATH','Independent forwarding test through the monitored uplink'),
   ],

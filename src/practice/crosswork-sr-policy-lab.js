@@ -43,7 +43,7 @@ export const crossworkSrPolicyLab = lab({
   ],
   nodes:[
     node('controller','CROSSWORK','Topology and dynamic SR-MPLS policy settings','crosswork-automation'),
-    node('pce','SR-PCE','Computes the path from the advertised traffic engineering topology'),
+    node('pce','SR-PCE','Computes the path from the advertised traffic engineering topology','sr-pce'),
     node('head','WEST-PE','IOS XR headend · BGP and installed forwarding paths','8101-32fh'),
     node('metro','METRO','Existing low-cost transit · MAINT-04 affinity','ncs5500'),
     node('north','NORTH','Unrestricted transit · less spare capacity','ncs5500'),

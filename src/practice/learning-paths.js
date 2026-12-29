@@ -355,8 +355,8 @@ export const learningPaths = [
     steps:[
       ['Reconcile the network source of truth before a service change','Cisco Crosswork NSO','crosswork-nso','nso-service-drift-change'],
       ['Steer a selected service around planned maintenance','Cisco Crosswork Network Controller','crosswork-automation','crosswork-sr-policy-steering'],
-      ['Detect an SLA impairment on a forwarding service','Cisco Crosswork Network Controller','crosswork-automation','crosswork-service-health-probe'],
-      ['Restore a scoped dial-in telemetry session and its destination stream','Cisco Crosswork Network Controller','crosswork-automation','crosswork-data-gateway-telemetry'],
+      ['Detect an SLA impairment on a forwarding service','Cisco Crosswork Service Health','crosswork-service-health','crosswork-service-health-probe'],
+      ['Restore a scoped dial-in telemetry session and its destination stream','Cisco Crosswork Data Gateway','crosswork-data-gateway','crosswork-data-gateway-telemetry'],
       ['Recover a workflow after a provisioning request times out','Cisco Crosswork Workflow Manager','crosswork-workflow','crosswork-workflow-timeout-recovery'],
     ],
   },

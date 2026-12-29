@@ -1224,6 +1224,61 @@ const environments = [
     lab:'five-g-private-pdu-session',
   },
   {
+    name:'Provider automation',
+    track:['provider-automation','Provider automation learning path'],
+    flows:[
+      {
+        name:'Steer a service around a maintenance link',
+        story:'Trace a segment-routing policy from the controller’s path constraints through the headend’s installed forwarding.',
+        nodes:[
+          ['Crosswork Network Controller','Traffic-engineering topology and intent','Identify the maintenance affinity and the service that needs a constrained path. Compare candidate paths for required loading and delay.','crosswork-automation'],
+          ['SR-PCE','Candidate path computation','Compute a path from the advertised topology and constraints. Confirm which candidate is selected and estimate its headroom under the pilot load.','sr-pce'],
+          ['IOS XR headend','Policy and BGP route color','Check the active policy and forwarding for the colored route. An uncolored route to the same tail end can keep using the IGP path.','8101-32fh'],
+          ['Pilot and comparison services','Traffic probes','Verify the selected path, offered load, and delay for the pilot. Check the neighboring service independently.'],
+        ],
+        lab:'crosswork-sr-policy-steering',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/crosswork-network-controller/7-2/CNC-Traffic-Engineering/b-cnc-traffic-engineering-7-2/traffic-engineering/srpce.html',
+      },
+      {
+        name:'Measure a forwarding VPWS against its SLA',
+        story:'Compare what a VPN service health view measures with the loss and delay an application actually experiences.',
+        nodes:[
+          ['Provider edge','Attachment and cross-connect state','Confirm both attachment circuits are up. A functioning virtual wire can still have loss in one direction.','ncs5500'],
+          ['Crosswork Service Health','Monitoring level and profile','Check which rules evaluate the service. Enable the approved performance monitoring for the specific VPN.','crosswork-service-health'],
+          ['Assurance Graph','Directional Y.1731 results','Inspect fresh measurements and the active symptom. The monitoring system can collect successfully while the service breaches its thresholds.','crosswork-service-health'],
+          ['Customer and neighboring VPN tests','Independent service evidence','Verify the reported loss direction and confirm that monitoring and service behavior on the adjacent VPN are preserved.'],
+        ],
+        lab:'crosswork-service-health-probe',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/crosswork-network-controller/7-2/ServiceHealthGuide/bk-crosswork-network-controller-7-2-service-health-guide/g-get-started/service-health-monitoring-workflows.html',
+      },
+      {
+        name:'Follow a dial-in telemetry collection job',
+        story:'Trace a missing interface sample across the management network and into the configured operations stream.',
+        nodes:[
+          ['Crosswork Data Gateway','gNMI dial-in client','Identify the gateway assigned to the job, the requested model and path, and the approved source address.','crosswork-data-gateway'],
+          ['Provider router management','NCS 560 route processor','Follow the separate operations network from the collector’s source to the router’s gRPC server. Compare access with the approved source rule.','n560-4-rsp4e'],
+          ['IOS XR service interface','Current counter value','Read the interface counters directly and check customer forwarding independently. Confirm which sample represents the monitored link.','n560-4-sys-e'],
+          ['Operations stream','Configured Kafka destination','Check that a sample from this router and interface appears in the current interval. A working neighboring stream confirms only its own path.','crosswork-data-gateway'],
+        ],
+        lab:'crosswork-data-gateway-telemetry',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/crosswork-infrastructure/7-1/AdminGuide/b_CiscoCrossworkAdminGuide_7_1/m-crosswork-data-gateway.html',
+      },
+      {
+        name:'Recover a workflow after a timed-out write',
+        story:'Compare a failed workflow step with NSO’s recorded service and live forwarding before choosing how to recover.',
+        nodes:[
+          ['Crosswork Workflow Manager','Original job and timed-out request','Read the attempted operation and the stable service key. Identify which response is missing.','crosswork-workflow'],
+          ['Crosswork NSO','Service read through RESTCONF','Look up the requested service by key and compare the stored attachments against the approved intent.','crosswork-nso'],
+          ['Provider edge','Operational attachment and frame test','Verify live forwarding on the requested service. Check another customer circuit separately.','n560-4-sys'],
+          ['Workflow replay','Expected and conflicting outcomes','Replay the committed, missing, and conflicting cases. Confirm when the recovery can rely on live state and when it should stop for review.','crosswork-workflow'],
+        ],
+        lab:'crosswork-workflow-timeout-recovery',
+        reference:'https://developer.cisco.com/docs/crosswork/workflow-manager/getting-started/',
+      },
+    ],
+    supporting:['Standalone assurance instruments','A Crosswork Assurance sensor can provide an independent measurement point in a supported deployment. The VPWS practice ticket measures the circuit from its native router endpoints.','sky-mod10g-a'],
+  },
+  {
     name:'Service provider',
     track:['provider-core','Provider core operations learning path'],
     flows:[

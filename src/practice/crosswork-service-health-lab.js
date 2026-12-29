@@ -47,7 +47,7 @@ export const crossworkServiceHealthLab = lab({
     node('west','WEST PE','IOS XR provider edge with attachment circuits and a Y.1731 endpoint','ncs5500'),
     node('east','EAST PE','Remote IOS XR provider edge with separate service handoffs','ncs5500'),
     node('customer-east','EAST CUSTOMER','Independent test receiver on the video Ethernet service'),
-    node('controller','CROSSWORK CONTROLLER','VPN Services, monitoring settings, and Assurance Graph','crosswork-automation'),
+    node('controller','CROSSWORK CONTROLLER','VPN Services, monitoring settings, and Assurance Graph','crosswork-service-health'),
     node('reference','INVENTORY REFERENCE','Neighboring VPN on separate attachment circuits'),
   ],
   links:[

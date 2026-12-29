@@ -222,6 +222,15 @@ function cameraHousing(device,shape,width,height,depth) {
 function iecConnector(device,connector,x,y,z,availableWidth,direction=1) {
   const inletWidth = Math.min(availableWidth*.82,.32);
   const openingHeight = inletWidth*.69;
+  if (connector==='IEC C6') {
+    for (const [dx,dy] of [[-.23,-.18],[.23,-.18],[0,.20]]) {
+      const localX = x+dx*inletWidth;
+      const localY = y+dy*inletWidth;
+      piece(device,[inletWidth*.27,.044],[localX,localY,z+.06*direction],colors.frame,20).rotation.x = Math.PI/2;
+      piece(device,[inletWidth*.11,.022],[localX,localY,z+.09*direction],colors.dark,16).rotation.x = Math.PI/2;
+    }
+    return;
+  }
   piece(device,[inletWidth,openingHeight,.044],[x,y,z+.06*direction],colors.frame);
   piece(device,[inletWidth*.82,openingHeight*.76,.029],[x,y,z+.082*direction],colors.dark);
   const contact = connector==='IEC C13' ? colors.tray : colors.metal;
@@ -384,7 +393,7 @@ function faceplateDevice(device,faceplate,layerParts) {
             piece(device,[socketWidth*(duplex ? .16 : .24),.031],
               [x+offset*socketWidth,portY,z+.085*direction],colors.dark,16).rotation.x = Math.PI/2;
           }
-        } else if (/^IEC C(13|14|16|20)$/.test(connector)) {
+        } else if (/^IEC C(6|13|14|16|20)$/.test(connector)) {
           iecConnector(device,connector,x,portY,z,pitch,direction);
         } else if (bank.role === 'power' && connector === 'DC') {
           piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
