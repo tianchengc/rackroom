@@ -12,6 +12,8 @@ const merakiMxDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/MX';
 const merakiZDocs = 'https://documentation.meraki.com/SASE_and_SD-WAN/Z-Series_Teleworker_Gateways';
 const vmxDocs = merakiMxDocs+'/Install_and_Get_Started/Installation_Guides';
 const hyperfabricDocs = cisco+'/c/en/us/td/docs/dcn/hyperfabric/software';
+const nexus3000Hardware = cisco+'/c/en/us/td/docs/switches/datacenter/nexus3000/hw/installation/guide/b_n3000_hardware_install_guide/b_n3000_hardware_install_guide_chapter_01.html';
+const nexus3000Comparison = products+'/networking/cloud-networking-switches/nexus-3000-switches/models-comparison/index.html';
 const source = (path) => path.startsWith('https:') ? path : products + path;
 
 const access = ['Workstation or AP', 'Access switch', 'Distribution switch', 'Application'];
@@ -815,7 +817,46 @@ export const domains = [
           ['Supervisor ports','Management, console, and timing by module','These connections serve the chassis control plane and time synchronization.'],
           ['Fabric-module mating connectors','Internal chassis connections','Each fabric module connects directly to the installed line cards. Access the fabric modules from behind the rear fan trays.'],
         ]},
-      ['nexus3000','Nexus 3000 Series','Recognize fixed data-center switching in installed low-latency or top-of-rack designs. Confirm lifecycle by model.','aggregation'],
+    ]),
+    family('nexus-fixed','Installed Nexus top-of-rack switching','Fixed Ethernet access and aggregation across several hardware generations','switch','fabric',fabric,nexus3000Comparison,[
+      {id:'nexus3000',name:'Nexus 3000 base platforms',variant:'aggregation',
+        purpose:'Identify installed Nexus 3016, 3048, and 3064 switches. Compare native 40 GbE, copper server ports, and SFP+ host ports before planning a migration.',
+        source:nexus3000Hardware,
+        path:['Server NIC','Fixed access cage or copper port','Nexus 3000','Upstream Ethernet fabric'],
+        interfaces:[
+          ['Server-facing Ethernet','Fiber or copper, depending on PID','Read the port medium and active port entitlement. On the 3064-32T, some physical RJ-45 ports require an upgrade license.'],
+          ['Upstream Ethernet','SFP+ or QSFP+ by chassis','Check the active port profile. The Nexus 3064 uses a shared mode for all four QSFP+ cages when breaking out 40 GbE to 10 GbE.'],
+          management,localConsole,power,
+        ]},
+      {id:'nexus3100',name:'Nexus 3100 platforms',variant:'aggregation',
+        purpose:'Compare installed 3132, 3164, 3172, and 31128 switches. Check the exact PID and NX-OS release before changing a port profile or attaching a fanout cable.',
+        source:nexus3000Hardware,
+        path:['Rack host or storage node','Nexus 3100 downlink','Fixed ASIC forwarding','Fabric uplink'],
+        interfaces:[
+          ['Native Ethernet ports','Model-specific 1, 10, 40, and 100 GbE','Check the model and cages. The 3132C-Z uses a 100 GbE QSFP28 bank. The 3132Q’s main bank uses QSFP+.'],
+          ['Shared front lanes','3132Q first QSFP+ cage and four SFP+ sockets','The four dedicated SFP+ sockets share lanes with the first QSFP+ cage. Read the current port mode before planning to change its use.'],
+          ['High-density uplinks','Breakout support varies by model and release','On 3172, convert a supported 40 GbE interface individually. On earlier software for 3164Q, breakout applies more broadly.'],
+          management,localConsole,power,
+        ]},
+      {id:'nexus3100v',name:'Nexus 3100-V platforms',variant:'aggregation',
+        purpose:'Trace 10 GbE rack endpoints to 40 or 100 GbE fabric links. Compare revised 3132Q and 31108 chassis, licensed ports, and active uplink profiles.',
+        source:nexus3000Comparison,
+        path:['Rack endpoint','Nexus 3100-V data port','40 or 100 GbE uplink','Data-center network'],
+        interfaces:[
+          ['Fixed server and fabric ports','10GBASE-T or SFP+ with model-specific QSFP uplinks','Identify the exact chassis. The 31108TC-V uses copper host ports. The 31108PC-V uses optical or direct-attach SFP+ host ports.'],
+          ['Shared lanes and uplink profiles','Dedicated SFP+ breakout on 3132Q-V and speed selection on 31108','Check which connections can coexist. The 3132Q-V’s four SFP+ cages share the first QSFP+ port’s lanes. On 31108, the last two QSFP uplinks have additional profile restrictions.'],
+          management,localConsole,power,
+        ]},
+      {id:'nexus3200',name:'Nexus 3200 platforms',variant:'aggregation',
+        purpose:'Compare the 3232C, 3264Q, and 3264C-E. Inspect how port templates, lane speed, and logical-interface limits affect installed racks.',
+        source:nexus3000Hardware,
+        path:['Native host link or breakout lane','Nexus 3200 physical cage','Port template and forwarding','Data-center peer'],
+        interfaces:[
+          ['QSFP data cages','Native and breakout Ethernet by chassis','A 3232C QSFP28 cage supports four 25 GbE lanes. The 3264Q has a two-lane 10 GbE breakout limit per cage on supported releases.'],
+          ['Port-template groups','Nexus 3264C-E model-specific eligible cages','The active profile can remove physical sockets or reserve operating sockets for native uplinks. Read the installed profile and interface state before moving a lead.'],
+          ['MACsec-capable ports','3264C-E Eth1/49 through Eth1/64','Use the supported 40 or 100 GbE modes on these ports and verify the link’s MACsec requirements separately.'],
+          management,localConsole,power,
+        ]},
     ]),
     family('installed-nexus','Installed Nexus data-center fabrics','Remote server access, converged Ethernet, and modular aggregation','switch','fabric',fabric,
       'https://www.cisco.com/c/en/us/support/switches/index.html',[
@@ -877,8 +918,15 @@ export const domains = [
     family('advanced-dc','Nexus smart switching & accelerated networking','Workload security, ultra-low latency, and host offload','switch','fabric',fabric,'/networking/cloud-networking-switches/index.html',[
       ['n9300-smart','N9300 Series Smart Switches','Place supported security and telemetry functions at the data-center access layer. Compare enforcement at the switch with controls managed at the workload boundary.','aggregation'],
       ['nexus3550','Nexus 3550 Series','Use different ultra-low-latency switching and timing capabilities depending on the model. Measure the complete path when validating latency-sensitive designs.','aggregation'],
-      {id:'nexus3500',name:'Nexus 3500 Series',purpose:'Identify Nexus 3524 and 3548 switches in installed low-latency Ethernet networks. Check the exact PID, port activation and software before reusing an older chassis.',variant:'aggregation',
-        source:'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-3548-switch/data_sheet_c78-707001.html'},
+      {id:'nexus3500',name:'Nexus 3500 Series',variant:'aggregation',
+        purpose:'Identify Nexus 3524 and 3548 switches in installed low-latency Ethernet networks. Check port activation, forwarding-table capacity, and qualified software before changing operating modes.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/switches/nexus-3548-switch/data_sheet_c78-707001.html',
+        path:['Data source','Fixed SFP+ port','Nexus 3500 forwarding','Destination or monitoring receiver'],
+        interfaces:[
+          ['Data-plane ports','Fixed 1 and 10 GbE SFP+ cages','Confirm how many cages the installed license enables. A forwarding-profile change can reduce route and MAC table capacity and require a reload.'],
+          ['Dedicated Warp SPAN ingress and destination groups','Ethernet1/36 ingress on supported Nexus 3548 systems','Verify the reserved monitor group and its port modes. The original ingress traffic still follows its normal forwarding path.'],
+          management,localConsole,power,
+        ]},
       {id:'nexus-smartnic',name:'Nexus SmartNIC',purpose:'Use a programmable FPGA adapter for supported low-latency workloads. Trace data across the host’s PCIe slot and out the cable-facing network port.',variant:'embedded',
         source:'https://www.cisco.com/c/en/us/products/interfaces-modules/nexus-smartnic/index.html',
         path:['Host application','PCIe Nexus SmartNIC','Ethernet network','Peer'],interfaces:[

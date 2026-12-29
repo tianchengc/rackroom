@@ -382,6 +382,11 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {nexus3000:'Nexus 3000 · Fixed 1, 10, and 40 GbE platforms',
+    nexus3100:'Nexus 3100 · Higher-density installed platforms',
+    nexus3100v:'Nexus 3100-V · 10 GbE access and 100 GbE uplinks',
+    nexus3200:'Nexus 3200 · Mixed-speed port templates',
+    nexus3500:'Nexus 3500 · Low-latency forwarding and monitoring'},
   {nexus9100:'Cisco N9100 · Fixed high-speed fabrics',
     'n9164f-ns6-ml':'N9164F-NS6-ML · Compute fabric architecture reference',
     nexus9300:'Nexus 9300 · Fixed models and 100G attachments',

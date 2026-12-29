@@ -87,6 +87,8 @@ import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
 import { nexus9100HardwareModels } from './hardware-nexus-9100.js';
 import { nexus9336Se1HardwareModels } from './hardware-nexus-9336-se1.js';
 import { nexusHyperfabricHardwareModels } from './hardware-nexus-hyperfabric.js';
+import { nexus3000Models, nexus3100Models } from './hardware-nexus-3000-3100.js';
+import { nexus3100vModels, nexus3200Models } from './hardware-nexus-3100v-3200.js';
 import { nexus9800InternalHardwareModels } from './hardware-nexus-9800-internal.js';
 import { nexus9800LineCardHardwareModels } from './hardware-nexus-9800-linecards.js';
 import { installedNexusChassisModels } from './hardware-nexus-7000.js';
@@ -466,6 +468,10 @@ export const hardwareModels = [
   ...nexus9100HardwareModels,
   ...nexus9336Se1HardwareModels,
   ...nexusHyperfabricHardwareModels,
+  ...nexus3000Models,
+  ...nexus3100Models,
+  ...nexus3100vModels,
+  ...nexus3200Models,
   ...nexus9800InternalHardwareModels,
   ...nexus9800LineCardHardwareModels,
   ...installedNexusChassisModels,
