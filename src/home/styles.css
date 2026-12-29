@@ -89,6 +89,7 @@ p { text-wrap: pretty; }
 .ticket-demo .ticket-state { border-color: transparent; color: var(--green); }
 .track-copy { padding: 16px 8px 8px; }
 .track-copy p { margin: 8px 0 16px; max-width: 52ch; }
+.track-links { display: flex; flex-wrap: wrap; gap: 9px 20px; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--sky); }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .workflow { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding-block: 64px; border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); }
