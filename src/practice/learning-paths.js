@@ -94,6 +94,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'wireless-site-operations',
+    title:'Wireless site operations',
+    objective:'Follow the AP management connection, client VLAN, mesh backhaul, and RF settings separately. Verify how a small site keeps service during a controller-role change.',
+    steps:[
+      ['Carry a dynamically assigned WLAN client VLAN on an AP trunk','Meraki MR indoor AP','meraki-mr','meraki-ap-vlan-handoff'],
+      ['Recover a wired mesh gateway without interrupting the intentional repeater','Meraki MR outdoor mesh AP','meraki-mr','meraki-mesh-gateway-recovery'],
+      ['Verify the effective channel width and compare neighboring clients','Meraki MR indoor AP','meraki-mr','meraki-rf-width-override'],
+      ['Rehearse local Primary AP election and verify a new mesh client','Cisco Business Wireless AP','business-ap100','cbw-primary-ap-rehearsal'],
+    ],
+  },
+  {
     id:'data-center',
     title:'Data-center fabrics',
     objective:'Follow server connectivity into the fabric, then verify reachability when a link or route changes.',

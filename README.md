@@ -116,6 +116,8 @@ The [voice edge and contact center track](outputs/labs.html#learning-paths/voice
 
 The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers cloud management, a staged SmartPorts change with a camera rollback, a second WAN circuit with failback, scoped Auto VPN routes, and pilot sizing. The sizing ticket compares separate Cisco benchmark columns and requires a concurrent Internet and VPN replay with intrusion prevention enabled.
 
+The [wireless site operations track](outputs/labs.html#learning-paths/wireless-site-operations) covers carrying a RADIUS-assigned client VLAN on a Meraki AP trunk, returning an outdoor mesh repeater to its intended wired gateway role, correcting a per-AP channel-width override, and rehearsing Cisco Business Wireless Primary AP failover with a fresh mesh client test.
+
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.
 
 The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanced-fabric) covers endpoint classification and application contracts in ACI, a stateful firewall pilot on a Nexus Smart Switch, RoCEv2 congestion during a GPU checkpoint, and a physical patch to a Nexus 3550 hardware-timestamped monitor output. Each ticket includes a check for a service or flow outside the requested change.

@@ -101,6 +101,10 @@ import { crossworkSrPolicyLab } from './crosswork-sr-policy-lab.js';
 import { crossworkServiceHealthLab } from './crosswork-service-health-lab.js';
 import { crossworkDataGatewayLab } from './crosswork-data-gateway-lab.js';
 import { crossworkWorkflowTimeoutLab } from './crosswork-workflow-timeout-lab.js';
+import { merakiApVlanHandoffLab } from './meraki-ap-vlan-handoff-lab.js';
+import { merakiMeshGatewayLab } from './meraki-mesh-gateway-lab.js';
+import { merakiRfOverrideLab } from './meraki-rf-override-lab.js';
+import { cbwPrimaryRehearsalLab } from './cbw-primary-rehearsal-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -211,6 +215,10 @@ export const scenarios = [
   crossworkServiceHealthLab,
   crossworkDataGatewayLab,
   crossworkWorkflowTimeoutLab,
+  merakiApVlanHandoffLab,
+  merakiMeshGatewayLab,
+  merakiRfOverrideLab,
+  cbwPrimaryRehearsalLab,
 ];
 
 function diagnosticResult(definition, state, history) {
