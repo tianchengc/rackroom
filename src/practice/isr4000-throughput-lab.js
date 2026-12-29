@@ -54,7 +54,7 @@ export const isr4000ThroughputLab = lab({
   ],
   nodes:[
     node('backup','BRANCH BACKUP HOST','Replays the same backup upload to compare before and after'),
-    node('edge','BR-ISR4331','Replacement Cisco ISR4331 with two operating levels','isr4000'),
+    node('edge','BR-ISR4331','Replacement Cisco ISR4331 with two operating levels','isr4331'),
     node('remote','WAN BACKUP SERVICE','Receives the test upload over the existing provider circuit'),
     node('orders','ORDER STATUS CLIENT','Independent interactive service on the branch LAN'),
   ],

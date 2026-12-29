@@ -41,7 +41,7 @@ export const branchEdgeRefresh = lab({
   level:'Architect',kind:'Design',minutes:14,
   nodes:[
     node('candidate','BR-NEW','Catalyst 8200 or 8300 candidate','c8300'),
-    node('legacy','BR-OLD','Legacy branch edge','isr4000'),
+    node('legacy','BR-OLD','Existing ISR4461 branch edge','isr4461'),
     node('peer','CARRIER-LAB','Pilot carrier handoff'),
     node('feeds','PDU A/B','Independent rack power feeds'),
     node('lan','PILOT-CLIENT','Isolated branch workstation'),

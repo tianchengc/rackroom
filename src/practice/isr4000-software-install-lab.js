@@ -64,7 +64,7 @@ export const isr4000SoftwareInstallLab = lab({
     'Use the branch traffic selector to move the affected service between edges. Leave the neighboring branch on its own path. Activation and abort model the result of the approved reload. The confirmation timer is represented by the uncommitted install state.',
   ],
   nodes:[
-    node('pilot','PILOT ISR4351','Branch pilot router and local IOS XE package console','isr4000'),
+    node('pilot','PILOT ISR4351','Branch pilot router and local IOS XE package console','isr4351'),
     node('spare','STANDBY EDGE','Alternate routed path carrying branch traffic during the pilot reload','c8300'),
     node('distribution','BRANCH DISTRIBUTION','Existing branch routing policy for selecting the service path','c9300'),
     node('client','BRANCH CLIENT','Tests the application through the currently selected edge'),

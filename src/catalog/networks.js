@@ -1631,6 +1631,60 @@ const environments = [
     lab:'room-navigator-turnup',
   },
   {
+    name:'Installed WAN edge operations',
+    track:['installed-wan-edge','Installed WAN edge operations track'],
+    flows:[
+      {
+        name:'Isolate a branch forwarding limit',
+        story:'Follow a backup upload across a physical Ethernet handoff and check the router tier and circuit capacity separately.',
+        nodes:[
+          ['Branch backup host','Repeatable offered load','Send the same upload before and after the change. Use the remote received rate to distinguish link speed from application throughput.'],
+          ['ISR4331','Routed WAN port and platform throughput','Compare the negotiated physical link with the operating forwarding tier. Confirm the Performance entitlement and check that the saved setting takes effect after reload.','isr4331'],
+          ['Provider circuit','Service capacity','The branch-facing port negotiates at 1 GbE. The contracted circuit serves a lower rate, which the application test must account for.'],
+          ['Backup service','Throughput and request completion','Verify the new upload reaches its target. Repeat the independent order status request while the upload runs.'],
+        ],
+        lab:'isr4000-throughput-recovery',
+        reference:'https://www.cisco.com/c/en/us/support/docs/routers/4000-series-integrated-services-routers/217135-performance-license-on-cisco-isr4000.html',
+      },
+      {
+        name:'Stage, activate, and verify IOS XE',
+        story:'Trace branch requests first through the standby route, then through the pilot running new software under an uncommitted trial.',
+        nodes:[
+          ['Branch distribution','Temporary maintenance path','Confirm the branch uses the standby edge during the pilot reload. Run a real request over that path before activating the new package.','c9300'],
+          ['Pilot ISR4351','Local console and install-mode flash','Use the independent console to read the installed state and start the approved activation while branch traffic uses the standby.','isr4351'],
+          ['Standby edge','Independent routed WAN','Carries the branch requests during the pilot reload. Restore the path through the pilot once the uncommitted image is running.','c8300'],
+          ['Inventory API','Trial and committed service checks','Send a fresh request through the pilot before committing. After the commit, verify the install state and both the pilot and neighboring branch application paths.'],
+        ],
+        lab:'isr4000-staged-install',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/access/isr4400/software/configuration/xe-17/isr4400-sw-config-xe-17/m_installing-the-software-using-install-commands.html',
+      },
+      {
+        name:'Observe a stateful route processor switchover',
+        story:'Follow a branch flow during a planned control processor switchover and see what the independent BGP peer retains.',
+        nodes:[
+          ['Branch client','Continuous application sample','Open new inventory requests throughout the captured switchover interval. Check responses as well as requests.'],
+          ['ASR1006-X','Redundant route processors and active ESP','The standby RP takes control. The separate active ESP continues forwarding through the installed interface processor in this autonomous IOS XE rehearsal.','asr1006-x'],
+          ['WAN peer','Negotiated BGP graceful restart','Retains the return route during the restart interval. After the neighbor reconnects, verify a refreshed route and a cleared stale flag.','c8500'],
+          ['Inventory service','Return route and service continuity','Compare fresh responses during switchover and after route and processor recovery.'],
+        ],
+        lab:'asr1000-rp-switchover',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr1000/software/configuration/xe-17/asr1000-sw-config-xe-17/high_availability-1.html',
+      },
+      {
+        name:'Stage a physical branch edge replacement',
+        story:'Follow an isolated 10 GbE pilot circuit from an installed ISR to a new chassis while the production circuit remains in service.',
+        nodes:[
+          ['Installed ISR4461','Native optics and service module','Inspect existing 10 GbE handoffs and identify which services depend on the installed module.','isr4461'],
+          ['Catalyst 8300 candidate','Required rack space, optics, and service bay','Match the replacement chassis to the available rack space, optics, module requirements, and two independent supplies.','c8300-1n1s-4t2x'],
+          ['Pilot client','Physical patch and feed-loss test','Move the 10 GbE pilot lead. Verify the remote test service with both feeds, then with one simulated feed unavailable.'],
+        ],
+        lab:'branch-edge-refresh',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/cat-8300-8200-series-edge-plat-og.html',
+      },
+    ],
+    supporting:['ASR 1000 replaceable modules','Compare the route processor’s management and console access, the ESP’s internal forwarding connection, and the adapter that carries the circuit.','asr1000-modules'],
+  },
+  {
     name:'Embedded system networking',
     track:['embedded-systems','Embedded system networking track'],
     flows:[

@@ -332,9 +332,10 @@ export const learningPaths = [
     title:'Installed WAN edge operations',
     objective:'Operate branch and aggregation routers already in service. Verify the active forwarding profile, prove an upgrade during a staged trial, and observe an in-chassis control-plane switchover.',
     steps:[
-      ['Match platform forwarding to the configured and authorized throughput tier','ISR 4000 branch router','isr4000','isr4000-throughput-recovery'],
-      ['Verify an IOS XE install while the new release is active and uncommitted','ISR 4000 branch router','isr4000','isr4000-staged-install'],
-      ['Separate route processor takeover from ESP forwarding and BGP convergence','ASR 1000 aggregation router','asr1000','asr1000-rp-switchover'],
+      ['Match platform forwarding to the configured and authorized throughput tier','ISR4331 branch router','isr4331','isr4000-throughput-recovery'],
+      ['Verify an IOS XE install while the new release is active and uncommitted','ISR4351 branch router','isr4351','isr4000-staged-install'],
+      ['Separate route processor takeover from ESP forwarding and BGP convergence','ASR1006-X aggregation router','asr1006-x','asr1000-rp-switchover'],
+      ['Stage a replacement chassis and verify its optical handoff under feed loss','Catalyst 8300 branch router','c8300-1n1s-4t2x','branch-edge-refresh'],
     ],
   },
   {

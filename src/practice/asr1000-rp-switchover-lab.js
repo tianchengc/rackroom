@@ -55,7 +55,7 @@ export const asr1000RpSwitchoverLab = lab({
   ],
   nodes:[
     node('ops','CHANGE DESK','Approved maintenance scope, isolated replay, and reference probe'),
-    node('hub','HUB-ASR','ASR1006-X with redundant route processors and separate ESP forwarding','asr1000'),
+    node('hub','HUB-ASR','ASR1006-X with redundant route processors and separate ESP forwarding','asr1006-x'),
     node('peer','WAN PEER','IPv4 BGP neighbor and independent return-route observer','c8500'),
     node('branch','BRANCH CLIENT','Makes inventory requests across the WAN aggregation path'),
     node('inventory','INVENTORY SERVICE','Responds over the return prefix learned from the hub'),

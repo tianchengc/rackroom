@@ -1,4 +1,5 @@
 import { analogVoiceGatewayModels } from './hardware-vg400.js';
+import { asr1000HardwareModels } from './hardware-asr1000.js';
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
@@ -24,6 +25,7 @@ import { industrialSecurityHardwareModels } from './hardware-industrial-security
 import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urwb.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { ir1000Models } from './hardware-ir1000.js';
+import { isr4000HardwareModels } from './hardware-isr4000.js';
 import { iseHardwareModels } from './hardware-ise.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
@@ -364,6 +366,8 @@ export const hardwareModels = [
   ...modelsFor('c9500',catalog9500,installation9500),
   ...modularHardwareModels,
   ...catalystEdgeModels,
+  ...isr4000HardwareModels,
+  ...asr1000HardwareModels,
   ...enterpriseSecureEdgeModels,
   ...enterpriseSecureHighModels,
   ...catalystCellularModels,

@@ -21,6 +21,11 @@ byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 const productPractice = {
+  isr4000:'isr4000-throughput-recovery',
+  isr4351:'isr4000-staged-install',
+  isr4461:'branch-edge-refresh',
+  asr1000:'asr1000-rp-switchover',
+  'asr1000-modules':'asr1000-rp-switchover',
   ess3300:'ess3300-expansion-handoff',
   ess9300:'ess9300-carrier-management',
   ess9300xmc:'ess9300-carrier-management',
@@ -178,6 +183,7 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {isr4000:'ISR 4000 · Installed branch edge',asr1000:'ASR 1000 · Installed WAN aggregation','asr1000-modules':'ASR 1000 · Processors and interface modules'},
   {ess3300:'ESS3300 · Embedded switching and expansion',ess9300:'ESS9300 · Custom-carrier optical switching',ess9300xmc:'ESS9300 XMC+ · VPX carrier switching',esr6300:'ESR6300 · Embedded routing'},
   {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
   {'business-ap100':'Cisco Business Wireless · Wired access points','business-mesh':'Cisco Business Wireless · Mesh extenders'},
