@@ -330,6 +330,12 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {c9800:'Catalyst 9800 · Controller interfaces and model selector',
+    c9800cl:'Catalyst 9800-CL · Virtual interfaces and DMZ attachment',
+    'c9800-mobility':'Guest anchoring · Campus-to-DMZ mobility',
+    'c9800-aaa-policy':'AAA and WLAN policy · Per-client VLAN assignment',
+    'c9800-ap-lifecycle':'AP image lifecycle · Pilot site rollout',
+    'c9800-mdns':'Bonjour · Scoped WLAN service discovery'},
   {
     apic:'Cisco APIC · Controller hardware and administration',
     'aci-l3out':'ACI L3Out · Border-leaf interfaces and external routing',
