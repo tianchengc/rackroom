@@ -35,6 +35,9 @@ import { merakiCameraLabs } from './meraki-camera-labs.js';
 import { merakiSensorLab } from './meraki-sensor-lab.js';
 import { advancedFabricLabs } from './advanced-fabric-labs.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
+import { nexusPrechangeLab } from './nexus-prechange-lab.js';
+import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
+import { thousandEyesIncidentLab } from './thousandeyes-incident-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -79,6 +82,9 @@ export const scenarios = [
   ...merakiCameraLabs,
   ...advancedFabricLabs,
   roceCongestionLab,
+  thousandEyesIncidentLab,
+  secureNetworkAnalyticsLab,
+  nexusPrechangeLab,
 ];
 
 function diagnosticResult(definition, state, history) {

@@ -80,6 +80,8 @@ The [camera and sensor operations track](outputs/labs.html#learning-paths/physic
 
 The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanced-fabric) covers endpoint classification and application contracts in ACI, a stateful firewall pilot on a Nexus Smart Switch, RoCEv2 congestion during a GPU checkpoint, and a physical patch to a Nexus 3550 hardware-timestamped monitor output. Each ticket includes a check for a service or flow outside the requested change.
 
+The [network visibility and assurance track](outputs/labs.html#learning-paths/network-assurance) covers comparing branch and cloud ThousandEyes probes during a SaaS incident, recovering bidirectional application flow records in Secure Network Analytics, and reviewing an ACI policy in Nexus Dashboard before applying it and testing live application access.
+
 The [secure branch WAN track](outputs/labs.html#learning-paths/secure-branch) covers repatching an Ethernet lead to a 5G gateway, verifying essential service during failover and recovery, and rolling a Catalyst SD-WAN pilot back to a legacy path. The Internet breakout ticket asks you to verify that staff and payment traffic use approved exits through two faults and restoration.
 
 ### VLAN 20 rack controls

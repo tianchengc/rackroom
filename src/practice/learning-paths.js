@@ -116,6 +116,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'network-assurance',
+    title:'Network visibility and assurance',
+    objective:'Localize a SaaS failure, restore flow collection, and validate a fabric policy with the right baseline and live evidence.',
+    steps:[
+      ['Compare branch and cloud views of a SaaS incident','ThousandEyes','thousandeyes','thousandeyes-saas-path-incident'],
+      ['Recover application flow visibility','Secure Network Analytics','secure-network-analytics','secure-network-analytics-flow-visibility'],
+      ['Analyze a proposed policy against the current ACI snapshot','Nexus Dashboard','nexus-dashboard','nexus-dashboard-aci-prechange'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',
