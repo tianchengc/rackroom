@@ -25,7 +25,7 @@ export const useCases = [
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations','IOS XE enterprise routing'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return',
-      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns'],
+      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns','meraki-vmx-aws-return-route'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -45,7 +45,7 @@ export const useCases = [
     areas:['Security and identity','Identity and network access','Firewall operations','Cloud and web security','Security operations','Secure Firewall perimeter and VPN operations'],
     labs:['ccna-port-security-move','desk-phone-pass-through','industrial-cell-segmentation','sea-vendor-maintenance-window',
       'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing','aci-l3out-external-epg','aci-shared-l3out-dns',
-      'catalyst9800-guest-anchor','catalyst9800-aaa-vlan'],
+      'catalyst9800-guest-anchor','catalyst9800-aaa-vlan','meraki-z4-teleworker-voice'],
   },
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
@@ -57,7 +57,7 @@ export const useCases = [
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
     areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints','Mobile voice access'],
-    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation'],
+    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation','meraki-z4-teleworker-voice','meraki-vmx-aws-return-route'],
   },
   {
     id:'video-delivery', title:'Deliver live video to displays',
@@ -90,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy','meraki-mixed-access-stack-repair'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy','meraki-mixed-access-stack-repair','meraki-one-arm-warm-spare'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -108,7 +108,7 @@ export const useCases = [
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
       'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
-      'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack'],
+      'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack','meraki-one-arm-warm-spare'],
   },
 ];
 

@@ -26,6 +26,9 @@ import { ata191FaxRelayLab } from './ata191-fax-relay-lab.js';
 import { merakiSizing } from './meraki-sizing.js';
 import { merakiSwitchStaging } from './meraki-switch-staging.js';
 import { merakiLabs } from './meraki-labs.js';
+import { merakiOneArmWarmSpareLab } from './meraki-one-arm-warm-spare-lab.js';
+import { merakiVmxAwsReturnLab } from './meraki-vmx-aws-return-lab.js';
+import { merakiZ4TeleworkerVoiceLab } from './meraki-z4-teleworker-voice-lab.js';
 import { storageChangeLabs } from './storage-change-labs.js';
 import { ucsXFabricLab } from './ucs-x-fabric-lab.js';
 import { intersightProfileLab } from './intersight-profile-lab.js';
@@ -236,6 +239,9 @@ export const scenarios = [
   ata191FaxRelayLab,
   merakiSwitchStaging,
   ...merakiLabs,
+  merakiOneArmWarmSpareLab,
+  merakiVmxAwsReturnLab,
+  merakiZ4TeleworkerVoiceLab,
   merakiSizing,
   ...storageChangeLabs,
   ucsXFabricLab,

@@ -364,6 +364,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'meraki-teleworker-hubs',
+    title:'Meraki teleworker and hub operations',
+    objective:'Extend approved home-office services over Auto VPN, verify a physical warm spare, and trace a virtual hub’s cloud return route.',
+    steps:[
+      ['Power a teleworker phone and advertise only its corporate subnet','Cisco Meraki Z4','z4','meraki-z4-teleworker-voice'],
+      ['Restore and rehearse a one-armed physical VPN warm spare','Cisco Meraki MX450','mx450','meraki-one-arm-warm-spare'],
+      ['Repair the workload subnet return route through the active virtual interface','Cisco Meraki vMX on AWS','meraki-vmx-aws','meraki-vmx-aws-return-route'],
+    ],
+  },
+  {
     id:'meraki',
     title:'Meraki branches',
     objective:'Trace management, Internet access, and Auto VPN, then verify a branch design under failure and load.',

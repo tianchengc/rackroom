@@ -210,6 +210,8 @@ The [cloud-managed campus switching track](outputs/labs.html#learning-paths/clou
 
 The [installed Meraki switching track](outputs/labs.html#learning-paths/installed-meraki-switching) covers replacing an MS225 beside a live MS210, converting MS425 front QSFP+ ports to flexible stacking, and moving a powered wireless AP from a gigabit to an approved multigigabit MS355 port. Each ticket includes a current service check outside the requested change.
 
+The [Meraki teleworker and hub operations track](outputs/labs.html#learning-paths/meraki-teleworker-hubs) covers powering and provisioning a home-office phone, recovering a physical one-armed MX warm spare, and fixing the return route for an AWS workload behind a vMX. Compare the local port or virtual interface with the private route and rerun the relevant phone or application and independent service checks.
+
 The [multicast video and campus delivery track](outputs/labs.html#learning-paths/multicast-delivery) covers IGMP membership aging, a PIM shared tree, source-specific subscriptions, multicast reverse-path forwarding, and local display output. Use the simulated switch console and packet observations to locate the failure, then test fresh playback and any path that should remain outside the change.
 
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.

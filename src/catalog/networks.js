@@ -2941,6 +2941,49 @@ const environments = [
     supporting:['Enclosure cooling','Compare the bare ESR6300 board with the factory cooling plate version. Both use the same J1 carrier connector. The thermal implementation depends on the installed board and enclosure.','esr-6300-ncp-k9'],
   },
   {
+    name:'Meraki teleworker and VPN hubs',
+    track:['meraki-teleworker-hubs','Meraki teleworker and hub operations learning path'],
+    flows:[
+      {
+        name:'Connect a home office phone to corporate calling',
+        story:'Follow a powered desk phone from the Z4’s rear LAN jack to the approved voice subnet, private provisioning server, and calling platform.',
+        nodes:[
+          ['Cisco desk phone','PoE and private provisioning','Read the live power and DHCP lease. Check whether the phone can reach the private provisioning server and register.','cp-8841-k9'],
+          ['Meraki Z4','Far-right PoE+ LAN jack','Attach the phone to its prepared voice access port. Check VPN participation separately from the physical handoff.','z4'],
+          ['Physical VPN hub','Voice-only advertisement and return route','Verify the hub learns the voice subnet while the guest subnet stays local.','mx450'],
+          ['Unified Communications Manager and guest client','Independent call and browsing checks','Place a fresh call and confirm that the guest client’s traffic continues to exit over local broadband.','cucm'],
+        ],
+        lab:'meraki-z4-teleworker-voice',
+        reference:'https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Meraki_and_Cisco_Collaboration_Teleworker_Solution_for_Businesses',
+      },
+      {
+        name:'Restore a one-armed concentrator warm spare',
+        story:'Trace the teleworker’s private application request through the active MX and confirm where the core sends its reply during an appliance outage.',
+        nodes:[
+          ['Z4 spoke','Existing Auto VPN tunnel','Check a new private application request separately from the ordinary home Internet path.','z4'],
+          ['MX450 appliance pair','One Internet port on each concentrator','Trace the present physical Internet connections to the same transit network and compare Dashboard’s Active and Passive roles.','mx450'],
+          ['Data-center transit and core','Shared virtual IP and packet return','Read the stable core next hop, then locate its active owner during failover and after recovery.','ms225-48lp'],
+          ['Private application','Remote and campus service measurements','Repeat the portal request and the independent campus comparison through the rehearsal.'],
+        ],
+        lab:'meraki-one-arm-warm-spare',
+        reference:'https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Deployment_Guides/MX_Warm_Spare_-_High_Availability_Pair',
+      },
+      {
+        name:'Restore the AWS workload’s return route',
+        story:'Follow a private application request across Auto VPN and compare the forward path with the actual AWS route table used by the server’s reply.',
+        nodes:[
+          ['Pilot branch','Advertised private cloud subnet','Confirm the branch has the cloud prefix over its existing VPN peer.','mx67'],
+          ['vMX on AWS','Active network interface and one-arm deployment','Verify the exact elastic network interface that can forward a return packet into the VPN.','meraki-vmx-aws'],
+          ['Application subnet route table','Approved branch prefix through the vMX','Read the subnet association, then compare its effective route with the transit subnet table.'],
+          ['Checkout workload','TCP response and independent VPC control','Confirm the server trace and a fresh checkout after the scoped route change.'],
+        ],
+        lab:'meraki-vmx-aws-return-route',
+        reference:'https://documentation.meraki.com/SASE_and_SD-WAN/MX/Install_and_Get_Started/Installation_Guides/vMX_Setup_Guide_for_Amazon_Web_Services_%28AWS%29',
+      },
+    ],
+    supporting:['Compare a virtual deployment','Inspect the separately routed appliance and workload subnets in the Azure vMX example.','meraki-vmx-azure'],
+  },
+  {
     name:'Installed Meraki switches',
     track:['installed-meraki-switching','Installed Meraki switching learning path'],
     flows:[

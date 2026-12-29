@@ -63,6 +63,11 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'meraki-z-series':'meraki-z4-teleworker-voice',
+  'meraki-mx-concentrators':'meraki-one-arm-warm-spare',
+  'mx450':'meraki-one-arm-warm-spare',
+  'meraki-vmx':'meraki-vmx-aws-return-route',
+  'meraki-vmx-aws':'meraki-vmx-aws-return-route',
   'cisco-vision-director':'vision-display-output',
   'cisco-vision-media-players':'vision-display-output',
   'campus-video-multicast':'pim-video-stream',
