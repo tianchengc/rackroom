@@ -71,6 +71,9 @@ import { ie3505HsrRingLab } from './ie3505-hsr-ring-lab.js';
 import { wifiPhoneQosLab } from './wifi-phone-qos-lab.js';
 import { dectMulticellSyncLab } from './dect-multicell-sync-lab.js';
 import { dectRepeaterPlacementLab } from './dect-repeater-placement-lab.js';
+import { c9350UplinkPairingLab } from './c9350-uplink-pairing-lab.js';
+import { c9550ManagementRecoveryLab } from './c9550-management-recovery-lab.js';
+import { c9610LineCardAdapterLab } from './c9610-line-card-adapter-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -271,6 +274,9 @@ export const scenarios = [
   wifiPhoneQosLab,
   dectMulticellSyncLab,
   dectRepeaterPlacementLab,
+  c9350UplinkPairingLab,
+  c9550ManagementRecoveryLab,
+  c9610LineCardAdapterLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,

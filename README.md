@@ -228,6 +228,8 @@ The [UCS blade and fabric operations track](outputs/labs.html#learning-paths/cla
 
 The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.
 
+The [campus smart switch operations track](outputs/labs.html#learning-paths/campus-smart-switches) covers recovering a C9350 50 GbE uplink from its inactive lower row, restoring C9550 out-of-band management after a rack move, and commissioning a retained copper card in a C9610R. Each ticket ties the physical change to fresh reachability and a protected campus path.
+
 The [Cisco ACI external routing track](outputs/labs.html#learning-paths/aci-external-routing) covers patching and commissioning a routed-port eBGP L3Out, restoring one bridge-domain return advertisement, classifying a single external HTTPS client, and sharing an external DNS resolver between VRFs. Use simulated APIC controls and read-only leaf and router diagnostics to compare routing, classification, and fresh application results.
 
 The [Catalyst 9800 wireless operations track](outputs/labs.html#learning-paths/catalyst9800-operations) covers guest anchoring through a DMZ, per-client VLAN assignment through ISE, AP Service Pack rollout by site tag, and printer discovery on one WLAN. Each ticket ends with a fresh client test and a comparison outside the intended change.

@@ -2,7 +2,7 @@ export const useCases = [
   {
     id:'trace-and-patch', title:'Trace and patch a link',
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
-    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Catalyst IE3500 access operations'],
+    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Catalyst IE3500 access operations','Campus smart switch operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
@@ -73,7 +73,7 @@ export const useCases = [
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery',
-      'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos'],
+      'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',

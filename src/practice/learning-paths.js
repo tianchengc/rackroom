@@ -89,6 +89,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'campus-smart-switches',
+    title:'Campus smart switch operations',
+    objective:'Recover a modular access uplink, restore a fixed core’s out-of-band management path, and commission a supported copper card in a modular core.',
+    steps:[
+      ['Recover the 50 GbE pilot from the upper row','C9350-NM-8Y uplink module','c9350-nm-8y','c9350-uplink-pairing'],
+      ['Restore the rear Ethernet management path and VRF route','C9550-48L4CD aggregation switch','c9550-48l4cd','c9550-management-recovery'],
+      ['Reuse a copper card with the C9610R line-card adapter','C9610R line-card adapter','c9610-lc-adpt','c9610-line-card-adapter'],
+    ],
+  },
+  {
     id:'modular-campus',
     title:'Catalyst modular campus operations',
     objective:'Identify which supervisor or line card owns a link and verify the effect of a change on adjacent services.',

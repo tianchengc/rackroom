@@ -437,6 +437,49 @@ const environments = [
     track:['campus','Campus networking learning path'],
   },
   {
+    name:'Campus smart switch operations',
+    track:['campus-smart-switches','Campus smart switch operations learning path'],
+    flows:[
+      {
+        name:'Move a pilot uplink to the active 50 GbE row',
+        story:'Check the C9350’s configured network-module mode and follow the affected fiber to the campus distribution handoff.',
+        nodes:[
+          ['C9350 access switch','Installed module and port names','Read the module-wide mode and compare effective interface speeds and carrier against the old patch plan.','c9350-48hxn'],
+          ['C9350-NM-8Y module','Upper and lower cages','With 50G mode active, patch the pilot into the prepared upper cage. Preserve the separate live upper-row circuit.','c9350-nm-8y'],
+          ['Campus distribution','50 GbE link and trunk VLAN','A neighboring cage can show carrier on the staging trunk. Verify the exact approved VLAN on the pilot circuit.'],
+          ['Pilot and reference endpoints','Independent fresh service checks','Repeat the pilot and existing campus transactions after the move.'],
+        ],
+        lab:'c9350-uplink-pairing',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco9350/hig/c9350-smart-hig/install-a-switch/installing-a-network-module-on-the-switch.html',
+      },
+      {
+        name:'Recover the separate management network',
+        story:'Use a local console to trace the rear management lead and confirm the switch has a return route to the authorized workstation.',
+        nodes:[
+          ['C9550 rear panel','MGMT, CONSOLE, and timing jacks','Identify the dedicated Ethernet management port before moving the lead. The front optical links continue to carry campus traffic.','c9550-48l4cd'],
+          ['Management switch','Dedicated Ethernet network','Check the active management link and reachability to the current next hop in Mgmt-vrf.'],
+          ['Management gateway','Scoped return route','Confirm the configured and installed routes select only the approved next hop for the remote management subnet.'],
+          ['Remote workstation and building client','Management session and existing application','Open a fresh SSH session to the management address and repeat a separate application request through the campus network.'],
+        ],
+        lab:'c9550-management-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/ciscoc9550/hardware-install/cisco-c9550-series-smart-switches-hig/intro-to-c9550/rear-panel-components.html',
+      },
+      {
+        name:'Reuse a copper line card with the C9610R adapter',
+        story:'Follow the chassis attachment from a new collector’s 10 GbE copper port through the installed line card and adapter.',
+        nodes:[
+          ['Reserved chassis slot','C9610R with matched supervisors','Identify slot 8 and verify the other line card and supervisor pair remain in service.','c9610r'],
+          ['C9610 adapter','Host tray and line-card seating','Seat the adapter in the reserved chassis slot, then install the supported retained Catalyst 9600 card.','c9610-lc-adpt'],
+          ['Retained copper card','Module OK and the reserved VLAN','Verify detection, use the assigned 10 GbE port, and confirm that the local access VLAN matches the collector.','c9600-lc-48tx'],
+          ['Collector and reference','Fresh transactions through separate cards','Test the new copper path and the independent building path on the native optical card.','c9610-lc-40yl4cd'],
+        ],
+        lab:'c9610-line-card-adapter',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco9610/hardware/c9610-series-line-card-installation-note.html',
+      },
+    ],
+    supporting:['Existing campus wiring','Compare how the access, aggregation, and modular core chassis fit together before choosing where to place new connections.','c9610'],
+  },
+  {
     name:'Identity and network access',
     track:['identity-access','Identity and network access learning path'],
     flows:[
