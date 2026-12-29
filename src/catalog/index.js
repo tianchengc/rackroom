@@ -31,6 +31,10 @@ byId.set('support-switches-catalyst-4500-x-series-switches',byId.get('c4500x'));
 byId.set('support-switches-catalyst-6500-series-switches',byId.get('c6500'));
 byId.set('support-switches-catalyst-6500-virtual-switching-system-1440',byId.get('c6500-vss-1440'));
 byId.set('support-switches-catalyst-6800-series-switches',byId.get('c6800'));
+byId.set('support-switches-catalyst-3650-series-switches',byId.get('c3650'));
+byId.set('support-switches-catalyst-3750-series-switches',byId.get('c3750'));
+byId.set('support-switches-catalyst-3750-x-series-switches',byId.get('c3750x'));
+byId.set('support-switches-catalyst-3850-series-switches',byId.get('c3850'));
 const productPractice = {
   c4500:'catalyst4500-poe-ap-move',
   'c4500-modules':'catalyst4500-poe-ap-move',
@@ -239,6 +243,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    c3750:'Catalyst 3750 · Classic access stacks',
+    c3750x:'Catalyst 3750-X · StackWise Plus and StackPower',
+    'c3750x-modules':'Catalyst 3750-X · Front network modules',
+    c3650:'Catalyst 3650 · Fixed uplinks and StackWise-160',
+    c3850:'Catalyst 3850 · IOS XE and StackWise-480',
+    'c3850-modules':'Catalyst 3650 and 3850 · Stack adapters and optical uplinks',
+  },
   {
     c4500:'Catalyst 4500 and 4500-E · Modular distribution',
     c4500x:'Catalyst 4500-X · Fixed optical aggregation',

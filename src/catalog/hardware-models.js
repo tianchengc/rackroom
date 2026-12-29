@@ -9,6 +9,8 @@ import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { installedCatalyst4500Models } from './hardware-catalyst-4500.js';
 import { installedCatalystCoreModels } from './hardware-catalyst-6500-6800.js';
+import { installedCatalystClassicStackModels } from './hardware-catalyst-3750.js';
+import { installedCatalystIosXeStackModels } from './hardware-catalyst-3650-3850.js';
 import { cbrHardwareModels } from './hardware-cbr.js';
 import { cbrCardModels } from './hardware-cbr-cards.js';
 import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
@@ -384,6 +386,8 @@ export const hardwareModels = [
   ...catalystEdgeModels,
   ...installedCatalyst4500Models,
   ...installedCatalystCoreModels,
+  ...installedCatalystClassicStackModels,
+  ...installedCatalystIosXeStackModels,
   ...isr4000HardwareModels,
   ...asr1000HardwareModels,
   ...enterpriseSecureEdgeModels,
