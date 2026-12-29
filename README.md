@@ -26,6 +26,8 @@ The industrial guides cover 27 Catalyst IE3100, IE3200, IE3300, and IE3400 varia
 
 The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Cisco's current data sheets. Compare desktop and rack models, uplink media, PoE capabilities, and stacking ports. The optical guides cover seven NCS 1000 Series chassis variants from Cisco's hardware guides. Inspect fixed optical ports, empty line-card bays, common fiber ports, and the separate timing and management connections.
 
+The collaboration guides cover five Cisco Desk Phone 9800 base models and four NR variants, plus eight Cisco room endpoints and controllers. Inspect the underside LAN and PC connections on a desk phone, then trace separate LAN, control, and AV connections on room hardware. In the Webex meeting-room map, switch between HTTPS setup and the UDP media path.
+
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
 Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.

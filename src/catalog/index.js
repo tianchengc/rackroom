@@ -15,6 +15,7 @@ byId.set('support-wireless-wireless-9171-series-access-points',byId.get('cw9171'
 byId.set('support-wireless-catalyst-9174-series-access-points',byId.get('cw9174'));
 byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177'));
 byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
+byId.set('series-collaboration-endpoints-webex-room-navigator',byId.get('room-navigator'));
 const productPractice = {
   c1000:'poe-budget',
   c1200:'small-office-managed-uplink',
@@ -45,6 +46,11 @@ const productPractice = {
   'optical-passive':'optical-wavelength-handoff',
   ms130:'meraki-cloud-management-path',
   dashboard:'meraki-cloud-management-path',
+  phone9800:'desk-phone-pass-through',
+  'room-bar':'room-navigator-turnup',
+  'room-navigator':'room-navigator-turnup',
+  'webex-meetings':'room-navigator-turnup',
+  cucm:'one-way-call-audio',
   c8500:'sdwan-sla',
 };
 const modelFamilies = new Map();
@@ -315,10 +321,13 @@ export function mountCatalog(root) {
     ui.practice.href = practiceId ? 'labs.html#lab/' + practiceId : 'labs.html';
     ui.practice.textContent = practiceId ? 'Try a related lab' : 'Find a practice lab';
     const accessPoint = current.panel?.accessPoint;
+    const deskPhone = current.panel?.deskPhone;
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
-    ui.mountView.hidden = !accessPoint;
-    ui.sideView.hidden = !current.panel?.faceplate?.banks.some(bank=>bank.side==='right');
-    ui.modelLabel.textContent=accessPoint ? 'Ports and mounting · Drag to rotate'
+    ui.mountView.textContent = deskPhone ? 'Underside' : 'Mounting side';
+    ui.mountView.hidden = !accessPoint && !deskPhone;
+    ui.sideView.hidden = !(deskPhone?.features ?? current.panel?.faceplate?.banks)?.some(feature=>feature.side==='right');
+    ui.modelLabel.textContent=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
+      : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
       : current.panel?.faceplate?.mounting ? 'Cabinet hardware · Drag to rotate'
       : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'

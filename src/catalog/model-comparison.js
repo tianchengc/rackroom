@@ -1,8 +1,8 @@
 import { createDeviceModel } from './model.js';
 
 function sizeFor({panel}) {
-  const ap = panel?.accessPoint;
-  if (ap) return [ap.widthInches,ap.depthInches,ap.heightInches].join(' × ') + ' in (W × D × H)';
+  const enclosure = panel?.accessPoint ?? panel?.deskPhone;
+  if (enclosure) return [enclosure.widthInches,enclosure.depthInches,enclosure.heightInches].join(' × ') + ' in (W × D × H)';
   const faceplate = panel?.faceplate;
   if (faceplate) {
     const {rackUnits,widthInches,depthInches,heightInches,mounting} = faceplate;
@@ -101,7 +101,9 @@ export function mountModelComparison(details) {
       card.show(variants.get(selected[index]));
     }
     views.hidden = !cards.some(card=>card.hasView());
-    mountSide.hidden = !selected.every(id=>variants.get(id)?.panel?.accessPoint);
+    const panels = selected.map(id=>variants.get(id)?.panel);
+    mountSide.hidden = !panels.every(panel=>panel?.accessPoint || panel?.deskPhone);
+    mountSide.textContent = panels.every(panel=>panel?.deskPhone) ? 'Underside' : 'Mounting side';
   }
 
   details.addEventListener('toggle',render);

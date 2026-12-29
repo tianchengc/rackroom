@@ -160,6 +160,34 @@ const environments = [
     reference:'https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-communications-manager-version-115/220669-understand-sip-ip-phone-registration-pro.pdf',
     lab:'phone-registration',
   },
+  {
+    name:'Webex meeting room',
+    flows:[
+      {
+        name:'Meeting setup',
+        story:'Follow signaling from a cloud-registered room device through a site that sends Webex HTTPS traffic through an enterprise proxy.',
+        nodes:[
+          ['Room Bar','Meeting request','The room device asks Webex to join the meeting. For this design, it uses its configured proxy for HTTPS signaling.','room-bar-standard'],
+          ['Access switch','Room Ethernet','Provides the room device with a LAN path to its gateway and the configured proxy.','c9300'],
+          ['Enterprise proxy','HTTPS signaling','Allows Webex signaling using the published domains. Review the proxy decision when joining fails before media begins.'],
+          ['Webex cloud','Session setup','Uses signaling to establish the meeting session and coordinate available media resources. Check the media path before declaring the room ready.','webex-meetings'],
+        ],
+      },
+      {
+        name:'Audio, video, and sharing',
+        story:'Follow the preferred UDP path for audio, video, and content once the room has joined the meeting.',
+        nodes:[
+          ['Room Bar','Real-time media','Sends media from its camera, microphone, or presentation input. The room initiates the flow and expects media back from the meeting.','room-bar-standard'],
+          ['Access switch','Room Ethernet','Forwards the media packets toward the room gateway. Compare errors and loss here with the readings from the WAN edge.','c9300'],
+          ['Internet firewall','Outbound UDP','Allows media to the published Webex media networks and admits replies for the established flow. Verify the selected transport if a meeting joins with poor quality.','sf1200'],
+          ['Webex media node','Media exchange','Receives the room stream and returns media from the meeting. Check packet loss and jitter with a live room-to-remote-participant test.','webex-meetings'],
+        ],
+      },
+    ],
+    supporting:['Room Navigator','A directly connected Navigator uses the controller port for local control and power. Check this cable independently of the Room Bar’s LAN uplink.','room-navigator-table'],
+    reference:'https://help.webex.com/article/WBX000028782',
+    lab:'room-navigator-turnup',
+  },
 ];
 
 export function buildNetworkMaps(deviceEntries) {
@@ -169,15 +197,19 @@ export function buildNetworkMaps(deviceEntries) {
   section.setAttribute('aria-labelledby','network-maps-title');
   section.innerHTML = `
     <h2 id="network-maps-title">Where devices work together</h2>
-    <p>Choose a network and follow one traffic flow. Select any stage to see what the device does.</p>
-    <label>Network example <select class="environment-choice"></select></label>
+    <p>Select a stage to see what each device does along the traffic path.</p>
+    <div class="environment-selectors">
+      <label>Network example <select class="environment-choice"></select></label>
+      <label hidden>Traffic flow <select class="flow-choice"></select></label>
+    </div>
     <p class="environment-story"></p>
     <ol class="environment-path" aria-label="Traffic path"></ol>
     <div class="environment-detail" aria-live="polite"></div>
     <aside class="environment-support" aria-label="Supporting service or infrastructure"></aside>
     <div class="article-links"><a class="environment-lab">Practice this network role</a><a class="environment-source" target="_blank" rel="noopener">Cisco design reference ↗</a></div>
   `;
-  const choice = section.querySelector('select');
+  const choice = section.querySelector('.environment-choice');
+  const flowChoice = section.querySelector('.flow-choice');
   const path = section.querySelector('.environment-path');
   const detail = section.querySelector('.environment-detail');
   const supporting = section.querySelector('.environment-support');
@@ -199,11 +231,13 @@ export function buildNetworkMaps(deviceEntries) {
     const anchor = productLink(productId);
     if (anchor) container.append(anchor);
   }
-  function selectNetwork(network) {
-    section.querySelector('.environment-story').textContent = network.story;
+  function renderNetwork() {
+    const network = environments[Number(choice.value)];
+    const flow = network.flows?.[Number(flowChoice.value)] ?? network;
+    section.querySelector('.environment-story').textContent = flow.story;
     section.querySelector('.environment-lab').href = 'labs.html#lab/' + network.lab;
     section.querySelector('.environment-source').href = network.reference;
-    const next = network.nodes.map(([name,connection,note,id],index) => {
+    const next = flow.nodes.map(([name,connection,note,id],index) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       const label = document.createElement('strong');
@@ -221,12 +255,18 @@ export function buildNetworkMaps(deviceEntries) {
       return item;
     });
     path.replaceChildren(...next);
-    const [name,,note,id] = network.nodes[0];
+    const [name,,note,id] = flow.nodes[0];
     describe(detail,name,note,id);
     describe(supporting,...network.supporting);
   }
   for (const [index,network] of environments.entries()) choice.add(new Option(network.name,String(index)));
-  choice.addEventListener('change',() => selectNetwork(environments[Number(choice.value)]));
-  selectNetwork(environments[0]);
+  choice.addEventListener('change',() => {
+    const flows = environments[Number(choice.value)].flows ?? [];
+    flowChoice.replaceChildren(...flows.map((flow,index)=>new Option(flow.name,String(index))));
+    flowChoice.parentElement.hidden = flows.length===0;
+    renderNetwork();
+  });
+  flowChoice.addEventListener('change',renderNetwork);
+  renderNetwork();
   return section;
 }

@@ -40,7 +40,7 @@ export const endpointsSupport = {
       ['Local camera and microphone','SX-series codec','IP video network','Remote room'],
       ['Room connections','Compatible camera, HDMI display and audio','Check the SX model before choosing an external camera or mic. Inspect the local preview before testing the call.'],
       ['Meeting connection','IP network and configured video call control','Match the codec registration and dial plan to the installed TelePresence deployment.']),
-    series(endpoints,'Room Navigator','webex-room-navigator'),
+    existing(endpoints,'Room Navigator','webex-room-navigator','room-navigator'),
     guide(endpoints,'Webex Room Phone','webex-room-phone',sale,'phone',
       'Use the Webex Room Phone as a tabletop conference and content-sharing device in a small meeting room.',
       ['People or HDMI presentation','Webex Room Phone','Meeting or calling service','Remote participant'],

@@ -412,7 +412,10 @@ export const domains = [
     ],['Meeting room','Access network','Meeting service','Remote room'],'https://www.webex.com/us/en/devices/room-devices.html',[
       ['room-bar','Cisco Room Bar','Add video and audio to a meeting room using a compact room device.','camera'],
       ['desk-series','Cisco Desk Series','Use an integrated device for a personal office or small collaboration space. Inspect Ethernet or supported Wi-Fi connectivity and local peripherals.'],
-      ['room-navigator','Cisco Room Navigator','Provide a room booking or meeting control surface. Match the device’s deployment mode to its network, room endpoint, and power requirements.'],
+      ['room-navigator','Cisco Room Navigator','Provide room booking or meeting controls from a tabletop or wall-mounted touch panel. Select a model to compare mounting, power, and network connections.','room',[
+        service('Power and network','Ethernet with PoE','Connect to the room endpoint’s controller port for direct pairing or a suitable PoE switch for a network-connected deployment.'),
+        service('Touch controls','Paired or standalone mode','Choose paired room controls, room booking, or a supported standalone workspace workflow. The room endpoint handles meeting media.'),
+      ]],
       ['room-kit','Cisco Room Kit','Build a meeting room with a room collaboration system and supported peripherals.'],
       ['board-pro','Cisco Board Pro','Equip a collaboration space with an integrated room display and meeting device.'],
     ]),
