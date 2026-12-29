@@ -639,6 +639,66 @@ const deviceSideNormals = {
   front:[0,0,1], rear:[0,0,-1], left:[-1,0,0], right:[1,0,0], top:[0,1,0], bottom:[0,-1,0],
 };
 
+const handheldSize = ({widthInches,heightInches,depthInches}) =>
+  [widthInches*.54,heightInches*.54,depthInches*.54];
+
+function handheldDevice(device,handheld) {
+  const [width,height,depth] = handheldSize(handheld);
+  const shell = handheld.accentColor ?? 0x2e353c;
+  roundedHousing(device,width,height,depth,shell);
+  return handheld.features.map(({side='front',kind,x=0,y=0,w=.22,h=.08,color})=>{
+    const outward = new T.Vector3(...deviceSideNormals[side]);
+    const horizontal = side==='top' || side==='bottom';
+    const narrow = side==='left' || side==='right';
+    const across = narrow ? new T.Vector3(0,0,1) : new T.Vector3(1,0,0);
+    const vertical = horizontal ? new T.Vector3(0,0,1) : new T.Vector3(0,1,0);
+    const faceWidth = narrow ? depth : width;
+    const faceHeight = horizontal ? depth : height;
+    const faceDepth = horizontal ? height : narrow ? width : depth;
+    const point = outward.clone().multiplyScalar(faceDepth/2)
+      .addScaledVector(across,x*faceWidth/2).addScaledVector(vertical,y*faceHeight/2);
+    const surface = new T.Group();
+    surface.position.copy(point);
+    if (across.clone().cross(vertical).dot(outward)<0) across.negate();
+    surface.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(across,vertical,outward));
+    device.add(surface);
+    const featureWidth = w*faceWidth;
+    const featureHeight = h*faceHeight;
+    const tile = (sx,sy,dx,dy,fill,z=.014) => piece(surface,[sx,sy,.024],[dx,dy,z],fill);
+    function lens(radius,fill,z=.018) {
+      piece(surface,[radius,.026],[0,0,z],fill,24).rotation.x = Math.PI/2;
+    }
+    if (kind==='display') {
+      tile(featureWidth,featureHeight,0,0,colors.dark);
+      tile(featureWidth*.91,featureHeight*.95,0,0,color ?? 0x1d3c4b,.029);
+      tile(featureWidth*.69,featureHeight*.018,0,featureHeight*.36,0x628595,.044);
+      tile(featureWidth*.44,featureHeight*.019,-featureWidth*.125,featureHeight*.28,0x476777,.044);
+    } else if (kind==='keypad') {
+      for (let row=0;row<4;row++) for (let column=0;column<3;column++) {
+        tile(featureWidth*.239,featureHeight*.175,(column-1)*featureWidth*.305,(1.5-row)*featureHeight*.25,color ?? colors.dark);
+      }
+    } else if (kind==='navigation' || kind==='fingerprint' || kind==='camera' || kind==='headset') {
+      const radius = Math.min(featureWidth,featureHeight)/2;
+      lens(radius,color ?? colors.dark);
+      lens(radius*.59,kind==='camera' ? 0x32536d : kind==='headset' ? 0x0b1117 : colors.metal,.039);
+    } else if (kind==='speaker' || kind==='microphone') {
+      const holes = kind==='microphone' ? 3 : 5;
+      for (let index=0;index<holes;index++) {
+        tile(featureWidth/(holes*1.5),featureHeight*.6,(index-(holes-1)/2)*featureWidth/holes,0,colors.dark);
+      }
+    } else if (kind==='charging') {
+      tile(featureWidth,featureHeight,0,0,colors.dark);
+      for (const offset of [-.3,0,.3]) tile(featureWidth*.14,featureHeight*.66,offset*featureWidth,0,colors.amber,.031);
+    } else if (kind==='touch-controls') {
+      for (const offset of [-.3,0,.3]) tile(featureWidth*.16,featureHeight*.40,offset*featureWidth,0,color ?? colors.metal);
+    } else if (kind!=='radio') {
+      const fill = kind==='battery' ? 0x252a30 : kind==='flash' ? 0xfff0d2 : kind==='indicator' ? colors.sky : colors.dark;
+      tile(featureWidth,featureHeight,0,0,color ?? fill);
+    }
+    return point.addScaledVector(outward,.085).toArray();
+  });
+}
+
 function embeddedBoardDevice(device,board) {
   const pcb = 0x286452;
   const boardScale = .023;
@@ -1075,6 +1135,7 @@ export function createDeviceModel(container, onInspect, onView) {
   let embedded;
   let opticalModule;
   let deskPhone;
+  let handheld;
   let cable;
   let face = 'front';
   const caster = new T.Raycaster();
@@ -1093,10 +1154,12 @@ export function createDeviceModel(container, onInspect, onView) {
     onView(side);
     const apSize = accessPoint && accessPointSize(accessPoint);
     const phoneSize = deskPhone && deskPhoneSize(deskPhone);
+    const portableSize = handheld && handheldSize(handheld);
     const plateSize = faceplate && faceplateSize(faceplate);
     const sensor = layout==='sensor' && plateSize;
     const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
       : phoneSize ? Math.max(.69,phoneSize[0]/3.85,phoneSize[2]/3.85)
+      : portableSize ? Math.max(.60,portableSize[1]/3.20)
       : embedded ? Math.max(.69,embedded.widthMm/146,embedded.depthMm/(embedded.expansion ? 87 : 122))
       : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
       : opticalModule ? .82
@@ -1106,7 +1169,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const viewScale = side==='bottom' ? (deskPhone ? 1.36 : 1.08) : 1;
     const distance = Math.max(1,1.32/camera.aspect) * fit * viewScale;
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
-    const front = deskPhone ? [2.5,4.1,5.6]
+    const front = handheld ? [1.05,.55,5.75] : deskPhone ? [2.5,4.1,5.6]
       : faceplate?.mounting ? [1.7,1.5,5.8] : [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
     const profile = embedded ? [.8,5.9,2.85] : accessPoint || deskPhone ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
@@ -1114,7 +1177,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const right = sensor ? [4.9,1.3,3.8] : [6.1,1.3,2];
     const left = [-right[0],right[1],right[2]];
     camera.position.fromArray({front,rear,profile,bottom,left,right}[side]).multiplyScalar(distance);
-    controls.target.set(0,accessPoint || deskPhone || embedded || sensor ? 0 : -.10,0);
+    controls.target.set(0,accessPoint || deskPhone || handheld || embedded || sensor ? 0 : -.10,0);
     controls.minDistance = sensor ? 1.25 : 2.7;
     controls.maxDistance = Math.max(chassis || faceplate ? 21 : 13,camera.position.distanceTo(controls.target)*1.45);
     camera.far = Math.max(50,controls.maxDistance+15);
@@ -1138,14 +1201,16 @@ export function createDeviceModel(container, onInspect, onView) {
     embedded=entry.panel?.embedded;
     opticalModule=entry.panel?.opticalModule;
     deskPhone=entry.panel?.deskPhone;
+    handheld=entry.panel?.handheld;
     const bottomPorts = faceplate?.banks.some(bank=>bank.side==='bottom');
-    const underside = accessPoint || deskPhone || embedded || bottomPorts;
+    const underside = accessPoint || deskPhone || handheld || embedded || bottomPorts;
     undersideLight.visible = Boolean(underside);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
       : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : opticalModule ? -.28 : -1.23;
     controls.maxPolarAngle = underside ? 2.88 : 2.1;
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
       : deskPhone ? deskPhoneDevice(model,deskPhone)
+      : handheld ? handheldDevice(model,handheld)
       : opticalModule ? opticalModuleDevice(model,opticalModule)
       : embedded ? embeddedBoardDevice(model,embedded)
       : faceplate ? faceplateDevice(model,faceplate,layerParts)
@@ -1158,6 +1223,7 @@ export function createDeviceModel(container, onInspect, onView) {
         marker.scale.setScalar(bank?.markerScale ?? Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
         marker.visible = !bank?.layer;
       }
+      if (handheld) marker.scale.setScalar(.48);
       if (accessPoint || deskPhone || opticalModule || embedded) marker.scale.setScalar(.67);
       marker.userData.index = index;
       markers.push(marker);
@@ -1183,9 +1249,10 @@ export function createDeviceModel(container, onInspect, onView) {
     const marker = markers[index];
     if (!marker) return;
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
-    const feature = (accessPoint ?? deskPhone ?? embedded)?.features[index];
+    const feature = (accessPoint ?? deskPhone ?? handheld ?? embedded)?.features[index];
     const bank = faceplate?.banks[index];
     const canPatch = !embedded && (opticalModule ? index<opticalModule.ports
+      : handheld ? ['headset','usb-c'].includes(feature?.kind)
       : feature ? !['radio','mount','display','nfc','power-plug','button','disabled'].includes(feature.kind)
       : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland','disabled'].includes(bank?.role) &&
       !passiveForms.has(layout) && (bank || !endpoint || index===0));

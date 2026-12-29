@@ -1,7 +1,7 @@
 import { createDeviceModel } from './model.js';
 
 function sizeFor({panel}) {
-  const enclosure = panel?.accessPoint ?? panel?.deskPhone;
+  const enclosure = panel?.accessPoint ?? panel?.deskPhone ?? panel?.handheld;
   if (enclosure) return [enclosure.widthInches,enclosure.depthInches,enclosure.heightInches].join(' × ') + ' in (W × D × H)';
   if (panel?.embedded) {
     const {widthMm,depthMm,expansion} = panel.embedded;
@@ -107,7 +107,8 @@ export function mountModelComparison(details) {
     }
     views.hidden = !cards.some(card=>card.hasView());
     const panels = selected.map(id=>variants.get(id)?.panel);
-    const showsUnderside = panel => panel?.deskPhone || panel?.faceplate?.banks.some(bank=>bank.side==='bottom');
+    const showsUnderside = panel => panel?.deskPhone || panel?.handheld?.features.some(feature=>feature.side==='bottom') ||
+      panel?.faceplate?.banks.some(bank=>bank.side==='bottom');
     mountSide.hidden = !panels.every(panel=>panel?.accessPoint || panel?.embedded || showsUnderside(panel));
     mountSide.textContent = panels.every(panel=>panel?.embedded || showsUnderside(panel)) ? 'Underside' : 'Mounting side';
   }

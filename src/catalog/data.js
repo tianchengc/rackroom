@@ -1523,14 +1523,6 @@ export const domains = [
       {id:'phone7800',name:'Cisco IP Phone 7800 Series',variant:'phone',
         source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-phone-7800-series/data-sheet-c78-729488.html',
         purpose:'Compare wired office handsets and tabletop conferencing hardware. Trace the network and any downstream workstation connection separately, then identify the deployed firmware and calling platform.'},
-      ['wireless-phone','Cisco Wireless Phone 840 & 860','Provide enterprise calling across Wi-Fi. Confirm WLAN roaming and voice QoS as well as registration.','phone',[
-        ['Wi-Fi access','Wireless station','Associate the handset to the voice-capable WLAN. Validate signal and roaming at the actual work locations.'],
-        ['Call registration','Supported calling service','The phone needs network reachability and credentials for the calling platform.'],
-      ]],
-      ['dect6800','Cisco IP DECT 6800 Series','Use a DECT handset and base station for mobile voice at a site. The handset’s DECT radio path is distinct from the base station’s Ethernet network.','phone',[
-        ['Handset link','DECT radio','The handset registers to a paired DECT base station within radio coverage.'],
-        ['Base station uplink','IP connectivity','The base station reaches the calling platform through the site LAN.'],
-      ]],
       ['ata190','Cisco ATA 190 Series','Integrate an analog phone or supported endpoint with IP calling. Inspect power, wiring, and signaling on the proper side of the adapter.','compact',[
         ['Analog device','FXS telephone port','Connect the supported analog endpoint with the appropriate telephone wiring.'],
         ['IP uplink','Ethernet','Connect the adapter to the LAN so it can register with the calling service.'],
@@ -1548,6 +1540,35 @@ export const domains = [
         path:['Desk user','Video phone and camera','Calling or meeting service','Remote participant'],interfaces:[
           ['Network attachment','Gigabit Ethernet, PoE, and model-specific wireless','Follow the power source, IP network, and supported call-control registration for the installed version.'],
           ['Integrated video','1080p camera and privacy shutter','Verify the local self-view and shutter before checking what the other participant receives.'],
+        ]},
+    ]),
+    family('mobile-voice','Cisco Wi-Fi and DECT phones','Portable calling over WLANs or DECT cells','service',[
+      service('Handset access','Wi-Fi association or DECT registration','Follow the radio path from the handset to its serving access point or base station.'),
+      service('Call signaling and media','IP calling profile and real-time audio','Test call setup and media independently when evaluating coverage, roaming, and capacity.'),
+    ],['Portable phone','Access point or DECT base','Wired IP network','Calling platform and remote endpoint'],
+      'https://www.cisco.com/c/en/us/products/collaboration-endpoints/webex-wireless-phone/index.html',[
+      {id:'wireless-phone',name:'Cisco Wireless Phone 9821, 840 and 860',
+        purpose:'Use enterprise Wi-Fi to place and receive calls while moving around a site. Compare the 9821 keypad and Wi-Fi 6E radio with the 840 and 860 touchscreens and scanner variants.',
+        path:['Wireless handset','Voice WLAN and access point','Site IP network','Call control and remote party'],interfaces:[
+          service('Handset radio','Model-specific Wi-Fi bands and security','Check the negotiated WLAN, band, and access point before starting a coverage or roaming test.'),
+          service('Network and calling','IP address, provisioned line, and real-time media','Verify that the handset associates, receives its settings, and registers. Check audio and priority in each direction under the expected traffic load.'),
+          service('Handset power and accessories','Battery, charger, headset, and optional scanner','Match the cable, dock, and supported accessories to the exact device. Power and call connectivity follow separate paths.'),
+        ]},
+      {id:'wireless-ip-phone-8821',name:'Cisco Wireless IP Phone 8821 and 8821-EX',
+        purpose:'Operate installed portable Cisco handsets that connect through an enterprise WLAN. Compare the controls, accessory connections, and physical enclosure of the two models.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/wireless-ip-phone-8821/datasheet-c78-737346.html',
+        path:['8821 handset','2.4 or 5 GHz access point','IP network','Unified CM and voice path'],interfaces:[
+          service('Radio path','Enterprise Wi-Fi and credential profile','Check the configured network profile and association state on the actual handset before diagnosing call registration.'),
+          service('Handset controls','Display, keypad, and call controls','Inspect the model and firmware, then check registration and live audio separately.'),
+          service('Recharging','Model-specific magnetic USB or desktop charger','Compare the supported charging and accessory options for the installed handset.'),
+        ]},
+      {id:'dect6800',name:'Cisco IP DECT 6800 Series',
+        purpose:'Connect cordless handsets to call control through a DECT base and its wired IP uplink. Compare single-cell and multicell base stations, a coverage repeater, and three handset designs.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/ip-dect-6800-series-multiplatform-firmware/ip-dect-6800-series-ds.html',
+        path:['Paired handset','Serving DECT cell','Ethernet-connected base station','SIP call service and remote endpoint'],interfaces:[
+          service('Handset link','Regional DECT radio','Pair a compatible handset with a base that uses the approved regional frequency band. Check usable radio coverage with a live call.'),
+          service('Base station uplink','Ethernet, PoE, and SIP provisioning','A base uses the site LAN for provisioning and calling. For supported multicell bases, check that synchronization and handset location agree with the wired connectivity.'),
+          service('Repeater','Local DC and over-the-air extension','Place a compatible repeater within reliable coverage of its serving base. The repeater extends radio coverage using local power.'),
         ]},
     ]),
     family('room','Cisco room devices','Room video, audio, and presentation','room',[

@@ -27,6 +27,8 @@ import { ciscoBusinessWirelessModels } from './hardware-cisco-business-wireless.
 import { coherentOpticalModels } from './hardware-coherent-optics.js';
 import { crossworkAssuranceHardwareModels } from './hardware-crosswork-assurance.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
+import { wifiHandsetHardwareModels } from './hardware-wifi-handsets.js';
+import { ipDectModels } from './hardware-ip-dect.js';
 import { installedPhoneModels } from './hardware-installed-phones.js';
 import { embeddedRoutingModels } from './hardware-embedded-routing.js';
 import { embeddedSwitchingModels } from './hardware-embedded-switching.js';
@@ -498,6 +500,8 @@ export const hardwareModels = [
   ...coherentOpticalModels,
   ...crossworkAssuranceHardwareModels,
   ...deskPhoneHardwareModels,
+  ...wifiHandsetHardwareModels,
+  ...ipDectModels,
   ...installedPhoneModels,
   ...ata190HardwareModels,
   ...analogVoiceGatewayModels,

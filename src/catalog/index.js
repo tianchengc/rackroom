@@ -16,6 +16,8 @@ byId.set('support-wireless-catalyst-9174-series-access-points',byId.get('cw9174'
 byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177'));
 byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
 byId.set('series-collaboration-endpoints-webex-room-navigator',byId.get('room-navigator'));
+byId.set('series-collaboration-endpoints-webex-wireless-phone',byId.get('wireless-phone'));
+byId.set('series-collaboration-endpoints-ip-dect-6800-series-multiplatform-firmware',byId.get('dect6800'));
 byId.set('series-interfaces-modules-nexus-smartnic',byId.get('nexus-smartnic'));
 byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
@@ -345,6 +347,9 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {'wireless-phone':'Cisco Wireless Phone · Wi-Fi handsets and accessories',
+    'wireless-ip-phone-8821':'Cisco 8821 and 8821-EX · Installed portable Wi-Fi phones',
+    dect6800:'Cisco IP DECT · Handsets, bases, and repeaters'},
   {ie3500:'Catalyst IE3500 · Modular DIN-rail access',ie3505:'Catalyst IE3505 · Redundant industrial access',
     'ie3500-expansion':'IE3500 expansions · Copper, optical, and powered ports',
     'series-switches-catalyst-ie3500-heavy-duty-series':'IE3500 Heavy Duty · Sealed field connections'},
@@ -817,7 +822,8 @@ export function mountCatalog(root) {
     const accessPoint = current.panel?.accessPoint;
     const embedded = current.panel?.embedded;
     const deskPhone = current.panel?.deskPhone;
-    const ports = (deskPhone ?? embedded)?.features ?? current.panel?.faceplate?.banks ?? [];
+    const handheld = current.panel?.handheld;
+    const ports = (deskPhone ?? handheld ?? embedded)?.features ?? current.panel?.faceplate?.banks ?? [];
     const bottomPorts = ports.some(port=>port.side==='bottom');
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
     ui.mountView.textContent = deskPhone || embedded || bottomPorts ? 'Underside' : 'Mounting side';
@@ -826,7 +832,7 @@ export function mountCatalog(root) {
     ui.leftView.hidden = !ports.some(port=>port.side==='left');
     ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
       : embedded ? (embedded.expansion ? 'Exploded board view · Drag to rotate' : 'Board and carrier connections · Drag to rotate')
-      : deskPhone ? 'Display and connections · Drag to rotate'
+      : deskPhone || handheld ? 'Display and connections · Drag to rotate'
       : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
       : current.panel?.opticalModule ? 'Host edge and cable connector · Drag to rotate'
       : current.layout==='sensor' && current.panel?.faceplate ? 'Sensor and connections · Drag to rotate'
@@ -837,7 +843,7 @@ export function mountCatalog(root) {
       : current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
       : 'Illustrative model · Drag to rotate';
-    ui.connectionsTitle.textContent = current.panel?.chassis ? 'Inspect chassis' : 'Inspect connections';
+    ui.connectionsTitle.textContent = current.panel?.chassis ? 'Inspect chassis' : handheld ? 'Inspect the handset' : 'Inspect connections';
     ui.interfaces.replaceChildren(...current.interfaces.map(([name],index)=>{
       const button=document.createElement('button');
       button.type='button';
