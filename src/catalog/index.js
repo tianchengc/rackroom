@@ -35,6 +35,9 @@ byId.set('support-switches-catalyst-3650-series-switches',byId.get('c3650'));
 byId.set('support-switches-catalyst-3750-series-switches',byId.get('c3750'));
 byId.set('support-switches-catalyst-3750-x-series-switches',byId.get('c3750x'));
 byId.set('support-switches-catalyst-3850-series-switches',byId.get('c3850'));
+byId.set('support-router-isr1900',byId.get('isr1900'));
+byId.set('support-router-isr2900',byId.get('isr2900'));
+byId.set('support-router-isr3900',byId.get('isr3900'));
 const aironetSupportExhibits = {
   'aironet-1800-access-points':'aironet-indoor',
   'aironet-1800-series':'aironet-indoor',
@@ -321,6 +324,14 @@ const relatedProducts = [
     qsfp:'QSFP+ and QSFP28 · Ethernet',
     'qsfp-dd-ethernet':'QSFP-DD · Client Ethernet optics',
     acacia:'Acacia · Coherent DWDM optics',
+  },
+  {
+    'series-routers-1000-series-integrated-services-routers-isr':'ISR 1000 · Cisco series overview',
+    isr1100:'ISR 1100 · Integrated switch and WAN variants',
+    isr1900:'ISR 1900 · Compact modular branch',
+    isr2900:'ISR 2900 · Modular branch access and voice',
+    isr3900:'ISR 3900 · Larger branch and removable engine',
+    'isrg2-modules':'ISR G2 · Interface and service modules',
   },
   {
     isr4000:'ISR 4000 · Installed IOS XE branch edge',

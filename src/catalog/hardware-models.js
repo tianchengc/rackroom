@@ -33,7 +33,9 @@ import { industrialSecurityHardwareModels } from './hardware-industrial-security
 import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urwb.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { ir1000Models } from './hardware-ir1000.js';
+import { isr1100HardwareModels } from './hardware-isr1100.js';
 import { isr4000HardwareModels } from './hardware-isr4000.js';
+import { isrG2HardwareModels } from './hardware-isrg2.js';
 import { iseHardwareModels } from './hardware-ise.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
@@ -390,6 +392,8 @@ export const hardwareModels = [
   ...installedCatalystCoreModels,
   ...installedCatalystClassicStackModels,
   ...installedCatalystIosXeStackModels,
+  ...isr1100HardwareModels,
+  ...isrG2HardwareModels,
   ...isr4000HardwareModels,
   ...asr1000HardwareModels,
   ...enterpriseSecureEdgeModels,
