@@ -98,6 +98,8 @@ The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet
 
 The [industrial edge track](outputs/labs.html#learning-paths/industrial-edge) covers forwarding serial cabinet reports over a routed WAN, preserving a vehicle’s locally buffered telemetry through shutdown, putting copper and fiber backup on independent routed interfaces, and granting a vendor scheduled access to one equipment status page.
 
+The [embedded system networking track](outputs/labs.html#learning-paths/embedded-systems) covers tracing a carrier jack to an ESS3300 expansion port, commissioning an ESR6300 optical WAN through the IOS XE console and a 3D patch panel, and restoring isolated operator access after an ESS9300 carrier migration. Each ticket verifies an application and a separate service outside the intended change.
+
 The [industrial operations and security track](outputs/labs.html#learning-paths/industrial-operations) covers Cyber Vision passive capture and collection, an ISA 3000 power-loss rehearsal with an independent boundary policy, and vehicle backhaul handoff with application-level telemetry checks.
 
 The [provider core track](outputs/labs.html#learning-paths/provider-core) covers a 400G FR4 turn-up, an IS-IS drain using the IOS XR candidate configuration and confirmed commit, and a customer VPN return route with separate tenant isolation checks.

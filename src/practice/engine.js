@@ -105,6 +105,9 @@ import { merakiApVlanHandoffLab } from './meraki-ap-vlan-handoff-lab.js';
 import { merakiMeshGatewayLab } from './meraki-mesh-gateway-lab.js';
 import { merakiRfOverrideLab } from './meraki-rf-override-lab.js';
 import { cbwPrimaryRehearsalLab } from './cbw-primary-rehearsal-lab.js';
+import { ess3300ExpansionLab } from './ess3300-expansion-lab.js';
+import { ess9300CarrierManagementLab } from './ess9300-carrier-management-lab.js';
+import { esr6300CarrierWanLab } from './esr6300-carrier-wan-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -219,6 +222,9 @@ export const scenarios = [
   merakiMeshGatewayLab,
   merakiRfOverrideLab,
   cbwPrimaryRehearsalLab,
+  ess3300ExpansionLab,
+  esr6300CarrierWanLab,
+  ess9300CarrierManagementLab,
 ];
 
 function diagnosticResult(definition, state, history) {
