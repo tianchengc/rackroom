@@ -399,6 +399,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'secure-firewall-perimeter',
+    title:'Secure Firewall perimeter and VPN operations',
+    objective:'Trace VPN authorization and routing, restore firewall state replication, and validate a staged migration with a rehearsed fallback.',
+    steps:[
+      ['Repair the applied VPN group for one pilot identity','Cisco Secure Client','secure-client','secure-firewall-vpn-authorization'],
+      ['Restore a missing return route over an established static VTI','Secure Firewall 1230','csf1230','secure-firewall-vti-return'],
+      ['Reconnect a dedicated state link and preserve an existing TCP upload','Secure Firewall 3130','fpr3130','secure-firewall-state-link'],
+      ['Compare ASA and Threat Defense policy, migrate, and verify rollback','Cisco ASA 5508-X','asa5508-k9','secure-firewall-asa-migration'],
+    ],
+  },
+  {
     id:'identity-access',
     title:'Identity and network access',
     objective:'Authorize wired clients, stage resilient access policy, and verify restricted administrator access on a switch.',

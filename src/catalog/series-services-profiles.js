@@ -627,6 +627,7 @@ export const servicesProfiles = {
       ['Existing ASA configuration','Migration Tool and reports','Candidate in Management Center','Threat Defense deployment','Controlled flow validation'],
     ),
     reference:'https://www.cisco.com/c/en/us/td/docs/security/firepower/migration-tool/migration-guide/ASA2FTD-with-FP-Migration-Tool/m-asa-to-threat-defense-migration-workflow.html',
+    lab:'secure-firewall-asa-migration',
   },
   'threat-grid': service(
     'Analyze submitted files in the Secure Malware Analytics appliance deployment. Analysts inspect observed behavior and share a verdict or investigation evidence with supported tools.',

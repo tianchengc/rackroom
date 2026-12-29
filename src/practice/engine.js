@@ -60,6 +60,10 @@ import { thousandEyesIncidentLab } from './thousandeyes-incident-lab.js';
 import { firewallClusterLab } from './firewall-cluster-lab.js';
 import { firewallIntrusionTuning } from './firewall-intrusion-tuning.js';
 import { firewallManagerRecovery } from './firewall-manager-recovery.js';
+import { secureFirewallVpnAuthorizationLab } from './secure-firewall-vpn-authorization-lab.js';
+import { secureFirewallVtiReturnLab } from './secure-firewall-vti-return-lab.js';
+import { secureFirewallStateLinkLab } from './secure-firewall-state-link-lab.js';
+import { secureFirewallAsaMigrationLab } from './secure-firewall-asa-migration-lab.js';
 import { iseDeviceAdminLab } from './ise-device-admin-lab.js';
 import { iseProfilingLab } from './ise-profiling-lab.js';
 import { iseRadiusResilienceLab } from './ise-radius-resilience-lab.js';
@@ -238,6 +242,10 @@ export const scenarios = [
   firewallManagerRecovery,
   firewallIntrusionTuning,
   firewallClusterLab,
+  secureFirewallVpnAuthorizationLab,
+  secureFirewallVtiReturnLab,
+  secureFirewallStateLinkLab,
+  secureFirewallAsaMigrationLab,
   iseProfilingLab,
   iseRadiusResilienceLab,
   iseTrustSecLab,

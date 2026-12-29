@@ -946,6 +946,61 @@ const environments = [
     lab:'secure-sdwan-validated-cutover',
   },
   {
+    name:'Secure Firewall perimeter and VPN operations',
+    track:['secure-firewall-perimeter','Secure Firewall perimeter and VPN operations learning path'],
+    flows:[
+      {
+        name:'Correct remote-access VPN authorization',
+        story:'Follow a successful Secure Client login through the RADIUS decision to the firewall’s applied session group.',
+        nodes:[
+          ['Pilot Secure Client','Existing connection profile and authentication','Connect with the approved profile. Record which applications and routes the session actually permits.','secure-client'],
+          ['ISE policy service','RADIUS Class authorization result','Compare the pilot rule and the exact group name returned in the latest successful authorization. Keep the separate comparison identity scoped.','ise'],
+          ['Threat Defense headend','Applied group policy for the current session','Compare the RADIUS result with the group shown in the session table. Reconnect the pilot session to obtain a fresh authorization after the change.','fpr3130'],
+          ['Operations portal and comparison client','Fresh authorized and denied traffic','Verify the pilot reaches the operations application while management and comparison access remain restricted.'],
+        ],
+        lab:'secure-firewall-vpn-authorization',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/secure-connections-remote-access.html',
+      },
+      {
+        name:'Recover a return route over an established VTI',
+        story:'Trace the original request through an established site-to-site tunnel, then follow its reply in the remote firewall’s virtual router.',
+        nodes:[
+          ['Branch firewall','Existing route-based VPN','Inspect the branch path and the already-established IKE and IPsec state. Start a fresh request to the remote application.','csf1230'],
+          ['Remote firewall','Static VTI and service routing context','Compare the received packet with the return route in the affected virtual router. Verify the specific prefix and the branch’s tunnel-side next hop.','fpr3130'],
+          ['Firewall Management Center','Preview and selective routing deployment','Preview the single approved return route on the intended device. Confirm the deployment job and the resulting routing table.','fmc1800-k9'],
+          ['Orders and comparison client','New request, reply, and preserved office route','Test a new session in both directions. Verify the established tunnel and the separate office application path.'],
+        ],
+        lab:'secure-firewall-vti-return',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/secure-connections-s2s.html',
+      },
+      {
+        name:'Restore the dedicated firewall state link',
+        story:'Follow the peer heartbeat and connection replication over separate links, then prove what happens to a running transfer during an approved role change.',
+        nodes:[
+          ['Active and standby firewalls','Separate control and state interfaces','Verify the existing control link. Trace the parked state lead and reconnect it to the assigned standby interface.','fpr3130'],
+          ['Test upload','Established eligible TCP connection','Start the upload, record its tuple and confirm a copy exists in the standby peer’s connection state.'],
+          ['Firewall Management Center','Switch Active Peer','Change the active peer during the controlled rehearsal. Inspect the resulting roles, the existing upload, and a separate new request.','fmc1800-k9'],
+          ['Restored pair','Original active role and synchronized state','Return the primary to active and verify both peer roles, the state link, and a fresh application request.','secure-firewall-ha'],
+        ],
+        lab:'secure-firewall-state-link',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/ha-scale-high-availability.html',
+      },
+      {
+        name:'Migrate a standalone ASA to Threat Defense',
+        story:'Follow the source policy through parsing, review, and deployment. Rehearse the production patch in both directions before leaving the replacement active.',
+        nodes:[
+          ['ASA 5508-X','Current inside and outside interfaces','Record the expected HTTPS and PAT outcome, denied connection and log destination. Keep the source ready for fallback.','asa5508-k9'],
+          ['Migration Tool','Reports, mapping, and validation','Review unsupported items and interface mappings. Push the validated candidate to Management Center.','series-security-secure-firewall-migration-tool'],
+          ['Threat Defense replacement','Approved manual logging and isolated deployment','Apply the missed inside syslog setting, deploy, and trace both leads to their intended mapped zones.','fpr3130'],
+          ['Test client and log collector','Fresh HTTPS, denial, and event evidence','Repeat the same probes and compare the event on the target, during an ASA rollback, and after returning to the target.'],
+        ],
+        lab:'secure-firewall-asa-migration',
+        reference:'https://www.cisco.com/c/en/us/td/docs/security/firepower/migration-tool/migration-guide/ASA2FTD-with-FP-Migration-Tool/m-asa-to-threat-defense-migration-workflow.html',
+      },
+    ],
+    supporting:['Management and forwarding roles','Use the Manager to inspect and deploy policy, then trace packets and authorization at the Threat Defense device.','support-security-firepower-ngfw'],
+  },
+  {
     name:'Firewall operations',
     track:['firewall-operations','Firewall operations learning path'],
     flows:[

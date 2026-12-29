@@ -194,6 +194,8 @@ The [service observability track](outputs/labs.html#learning-paths/service-obser
 
 The [firewall operations track](outputs/labs.html#learning-paths/firewall-operations) covers restoring a dedicated management link and deploying a pending policy, tuning one intrusion signature on a narrowly scoped access rule, and rejoining a Firepower 9300 cluster member after verifying its control-link MTU and production EtherChannels under load.
 
+The [Secure Firewall perimeter and VPN operations track](outputs/labs.html#learning-paths/secure-firewall-perimeter) covers a Secure Client session with an incorrect RADIUS Class result, an established VTI with a missing return route, a dedicated state-link failure, and a standalone ASA-to-Threat Defense migration. Reconnect the pilot VPN, preview and deploy a scoped route, verify live TCP during a role change, and rehearse an ASA rollback with fresh permit, denial, translation, and logging checks.
+
 The [identity and network access track](outputs/labs.html#learning-paths/identity-access) starts with wired 802.1X, then covers profiling and targeted reauthentication for a headless endpoint, RADIUS backup and critical access, inline TrustSec group tags, and TACACS+ command authorization, accounting, and emergency access.
 
 The [cloud and web security track](outputs/labs.html#learning-paths/cloud-web-security) covers public and private DNS routing with Umbrella, a Duo Trusted Endpoints pilot, a private application served by two Secure Access Resource Connectors, and a physical patch and browser cutover to a replacement Secure Web Appliance.
