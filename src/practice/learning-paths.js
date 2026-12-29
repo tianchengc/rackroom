@@ -126,6 +126,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'classic-ucs',
+    title:'UCS blade and fabric operations',
+    objective:'Trace a blade through its chassis I/O modules, Fabric Interconnects, and upstream storage. Verify discovery, logical server identity, and independent paths during maintenance.',
+    steps:[
+      ['Recover a chassis uplink and verify actual members on both fabrics','UCS Fabric Interconnect','ucs-fi','ucs5108-uplink-recovery'],
+      ['Move a logical server and verify the same SAN boot image','Cisco UCS Manager','series-servers-unified-computing-ucs-manager','ucsm-san-profile-move'],
+      ['Commission a native FC uplink without changing the neighboring Ethernet group','UCS Fabric Interconnect','ucs-fi','ucs6454-unified-san-uplink'],
+    ],
+  },
+  {
     id:'storage',
     title:'Fibre Channel storage',
     objective:'Verify redundant host paths, isolate a faulty fabric link, and keep storage responsive through a maintenance window.',

@@ -114,6 +114,9 @@ import { asr1000RpSwitchoverLab } from './asr1000-rp-switchover-lab.js';
 import { ethernetBidiLinkLab } from './ethernet-bidi-link-lab.js';
 import { ethernetFecRecoveryLab } from './ethernet-fec-recovery-lab.js';
 import { ethernetBreakoutLab } from './ethernet-breakout-lab.js';
+import { ucs5108UplinkLab } from './ucs5108-uplink-lab.js';
+import { ucsmSanProfileMoveLab } from './ucsm-san-profile-move-lab.js';
+import { ucs6454UnifiedSanLab } from './ucs6454-unified-san-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -237,6 +240,9 @@ export const scenarios = [
   ethernetBidiLinkLab,
   ethernetFecRecoveryLab,
   ethernetBreakoutLab,
+  ucs5108UplinkLab,
+  ucsmSanProfileMoveLab,
+  ucs6454UnifiedSanLab,
 ];
 
 function diagnosticResult(definition, state, history) {
@@ -281,6 +287,8 @@ export function createRun(scenarioId) {
     if (setting.patch && before !== null && option.value !== null) {
       return { changed: false, text: 'Unplug the lead from its current port before reconnecting it.' };
     }
+    const restriction = setting.blockReason?.(state, value);
+    if (restriction) return { changed: false, text: restriction };
     state[controlId] = option.value;
     history.push({ controlId, before, value: option.value });
     results = {};

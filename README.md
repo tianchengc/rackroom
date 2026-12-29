@@ -150,6 +150,8 @@ The [network automation and change control track](outputs/labs.html#learning-pat
 
 The [compute and fabric operations track](outputs/labs.html#learning-paths/compute-fabric) covers deploying and activating a scoped Intersight server profile, testing Nutanix storage and guest traffic on a standby UCS uplink, and repatching a UCS C885A M8 backend network interface to the correct 400G leaf before testing a two-server GPU collective.
 
+The [UCS blade and fabric operations track](outputs/labs.html#learning-paths/classic-ucs) covers routing a 5108 I/O module lead to the assigned server port, moving an existing UCS Manager service profile between compatible blades while retaining its SAN boot identity, and commissioning a native FC uplink on a 6454. Verify port-channel membership, the active boot LUN, and independent storage and Ethernet service during the relevant changes.
+
 The [controller-managed fabrics track](outputs/labs.html#learning-paths/controller-fabrics) covers placing an endpoint in the approved SD-Access virtual network, commissioning a campus border handoff with an explicit server return path, and staging and deploying one VXLAN network across two Nexus leaves.
 
 The [CCNA practice track](outputs/labs.html#learning-paths/ccna) connects Cisco devices to foundational tickets across infrastructure, switching, routing, services, security, and network operations. Troubleshoot for real outcomes such as dual-stack HTTPS, DNS mail delivery, a scoped WPA2-Personal WLAN, storm-control recovery, and a switch port change guided by current evidence. Use Cisco’s linked exam outlines for the topics that apply to your exam date.
