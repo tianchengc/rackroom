@@ -117,6 +117,9 @@ import { ethernetBreakoutLab } from './ethernet-breakout-lab.js';
 import { ucs5108UplinkLab } from './ucs5108-uplink-lab.js';
 import { ucsmSanProfileMoveLab } from './ucsm-san-profile-move-lab.js';
 import { ucs6454UnifiedSanLab } from './ucs6454-unified-san-lab.js';
+import { ncs5500LdpRecoveryLab } from './ncs5500-ldp-recovery-lab.js';
+import { ncs57d2PortGroupLab } from './ncs57d2-port-group-lab.js';
+import { ncs5508LineCardLab } from './ncs5508-line-card-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -243,6 +246,9 @@ export const scenarios = [
   ucs5108UplinkLab,
   ucsmSanProfileMoveLab,
   ucs6454UnifiedSanLab,
+  ncs5500LdpRecoveryLab,
+  ncs57d2PortGroupLab,
+  ncs5508LineCardLab,
 ];
 
 function diagnosticResult(definition, state, history) {

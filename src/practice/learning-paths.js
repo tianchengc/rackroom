@@ -391,6 +391,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'provider-routing-ops',
+    title:'Provider routing operations',
+    objective:'Trace provider forwarding from the port and line card to the underlay and service. Verify that an NCS change preserves independent customer traffic.',
+    steps:[
+      ['Recover MPLS label transport independently of the IP underlay','NCS 5500 fixed router','ncs5500','ncs5500-ldp-recovery'],
+      ['Commission a native 400 GbE handoff while preserving the neighboring 100 GbE quad','NCS 5700 fixed router','ncs5700','ncs57d2-independent-400g'],
+      ['Qualify a supported line-card, fabric, and fan combination','NCS 5500 modular router','ncs5500','ncs5508-gen2-card-staging'],
+    ],
+  },
+  {
     id:'provider-automation',
     title:'Provider automation',
     objective:'Verify how a provider controller steers traffic, gathers service evidence, and coordinates a recoverable network change.',

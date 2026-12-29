@@ -112,6 +112,8 @@ The [industrial operations and security track](outputs/labs.html#learning-paths/
 
 The [provider core track](outputs/labs.html#learning-paths/provider-core) covers a 400G FR4 turn-up, an IS-IS drain using the IOS XR candidate configuration and confirmed commit, and a customer VPN return route with separate tenant isolation checks.
 
+The [provider routing operations track](outputs/labs.html#learning-paths/provider-routing-ops) covers restoring LDP transport while IP reachability still works, commissioning a 400 GbE pilot on an independent NCS port, and qualifying a compatible NCS 5700 line card on second-generation NCS 5500 fabric hardware. Each ticket includes a separate service to verify the change’s scope.
+
 The [provider automation track](outputs/labs.html#learning-paths/provider-automation) covers steering a selected service around maintenance, monitoring an SLA impairment on a working circuit, restoring a Crosswork Data Gateway telemetry stream, and verifying the outcome of a timed-out provisioning request before retrying it.
 
 The [broadband subscriber access track](outputs/labs.html#learning-paths/broadband) covers Remote PHY phase lock and modem registration, circuit authorization and DHCP for a new IPoE subscriber, IPv6 prefix delegation and return routing for a PPPoE home LAN, and control-path recovery on a Cloud Native BNG user plane with live traffic.
