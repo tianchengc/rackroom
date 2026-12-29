@@ -393,6 +393,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'ethernet-optics',
+    title:'Ethernet optics and cabling',
+    objective:'Choose complementary optical media, trace the fiber, and verify the configured host interface and end-to-end application.',
+    steps:[
+      ['Match transmit and receive wavelengths over an assigned single strand','SFP-family optic','sfp','ethernet-bx10-strand'],
+      ['Check far-end optics, loss, and polarity on a duplex link','SFP+ optic','sfp','fiber-link-budget'],
+      ['Match 25 GbE forward error correction with healthy optical power','Nexus 93180YC-FX3','n9k-c93180yc-fx3','ethernet-25g-fec'],
+      ['Turn up four 100 GbE children on an approved parent and fanout','Nexus 9332D-GX2B','n9k-c9332d-gx2b','ethernet-dr4-breakout'],
+    ],
+  },
+  {
     id:'optical-operations',
     title:'Optical transport operations',
     objective:'Trace Ethernet from its client handoff through the assigned wavelength or fiber. Use measurements and traffic to verify work on a shared optical path.',

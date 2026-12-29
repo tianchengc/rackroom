@@ -111,6 +111,9 @@ import { esr6300CarrierWanLab } from './esr6300-carrier-wan-lab.js';
 import { isr4000ThroughputLab } from './isr4000-throughput-lab.js';
 import { isr4000SoftwareInstallLab } from './isr4000-software-install-lab.js';
 import { asr1000RpSwitchoverLab } from './asr1000-rp-switchover-lab.js';
+import { ethernetBidiLinkLab } from './ethernet-bidi-link-lab.js';
+import { ethernetFecRecoveryLab } from './ethernet-fec-recovery-lab.js';
+import { ethernetBreakoutLab } from './ethernet-breakout-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -231,6 +234,9 @@ export const scenarios = [
   isr4000ThroughputLab,
   isr4000SoftwareInstallLab,
   asr1000RpSwitchoverLab,
+  ethernetBidiLinkLab,
+  ethernetFecRecoveryLab,
+  ethernetBreakoutLab,
 ];
 
 function diagnosticResult(definition, state, history) {
