@@ -6,7 +6,7 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
-The homepage links to seven [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and puts the steps in order.
+The homepage links to eight [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and puts the steps in order. Select a track to bookmark or share its direct link.
 
 The [Cisco device guide](outputs/device-guide.html) groups products by network domain, product family, and product. Select an interface or open a network map to follow traffic across a campus, wireless network, branch WAN, data center, industrial cell, provider network, small office, storage fabric, or voice network. The maps link to product illustrations and practice tickets. The 3D figures illustrate major connections and form factors. Use the linked Cisco references and A–Z index for exact port layouts, SKUs, and lifecycle details.
 
@@ -45,6 +45,8 @@ The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet
 The small-office and optical tickets cover an unmanaged-to-managed switch replacement, Meraki cloud management recovery with local forwarding in service, and commissioning a wavelength while an adjacent channel stays live.
 
 The voice and video track covers desk phone registration, separate admission for a phone and a workstation on one switch port, Room Navigator turn-up with a Webex media check, and diagnosis of one-way audio after call setup succeeds.
+
+The [Meraki branches track](outputs/labs.html#learning-paths/meraki) covers cloud management, a staged SmartPorts change with a camera rollback, a second WAN circuit with failback, scoped Auto VPN routes, and pilot sizing. The sizing ticket compares separate Cisco benchmark columns and requires a concurrent Internet and VPN replay with intrusion prevention enabled.
 
 ### VLAN 20 rack controls
 

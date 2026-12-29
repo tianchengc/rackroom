@@ -82,6 +82,7 @@ function showLibrary() {
   track.addEventListener('change',() => {
     activeLearningPath = learningPaths.find(path=>path.id===track.value);
     renderLearningPath();
+    history.replaceState(history.state,'','#learning-paths/' + activeLearningPath.id);
   });
   renderLearningPath();
   for (const input of filterbar.querySelectorAll('input,select')) input.value = filters[input.name];
@@ -449,14 +450,16 @@ function navigate(focus) {
   topology?.dispose();
   topology = undefined;
   const match = /^#lab\/(.+)$/.exec(location.hash);
+  const pathRoute = /^#learning-paths(?:\/([a-z-]+))?$/.exec(location.hash);
   let scenario;
   if (match) {
     try { scenario = scenarioById.get(decodeURIComponent(match[1])); }
     catch { /* Show the lab library for invalid links. */ }
   }
+  if (pathRoute?.[1]) activeLearningPath = learningPaths.find(path=>path.id===pathRoute[1]) ?? activeLearningPath;
   if (scenario) showScenario(scenario);
   else showLibrary();
-  if (!scenario && location.hash==='#learning-paths') {
+  if (pathRoute) {
     const heading = document.getElementById('learning-paths');
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:'start'});

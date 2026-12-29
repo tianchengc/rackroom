@@ -16,6 +16,9 @@ import { fabricLabs } from './fabric-labs.js';
 import { fieldNetworkLabs } from './field-network-labs.js';
 import { smallSiteLabs } from './small-site-labs.js';
 import { collaborationLabs } from './collaboration-labs.js';
+import { merakiSizing } from './meraki-sizing.js';
+import { merakiSwitchStaging } from './meraki-switch-staging.js';
+import { merakiLabs } from './meraki-labs.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -41,6 +44,9 @@ export const scenarios = [
   ...fieldNetworkLabs,
   ...smallSiteLabs,
   ...collaborationLabs,
+  merakiSwitchStaging,
+  ...merakiLabs,
+  merakiSizing,
 ];
 
 function diagnosticResult(definition, state, history) {

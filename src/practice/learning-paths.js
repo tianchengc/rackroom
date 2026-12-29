@@ -60,6 +60,18 @@ export const learningPaths = [
     ],
   },
   {
+    id:'meraki',
+    title:'Meraki branches',
+    objective:'Trace management, Internet access, and Auto VPN, then verify a branch design under failure and load.',
+    steps:[
+      ['Cloud management and local forwarding','Meraki MS130 switch','ms130','meraki-cloud-management-path'],
+      ['Staged switch-port changes','Meraki MS130 switch','ms130','meraki-ms-port-profile-staging'],
+      ['Backup circuit and failback','Meraki MX appliance','mx','meraki-wan2-turnup'],
+      ['Private application and return path','Meraki MX appliance','mx','meraki-auto-vpn-subnets'],
+      ['Capacity with security enabled','Meraki MX appliance','mx','meraki-branch-sizing'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
     objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',
