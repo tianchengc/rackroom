@@ -1430,6 +1430,37 @@ const environments = [
     supporting:['Fabric policy controller','APIC publishes endpoint classification and contracts to an ACI fabric. Verify the resulting state at the leaf that handles the endpoint.','apic'],
   },
   {
+    name:'Modular Nexus spine',
+    track:['modular-nexus','Modular Nexus operations learning path'],
+    flows:[
+      {
+        name:'Restore the existing link after 800G card rejection',
+        story:'Follow a workload into a modular spine and check where the front optics, chassis inventory, and internal fabric determine whether it can forward.',
+        nodes:[
+          ['800G candidate','OSFP faceplate and module state','The card is physically inserted. Its port cages cannot forward until the chassis admits the line card.','n9k-x9836e-sp2r-o'],
+          ['Nexus 9808','Supervisor and fabric inventory','The chassis has SUP-B supervisors but still has FM-A fabric modules. Check the combination against the release requirements.','n9k-c9808'],
+          ['400G baseline','Approved QSFP-DD circuit','Recover the separate duplex LC link to the original line card and verify the trunk and workload VLAN.','n9k-x9836dm-a'],
+          ['Workload and reference','Bidirectional service checks','Repeat the failed workload transaction and its independent 400G control to verify the scope.'],
+        ],
+        lab:'nexus-9800-linecard-admission',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/107x/release-notes/cisco-n9000-series-nxos-release-notes-1071F.html',
+      },
+      {
+        name:'Restore a redundant internal fabric plane',
+        story:'Trace a live 800G transfer between two line cards and see why a successful payload test alone leaves fabric redundancy unverified.',
+        nodes:[
+          ['Ingress line card','External 800G OSFP link','The source’s traffic enters one front card. The egress optical port lives on a different card.','n9k-x9836e-sp2r-o'],
+          ['Rear FM-B modules','Eight internal planes in the chassis','Seven compatible planes provide the card’s line-rate capacity. The eighth provides fabric-module redundancy.','n9k-c9808-fm-b'],
+          ['Nexus 9808 chassis','Fan tray and internal slots','The failed plane is accessed from behind the second rear fan tray. Return the matching module to service and confirm the neighboring plane.','n9k-c9808'],
+          ['Replication service','Live inter-card transfer','Verify new traffic and read the active plane count after the change. Both results are needed to close the ticket.'],
+        ],
+        lab:'nexus-9800-fabric-redundancy',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/hw/9800/9808/nx-os/cisco-nexus-9808-nx-os-mode-switch-hardware-installation-guide/replace_chassis_components.html',
+      },
+    ],
+    supporting:['Supervisor maintenance connections','Inspect the supervisor that manages the chassis and provides separate console, operations Ethernet, and timing connections.','n9k-c9800-sup-b'],
+  },
+  {
     name:'Service observability',
     track:['service-observability','Service observability learning path'],
     flows:[

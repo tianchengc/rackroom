@@ -206,6 +206,8 @@ The [camera and sensor operations track](outputs/labs.html#learning-paths/physic
 
 The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanced-fabric) covers endpoint classification and application contracts in ACI, a stateful firewall pilot on a Nexus Smart Switch, RoCEv2 congestion during a GPU checkpoint, and a physical patch to a Nexus 3550 hardware-timestamped monitor output. Each ticket includes a check for a service or flow outside the requested change.
 
+The [modular Nexus operations track](outputs/labs.html#learning-paths/modular-nexus) covers recovering an approved 400G circuit after an incompatible 800G line-card insertion, then replacing a rear FM-B and recovering 7+1 redundancy in a separate 800G spine. Use the device guide maps to trace the front optical links and the internal fabric between line cards.
+
 The [network visibility and assurance track](outputs/labs.html#learning-paths/network-assurance) covers comparing branch and cloud ThousandEyes probes during a SaaS incident, recovering bidirectional application flow records in Secure Network Analytics, and reviewing an ACI policy in Nexus Dashboard before applying it and testing live application access.
 
 The [service observability track](outputs/labs.html#learning-paths/service-observability) covers correcting which Splunk index receives a Cisco switch’s syslog, patching an Edge Hub and verifying a fresh sensor sample, localizing a slow application transaction with AppDynamics, and correcting which hosts contribute to an ITSI service health indicator.

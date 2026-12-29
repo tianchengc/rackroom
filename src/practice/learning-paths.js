@@ -592,6 +592,15 @@ export const learningPaths = [
     ],
   },
   {
+    id:'modular-nexus',
+    title:'Modular Nexus operations',
+    objective:'Qualify the hardware behind a high-speed port, recover a workload on an approved path, and restore redundant forwarding inside a live spine.',
+    steps:[
+      ['Read the chassis inventory and restore the approved 400 GbE path','Cisco N9K-X9836DM-A','n9k-x9836dm-a','nexus-9800-linecard-admission'],
+      ['Replace a failed rear fabric module and restore 7+1 capacity','Cisco N9K-C9808-FM-B','n9k-c9808-fm-b','nexus-9800-fabric-redundancy'],
+    ],
+  },
+  {
     id:'provider-core',
     title:'Provider core operations',
     objective:'Bring up a high-speed link, work through an IOS XR maintenance change, and verify customer routes in both directions.',

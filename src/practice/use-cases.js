@@ -11,7 +11,7 @@ export const useCases = [
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
-      'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup'],
+      'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup','nexus-9800-linecard-admission'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -51,7 +51,7 @@ export const useCases = [
     id:'compute-and-storage', title:'Connect workloads and storage',
     description:'Trace server connections through a leaf, chassis, or fabric interconnect, then prove that the host can reach its data.',
     areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations','Installed UCS rack operations',
-      'Cisco ACI external routing'],
+      'Cisco ACI external routing','Modular Nexus operations'],
   },
   {
     id:'network-services', title:'Restore shared services',
@@ -90,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
