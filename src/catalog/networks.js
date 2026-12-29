@@ -1630,6 +1630,62 @@ const environments = [
     reference:'https://help.webex.com/article/WBX000028782',
     lab:'room-navigator-turnup',
   },
+  {
+    name:'Wireless site operations',
+    track:['wireless-site-operations','Wireless site operations track'],
+    flows:[
+      {
+        name:'Bridge a RADIUS-assigned client VLAN',
+        story:'Trace a warehouse scanner session from its enterprise Wi-Fi login to the application over tagged Ethernet.',
+        nodes:[
+          ['Scanner','Enterprise wireless login','Associates to the operations SSID and supplies its enterprise identity. A staff client on the same SSID uses the default client VLAN.'],
+          ['Identity service','RADIUS VLAN assignment','Authenticates the scanner and returns VLAN 42 for that session. Confirm the assignment before investigating the trunk.','ise'],
+          ['Meraki MR36','SSID bridge and Ethernet VLAN tag','Bridges scanner traffic with the VLAN 42 tag on the uplink. Its own management traffic uses the native VLAN in this design.','mr36-hw'],
+          ['Meraki MS130','AP-facing trunk','Admits the required tagged VLAN alongside the existing staff VLAN and native management network.','ms130-24p'],
+          ['Site gateway','DHCP and application path','Offers the scanner an address in VLAN 42. Validate the scanning application and repeat the independent staff check.','mx95'],
+        ],
+        lab:'meraki-ap-vlan-handoff',
+        reference:'https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Client_Addressing_and_Bridging/VLAN_Tagging',
+      },
+      {
+        name:'Restore an outdoor mesh gateway',
+        story:'Trace yard traffic through the outdoor radio, its powered Ethernet link, and the approved network port.',
+        nodes:[
+          ['Meraki MR76','PoE and wired mesh uplink','Check the AP role and route in Dashboard. With power still present, an AP that loses the wired path can stay reachable over wireless mesh.','mr76-hw'],
+          ['PoE+ injector','Power and data toward the AP','Follow the separate LAN input cable to the switch. Keep the outdoor AP powered while correcting the injector’s data path.'],
+          ['Closet switch','Approved yard uplink port','Check the wired path to the yard network. Confirm the AP returns to Gateway and the separate gate AP remains an intentional Repeater.','ms130'],
+          ['Yard scanner','Production application check','Verify the scanner can reach the inventory application over its restored wired backhaul.'],
+        ],
+        lab:'meraki-mesh-gateway-recovery',
+        reference:'https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wireless_Mesh_Networking',
+      },
+      {
+        name:'Validate the effective 5 GHz channel plan',
+        story:'Compare neighboring clients and a wired control while checking the affected AP’s actual channel width.',
+        nodes:[
+          ['Meraki Dashboard','Shared RF profile','Read the warehouse profile and the AP-specific settings to see which width the dock AP actually uses.','dashboard'],
+          ['Dock MR44','Effective 5 GHz settings','Compare the occupied channel range with the nearby sort AP. Recheck the effective width after the override is cleared.','mr44-hw'],
+          ['Sort MR44','Neighboring AP reference','Verify this AP still uses the approved profile and that the local change leaves its test client healthy.','mr44-hw'],
+          ['Inventory service','Wired and wireless application probes','Run a fresh test from the two wireless clients and a wired control to distinguish a local RF problem from an application outage.'],
+        ],
+        lab:'meraki-rf-width-override',
+        reference:'https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Radio_Settings/RF_Profiles',
+      },
+      {
+        name:'Rehearse Cisco Business Primary AP failover',
+        story:'Trace how local management changes hands, then follow a new mesh client session after the original Primary is isolated.',
+        nodes:[
+          ['Front CBW150AX','Current Primary and local management','Record which AP owns the management address and designate the prepared wired backup before starting the rehearsal.','cbw150ax-b-na'],
+          ['Stockroom CBW150AX','Preferred Primary on the wired network','Verify this AP takes over local management after the original Primary is isolated. After restoring the front AP, check where management remains.','cbw150ax-b-na'],
+          ['Backroom CBW151AXM','AC power and wireless mesh backhaul','Check the extender’s mesh parent and use a freshly associated client to verify the stock application.','cbw151axm-na'],
+          ['Wired register','Independent wired checkout','Verify checkout service over the wired segment during the same rehearsal.'],
+        ],
+        lab:'cbw-primary-ap-rehearsal',
+        reference:'https://www.cisco.com/c/en/us/td/docs/wireless/access_point/csbap/CBW_WiFi_6/Admin_Guide/b_cisco_business_wifi_6_admin_guide/m_8_appendix_a_supporting_topics.html',
+      },
+    ],
+    supporting:['Access-point comparison','Compare the MR36H wired room ports with the MR57’s two multigigabit uplinks. A model’s physical ports help determine the roles it can serve in a network.','mr36h-hw'],
+  },
 ];
 
 export function buildNetworkMaps(deviceEntries) {

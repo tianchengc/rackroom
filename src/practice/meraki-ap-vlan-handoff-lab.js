@@ -33,7 +33,7 @@ export const merakiApVlanHandoffLab = lab({
   nodes:[
     node('scanner','WAREHOUSE SCANNER','Managed client authorized for the scanner VLAN'),
     node('staff','STAFF LAPTOP','Reference session on OPS-WLAN’s default client VLAN'),
-    node('ap','WAREHOUSE-MR36','Cloud-managed access point bridging OPS-WLAN to the wired network','meraki-mr'),
+    node('ap','WAREHOUSE-MR36','Cloud-managed access point bridging OPS-WLAN to the wired network','mr36-hw'),
     node('dashboard','MERAKI DASHBOARD','Reference view of AP management reachability','dashboard'),
     node('aaa','RADIUS / ISE','WPA2-Enterprise authentication and scanner VLAN assignment','ise'),
     node('switch','WAREHOUSE-MS130','Access switch port 12 and scoped AP-facing trunk','ms130-24p'),

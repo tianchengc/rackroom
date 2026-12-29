@@ -153,12 +153,23 @@ export const domains = [
       ['business350','Cisco Business 350 Series','Recognize a managed access switch in installed small-business networks. Inspect VLANs and uplinks when a user loses access.'],
     ]),
     family('business-wireless','Cisco Business wireless','Small-site wireless access and mesh','ap',[poe,radio],wireless,cisco+'/c/en/us/support/smb/product-support/small-business.html',[
-      ['business-ap100','Cisco Business 100 Series APs','Serve a small office or shop. Verify Wi-Fi association, SSID policy, and wired uplink separately.'],
+      {id:'business-ap100',name:'Cisco Business 100 Series APs',variant:'ap',
+        purpose:'Serve a small site with a compatible Cisco Business Wireless generation. In a 15x deployment, a wired CBW150AX can provide local Primary AP management.',
+        source:'https://www.cisco.com/c/en/us/td/docs/wireless/access_point/csbap/CBW_WiFi_6/Admin_Guide/b_cisco_business_wifi_6_admin_guide/m_0_overview.html',
+        path:['Wireless client','Cisco Business access point','Site switch','Local gateway'],interfaces:[
+          ['Ethernet and power','Supported AP uplink and PoE source','Verify the wired port and power first. Check whether the AP joined the same compatible Cisco Business Wireless network.'],
+          ['Site management','Primary AP and preferred election candidate','Read the AP that owns the local management address. A joined compatible wired AP can take over when the current Primary disappears.'],
+          ['Wireless service','Client association, VLAN, and application traffic','Verify that a fresh client gets the intended network access after the maintenance interval.'],
+        ]},
       ['business-ap200','Cisco Business 200 Series APs','Deploy managed wireless for a small site and verify AP placement and Ethernet backhaul.'],
-      ['business-mesh','Cisco Business 100 Series Mesh Extenders','Extend coverage using a wireless connection to an upstream AP. Check backhaul signal as well as client signal.','ap',[
-        ['Mesh backhaul','Wireless uplink','The extender relays traffic to an upstream AP over the air. Place it where the upstream link is healthy.'],
-        ['Client access','Wi-Fi radio','Clients join the extended WLAN. Compare their experience near the extender and the upstream AP.'],
-      ]],
+      {id:'business-mesh',name:'Cisco Business 100 Series Mesh Extenders',variant:'ap',
+        purpose:'Extend coverage with a wireless backhaul to a compatible Cisco Business AP. A 151AXM is a subordinate device in a 15x deployment.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/wireless/business-100-series-mesh-extenders/busines-mesh-extender-ds.html',
+        path:['Client device','Wall-powered extender','Compatible mesh parent','Site wired network'],interfaces:[
+          ['Mesh backhaul','Wireless uplink','Place the extender where it can reach a compatible upstream AP. Check the approved extender inventory and mesh parent.'],
+          ['Client access','Wi-Fi radio','Clients join the extended WLAN. Check both client association and a real request to the intended application.'],
+          ['Power','Region-specific wall-plug version','Inspect the product housing for its region. The 151AXM receives power at the wall and relays traffic over wireless links.'],
+        ]},
     ]),
     family('business-ops','Cisco Business Dashboard','Small-site device management','service',[
       ['Device discovery','Dashboard probe','Identify supported endpoints and infrastructure on the managed site.'],
@@ -168,10 +179,31 @@ export const domains = [
     ]),
   ]),
   domain('wireless','Wireless','Connect people and mobile devices over the air.', [
-    family('campus-aps','Cisco wireless access points','Wireless access','ap',[poe,radio],wireless,'/networking/wireless/index.html',[
+    family('campus-aps','Catalyst campus access points','Indoor enterprise wireless access','ap',[poe,radio],wireless,'/networking/wireless/index.html',[
       ['catalyst9100','Catalyst 9100 Series','Provide Wi-Fi in campus deployments. Identify model-specific radio generation, management mode, and power needs.'],
       ['cw9166','Catalyst 9166 Series','Deploy Wi-Fi 6E access with a management mode supported by the specific SKU and configuration.'],
-      ['meraki-mr','Meraki MR','Deploy cloud-managed Wi-Fi. Traffic and policy depend on the SSID configuration and how it is bridged or tunneled.'],
+    ]),
+    family('meraki-access-points','Meraki access points','Dashboard-managed indoor access, outdoor coverage, and mesh','ap',[
+      ['Wired uplink','PoE and Ethernet','Trace the AP connection to its switch or injector. The AP management connection and the client data path can use different VLANs.'],
+      ['Wireless service','SSID and RF settings','Verify association, the client VLAN or tunnel, and the AP’s effective radio settings before testing applications.'],
+    ],['Wi-Fi client','Meraki access point','Switched uplink or mesh gateway','Client service'],
+    'https://documentation.meraki.com/Wireless/Product_Information/Overviews_and_Datasheets',[
+      {id:'meraki-mr',name:'Indoor Meraki access points',variant:'ap',
+        purpose:'Connect clients through cloud-managed indoor access points. Compare ceiling or wall mounting, the AP’s wired connection, and how the SSID carries client traffic.',
+        source:'https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Client_Addressing_and_Bridging/VLAN_Tagging',
+        path:['Wireless client','Meraki indoor AP','Native management or tagged client VLAN','Site gateway or resource'],interfaces:[
+          ['AP management connection','Ethernet, power, and IP reachability','Inspect AP addressing and Dashboard status. Ensure management traffic uses the same path the switch and AP configuration expect.'],
+          ['Bridge-mode client access','Default SSID VLAN or a RADIUS VLAN override','Follow the effective VLAN after authentication. Confirm that the AP’s switch trunk carries the tag and that the client gets a lease for the intended segment.'],
+          ['Client radios','RF profile and per-AP overrides','Compare the intended profile with the effective radio settings. Check the negotiated link and use a fresh client test before attributing slowness to RF.'],
+        ]},
+      {id:'meraki-mr-outdoor',name:'Outdoor Meraki access points',variant:'outdoorAp',
+        purpose:'Provide Dashboard-managed outdoor coverage. Compare integrated and external antenna models, the powered wired uplink, and the wireless mesh role the AP uses when forwarding.',
+        source:'https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wireless_Mesh_Networking',
+        path:['Outdoor client','Meraki outdoor AP','Wired gateway or mesh uplink','Site access network'],interfaces:[
+          ['Powered Ethernet uplink','PoE switch or supported injector','Check power and the LAN connection separately. An AP powered by an injector can keep running while the injector loses its switched uplink.'],
+          ['Mesh role','Gateway or repeater','Confirm the AP’s wired management reachability and the role reported in Dashboard. A mesh uplink can keep an AP visible when its wired connection fails.'],
+          ['Coverage design','Integrated or external antennas','Inspect the exact model and matching installation guide. Verify the path used for client data with a test from the actual work area.'],
+        ]},
     ]),
     family('wifi7','Wi-Fi 7 access points','Indoor, wall-plate, directional and outdoor wireless access','ap',[poe,radio],wireless,'/networking/wireless/access-points/index.html',[
       ['cw9171','Wireless 9171 Series','Use compact indoor coverage with a 2.4 GHz radio and a configurable 5 or 6 GHz radio.'],

@@ -73,7 +73,7 @@ export const merakiSensorLab = lab({
   nodes:[
     node('fixture','DRIP-TRAY','Simulated wet and dry leak fixture'),
     node('sensor','MT12','Meraki water sensor and detection lead','mt12-hw'),
-    node('ap','OFFICE-MR36','In-service staff AP and compatible BLE gateway','meraki-mr'),
+    node('ap','OFFICE-MR36','In-service staff AP and compatible BLE gateway','mr36-hw'),
     node('dashboard','DASHBOARD','Sensor event history and notification profile','dashboard'),
     node('facilities','FACILITIES','24-hour facilities notification inbox'),
     node('client','STAFF-LAPTOP','Existing office Wi-Fi service probe'),

@@ -42,7 +42,9 @@ The [ISA 3000 guide](outputs/device-guide.html#isa3000) compares all-copper and 
 
 The Catalyst 2960-S, 2960-X, and 2960-XR guides add six schematic models for comparing fixed uplinks, PoE access, FlexStack, and power options. The campus resilience and refresh map connects them to the [access switch replacement ticket](outputs/labs.html#lab/campus-switch-replacement) and traces the spanning-tree, OSPF, and VRRP exercises.
 
-The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
+The Catalyst wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
+
+The Meraki guide adds eight [indoor](outputs/device-guide.html#meraki-mr) and three [outdoor](outputs/device-guide.html#meraki-mr-outdoor) APs, from the MR36H room AP with wired client ports to the MR57 with two multigigabit links and the MR76 with external antennas. The Cisco Business Wireless guide shows the [CBW150AX wired AP](outputs/device-guide.html#cbw150ax-b-na) and four regional [CBW151AXM mesh extender housings](outputs/device-guide.html#business-mesh). Choose **Wireless site operations** in the network maps to trace the client VLAN, mesh backhaul, channel plan, or Primary AP election into its practice ticket.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.
 

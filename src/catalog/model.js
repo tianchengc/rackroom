@@ -681,6 +681,22 @@ function accessPointDevice(device,ap) {
       for (const x of [-width*.15,width*.15]) {
         piece(terminal,[.08,.08,.035],[x,0,.066],colors.frame);
       }
+    } else if (kind==='power-plug') {
+      piece(terminal,[.44,.30,.045],[0,0,.026],colors.frame);
+      if (connector==='EU') {
+        for (const x of [-.13,.13]) {
+          piece(terminal,[.035,.20],[x,0,.13],colors.metal,16).rotation.x = Math.PI/2;
+        }
+      } else {
+        const pins = connector==='UK' ? [[-.15,-.06,Math.PI/2],[.15,-.06,Math.PI/2],[0,.095,0]]
+          : [[-.13,0,connector==='AU' ? -.32 : 0],[.13,0,connector==='AU' ? .32 : 0]];
+        for (const [x,y,angle] of pins) {
+          const pin = piece(terminal,[.044,.11,.20],[x,y,.13],colors.metal);
+          pin.rotation.z = angle;
+        }
+      }
+    } else if (kind==='button') {
+      piece(terminal,[.038,.022],[0,0,.045],colors.dark,16).rotation.x = Math.PI/2;
     } else if (kind!=='radio') {
       const pitch = kind==='antenna' ? .29 : .26;
       for (let port=0;port<count;port++) {
@@ -691,7 +707,7 @@ function accessPointDevice(device,ap) {
           piece(terminal,[radius*.52,.02],[x,0,.088],colors.dark,14).rotation.x = Math.PI/2;
         } else {
           const wide = kind==='sfp' || kind==='antenna';
-          const height = kind==='usb' ? .078 : wide ? .10 : .137;
+          const height = kind==='usb' || kind==='disabled' ? .078 : wide ? .10 : .137;
           frontPort(terminal,x,0,.043,wide ? .255 : .208,height);
         }
       }
@@ -1069,7 +1085,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const feature = (accessPoint ?? deskPhone)?.features[index];
     const bank = faceplate?.banks[index];
     const canPatch = opticalModule ? index<opticalModule.ports
-      : feature ? !['radio','mount','display','nfc'].includes(feature.kind)
+      : feature ? !['radio','mount','display','nfc','power-plug','button','disabled'].includes(feature.kind)
       : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland','disabled'].includes(bank?.role) &&
       !passiveForms.has(layout) && (bank || !endpoint || index===0);
     if (canPatch) {

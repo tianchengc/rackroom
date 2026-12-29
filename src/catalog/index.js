@@ -21,6 +21,11 @@ byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 const productPractice = {
+  'meraki-mr':'meraki-ap-vlan-handoff',
+  'meraki-mr-outdoor':'meraki-mesh-gateway-recovery',
+  'mr44-hw':'meraki-rf-width-override',
+  'business-ap100':'cbw-primary-ap-rehearsal',
+  'business-mesh':'cbw-primary-ap-rehearsal',
   c1000:'poe-budget',
   c1200:'small-office-managed-uplink',
   c1300:'small-office-managed-uplink',
@@ -169,6 +174,8 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
+  {'business-ap100':'Cisco Business Wireless · Wired access points','business-mesh':'Cisco Business Wireless · Mesh extenders'},
   {secure8100:'8100 Secure · Enterprise edge',cisco8100xr:'Cisco 8100 · Provider IOS XR'},
   {secure8200:'8200 Secure · Enterprise edge',c8200:'Catalyst 8200 · Branch edge',cisco8200xr:'Cisco 8200 · Provider IOS XR'},
   {secure8300:'8300 Secure · Enterprise edge',c8300:'Catalyst 8300 · Branch edge'},

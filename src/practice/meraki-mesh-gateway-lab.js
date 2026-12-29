@@ -19,7 +19,7 @@ export const merakiMeshGatewayLab = lab({
     'The inventory scanner uses the simulated file transfer over its existing SSID. It must complete a new inventory request and sustain at least 20 Mb/s in that test.',
   ],
   nodes:[
-    node('yard','YARD-MR76','Outdoor AP serving yard inventory scanners','meraki-mr'),
+    node('yard','YARD-MR76','Outdoor AP serving yard inventory scanners','mr76-hw'),
     node('injector','YARD INJECTOR','Locally powered PoE+ with a movable LAN input lead'),
     node('switch','CLOSET SWITCH','Approved yard uplink and isolated staging port','ms130'),
     node('dock','DOCK GATEWAY','In-service wired Meraki AP and upstream mesh gateway','meraki-mr'),

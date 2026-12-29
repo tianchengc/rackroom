@@ -20,8 +20,8 @@ export const merakiRfOverrideLab = lab({
     'The test samples carry the same workload and involve two tablets on known access points. The site targets fewer than 8% retries and a successful inventory request under 160 ms.',
   ],
   nodes:[
-    node('dock','DOCK-AP','Meraki 5 GHz radio serving the loading-dock tablets','meraki-mr'),
-    node('sort','SORT-AP','Nearby access point already using the approved Warehouse profile','meraki-mr'),
+    node('dock','DOCK-AP','Meraki 5 GHz radio serving the loading-dock tablets','mr44-hw'),
+    node('sort','SORT-AP','Nearby access point already using the approved Warehouse profile','mr44-hw'),
     node('dashboard','MERAKI DASHBOARD','RF profile and per-radio override settings','dashboard'),
     node('dock-tablet','DOCK TABLET','Client pinned to the dock AP for the diagnostic replay'),
     node('sort-tablet','SORT TABLET','Independent client through the neighboring AP'),

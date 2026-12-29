@@ -8,6 +8,7 @@ import { cbrHardwareModels } from './hardware-cbr.js';
 import { cbrCardModels } from './hardware-cbr-cards.js';
 import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
 import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
+import { ciscoBusinessWirelessModels } from './hardware-cisco-business-wireless.js';
 import { coherentOpticalModels } from './hardware-coherent-optics.js';
 import { crossworkAssuranceHardwareModels } from './hardware-crosswork-assurance.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
@@ -26,6 +27,7 @@ import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
 import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
+import { merakiMrHardwareModels } from './hardware-meraki-mr.js';
 import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
 import { merakiMtModels } from './hardware-meraki-mt.js';
 import { merakiMvModels } from './hardware-meraki-mv.js';
@@ -378,6 +380,8 @@ export const hardwareModels = [
   ...catalystCenterHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,
+  ...merakiMrHardwareModels,
+  ...ciscoBusinessWirelessModels,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,
   ...nexusDashboardHardwareModels,
