@@ -35,6 +35,9 @@ import { intersightProfileLab } from './intersight-profile-lab.js';
 import { ucsNutanixUplinkLab } from './ucs-nutanix-uplink-lab.js';
 import { ucsGpuRailLab } from './ucs-gpu-rail-lab.js';
 import { providerTransportLabs } from './provider-transport-labs.js';
+import { asr900SatopCircuitLab } from './asr900-satop-circuit-lab.js';
+import { asr900LinkOamLab } from './asr900-link-oam-lab.js';
+import { asr900PtpTodRecoveryLab } from './asr900-ptp-tod-recovery-lab.js';
 import { iosXrDrainLab } from './ios-xr-isis-drain.js';
 import { secureBranchLabs } from './secure-branch-labs.js';
 import { secureBranchBreakout } from './secure-branch-breakout.js';
@@ -264,6 +267,9 @@ export const scenarios = [
   ucsNutanixUplinkLab,
   ucsGpuRailLab,
   ...providerTransportLabs,
+  asr900SatopCircuitLab,
+  asr900LinkOamLab,
+  asr900PtpTodRecoveryLab,
   iosXrDrainLab,
   ...secureBranchLabs,
   secureBranchBreakout,

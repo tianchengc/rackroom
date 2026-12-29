@@ -63,6 +63,11 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'asr900-interface-modules':'asr900-satop-circuit',
+  'asr900-route-processors':'asr900-ptp-time-of-day',
+  'iosxe-asr900-cem':'asr900-satop-circuit',
+  'iosxe-asr900-link-oam':'asr900-link-oam-loopback',
+  'iosxe-asr900-ptp-reference':'asr900-ptp-time-of-day',
   'iosxe-stateless-dhcpv6':'ipv6-stateless-dhcp-relay',
   'iosxe-ipv6-first-hop-security':'ccna-ipv6-ra-guard',
   'iosxe-ipv6-pmtud':'ipv6-path-mtu-feedback',

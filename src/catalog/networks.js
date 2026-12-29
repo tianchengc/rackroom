@@ -151,6 +151,49 @@ const environments = [
     supporting:['Metro interface roles','Inspect the ASR 920’s uplinks, customer ports, and the separate management and timing connectors.','series-routers-asr-920-series-aggregation-services-router'],
   },
   {
+    name:'ASR 900 metro and circuit operations',
+    track:['asr900-metro-circuits','ASR 900 metro and circuit operations learning path'],
+    flows:[
+      {
+        name:'Recover a legacy T1 across MPLS',
+        story:'Follow the physical T1 into circuit emulation and across its virtual circuit. Verify the end service and the separate metering line.',
+        nodes:[
+          ['Dispatch endpoint','Existing T1 circuit','Read the approved circuit order and identify the tagged RJ-48C lead.'],
+          ['ASR 903 interface module','Assigned direct T1 jack','Check the assigned controller’s receive alarms and patch to the correct A900-IMA8D port.','a900-ima8d'],
+          ['CEM group and MPLS core','Whole-line SAToP and virtual circuit ID','Confirm the attachment state and match the VC ID with the far end. An existing LDP session can carry several independent circuits.','iosxe-asr900-cem'],
+          ['Far-end T1 and applications','Fresh dispatch reply and independent metering result','Confirm that the reassembled circuit supports the application transaction while the neighboring circuit stays in service.'],
+        ],
+        lab:'asr900-satop-circuit',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/tdm/17-1-1/b-tdm-xe-17-1-asr900/pseudowire.html',
+      },
+      {
+        name:'Commission a direct Ethernet hop with OAM',
+        story:'Follow the maintenance test frame to the remote loopback, then trace a new application transaction after forwarding resumes.',
+        nodes:[
+          ['Near ASR 903','Active discovery on the pilot port','Check carrier, OAM discovery, and the far client’s advertised capability.','asr-903'],
+          ['Direct metro fiber','One Ethernet OAM segment','Run the test on the approved pilot link while monitoring the separate reference service.','iosxe-asr900-link-oam'],
+          ['Far ASR 903','Scoped remote loopback on the pilot port','Use a line-side capture to measure the reflected frames. Release the loopback for normal forwarding.','asr-903'],
+          ['Pilot and reference endpoints','Fresh application transactions','Confirm both services respond after release and that the OAM session remains operational.'],
+        ],
+        lab:'asr900-link-oam-loopback',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/ce/17x/b-ce-xe-17-1-asr900/m_ce-oam.html',
+      },
+      {
+        name:'Recover Time of Day at a boundary clock',
+        story:'Trace frequency, phase, and serial time into the active RSP. Check which clock the downstream device selects.',
+        nodes:[
+          ['External clock shelf','10 MHz, 1 PPS, and electrical ToD','Inspect the independent coax and serial outputs and note the approved serial message format.'],
+          ['Active ASR 903 RSP','Correct timing input and format','Trace the ToD lead to the active card’s shielded input and verify the dedicated PPS connection.','a900-rsp3c-400-s'],
+          ['Boundary clock','G.8275.2 external reference virtual port','Verify the virtual port input, domain, hybrid clock mode, and current time state.','iosxe-asr900-ptp-reference'],
+          ['Timing receiver and analyzer','Selected source, UTC, and phase','Compare the receiver with an independent reference and separately verify the routed data path.'],
+        ],
+        lab:'asr900-ptp-time-of-day',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/asr903/software/guide/timing/17-1-1/b-timing-sync-xe-17-1-asr900/g-dot-8275-2.html',
+      },
+    ],
+    supporting:['Modular chassis and service cards','Compare each chassis slot and trace the separation between the RSP and service-facing interface modules.','series-routers-asr-903-series-aggregation-services-routers'],
+  },
+  {
     name:'CCNA practice',
     track:['ccna','CCNA practice track'],
     flows:[

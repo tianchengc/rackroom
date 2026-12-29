@@ -162,6 +162,8 @@ The physical monitoring guides cover 18 Meraki MV cameras and eight MT sensors. 
 
 The [task index](outputs/labs.html#practice-tasks) lists engineering and architecture use cases by the work you want to practice. Choose a task such as [rehearsing failover](outputs/labs.html#practice-tasks/rehearse-failover), then narrow the results by network area, difficulty, ticket type, or search. Each task has a shareable link. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. The original VLAN 20 lab has a rack close-up and command interpreter.
 
+The [ASR 900 metro and circuit operations track](outputs/labs.html#learning-paths/asr900-metro-circuits) links three carrier tickets to their exhibits and network paths. Move a T1 lead and bind its SAToP pseudowire, commission a direct Ethernet hop with an OAM loopback you must release, and reconnect a timing lead before verifying the downstream receiver’s UTC and phase.
+
 Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.
 
 For tickets with a cable change, select the device and open **Inspect patch ports** in the 3D topology. In Walk mode, move near the device first. Select the connected plug to unplug it and the destination socket to reconnect it. The same controls are available under **Change** in the device list.

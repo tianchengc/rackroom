@@ -12,7 +12,8 @@ export const useCases = [
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
       'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup','nexus-9800-linecard-admission',
-      'nexus-3264c-breakout-template','nexus-3548-warp-span','campus-routed-building','catalyst-center-brownfield-discovery'],
+      'nexus-3264c-breakout-template','nexus-3548-warp-span','campus-routed-building','catalyst-center-brownfield-discovery',
+      'asr900-satop-circuit','asr900-ptp-time-of-day'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -33,7 +34,17 @@ export const useCases = [
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
     description:'Connect a remote access shelf or customer circuit, verify Ethernet maintenance endpoints, and check performance with concurrent traffic.',
     areas:['Carrier Ethernet operations'],
-    labs:['provider-evc-handoff','crosswork-service-health-probe','ncs4000-odu0-handoff'],
+    labs:['provider-evc-handoff','crosswork-service-health-probe','ncs4000-odu0-handoff','asr900-link-oam-loopback'],
+  },
+  {
+    id:'legacy-circuit-services', title:'Restore legacy circuits over packet transport',
+    description:'Identify the original circuit, verify its physical attachment and virtual circuit, then test the service at the far end.',
+    labs:['asr900-satop-circuit'],
+  },
+  {
+    id:'verify-clock-synchronization', title:'Verify clock synchronization',
+    description:'Trace the frequency, phase, or time reference and check which source the downstream receiver accepts.',
+    labs:['provider-ptp-phase','industrial-ptp-boundary-domain','ie9300-ptp-access-port','asr900-ptp-time-of-day'],
   },
   {
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
@@ -78,7 +89,8 @@ export const useCases = [
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery','ons15454-osc-recovery',
       'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery','nexus-3548-warp-span',
-      'catalyst-center-brownfield-discovery','catalyst-center-compliance-drift','ipv6-stateless-dhcp-relay','ipv6-path-mtu-feedback'],
+      'catalyst-center-brownfield-discovery','catalyst-center-compliance-drift','ipv6-stateless-dhcp-relay','ipv6-path-mtu-feedback',
+      'asr900-link-oam-loopback','asr900-ptp-time-of-day'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',

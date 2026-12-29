@@ -165,6 +165,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'asr900-metro-circuits',
+    title:'ASR 900 metro and circuit operations',
+    objective:'Restore a legacy T1 circuit, verify a new Ethernet segment, and recover the selected timing source at a downstream receiver.',
+    steps:[
+      ['Patch the assigned T1, bind the correct pseudowire, and verify both applications','ASR 900 direct T1/E1 interface module','a900-ima8d','asr900-satop-circuit'],
+      ['Use Ethernet OAM to test a single hop and release remote loopback','ASR 903 Gigabit Ethernet link OAM','iosxe-asr900-link-oam','asr900-link-oam-loopback'],
+      ['Reconnect electrical Time of Day and verify the received phase and UTC','ASR 900 RSP3 timing connections','a900-rsp3c-400-s','asr900-ptp-time-of-day'],
+    ],
+  },
+  {
     id:'wireless',
     title:'Wireless access',
     objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',
