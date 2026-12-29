@@ -163,7 +163,7 @@ details p { padding-top: 8px; }
         <p class="eyebrow caption-1"><span aria-hidden="true"></span>Cisco networking practice</p>
         <h1 class="heading-1" id="hero-title">Learn Cisco networking by doing.</h1>
         <p class="body-3 hero-description">See what each device does, follow its connections, and work through network changes in your browser.</p>
-        <a class="button button-md primary" href="./device-guide.html">Explore Cisco devices <span aria-hidden="true">↗</span></a>
+        <a class="button button-md primary" href="./rackroom.html">Play the VLAN 20 lab <span aria-hidden="true">↗</span></a>
         <p class="caption-2 access-note">Runs in your browser. No account required.</p>
       </div>
       <figure class="preview">
@@ -228,7 +228,7 @@ details p { padding-top: 8px; }
       </div>
     </section>
   </main>
-  <footer class="site-footer frame"><a class="brand title-1" href="./index.html">Rackroom</a><a class="caption-1 text-link" href="./rackroom.html">Start the VLAN 20 lab <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer frame"><a class="brand title-1" href="./index.html">Rackroom</a><a class="caption-1 text-link" href="./rackroom.html">Play the VLAN 20 lab <span aria-hidden="true">↗</span></a></footer>
   <script>(()=>{var c=document.querySelectorAll("[data-preview]"),a=document.getElementById("preview-caption"),d={floor:"Walk up to the rack and inspect the switch.",ports:"Patch the workstation into its new switch port."};for(let o of c)o.addEventListener("click",()=>{let r=o.dataset.preview;for(let e of c){let t=e===o;e.setAttribute("aria-pressed",String(t)),document.querySelector('[data-image="'+e.dataset.preview+'"]').hidden=!t}a.textContent=d[r]});var i=document.querySelector("[data-reveal]");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let o=[];for(let e of[...i.childNodes]){if(e.nodeType!==Node.TEXT_NODE)continue;let t=e.textContent.split(/(\s+)/).filter(Boolean).map(n=>{if(!n.trim())return document.createTextNode(n);let s=document.createElement("span");return s.className="waiting",s.textContent=n,o.push(s),s});e.replaceWith(...t)}let r=new IntersectionObserver(e=>{e.some(t=>t.isIntersecting)&&(o.forEach((t,n)=>setTimeout(()=>t.classList.remove("waiting"),n*70)),r.disconnect())},{threshold:.35});r.observe(i)}})();
 </script>
 </body>
