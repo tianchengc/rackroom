@@ -167,6 +167,49 @@ const environments = [
     supporting:['Physical rack practice','Start with a switch access port and a patch lead, then verify the workstation’s VLAN assignment and connectivity.','c9300'],
   },
   {
+    name:'Installed access stack operations',
+    track:['installed-access-stacks','Installed access stack operations track'],
+    flows:[
+      {
+        name:'Reclaim a single-supply power reserve',
+        story:'Follow the data ring and the separate power ring in the same access closet.',
+        nodes:[
+          ['Catalyst 3750-X data stack','StackWise Plus connectors','Read the ready members and their neighbors. The data path can work while the power pool lacks sufficient reserve.','ws-c3750x-48p-s'],
+          ['StackPower pool','Separate S-PWR connections and rated supplies','Account for allocated endpoint power, platform allowance, and the capacity held back for the largest supply. Inspect the separate power connections on the rear.','ws-c3750x-48p-s'],
+          ['Retired survey fixture','One approved PoE drop','Remove the temporary load and verify that the switch releases its allocation before changing the reserve policy.'],
+          ['Phone and comparison client','Fresh calls and service checks during the replay','Observe the pool and the surviving path while one supply is unavailable. Restore its feed and verify that the reserve is available again.'],
+        ],
+        lab:'catalyst-stackpower-reserve',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_4_e/configurationguide/b_1524e_consolidated_3750x_3560x_cg/b_1524e_consolidated_3750x_3560x_cg_chapter_01000.html',
+      },
+      {
+        name:'Replace a failed member at its saved identity',
+        story:'Follow the physical replacement from an isolated console to the existing stack and its saved interface configuration.',
+        nodes:[
+          ['Production access stack','Provisioned member and saved access port','Read the missing member’s assigned number, model, and interface configuration through the active switch. Preserve them for the replacement.','ws-c3850-48p'],
+          ['Isolated Catalyst 3850 spare','Stage and verify the member number locally','Confirm the renumber request and reload only the isolated spare. Read the effective number before powering it off to connect the stack leads.','ws-c3850-48p'],
+          ['StackWise-480 ring','Two assigned data connectors','Trace the two leads to their labeled sockets. Once the spare boots, verify the neighbors and the inherited access interface.','ws-c3850-48p'],
+          ['Workstation and reference client','Saved port policy and independent service','Reconnect the workstation to the original physical port on the replacement. Run new transactions on the restored and surviving members.'],
+        ],
+        lab:'catalyst3850-stack-member-replacement',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3850/hardware/installation/guide/b_c3850_hig/b_c3850_hig_chapter_0110.html',
+      },
+      {
+        name:'Reconcile a version-mismatched member',
+        story:'Distinguish an intact physical ring from whether all members can run in the same software stack.',
+        nodes:[
+          ['Catalyst 3650 stack','Active, standby, and version-mismatched member','Compare stack link status with membership. Confirm the only incompatible switch has both leads connected.','ws-c3650-48ps'],
+          ['Replacement record','Install mode, matching feature set, and free flash','Read the approved spare’s standalone staging evidence and compare it with the active stack’s recorded runtime.'],
+          ['Active stack console','One-time software auto-upgrade','Start the approved operation for incompatible members. Check the installer and an independent service while the lone candidate is still working through it.','ws-c3650-48ps'],
+          ['Pilot client and live reference','Post-reload membership and fresh application checks','Verify the approved release and Ready state, repeat both service transactions, and check the standing upgrade policy.'],
+        ],
+        lab:'catalyst3650-stack-image-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3650/software/release/16-12/configuration_guide/stck_mgr_ha/b_1612_stck_mgr_ha_3650_cg.pdf#page=16',
+      },
+    ],
+    supporting:['Older StackWise and X2 hardware','Compare the 3750-E’s X2 uplinks and rear data stack with the removable uplink modules and separate power connections introduced on the 3750-X.','ws-c3750e-48pd-s'],
+  },
+  {
     name:'Installed Catalyst operations',
     track:['installed-catalyst','Installed Catalyst operations track'],
     flows:[

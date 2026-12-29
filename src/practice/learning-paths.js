@@ -68,6 +68,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-access-stacks',
+    title:'Installed access stack operations',
+    objective:'Separate data stacking from power sharing, replace a failed member while preserving its access configuration, and recover a member with incompatible software.',
+    steps:[
+      ['Reclaim StackPower reserve and rehearse losing one supply','Catalyst 3750-X-48P','ws-c3750x-48p-s','catalyst-stackpower-reserve'],
+      ['Replace a failed member at its existing number and recover the saved access port','Catalyst 3850-48P','ws-c3850-48p','catalyst3850-stack-member-replacement'],
+      ['Reconcile only a version-mismatched stack member and verify its rejoin','Catalyst 3650-48PS','ws-c3650-48ps','catalyst3650-stack-image-recovery'],
+    ],
+  },
+  {
     id:'installed-catalyst',
     title:'Installed Catalyst operations',
     objective:'Trace endpoint power through a line card, restore a member of an inter-chassis bundle, and recover a remote capture without affecting production forwarding.',

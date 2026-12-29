@@ -133,6 +133,9 @@ import { nexusVdcPortGroupLab } from './nexus-vdc-port-group-lab.js';
 import { catalyst4500PoeApLab } from './catalyst4500-poe-ap-lab.js';
 import { catalyst4500xVslRepairLab } from './catalyst4500x-vsl-repair-lab.js';
 import { catalyst6500RspanLab } from './catalyst6500-rspan-lab.js';
+import { catalystStackPowerLab } from './catalyst-stackpower-lab.js';
+import { catalyst3850StackReplacementLab } from './catalyst3850-stack-replacement-lab.js';
+import { catalyst3650StackImageLab } from './catalyst3650-stack-image-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -275,6 +278,9 @@ export const scenarios = [
   catalyst4500PoeApLab,
   catalyst4500xVslRepairLab,
   catalyst6500RspanLab,
+  catalystStackPowerLab,
+  catalyst3850StackReplacementLab,
+  catalyst3650StackImageLab,
 ];
 
 function diagnosticResult(definition, state, history) {

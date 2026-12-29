@@ -5,7 +5,8 @@ export function createPatchView(host,renderer,control,activate,close) {
   const simplex = control.medium === 'fiber-simplex';
   const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
-  const stack = control.medium === 'stack';
+  const stackwise = control.medium === 'stackwise';
+  const stack = stackwise || control.medium === 'stack';
   const width = Math.max(3.6,ports.length*1.5+.55);
   const scene = new T.Scene();
   scene.background = new T.Color(0x142536);
@@ -43,6 +44,13 @@ export function createPatchView(host,renderer,control,activate,close) {
     scene.add(mesh);
     return mesh;
   }
+  function fastener(material,radius,depth,x,y,z) {
+    const mesh = new T.Mesh(new T.CylinderGeometry(radius,radius,depth,12),materials[material]);
+    mesh.rotation.x = Math.PI/2;
+    mesh.position.set(x,y,z);
+    scene.add(mesh);
+    return mesh;
+  }
 
   block('body',[width,1.06,.51],[0,.28,-.25]);
   block('face',[width,1.04,.08],[0,.28,0]);
@@ -63,6 +71,9 @@ export function createPatchView(host,renderer,control,activate,close) {
       block('metal',[.59,.28,.047],[x,.28,.20]);
       block('opening',[.49,.19,.021],[x,.28,.229]);
       block('shell',[.36,.036,.018],[x,.34,.243]);
+      if (stackwise) {
+        for (const offset of [-.35,.35]) fastener('opening',.038,.02,x+offset,.28,.20);
+      }
     } else {
       block('metal',[analog ? .45 : .60,.06,.035],[x,.50,.186]);
       const pins = analog ? [-.045,.045] : [-.135,-.045,.045,.135];
@@ -78,7 +89,12 @@ export function createPatchView(host,renderer,control,activate,close) {
   }
   const plug = block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack ? .22 : .29,.46],[0,0,0]);
   const boot = block('shell',[simplex ? .17 : .29,.22,.24],[0,0,0]);
-  const pullTab = stack ? block('plug',[.20,.04,.32],[0,0,0]) : null;
+  const pullTab = control.medium==='stack' ? block('plug',[.20,.04,.32],[0,0,0]) : null;
+  const stackScrews = stackwise ? [-.35,.35].map(offset => ({
+    offset,
+    mesh:fastener('metal',.055,.26,0,0,0),
+  })) : [];
+  const plugTargets = [plug,...stackScrews.map(({mesh})=>mesh),...(pullTab ? [pullTab] : [])];
   const ray = new T.Raycaster();
   const projected = new T.Vector3();
   let cable;
@@ -94,6 +110,7 @@ export function createPatchView(host,renderer,control,activate,close) {
     plug.position.copy(end).z -= .17;
     boot.position.copy(end).z += .12;
     if (pullTab) pullTab.position.copy(end).add(new T.Vector3(0,-.07,.29));
+    for (const {mesh,offset} of stackScrews) mesh.position.set(end.x+offset,end.y,end.z-.22);
     const path = socket
       ? [end,end.clone().add(new T.Vector3(.03,-.12,.40)),new T.Vector3(end.x*.5,-.77,.78)]
       : [end,end.clone().add(new T.Vector3(-.18,-.07,.35))];
@@ -129,8 +146,8 @@ export function createPatchView(host,renderer,control,activate,close) {
       ray.setFromCamera(new T.Vector2(
         (event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2,
       ),camera);
-      const target = ray.intersectObjects([plug,...(pullTab ? [pullTab] : []),...sockets.map(({jack}) => jack)])[0]?.object;
-      return target === plug || target===pullTab ? connected : target?.userData.port;
+      const target = ray.intersectObjects([...plugTargets,...sockets.map(({jack}) => jack)])[0]?.object;
+      return plugTargets.includes(target) ? connected : target?.userData.port;
     },
     dispose() {
       for (const child of scene.children) child.geometry?.dispose();

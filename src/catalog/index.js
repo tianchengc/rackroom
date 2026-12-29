@@ -36,6 +36,11 @@ byId.set('support-switches-catalyst-3750-series-switches',byId.get('c3750'));
 byId.set('support-switches-catalyst-3750-x-series-switches',byId.get('c3750x'));
 byId.set('support-switches-catalyst-3850-series-switches',byId.get('c3850'));
 const productPractice = {
+  c3750:'catalyst3850-stack-member-replacement',
+  c3750x:'catalyst-stackpower-reserve',
+  c3650:'catalyst3650-stack-image-recovery',
+  'c3650-stack-kit':'catalyst3650-stack-image-recovery',
+  c3850:'catalyst3850-stack-member-replacement',
   c4500:'catalyst4500-poe-ap-move',
   'c4500-modules':'catalyst4500-poe-ap-move',
   c4500x:'catalyst4500x-vsl-member-recovery',

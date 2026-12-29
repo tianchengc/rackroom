@@ -6,12 +6,12 @@ export const useCases = [
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
-      'catalyst4500x-vsl-member-recovery'],
+      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
-    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching'],
+    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed access stack operations'],
   },
   {
     id:'route-and-forward', title:'Route traffic between networks',
@@ -70,7 +70,7 @@ export const useCases = [
       'wan-failover','secure-branch-5g-essential','san-fabric-failover','vpc-peer-link-drill','ucs-imc-dedicated','ucs-nutanix-redundant-uplink',
       'ucs6454-unified-san-uplink','disaster-restore','ir8340-combo-wan-backup','industrial-mrp-ring','isa3000-hardware-bypass-rehearsal',
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
-      'catalyst4500x-vsl-member-recovery'],
+      'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -85,7 +85,7 @@ export const useCases = [
     labs:['safe-config-rollout','firmware-staged','ccna-secure-config-backup','ccna-ansible-pilot-audit','ios-xr-confirmed-drain',
       'wireless-controller-migration','firewall-change-review','branch-edge-refresh','secure-sdwan-validated-cutover',
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
-      'nexus-vdc-port-group-allocation'],
+      'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery'],
   },
 ];
 
