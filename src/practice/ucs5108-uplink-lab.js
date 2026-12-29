@@ -22,9 +22,9 @@ export const ucs5108UplinkLab = lab({
   ],
   nodes:[
     node('manager','UCS MANAGER','Chassis discovery policy and equipment inventory','series-servers-unified-computing-ucs-manager'),
-    node('pilot','PILOT UCS 5108','Staged chassis, two 2408 IOMs, and a test blade'),
-    node('fia','FI-A','UCS 6454 with the two assigned Fabric A server connections','ucs-fi'),
-    node('fib','FI-B','UCS 6454 with one correct Fabric B link and a spare port','ucs-fi'),
+    node('pilot','PILOT UCS 5108','Staged chassis, two 2408 IOMs, and a test blade','ucsb-5108-ac2-2408'),
+    node('fia','FI-A','UCS 6454 with the two assigned Fabric A server connections','ucs-fi-6454'),
+    node('fib','FI-B','UCS 6454 with one correct Fabric B link and a spare port','ucs-fi-6454'),
     node('app','APPLICATION SERVICE','Receives a fresh inventory request from the staged blade'),
     node('reference','REFERENCE CHASSIS','Already-discovered chassis with independent server ports'),
   ],

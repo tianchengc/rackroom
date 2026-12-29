@@ -130,9 +130,9 @@ export const learningPaths = [
     title:'UCS blade and fabric operations',
     objective:'Trace a blade through its chassis I/O modules, Fabric Interconnects, and upstream storage. Verify discovery, logical server identity, and independent paths during maintenance.',
     steps:[
-      ['Recover a chassis uplink and verify actual members on both fabrics','UCS Fabric Interconnect','ucs-fi','ucs5108-uplink-recovery'],
-      ['Move a logical server and verify the same SAN boot image','Cisco UCS Manager','series-servers-unified-computing-ucs-manager','ucsm-san-profile-move'],
-      ['Commission a native FC uplink without changing the neighboring Ethernet group','UCS Fabric Interconnect','ucs-fi','ucs6454-unified-san-uplink'],
+      ['Recover a chassis uplink and verify actual members on both fabrics','UCS 5108 with 2408 I/O modules','ucsb-5108-ac2-2408','ucs5108-uplink-recovery'],
+      ['Move a logical server and verify the same SAN boot image','UCS B200 M6 Blade Server','ucsb-b200-m6','ucsm-san-profile-move'],
+      ['Commission a native FC uplink without changing the neighboring Ethernet group','UCS 6454 Fabric Interconnect','ucs-fi-6454','ucs6454-unified-san-uplink'],
     ],
   },
   {

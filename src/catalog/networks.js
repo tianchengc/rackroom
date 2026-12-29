@@ -1431,6 +1431,49 @@ const environments = [
     supporting:['NCS 2000 shelves','Compare controller and service card bays before following line, service-channel, and express connections on the installed cards.','ncs2000'],
   },
   {
+    name:'UCS blade and fabric operations',
+    track:['classic-ucs','UCS blade and fabric operations track'],
+    flows:[
+      {
+        name:'Trace a 5108 chassis discovery link',
+        story:'Follow a staged blade through its chassis I/O module and check whether the Fabric Interconnect recognizes each physical link.',
+        nodes:[
+          ['UCS 5108 chassis','Blade slots and rear fabric bays','Find the enclosure slot and then locate the two rear I/O modules. Each chassis fabric follows its own connection to the upstream interconnect.','ucsb-5108-ac2-2408'],
+          ['UCS 2408 I/O module','25 GbE chassis uplinks','Trace the affected physical lead from IOM B to its assigned server port on FI-B. Keep the working first link and the other chassis fabric connected.','ucs-iom-2408'],
+          ['UCS 6454','Server port and active member role','Compare the cable destination with the role configured on the interconnect. A spare port can accept a connector without counting as a recognized chassis member.','ucs-fi-6454'],
+          ['UCS Manager inventory','Discovery and operational membership','Verify that the recognized links satisfy the chassis policy and that the per-IOM port channel comes up. Run the staged and existing chassis application checks.','series-servers-unified-computing-ucs-manager'],
+        ],
+        lab:'ucs5108-uplink-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-manager/GUI-User-Guides/Infrastructure-Mgmt/4-2/b_UCSM_GUI_Infrastructure_Management_Guide_4_2/b_UCSM_GUI_Infrastructure_Management_Guide_chapter_011.html',
+      },
+      {
+        name:'Reassociate a blade and keep its SAN boot identity',
+        story:'Follow a logical server profile from an existing blade to a qualified replacement, then follow its boot request to the same target.',
+        nodes:[
+          ['UCS Manager','Service profile release and reassociation','Record the current boot policy and assigned identities. Check that the original blade is shut down and the service profile is unassigned before associating the replacement.','series-servers-unified-computing-ucs-manager'],
+          ['Replacement B200 M6','Compatible blade VIC','Use a blade with the approved hardware and firmware. Confirm that the new association presents the profile’s existing vNIC and vHBA identities.','ucsb-b200-m6'],
+          ['Fabric Interconnect','vHBA traffic onto SAN A or SAN B','Trace each initiator over its assigned fabric. Verify the logged-in WWPN and SAN membership for each path.','ucs-fi-6454'],
+          ['Boot array and replacement OS','Existing SAN boot volume','Verify that the replacement boots the same LUN and serves a fresh application request. Compare a reference blade that stayed in service.'],
+        ],
+        lab:'ucsm-san-profile-move',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-manager/GUI-User-Guides/Server-Mgmt/4-3/b_cisco_ucs_manager_server_mgmt_guide_4_3/m_service_profile_configuraiton.html',
+      },
+      {
+        name:'Commission a native Fibre Channel uplink',
+        story:'Keep the working storage path in service while preparing an independent native FC uplink on a replacement interconnect.',
+        nodes:[
+          ['Blade storage client','Independent Fabric A path','Drain the staged Fabric B path and prove a real I/O request still succeeds over Fabric A before the planned FI-B reload.','ucsb-b200-m6'],
+          ['UCS 6454 FI-B','Contiguous unified-port group','Check the configured group in UCS Manager. Set native Fibre Channel for the reserved block while keeping the neighboring Ethernet group in service after the reload.','ucs-fi-6454'],
+          ['MDS-B','Native Fibre Channel handoff on VSAN 22','Follow the LC patch and verify the expected initiator login in the correct VSAN. FC carrier alone does not confirm that the server can log in.','mds9300'],
+          ['Storage and Ethernet services','Independent post-change probes','Run a fresh I/O check over each storage path and a separate request through the FI-B Ethernet connection.'],
+        ],
+        lab:'ucs6454-unified-san-uplink',
+        reference:'https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-manager/GUI-User-Guides/Network-Mgmt/4-3/b_UCSM_Network_Mgmt_Guide_4_3/b_UCSM_Network_Mgmt_Guide_chapter_0100.html',
+      },
+    ],
+    supporting:['Classic and compact fabrics','Compare external Fabric Interconnects with the in-chassis UCS Mini 6324 before tracing ports and chassis attachment.','ucs-fi-6324'],
+  },
+  {
     name:'UCS X-Series',
     track:['data-center','Data-center fabrics learning path'],
     flows:[

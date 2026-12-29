@@ -3,20 +3,6 @@ function guide(id, layout, purpose, interfaces, path) {
 }
 
 const computeProfiles = {
-  'ucs-5100-series-blade-server-chassis': guide('support-compute-ucs5100','serverChassis',
-    'House UCS B-Series blade servers in a UCS 5100 chassis. The enclosure provides shared power, cooling, and uplinks via its installed I/O modules.',
-    [
-      ['Blade attachment','Chassis midplane','Match each blade slot and adapter to the supported chassis and I/O module.'],
-      ['Fabric uplinks','Chassis I/O module to UCS Fabric Interconnect','Trace Fabric A and Fabric B separately, following traffic through the assigned module and uplink.'],
-    ],
-    ['B-Series blade','5100 chassis midplane','Fabric extender','UCS Fabric Interconnect']),
-  'ucs-b-series-blade-servers': guide('support-compute-ucs-b-series','serverChassis',
-    'Run workloads on UCS B-Series blades installed in a compatible UCS blade chassis. Provision host identity and connectivity through the UCS management domain.',
-    [
-      ['Embedded attachment','Blade adapter through the chassis fabric','Check that the server profiles vNIC and vHBA definitions match the intended LAN and SAN fabrics.'],
-      ['Service profile','UCS management domain','Identify the profile associated with the blade and compare inventory, boot target and chassis fabric connectivity.'],
-    ],
-    ['Hosted workload','B-Series blade','Chassis fabric','UCS Fabric Interconnect','LAN or SAN']),
   'ucs-c4200-series-rack-server-chassis': guide('support-compute-ucs-c4200','serverChassis',
     'Share power and cooling across independent UCS compute nodes in a compact C4200 rack server chassis. Validate each node and its network links as separate managed resources.',
     [
@@ -391,8 +377,8 @@ const observabilityProfiles = {
 };
 
 const computeListings = [
-  ["5100 Blade Series", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-5100-series-blade-server-chassis/series.html", "End of Sale", "ucs-5100-series-blade-server-chassis"],
-  ["B Series Blade", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-b-series-blade-servers/series.html", "End of Sale", "ucs-b-series-blade-servers"],
+  ["5100 Blade Series", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-5100-series-blade-server-chassis/series.html", "End of Sale", null, "ucs-5108"],
+  ["B Series Blade", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-b-series-blade-servers/series.html", "End of Sale", null, "ucs-b-series"],
   ["C Series Rack", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-c-series-rack-servers/series.html", "", null, "series-servers-unified-computing-ucs-c-series-rack-servers"],
   ["C800 Series", "https://www.cisco.com/c/en/us/support/servers-unified-computing/c800-series/series.html", "", null, "series-servers-unified-computing-c800-series"],
   ["C4200 Rack Series", "https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-c4200-series-rack-server-chassis/series.html", "End of Sale", "ucs-c4200-series-rack-server-chassis"],

@@ -18,8 +18,8 @@ export const ucs6454UnifiedSanLab = lab({
   nodes:[
     node('host','BLADE STORAGE CLIENT','Uses separate vHBAs and multipath storage'),
     node('manager','UCS MANAGER','FI-B fixed unified port mode and maintenance action','series-servers-unified-computing-ucs-manager'),
-    node('fia','FI-A','Existing native Fibre Channel path','ucs-fi'),
-    node('fib','FI-B','Replacement 6454 with flexible port group and LC patch lead','ucs-fi'),
+    node('fia','FI-A','Existing native Fibre Channel path','ucs-fi-6454'),
+    node('fib','FI-B','Replacement 6454 with flexible port group and LC patch lead','ucs-fi-6454'),
     node('mdsb','MDS-B','Preprovisioned native Fibre Channel switch port on VSAN 22','mds9300'),
     node('store','STORAGE TARGET','Verifies the existing LUN through both fabrics'),
     node('other','ETHERNET REFERENCE','Checks established service through FI-B Ethernet port 5'),

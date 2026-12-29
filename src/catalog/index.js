@@ -20,7 +20,14 @@ byId.set('series-interfaces-modules-nexus-smartnic',byId.get('nexus-smartnic'));
 byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
+byId.set('support-compute-ucs5100',byId.get('ucs-5108'));
+byId.set('support-compute-ucs-b-series',byId.get('ucs-b-series'));
 const productPractice = {
+  'ucs-5108':'ucs5108-uplink-recovery',
+  'ucs-5108-iom':'ucs5108-uplink-recovery',
+  'ucs-b-series':'ucsm-san-profile-move',
+  'ucs-fi-6454':'ucs6454-unified-san-uplink',
+  'series-servers-unified-computing-ucs-manager':'ucsm-san-profile-move',
   'glc-bx-d':'ethernet-bx10-strand',
   'glc-bx-u':'ethernet-bx10-strand',
   'sfp-25g-sr-s':'ethernet-25g-fec',
@@ -190,6 +197,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    'ucs-5108':'UCS 5108 · Chassis',
+    'ucs-5108-iom':'UCS 5108 · I/O modules',
+    'ucs-b-series':'UCS B-Series · Blades',
+    'ucs-fi':'UCS Fabric Interconnects',
+    'series-servers-unified-computing-ucs-manager':'UCS Manager · Service profiles and fabric policy',
+  },
+  {'series-servers-unified-computing-ucs-6400-series-fabric-interconnects':'UCS 6400 Series overview','ucs-fi':'Fabric Interconnect · Hardware models'},
   {
     'series-interfaces-modules-transceiver-modules':'Transceiver Modules · Cisco series overview',
     sfp:'SFP, SFP+, and SFP28 · Ethernet',

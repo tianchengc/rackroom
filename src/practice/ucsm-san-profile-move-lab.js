@@ -16,9 +16,9 @@ export const ucsmSanProfileMoveLab = lab({
     'Quiesce the application and shut down slot 2, then release the existing service profile. Preserve its vNIC and vHBA identities, boot policy, and SAN zoning when moving the profile.',
   ],
   nodes:[
-    node('manager','UCS MANAGER','Logical service-profile assignment and association status'),
-    node('original','CHASSIS 1 · SLOT 2','Faulted original Cisco UCS B200 M6 running PAYROLL-01'),
-    node('standby','CHASSIS 1 · SLOT 5','Approved replacement B200 M6 with compatible VIC'),
+    node('manager','UCS MANAGER','Logical service-profile assignment and association status','series-servers-unified-computing-ucs-manager'),
+    node('original','CHASSIS 1 · SLOT 2','Faulted original Cisco UCS B200 M6 running PAYROLL-01','ucsb-b200-m6'),
+    node('standby','CHASSIS 1 · SLOT 5','Approved replacement B200 M6 with compatible VIC','ucsb-b200-m6'),
     node('san','DUAL-FABRIC SAN','Existing target and boot volume through Fabrics A and B','mds9300'),
     node('app','PAYROLL SERVICE','Checks instance state and a fresh read-only payroll request'),
     node('neighbor','REFERENCE BLADE','Independent service on the same UCS domain'),

@@ -32,8 +32,8 @@ export const ucsXFabricLab = lab({
   ],
   nodes:[
     node('chassis','UCS-X9508','Pilot node and paired 9108-100G IFMs','ucs-x9508'),
-    node('fia','FI-A','UCS 6536 on Fabric A','ucs-fi'),
-    node('fib','FI-B','UCS 6536 on Fabric B','ucs-fi'),
+    node('fia','FI-A','UCS 6536 on Fabric A','ucs-fi-6536'),
+    node('fib','FI-B','UCS 6536 on Fabric B','ucs-fi-6536'),
     node('lan','APP-LAN','Nexus application fabric','nexus9300'),
     node('sana','MDS-A','Independent Fibre Channel Fabric A','mds9300'),
     node('sanb','MDS-B','Independent Fibre Channel Fabric B','mds9300'),

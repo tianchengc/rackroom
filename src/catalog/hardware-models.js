@@ -63,6 +63,8 @@ import { c9300UplinkHardwareModels } from './hardware-c9300-uplinks.js';
 import { legacyCatalystAccessModels } from './hardware-catalyst-legacy-access.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
+import { ucsBSeriesHardwareModels } from './hardware-ucs-b-series.js';
+import { ucsInstalledFabricModels } from './hardware-ucs-fabric-interconnects.js';
 import { ucsXComputeHardwareModels } from './hardware-ucs-x-compute.js';
 import { ucsAcceleratedHardwareModels } from './hardware-ucs-accelerated.js';
 import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
@@ -401,6 +403,8 @@ export const hardwareModels = [
   ...ucsXComputeHardwareModels,
   ...ucsAcceleratedHardwareModels,
   ...ucsFabricHardwareModels,
+  ...ucsBSeriesHardwareModels,
+  ...ucsInstalledFabricModels,
   ...industrialHardwareModels,
   ...embeddedRoutingModels,
   ...embeddedSwitchingModels,
