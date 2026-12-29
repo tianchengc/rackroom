@@ -220,6 +220,8 @@ The [camera and sensor operations track](outputs/labs.html#learning-paths/physic
 
 The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanced-fabric) covers endpoint classification and application contracts in ACI, a stateful firewall pilot on a Nexus Smart Switch, RoCEv2 congestion during a GPU checkpoint, and a physical patch to a Nexus 3550 hardware-timestamped monitor output. Each ticket includes a check for a service or flow outside the requested change.
 
+The [Hyperfabric and N9100 operations track](outputs/labs.html#learning-paths/hyperfabric-and-n9100) covers bringing up a secondary switch at 100 GbE, adding a 50 GbE host while preserving its neighbor’s 25 GbE link, and replacing one failed fan on an N9100 spine. Follow the integrated network maps from the physical ports through the management, fabric, and application checks.
+
 The [modular Nexus operations track](outputs/labs.html#learning-paths/modular-nexus) covers recovering an approved 400G circuit after an incompatible 800G line-card insertion, then replacing a rear FM-B and recovering 7+1 redundancy in a separate 800G spine. Use the device guide maps to trace the front optical links and the internal fabric between line cards.
 
 The [network visibility and assurance track](outputs/labs.html#learning-paths/network-assurance) covers comparing branch and cloud ThousandEyes probes during a SaaS incident, recovering bidirectional application flow records in Secure Network Analytics, and reviewing an ACI policy in Nexus Dashboard before applying it and testing live application access.

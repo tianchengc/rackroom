@@ -420,6 +420,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'hyperfabric-and-n9100',
+    title:'Hyperfabric and N9100 operations',
+    objective:'Bring a secondary switch online, stage a scoped host-port change, and verify cooling and traffic on an in-service N9100.',
+    steps:[
+      ['Bring a secondary switch online across an approved 100 GbE fabric link','Cisco HF6100-32D','hf6100-32d','hyperfabric-secondary-100g'],
+      ['Commission a 50 GbE host while keeping the adjacent 25 GbE group','Cisco HF6100-60L4D','hf6100-60l4d','hyperfabric-access-port-group'],
+      ['Recover a failed fan without taking down either original link','Cisco N9164E-NS4-O','n9164e-ns4-o','nexus-n9100-fan-recovery'],
+    ],
+  },
+  {
     id:'aci-external-routing',
     title:'Cisco ACI external routing',
     objective:'Commission a routed handoff, trace tenant exports and return traffic, enforce the intended external policy, and share one service between VRFs.',

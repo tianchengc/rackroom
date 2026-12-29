@@ -63,6 +63,13 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  nexus9100:'nexus-n9100-fan-recovery',
+  'n9164e-ns4-o':'nexus-n9100-fan-recovery',
+  'nexus-hyperfabric':'hyperfabric-secondary-100g',
+  'hyperfabric-6000':'hyperfabric-secondary-100g',
+  'hyperfabric-device-onboarding':'hyperfabric-secondary-100g',
+  'hyperfabric-port-roles':'hyperfabric-access-port-group',
+  'hf6100-60l4d':'hyperfabric-access-port-group',
   'meraki-z-series':'meraki-z4-teleworker-voice',
   'meraki-mx-concentrators':'meraki-one-arm-warm-spare',
   'mx450':'meraki-one-arm-warm-spare',

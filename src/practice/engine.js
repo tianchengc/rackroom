@@ -191,6 +191,9 @@ import { nexusFcoeTrunkLab } from './nexus-fcoe-trunk-lab.js';
 import { nexusVdcPortGroupLab } from './nexus-vdc-port-group-lab.js';
 import { nexus9800FabricLab } from './nexus-9800-fabric-lab.js';
 import { nexus9800LineCardLab } from './nexus-9800-linecard-lab.js';
+import { hyperfabricSecondaryOnboardingLab } from './hyperfabric-secondary-onboarding-lab.js';
+import { hyperfabricAccessPortGroupLab } from './hyperfabric-access-port-group-lab.js';
+import { nexusN9100FanRecoveryLab } from './nexus-n9100-fan-recovery-lab.js';
 import { catalyst9400SupervisorUplinkLab } from './catalyst9400-supervisor-uplink-lab.js';
 import { catalyst9400BtPowerLab } from './catalyst9400-bt-power-lab.js';
 import { catalyst9600DadRepairLab } from './catalyst9600-dad-repair-lab.js';
@@ -405,6 +408,9 @@ export const scenarios = [
   nexusVdcPortGroupLab,
   nexus9800FabricLab,
   nexus9800LineCardLab,
+  hyperfabricSecondaryOnboardingLab,
+  hyperfabricAccessPortGroupLab,
+  nexusN9100FanRecoveryLab,
   catalyst9400SupervisorUplinkLab,
   catalyst9400BtPowerLab,
   catalyst9600DadRepairLab,

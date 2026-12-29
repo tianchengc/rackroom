@@ -2,7 +2,7 @@ export const useCases = [
   {
     id:'trace-and-patch', title:'Trace and patch a link',
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
-    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Installed optical transport','Catalyst IE3500 access operations','Campus smart switch operations'],
+    areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations','Installed optical transport','Catalyst IE3500 access operations','Campus smart switch operations','Nexus Hyperfabric operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
       'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring',
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
@@ -51,7 +51,7 @@ export const useCases = [
     id:'compute-and-storage', title:'Connect workloads and storage',
     description:'Trace server connections through a leaf, chassis, or fabric interconnect, then prove that the host can reach its data.',
     areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations','Installed UCS rack operations',
-      'Cisco ACI external routing','Modular Nexus operations'],
+      'Cisco ACI external routing','Modular Nexus operations','Nexus Hyperfabric operations','N9100 fabric operations'],
   },
   {
     id:'network-services', title:'Restore shared services',
@@ -108,7 +108,8 @@ export const useCases = [
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
       'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
-      'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack','meraki-one-arm-warm-spare'],
+      'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack','meraki-one-arm-warm-spare',
+      'hyperfabric-secondary-100g','hyperfabric-access-port-group','nexus-n9100-fan-recovery'],
   },
 ];
 

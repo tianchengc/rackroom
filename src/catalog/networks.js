@@ -1376,6 +1376,49 @@ const environments = [
     supporting:['Controller connection paths','Inspect APIC’s leaf-facing links, controller administration connections, and independent Cisco IMC management.','apic-server-g5'],
   },
   {
+    name:'Hyperfabric and N9100 fabrics',
+    track:['hyperfabric-and-n9100','Hyperfabric and N9100 operations learning path'],
+    flows:[
+      {
+        name:'Bring up a 100G fabric secondary',
+        story:'Follow a new secondary from independent management into the live fabric, then trace its cloud and workload traffic through the expected peer.',
+        nodes:[
+          ['Nexus Hyperfabric cloud','Claimed device and blueprint bind','Claim the hardware, bind it to the pilot position, and review the change before pushing.','hyperfabric-device-onboarding'],
+          ['Secondary HF6100-32D','Copper management and front QSFP-DD peer','Use independent management to apply the approved 100G Fabric role. Verify the live peer and application before returning the temporary cable.','hf6100-32d'],
+          ['Primary HF6100-60L4D','Existing cloud exit and 100G peer','Confirm the link uses the assigned QSFP-DD port on each side. Read the secondary’s current cloud path through the primary.','hf6100-60l4d'],
+          ['Pilot and reference services','Independent application observations','Run a new request behind the secondary and compare the existing workload on the primary.'],
+        ],
+        lab:'hyperfabric-secondary-100g',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/hyperfabric/software/cisco-nexus-hyperfabric-bringing-up-100g-fabric-non-seed-switches.html',
+      },
+      {
+        name:'Keep the 25G neighbor while adding a 50G host',
+        story:'Trace the new storage worker to an independent SFP56 socket and verify the existing telemetry endpoint’s speed before pushing.',
+        nodes:[
+          ['Storage worker','Qualified 50 GbE NIC and duplex patch','Read the expected operating rate and find its current switch socket.'],
+          ['HF6100-60L4D host ports','Paired group and separate bottom-row socket','The two ports in the group share a speed. The separate position can run at the intended host rate.','hf6100-60l4d'],
+          ['Hyperfabric running and draft views','Review the affected sockets before pushing','Confirm the pending Host role and speed apply only to the reserved socket.','hyperfabric-port-roles'],
+          ['Storage and telemetry','Verify two live application paths','Run a new worker transfer and confirm the original telemetry server still works at 25 GbE.'],
+        ],
+        lab:'hyperfabric-access-port-group',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/hyperfabric/software/cisco-nexus-hyperfabric-configure-switches.html',
+      },
+      {
+        name:'Recover redundant cooling on an N9100 spine',
+        story:'Trace the environmental alert to the failed rear slot, then verify that front-port traffic continues during the repair.',
+        nodes:[
+          ['N9164E front panel','Environment status and port-side intake','Identify the switch and compare the optical links with the cooling alarm.','n9164e-ns4-o'],
+          ['NX-OS environmental readings','Fans, supplies, and temperature','Check that three modules circulate air and identify the failed position and matching airflow.','n9164e-ns4-o'],
+          ['Chassis rear','Approved port-side intake spare','Replace the failed part at the rear. Confirm all four fans are operational and the chassis temperature stays within range.','n9164e-ns4-o'],
+          ['Replication and reference workload','Fresh transfers from both paths','Check real traffic after the fan comes online and compare a service through the other spine.'],
+        ],
+        lab:'nexus-n9100-fan-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/hw/n9164E-NS4-O/cisco-n9164e-ns4-o-hardware-installation-guide/replace-components/replace-fan-tray.html',
+      },
+    ],
+    supporting:['Compare high-density fabric ports','Inspect the dedicated management and PIE connections on the Cisco 6000 64-port 800 GbE platform.','hf6100-64ed'],
+  },
+  {
     name:'Advanced data-center fabrics',
     track:['advanced-fabric','Advanced data-center fabrics learning path'],
     flows:[
