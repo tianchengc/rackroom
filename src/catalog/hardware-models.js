@@ -36,6 +36,8 @@ import { industrialEdgeModels } from './hardware-industrial-edge.js';
 import { industrialSecurityHardwareModels } from './hardware-industrial-security.js';
 import { industrialUrwbHardwareModels } from './hardware-industrial-wireless-urwb.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
+import { installedIndustrialClassicModels } from './hardware-industrial-classic.js';
+import { installedIndustrialRackModels } from './hardware-industrial-installed.js';
 import { ir1000Models } from './hardware-ir1000.js';
 import { isr1100HardwareModels } from './hardware-isr1100.js';
 import { isr4000HardwareModels } from './hardware-isr4000.js';
@@ -443,6 +445,8 @@ export const hardwareModels = [
   ...ucsBSeriesHardwareModels,
   ...ucsInstalledFabricModels,
   ...industrialHardwareModels,
+  ...installedIndustrialClassicModels,
+  ...installedIndustrialRackModels,
   ...embeddedRoutingModels,
   ...embeddedSwitchingModels,
   ...ir1000Models,

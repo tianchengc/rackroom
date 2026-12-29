@@ -35,6 +35,12 @@ byId.set('support-switches-catalyst-3650-series-switches',byId.get('c3650'));
 byId.set('support-switches-catalyst-3750-series-switches',byId.get('c3750'));
 byId.set('support-switches-catalyst-3750-x-series-switches',byId.get('c3750x'));
 byId.set('support-switches-catalyst-3850-series-switches',byId.get('c3850'));
+byId.set('support-switches-industrial-ethernet-2000-series-switches',byId.get('ie2000'));
+byId.set('support-switches-industrial-ethernet-2000u-series-switches',byId.get('ie-2000u-8tc-g'));
+byId.set('support-switches-industrial-ethernet-3000-series-switches',byId.get('ie3000'));
+byId.set('support-switches-industrial-ethernet-4000-series-switches',byId.get('ie4000'));
+byId.set('support-switches-industrial-ethernet-4010-series-switches',byId.get('ie4010'));
+byId.set('support-switches-industrial-ethernet-5000-series-switches',byId.get('ie5000'));
 byId.set('support-router-isr1900',byId.get('isr1900'));
 byId.set('support-router-isr2900',byId.get('isr2900'));
 byId.set('support-router-isr3900',byId.get('isr3900'));
@@ -377,6 +383,9 @@ const relatedProducts = [
     asr9000v:'ASR 9000v · Remote customer-facing ports',
   },
   {ess3300:'ESS3300 · Embedded switching and expansion',ess9300:'ESS9300 · Custom-carrier optical switching',ess9300xmc:'ESS9300 XMC+ · VPX carrier switching',esr6300:'ESR6300 · Embedded routing'},
+  {ie2000:'IE 2000 · Cabinet, utility, and sealed access',ie3000:'IE 3000 · Modular cell access',
+    'industrial-classic-modules':'IE 3000 · Copper, fiber, and PoE expansion modules',ie4000:'IE 4000 · Resilient DIN-rail switching',
+    ie4010:'IE 4010 · Rack-mounted plant access',ie5000:'IE 5000 · Industrial aggregation and timing'},
   {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
   {'aironet-indoor':'Aironet · Indoor coverage','aironet-outdoor':'Aironet · Outdoor coverage and mesh',
     'aironet-active-sensor':'Aironet · Active wireless tests','aireos-wlc':'AireOS · AP and WLAN control'},
