@@ -105,6 +105,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'advanced-fabric',
+    title:'Advanced data-center fabrics',
+    objective:'Restore an application policy, stage a DPU service, validate congestion under load, and commission a hardware-timestamped capture.',
+    steps:[
+      ['Restore the endpoint group and contract','Cisco ACI APIC','apic','aci-epg-contract-turnup'],
+      ['Steer a pilot VRF through stateful inspection','Nexus N9300 Smart Switch','n9300-smart','nexus-smart-dpu-policy-pilot'],
+      ['Verify RoCEv2 under a loaded checkpoint','Nexus 9332D-GX2B leaf','n9k-c9332d-gx2b','roce-congestion-acceptance'],
+      ['Patch and verify a hardware-timestamped capture','Nexus 3550-F Fusion HPT','nexus3550','nexus3550-hpt-monitor-copy'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',

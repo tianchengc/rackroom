@@ -33,6 +33,8 @@ import { mobileCoreLabs } from './mobile-core-labs.js';
 import { mobileFronthaulLab } from './mobile-fronthaul-lab.js';
 import { merakiCameraLabs } from './meraki-camera-labs.js';
 import { merakiSensorLab } from './meraki-sensor-lab.js';
+import { advancedFabricLabs } from './advanced-fabric-labs.js';
+import { roceCongestionLab } from './roce-congestion-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -75,6 +77,8 @@ export const scenarios = [
   ...mobileCoreLabs,
   merakiSensorLab,
   ...merakiCameraLabs,
+  ...advancedFabricLabs,
+  roceCongestionLab,
 ];
 
 function diagnosticResult(definition, state, history) {
