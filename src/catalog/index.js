@@ -61,6 +61,9 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'cisco-vision-director':'vision-display-output',
+  'cisco-vision-media-players':'vision-display-output',
+  'campus-video-multicast':'pim-video-stream',
   sdwan:'sdwan-omp-prefix-recovery',
   'sdwan-manager':'sdwan-config-group-pilot',
   'sdwan-controller':'sdwan-omp-prefix-recovery',

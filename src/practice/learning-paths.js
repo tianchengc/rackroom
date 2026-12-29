@@ -324,6 +324,18 @@ export const learningPaths = [
     ],
   },
   {
+    id:'multicast-delivery',
+    title:'Multicast video and campus delivery',
+    objective:'Trace an encoder’s packets through membership, routed multicast, and the media player, then verify the intended receiver and its display.',
+    steps:[
+      ['Restore a querier so receiver memberships survive their aging interval','Catalyst 9300-24P access switch','c9300-24p','multicast-snooping-querier'],
+      ['Recover a shared tree for an existing multicast group','Cisco IOS XE multicast video delivery','campus-video-multicast','pim-video-stream'],
+      ['Recover an IGMPv3 INCLUDE subscription and exclude a competing sender','Catalyst 9500-48Y4C last-hop switch','c9500-48y4c','multicast-ssm-subscription'],
+      ['Correct multicast RPF while preserving a healthy unicast route','Catalyst 9500-48Y4C building switch','c9500-48y4c','multicast-rpf-recovery'],
+      ['Trace live packets to their player and restore the local screen output','Cisco Vision SV-4K','sv-dmp-4k-na-k9','vision-display-output'],
+    ],
+  },
+  {
     id:'physical-monitoring',
     title:'Camera and sensor operations',
     objective:'Verify sensor reporting, secure the local viewing path, compare two recording sources, and deliver aggregate telemetry to an application.',

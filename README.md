@@ -180,6 +180,8 @@ The [installed Aironet operations track](outputs/labs.html#learning-paths/instal
 
 The [cloud-managed campus switching track](outputs/labs.html#learning-paths/cloud-campus-switching) covers closing a physical MS150 stack ring, resolving named data and voice VLANs on one MS350 switch, and changing two Catalyst access ports through their actual configuration sources. Compare Dashboard device visibility with the controls available to an operator, and verify new client service after each change.
 
+The [multicast video and campus delivery track](outputs/labs.html#learning-paths/multicast-delivery) covers IGMP membership aging, a PIM shared tree, source-specific subscriptions, multicast reverse-path forwarding, and local display output. Use the simulated switch console and packet observations to locate the failure, then test fresh playback and any path that should remain outside the change.
+
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.
 
 The [advanced data-center fabrics track](outputs/labs.html#learning-paths/advanced-fabric) covers endpoint classification and application contracts in ACI, a stateful firewall pilot on a Nexus Smart Switch, RoCEv2 congestion during a GPU checkpoint, and a physical patch to a Nexus 3550 hardware-timestamped monitor output. Each ticket includes a check for a service or flow outside the requested change.

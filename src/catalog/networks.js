@@ -2128,6 +2128,73 @@ const environments = [
     lab:'phone-registration',
   },
   {
+    name:'Multicast video and campus delivery',
+    track:['multicast-delivery','Multicast video and campus delivery learning path'],
+    flows:[
+      {
+        name:'Keep receiver memberships active',
+        story:'Follow a video group through an isolated Layer 2 VLAN. Compare which ports get video right after a tune and after dynamic memberships have had time to age.',
+        nodes:[
+          ['Classroom encoder','Continuous multicast stream','Verify the source is still sending when a decoder loses video.'],
+          ['Catalyst 9300 access switch','IGMP snooping and local querier','Compare group members over time. The querier sends periodic queries that let receivers refresh the switch’s membership state.','c9300-24p'],
+          ['Subscribed decoders and fixed recorder','Dynamic and static forwarding entries','Read both dynamic receiver ports after the aging window. Use the fixed recorder to confirm the video source remains available.'],
+          ['Nonmember capture port','Independent video payload observation','Capture video separately from listener control traffic to verify which traffic reaches the nonmember port.'],
+        ],
+        lab:'multicast-snooping-querier',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/ip_mcast_rtng/b_1712_ip_mcast_rtng_9300_cg/configuring_igmp.html',
+      },
+      {
+        name:'Restore a shared multicast tree between buildings',
+        story:'Follow receiver interest toward a rendezvous point, then check that forwarding reaches the correct access ports.',
+        nodes:[
+          ['Video encoder','Existing administratively scoped multicast group','Confirm the address used by the video source and select the corresponding group at the receiver.'],
+          ['Multicast core','Rendezvous point for PIM sparse mode','Read the RP mapping and compare it with the approved shared tree.','campus-video-multicast'],
+          ['Building last hop','PIM transit and receiver VLAN','Restore PIM on the appropriate routed interface while preserving unicast routes.','c9500-48y4c'],
+          ['Receiver access switch','IGMP snooping forwards to known members','Confirm the subscribed decoder gets the video and the nonmember access port does not.','c9300-24p'],
+        ],
+        lab:'pim-video-stream',
+        reference:'https://www.cisco.com/c/en/us/support/docs/ip/ip-multicast/9356-48.html',
+      },
+      {
+        name:'Receive only the intended SSM source',
+        story:'Follow an IGMPv3 INCLUDE report as it selects one source while two encoders can transmit to the same group.',
+        nodes:[
+          ['Program and test encoders','Two sources use a shared group address','Identify the approved source in the channel plan. Check the competing sender actually transmits during the exclusion test.'],
+          ['Catalyst 8300 first hop','Routed source networks','Compare source-side counters for the program and test encoders.','c8300-1n1s-4t2x'],
+          ['Catalyst 9500 last hop','IGMPv3 receiver VLAN and SSM state','Confirm the subscription includes the source address. Compare the resulting multicast route and its outgoing VLAN.','c9500-48y4c'],
+          ['Room decoder','Fresh capture and playback','Decode a new frame from the approved source and confirm the other sender stays outside the receiver VLAN.'],
+        ],
+        lab:'multicast-ssm-subscription',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/configuration_guide/ip_mcast_rtng/b_1718_ip_mcast_rtng_9500_cg/configuring_ssm.html',
+      },
+      {
+        name:'Correct the multicast reverse path',
+        story:'Compare the route selected for unicast with the upstream neighbor that can carry the multicast tree.',
+        nodes:[
+          ['Video source','Known SSM source and group','Confirm a sender is active before diagnosing the receiving gateway.'],
+          ['Building last-hop Catalyst','Unicast-only transit and PIM transit','Compare the unicast route, selected RPF interface, and actual PIM neighbors. Apply an authorized host-specific multicast route.','c9500-48y4c'],
+          ['Subscribed decoder','Receiver VLAN on the outgoing interface list','Verify the new incoming interface and the existing receiver VLAN, then decode a fresh sample.'],
+          ['Unicast test client','Independent application check','Recheck the unicast table and perform a new request over the original transit.'],
+        ],
+        lab:'multicast-rpf-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/26-x/configuration_guide/ip_mcast_rtng/b_26x_ip_mcast_rtng_9500_cg/configuring_basic_ip___multicast_routing.html',
+      },
+      {
+        name:'Recover a Cisco Vision display output',
+        story:'Follow a live channel to the media player, then trace the separate HDMI link. A local test sample helps locate the break.',
+        nodes:[
+          ['Video headend','Live video multicast channel','Compare the channel in the venue plan with the packets at the intended player-facing port.'],
+          ['Venue access switch','Wired multicast, management traffic, and PoE+','Check link, power, and reception while the comparison player remains on its own port.','c9300-24p'],
+          ['Cisco Vision SV-4K','HDMI ingest and separate display output','Trace the display lead to the correct output. Keep the channel assignment and the live network connection in service.','sv-dmp-4k-na-k9'],
+          ['Target and reference displays','New local pattern and live content','Verify a local picture on the target screen, then confirm new frames at both displays on the expected live channel.'],
+        ],
+        lab:'vision-display-output',
+        reference:'https://www.cisco.com/c/en/us/td/docs/Sports_Entertainment/cisco-vision/dynamic-signage-director/operations-guides/6-2/cv-ops-gd-6-2/opsguide-10.html',
+      },
+    ],
+    supporting:['Player management','Use Cisco Vision Director to verify channel assignments and player status while checking multicast transport and HDMI on their own paths.','cisco-vision-director'],
+  },
+  {
     name:'Installed collaboration endpoints',
     track:['installed-collaboration','Installed collaboration endpoint learning path'],
     flows:[

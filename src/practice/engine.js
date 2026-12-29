@@ -3,6 +3,10 @@ import { wirelessLabs, securityLabs } from './secure-access-labs.js';
 import { wanLabs, dataCenterLabs } from './infrastructure-labs.js';
 import { operationsLabs, designLabs } from './operations-labs.js';
 import { specialtyLabs } from './specialty-labs.js';
+import { multicastSnoopingQuerierLab } from './multicast-snooping-querier-lab.js';
+import { multicastSsmSubscriptionLab } from './multicast-ssm-subscription-lab.js';
+import { multicastRpfRecoveryLab } from './multicast-rpf-recovery-lab.js';
+import { visionDisplayOutputLab } from './vision-display-output-lab.js';
 import { fieldLabs } from './field-labs.js';
 import { migrationLabs } from './migration-labs.js';
 import { resilienceLabs } from './resilience-labs.js';
@@ -177,6 +181,10 @@ export const scenarios = [
   ...operationsLabs,
   ...designLabs,
   ...specialtyLabs,
+  multicastSnoopingQuerierLab,
+  multicastSsmSubscriptionLab,
+  multicastRpfRecoveryLab,
+  visionDisplayOutputLab,
   ...fieldLabs,
   ...migrationLabs,
   ...resilienceLabs,

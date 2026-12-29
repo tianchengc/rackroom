@@ -11,7 +11,7 @@ export const useCases = [
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
-      'vedge-transport-fiber'],
+      'vedge-transport-fiber','vision-display-output'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -24,7 +24,7 @@ export const useCases = [
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing'],
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -57,13 +57,19 @@ export const useCases = [
     labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation'],
   },
   {
+    id:'video-delivery', title:'Deliver live video to displays',
+    description:'Follow receiver subscriptions, routed multicast, and display output. Verify that the right screen receives a fresh picture.',
+    areas:['Multicast video and campus delivery'],
+    labs:['pim-video-stream'],
+  },
+  {
     id:'assurance-and-triage', title:'Investigate with telemetry',
     description:'Compare counters, captures, logs, and monitoring vantage points before changing the network.',
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber'],
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
