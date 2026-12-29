@@ -80,6 +80,8 @@ const validAddress = address => ipv4.test(address) && address.split('.').every(p
 
 function consoleFor(router) {
   return {
+    privilegedHelp:'show running-config',
+    configHelp:'ip route <prefix> <mask> <next hop>\nno ip route <prefix> <mask> <next hop>',
     help:'show ip interface brief\nshow ip route [address]\nping <address> [source <address>]',
     execute(command,mode,api) {
       const words = command.split(' ');

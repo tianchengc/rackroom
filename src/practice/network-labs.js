@@ -1,5 +1,6 @@
 import { lab, node, link, control, option as o, diagnostic, check, upIf, healthyIf } from './define.js';
 import { branchRoutingConsoles } from './static-routing-console.js';
+import { staffTrunkWorks, trunkAllowedOptions, trunkSwitchConsoles } from './trunk-switch-console.js';
 
 const access = 'Campus switching';
 const routing = 'Routing and resilience';
@@ -29,22 +30,27 @@ export const accessLabs = [
   lab({
     id: 'trunk-allow-list', area: access, title: 'Restore a missing VLAN on a trunk',
     summary: 'Local hosts work, while the same VLAN fails across a switch boundary.',
-    ticket: 'Staff devices on the second floor cannot reach their default gateway. Restore VLAN 30 between ASW-2 and DSW-1.',
-    constraints: ['Keep native VLAN 999 and existing VLANs 10 and 20.'],
-    nodes:[node('pc','STAFF-2','Workstation'),node('asw','ASW-2','Access switch'),node('dsw','DSW-1','Distribution switch'),node('srv','APP','Application server')],
-    links:[link('pc','asw','Access VLAN 30'),link('asw','dsw','802.1Q trunk',healthyIf(s=>s.allowed==='10,20,30'&&s.native==='999')),link('dsw','srv','Campus core')],
+    ticket: 'Staff devices on the second floor cannot reach their default gateway. Restore VLAN 30 between ASW-2 Gi1/0/48 and DSW-1 Te1/0/1.',
+    constraints: ['Change the ASW-2 uplink. Keep native VLAN 999 and existing VLANs 10 and 20.'],
+    nodes:[node('pc','STAFF-2','Workstation'),node('asw','ASW-2','Access switch','c9300'),node('dsw','DSW-1','Distribution switch','c9500'),node('srv','APP','Application server')],
+    links:[link('pc','asw','Access VLAN 30'),link('asw','dsw','802.1Q trunk',healthyIf(staffTrunkWorks)),link('dsw','srv','Campus core')],
     controls:[
-      control('allowed','asw','Trunk allowed VLANs','10,20',o('10,20','10, 20'),o('30','30'),o('10,20,30','10, 20, 30'),o('all','All VLANs')),
+      control('allowed','asw','Trunk allowed VLANs','10,20',...trunkAllowedOptions),
       control('native','asw','Native VLAN','999',o('999','999'),o('30','30')),
     ],
+    consoles:trunkSwitchConsoles,
     diagnostics:[
       diagnostic('mac','asw','Read staff MAC learning',()=> 'ASW-2 learns the endpoint MAC on an access port in VLAN 30.'),
       diagnostic('trunk','asw','Show trunk settings',s=>'ASW-2 uplink allows '+s.allowed+' with native VLAN '+s.native+'. DSW-1 allows 10, 20, 30 with native VLAN 999.'),
     ],
     checks:[
-      check('gateway','Reach the staff gateway',s=>['10,20,30','all','30'].includes(s.allowed)&&s.native==='999','STAFF-2 receives a reply from its VLAN 30 gateway.','VLAN 30 traffic is dropped or mistagged across the trunk.'),
+      check('gateway','Reach the staff gateway',staffTrunkWorks,'STAFF-2 receives a reply from its VLAN 30 gateway.','VLAN 30 traffic is dropped or mistagged across the trunk.'),
       check('scope','Validate the approved allow list',s=>s.allowed==='10,20,30'&&s.native==='999','Allowed VLANs are 10, 20 and 30. Native VLAN remains 999.','The trunk either removes another VLAN, allows extra VLANs or changes the native VLAN.'),
     ],
+    resources:[{
+      label:'Cisco Catalyst 9300 VLAN trunk configuration',
+      url:'https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/vlan/b_1714_vlan_9300_cg/configuring_vlan_trunks.html',
+    }],
   }),
   lab({
     id: 'stp-root', area: access, title: 'Move the spanning-tree root to distribution',

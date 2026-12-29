@@ -252,18 +252,22 @@ function showScenario(scenario) {
         '" target="_blank" rel="noopener">Open device guide ↗</a>' : '');
     const box = el('action-panel');
     if (panel === 'console') {
+      const specification = scenario.consoles[selected];
+      const deviceType = specification?.label ?? 'Router';
+      const hint = specification?.hint ?? 'show ip interface brief';
+      const devices = scenario.nodes.filter(node => scenario.consoles[node.id]).map(node => node.label);
       const terminal = terminalFor(selected);
       box.innerHTML = heading + (terminal ? `
         <div class="device-terminal">
-          <pre id="terminal-log" role="log" aria-label="Router output" tabindex="0"></pre>
+          <pre id="terminal-log" role="log" aria-label="${escape(deviceType)} output" tabindex="0"></pre>
           <form id="terminal-form">
             <label id="terminal-prompt" for="terminal-input"></label>
-            <input id="terminal-input" aria-label="Router command" spellcheck="false" autocomplete="off" autocapitalize="off">
+            <input id="terminal-input" aria-label="${escape(deviceType)} command" spellcheck="false" autocomplete="off" autocapitalize="off">
             <button class="button" type="submit">Run</button>
           </form>
         </div>
-        <p class="section-note">Try <code>show ip interface brief</code>. Type <code>?</code> for commands in the current mode.</p>`
-        : '<p class="section-note">Select HQ-R1 or BR-R1 to use its console.</p>');
+        <p class="section-note">Try <code>${escape(hint)}</code>. Type <code>?</code> for commands in the current mode.</p>`
+        : '<p class="section-note">Select ' + escape(devices.join(' or ')) + ' to use its console.</p>');
       if (terminal) syncTerminal(terminal);
     } else if (panel === 'verify') {
       box.innerHTML = '<h2>Verify the change</h2><p class="section-note">Run the checks against the current network state.</p><div class="action-list">' +

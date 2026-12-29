@@ -40,12 +40,22 @@ export const learningPaths = [
     ],
   },
   {
+    id:'small-office',
+    title:'Small-office networking',
+    objective:'Migrate wired access and guest Wi-Fi, then troubleshoot cloud management separately from user traffic.',
+    steps:[
+      ['Replace an unmanaged switch','Catalyst 1200 switch','c1200','small-office-managed-uplink'],
+      ['Restore cloud management','Meraki MS130 switch','ms130','meraki-cloud-management-path'],
+    ],
+  },
+  {
     id:'provider',
     title:'WAN and service provider',
-    objective:'Verify the WAN path, mapped Ethernet service, and timing delivered to a remote site.',
+    objective:'Verify the WAN path, a mapped Ethernet service, optical transport, and timing delivered to a remote site.',
     steps:[
       ['WAN path health','Catalyst 8500 hub router','c8500','sdwan-sla'],
       ['Ethernet service handoff','NCS 540 router','ncs540','provider-evc-handoff'],
+      ['Wavelength turn-up','NCS 1000 optical system','ncs1000','optical-wavelength-handoff'],
       ['Frequency and phase delivery','NCS 540 router','ncs540','provider-ptp-phase'],
     ],
   },

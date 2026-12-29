@@ -6,7 +6,7 @@ Rackroom is an interactive Three.js network lab. The first ticket asks you to mo
 
 Open [outputs/index.html](outputs/index.html) to start. The [VLAN 20 lab](outputs/rackroom.html) runs offline in a WebGL-capable browser.
 
-The homepage links to five [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and puts the steps in order.
+The homepage links to six [learning paths](outputs/labs.html#learning-paths). Each pairs a device exhibit with a practice ticket and puts the steps in order.
 
 The [Cisco device guide](outputs/device-guide.html) groups products by network domain, product family, and product. Select an interface or open a network map to follow traffic across a campus, wireless network, branch WAN, data center, industrial cell, provider network, small office, storage fabric, or voice network. The maps link to product illustrations and practice tickets. The 3D figures illustrate major connections and form factors. Use the linked Cisco references and A–Z index for exact port layouts, SKUs, and lifecycle details.
 
@@ -32,9 +32,13 @@ For tickets with a cable change, select the device and open **Inspect patch port
 
 In the branch route ticket, select either router and open **Console**. Use `show ip route` to inspect forwarding, configure or remove the assigned static route, and compare a transit-sourced ping with a LAN-sourced ping. The wireless tickets cover wall-plate installation, FlexConnect WAN isolation, and a staged 6 GHz pilot.
 
+In the [VLAN 30 trunk ticket](outputs/labs.html#lab/trunk-allow-list), compare `show interfaces trunk` on both switches before configuring the ASW-2 uplink. The checks distinguish restoring connectivity from preserving the approved VLAN list.
+
 The data-center tickets cover vPC peer-link failure, scoped EVPN Type 5 route export, and dedicated UCS management. Repatch the keepalive or management cable in the 3D panel, then collect evidence while the relevant data path is down.
 
 The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet handoff VLAN mapping, and separate verification of SyncE frequency and PTP phase.
+
+The small-office and optical tickets cover an unmanaged-to-managed switch replacement, Meraki cloud management recovery with local forwarding in service, and commissioning a wavelength while an adjacent channel stays live.
 
 ### VLAN 20 rack controls
 

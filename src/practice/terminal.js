@@ -1,5 +1,5 @@
 export function createTerminal(hostname,specification,api) {
-  const suffix = {user:'>',privileged:'#',config:'(config)#'};
+  const suffix = {user:'>',privileged:'#',config:'(config)#',interface:'(config-if)#'};
   const commands = [];
   const log = ['Type ? for available commands.'];
   let mode = 'user';
@@ -7,27 +7,46 @@ export function createTerminal(hostname,specification,api) {
   const prompt = () => hostname + suffix[mode];
 
   function interpret(command) {
+    const configuring = mode==='config' || mode==='interface';
     if (command==='?' || command==='help') {
-      if (mode==='config') return 'ip route <prefix> <mask> <next hop>\nno ip route <prefix> <mask> <next hop>\ndo <EXEC command>\nend\nexit';
-      return (mode==='user' ? 'enable' : 'configure terminal\nshow running-config') + '\n' + specification.help + '\nexit';
+      if (configuring) {
+        const help = mode==='config' ? specification.configHelp : specification.interfaceHelp;
+        return [help,'do <EXEC command>','end','exit'].join('\n');
+      }
+      return [
+        mode==='user' ? 'enable' : '',
+        mode==='privileged' && !specification.readOnly ? 'configure terminal' : '',
+        mode==='privileged' ? specification.privilegedHelp : '',
+        specification.help,
+        'exit',
+      ].filter(Boolean).join('\n');
     }
     if (command==='enable' && mode==='user') {
       mode = 'privileged';
       return '';
     }
     if (['configure terminal','conf t','config t'].includes(command) && mode==='privileged') {
+      if (specification.readOnly) return '% This device is read-only for this ticket.';
       mode = 'config';
       return 'Enter configuration commands, one per line.';
     }
-    if ((command==='end' || command==='exit') && mode==='config') {
+    if (command==='end' && configuring) {
       mode = 'privileged';
       return '';
     }
-    if (command==='exit' && mode==='privileged') {
-      mode = 'user';
+    if (command==='exit' && mode!=='user') {
+      mode = {interface:'config',config:'privileged',privileged:'user'}[mode];
       return '';
     }
-    if (mode==='config' && command.startsWith('do ')) return specification.execute(command.slice(3),'privileged',api);
+    if (configuring && command.startsWith('do ')) return specification.execute(command.slice(3),'privileged',api);
+    const port = /^(?:interface|int) (.+)$/.exec(command)?.[1];
+    if (configuring && port && specification.configurationInterface) {
+      if (!specification.configurationInterface.includes(port.replaceAll(' ',''))) {
+        return '% Select the uplink assigned in this ticket.';
+      }
+      mode = 'interface';
+      return '';
+    }
     return specification.execute(command,mode,api);
   }
 
