@@ -22,6 +22,10 @@ byId.set('series-unified-communications-unified-border-element',byId.get('cube')
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 byId.set('support-compute-ucs5100',byId.get('ucs-5108'));
 byId.set('support-compute-ucs-b-series',byId.get('ucs-b-series'));
+byId.set('support-switches-nexus-2000-series-fabric-extenders',byId.get('nexus2000'));
+byId.set('support-switches-nexus-5000-series-switches',byId.get('nexus5000'));
+byId.set('support-switches-nexus-6000-series-switches',byId.get('nexus6000'));
+byId.set('support-switches-nexus-7000-series-switches',byId.get('nexus7000'));
 const productPractice = {
   ms150:'meraki-ms150-stack-ring',
   ms350:'meraki-named-vlan-profile',
@@ -217,6 +221,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    nexus2000:'Nexus 2000 · Remote server interfaces',
+    nexus5000:'Nexus 5000 and 5500 · Installed server and FEX access',
+    nexus5600:'Nexus 5600 · Converged server and storage links',
+    nexus6000:'Nexus 6000 · Fixed and modular aggregation',
+    nexus7000:'Nexus 7000 and 7700 · Modular aggregation and VDCs',
+    'nexus7000-modules':'Nexus 7000 and 7700 · I/O, supervisor, and fabric modules',
+  },
   {ms130:'MS130 · Cloud-managed site access',ms150:'MS150 · Access and physical stacking',ms350:'MS350 · Installed stackable access'},
   {
     c9300:'Catalyst 9300 · Base hardware exhibits',

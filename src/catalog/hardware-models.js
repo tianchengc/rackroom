@@ -50,6 +50,8 @@ import { ncs560HardwareModels } from './hardware-ncs560.js';
 import { ncsFixedHardwareModels } from './hardware-ncs-fixed.js';
 import { ncsModularHardwareModels } from './hardware-ncs-modular.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
+import { installedNexusChassisModels } from './hardware-nexus-7000.js';
+import { installedNexusAccessModels } from './hardware-nexus-access-legacy.js';
 import { nexusDashboardHardwareModels } from './hardware-nexus-dashboard.js';
 import { nexusLowLatencyModels } from './hardware-nexus-low-latency.js';
 import { nexusSmartModels } from './hardware-nexus-smart.js';
@@ -402,6 +404,8 @@ export const hardwareModels = [
   ...ciscoBusinessWirelessModels,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,
+  ...installedNexusChassisModels,
+  ...installedNexusAccessModels,
   ...nexusDashboardHardwareModels,
   ...nexusLowLatencyModels,
   ...nexusSmartModels,
