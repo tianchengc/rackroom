@@ -326,6 +326,12 @@ const productPractice = {
 };
 const relatedProducts = [
   {
+    apic:'Cisco APIC · Controller hardware and administration',
+    'aci-l3out':'ACI L3Out · Border-leaf interfaces and external routing',
+    'aci-external-epg':'ACI external EPGs · Classification and contracts',
+    'aci-shared-l3out':'ACI shared L3Out · Inter-VRF service access',
+  },
+  {
     'support-security-asa-5500-series-next-generation-firewalls':'ASA 5500-X · Installed firewall chassis',
     'support-security-asa-firepower-services':'ASA with FirePOWER · Separate forwarding and inspection roles',
     'support-security-adaptive-security-appliance-asa-software':'ASA Software · Firewall, NAT, and VPN',

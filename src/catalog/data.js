@@ -679,11 +679,50 @@ export const domains = [
       ['mds9300','MDS 9300 Series','Aggregate host and storage Fibre Channel links on a dense fixed SAN switch. Compare interface and fabric statistics when investigating storage latency.','aggregation'],
       ['mds9700','MDS 9700 Series','Scale the SAN fabric using modular Fibre Channel directors.','coreChassis'],
     ]),
-    family('fabric-control','ACI & Nexus Dashboard','Fabric control, operations, and assurance','service',[
+    family('aci-fabric','Cisco Application Centric Infrastructure','Controller hardware, tenant routing, and external policy','service',[
+      service('Controller policy','Cisco APIC tenant and fabric objects','Follow the intent from APIC to its operational state on the applicable leaf switches.'),
+      service('Data forwarding','Nexus leaf and spine links','Trace the tenant forwarding context, policy enforcement, and external next hop. The switches forward the application packets.'),
+    ],['APIC fabric intent','Nexus leaf','Tenant VRF','External or fabric endpoint'],
+      'https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-application-centric-infrastructure-design-guide.html',[
+      {id:'apic',name:'Cisco ACI APIC',
+        purpose:'Apply fabric and tenant policy to an ACI cluster. Identify the APIC model and trace its fabric, operator, and server management connections separately.',
+        source:'https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/server/m4-l4-server/APIC-M4-L4-Server/m_overview.html',
+        path:['Fabric operator','APIC cluster','Connected fabric leaf','Operational policy and topology'],interfaces:[
+          service('Fabric attachment','APIC adapter and directly attached leaf ports','Match the selected NIC and media to the leaf-facing links identified for this controller model.'),
+          service('APIC operator management','APIC management network and application access','Trace how the operator reaches the controller application. Verify controller access separately from the policy it programmed on a leaf.'),
+          service('Server administration','Dedicated Cisco IMC connection','Use the hardware management interface to inspect the APIC appliance, console, and server health independently of the APIC application.'),
+          service('Tenant and fabric policy','APIC UI and API object model','Build tenant VRFs, bridge domains, endpoint groups, and L3Outs. Verify routes and policy where traffic forwards.'),
+        ]},
+      {id:'aci-l3out',name:'Cisco ACI Layer 3 Outside (L3Out)',
+        purpose:'Connect a tenant VRF to an external router. Trace physical port and IP settings, the routing peer, and the routes that ACI learns or advertises.',
+        source:'https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/guide-c07-743150.html',
+        path:['ACI tenant and VRF','Border-leaf node and interface profile','Routing adjacency','External router and destination'],interfaces:[
+          service('Tenant VRF and L3Out','Routing context and route policy','Confirm which address family, routing context, and route-control settings apply to the connection.'),
+          service('Border leaf and routed port','Logical node and interface profiles','Match the fabric node, routed port, address, and external peer to the physical path.'),
+          service('External routing peer','BGP adjacency and exchanged prefixes','Separate carrier and peer state from the receipt, installation, and export of individual prefixes.'),
+          service('Tenant subnet export','Bridge-domain association and Advertised Externally scope','Compare the intended internal prefix with the actual advertised routes and the remote router’s return path.'),
+        ]},
+      {id:'aci-external-epg',name:'Cisco ACI external EPGs and contracts',
+        purpose:'Classify packets from external subnets and apply a defined contract between an external EPG and an application EPG.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html',
+        path:['External client','L3Out in the tenant VRF','External subnet classification','Consumer and provider contract','Application EPG'],interfaces:[
+          service('External EPG subnet','Classification using the longest matching prefix in a VRF','Associate only the intended source addresses with the approved external EPG. Check the route independently.'),
+          service('Consumer and provider','Contract relationship and subject filters','Read both EPG relationships and the intended protocol and destination port.'),
+          service('Enforcement evidence','Install state on the relevant leaf','Compare the effective class and leaf zoning rules with a fresh permitted test and an excluded comparison.'),
+        ]},
+      {id:'aci-shared-l3out',name:'Cisco ACI shared L3Out and inter-VRF access',
+        purpose:'Share the authorized service prefix across routing contexts. Verify the imported route, the security classification, and the client’s return path separately.',
+        source:'https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/l3-configuration/cisco-apic-layer-3-networking-configuration-guide-62x/g_shared_l3out/inter-vrf-route-leaking-between-layer-3-Outs.html',
+        path:['Consumer VRF','Shared route and contract','Services VRF border leaf','External service'],interfaces:[
+          service('Route import','Shared Route Control Subnet','Verify that the approved prefix appears in the consuming VRF and neighboring routes stay in their original context.'),
+          service('Security classification','Shared Security Import Subnet and scoped contract','Verify that the imported prefix belongs to the intended external EPG for the consumer’s traffic.'),
+          service('Return route','Client subnet sharing and external advertisement','Check the client subnet in the service-side VRF and the external router. Verify response traffic from the shared application.'),
+        ]},
+    ]),
+    family('fabric-control','Nexus Dashboard & fabric services','Fabric control, operations, and assurance','service',[
       service('Fabric API','HTTPS or declarative policy','Operators describe segments, policies, or fabric settings in a controller or orchestrator.'),
       service('Fabric devices','Management network','Switches receive configuration and report telemetry. Workload packets traverse the switch fabric.'),
     ],['Network engineer','Fabric platform','Nexus leaf or spine'],'/software/index.html',[
-      ['apic','ACI APIC','Apply policy to an ACI fabric. An endpoint group represents a set of endpoints with common policy. APIC manages the fabric.'],
       {id:'ndfc',name:'Nexus Dashboard Fabric Controller',variant:'service',
         purpose:'Define and deploy network intent for supported NX-OS fabrics. Verify the actual leaf interfaces and overlay after attaching a network in Nexus Dashboard.',
         source:'https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/working-with-fabric-segmentation-and-security-vxlan.html',
