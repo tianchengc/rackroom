@@ -16,6 +16,9 @@ import { fabricLabs } from './fabric-labs.js';
 import { fieldNetworkLabs } from './field-network-labs.js';
 import { smallSiteLabs } from './small-site-labs.js';
 import { collaborationLabs } from './collaboration-labs.js';
+import { webexSharedLineLab } from './webex-shared-line-lab.js';
+import { roomCameraSignalPathLab } from './room-camera-signal-path-lab.js';
+import { ata191FaxRelayLab } from './ata191-fax-relay-lab.js';
 import { merakiSizing } from './meraki-sizing.js';
 import { merakiSwitchStaging } from './meraki-switch-staging.js';
 import { merakiLabs } from './meraki-labs.js';
@@ -171,6 +174,9 @@ export const scenarios = [
   ...fieldNetworkLabs,
   ...smallSiteLabs,
   ...collaborationLabs,
+  webexSharedLineLab,
+  roomCameraSignalPathLab,
+  ata191FaxRelayLab,
   merakiSwitchStaging,
   ...merakiLabs,
   merakiSizing,

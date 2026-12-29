@@ -1871,6 +1871,49 @@ const environments = [
     lab:'phone-registration',
   },
   {
+    name:'Installed collaboration endpoints',
+    track:['installed-collaboration','Installed collaboration endpoint learning path'],
+    flows:[
+      {
+        name:'Restore a shared line on one registered phone',
+        story:'Trace the Dispatch number from its virtual line record to the key currently loaded on the replacement reception phone.',
+        nodes:[
+          ['Cisco 8851 MPP','Registered desk endpoint','Confirm the primary line and read the physical phone’s line keys. Keep the existing voice LAN and registered device in service.','cp-8851-3pcc-k9'],
+          ['Webex Calling','Virtual line and device assignment','In Control Hub, verify the existing Dispatch line and add an appearance through Configure Lines. Use Actions › Apply Changes on the target device.','webex-calling'],
+          ['Reception and Dispatch','New and existing line appearances','Place a fresh call to Dispatch. Confirm that the replacement rings alongside the original desk, then answer on the intended device.','cp-8851-3pcc-k9'],
+          ['Test caller','Primary, shared, and reference calls','Verify a call from the newly available line key and confirm the original Dispatch desk and Reception primary line still work.'],
+        ],
+        lab:'webex-8851-shared-line',
+        reference:'https://help.webex.com/en-us/article/nthc9kbb/Multi-line-support-in-Webex-Calling-using-virtual-profiles',
+      },
+      {
+        name:'Separate camera control from a missing HDMI feed',
+        story:'Follow the room camera, presentation input, and external meeting connection from the room to a remote participant.',
+        nodes:[
+          ['Cisco Quad Camera','Separate Ethernet control and HDMI video','Trace the powered camera’s Ethernet connection and HDMI output. The control path can work while the selected video input has no signal.','quad-camera'],
+          ['Cisco Codec EQ','Camera input and independent laptop input','Read the detected connector and main input state. Move only the camera HDMI lead in the maintenance window and leave the laptop input on its original path.','codec-eq'],
+          ['Webex test meeting','External room network and participant media','Start a fresh call after the room returns. Check that video and audio reach the remote participant.','webex-meetings'],
+          ['Remote participant','Separate camera and presentation checks','Verify live motion in the room video and receive a fresh slide on the presentation stream.'],
+        ],
+        lab:'room-camera-signal-path',
+        reference:'https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/camera/precisionhd/user_guide/cisco-conferencing-camera-guide.pdf#page=16',
+      },
+      {
+        name:'Diagnose fax delivery after call setup succeeds',
+        story:'Follow the analog station lead through the ATA and compare the signaling and media states of the fax call.',
+        nodes:[
+          ['Cisco ATA 191','Analog FXS line and separate IP uplink','Move the fax jumper to its assigned station port. Verify dial tone and Ethernet registration independently.','ata191-k9'],
+          ['Cisco Unified CM','Preferred Fax Mode on the selected device','Read the original applied profile. Save and apply the approved fax relay mode for this ATA in the maintenance window.','cucm'],
+          ['SIP voice gateway','Voice call setup and fax media negotiation','Compare G.711 pass-through before the change with successful T.38 negotiation after the adapter receives its profile.','cube'],
+          ['Far-end fax and reference phone','Fresh page delivery and voice check','Send new test pages in both directions and place a separate two-way voice call.'],
+        ],
+        lab:'ata191-fax-relay',
+        reference:'https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cata/191/english/admin-guide/at91_b_ata191-admin-guide/at91_b_ata191-admin-guide_chapter_0100.html',
+      },
+    ],
+    supporting:['Room and desk peripherals','Compare the Room Kit’s codec and peripherals with an integrated Board Pro that has its own display, camera, and microphones.','board-pro-75-g2'],
+  },
+  {
     name:'Voice edge and contact center',
     track:['voice-edge','Voice edge and contact center learning path'],
     flows:[

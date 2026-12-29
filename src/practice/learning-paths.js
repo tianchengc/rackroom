@@ -249,6 +249,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-collaboration',
+    title:'Installed collaboration endpoints',
+    objective:'Trace line provisioning, local video, and analog fax media separately, then verify each repair with a fresh far-end test.',
+    steps:[
+      ['Restore an existing shared virtual line on one registered device','Cisco 8851 with Multiplatform Firmware','cp-8851-3pcc-k9','webex-8851-shared-line'],
+      ['Trace camera control and repair the HDMI video signal','Cisco Quad Camera','quad-camera','room-camera-signal-path'],
+      ['Trace an analog fax line and verify the negotiated relay mode','Cisco ATA 191 with Unified CM','ata191-k9','ata191-fax-relay'],
+    ],
+  },
+  {
     id:'voice-edge',
     title:'Voice edge and contact center',
     objective:'Follow calls across the carrier edge, connect an analog handset, rehearse branch call control, and trace the handoff from a customer queue to an agent.',

@@ -5,6 +5,7 @@ export function createPatchView(host,renderer,control,activate,close) {
   const simplex = control.medium === 'fiber-simplex';
   const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
+  const hdmi = control.medium === 'hdmi';
   const stackwise = control.medium === 'stackwise';
   const stack = stackwise || control.medium === 'stack';
   const width = Math.max(3.6,ports.length*1.5+.55);
@@ -35,8 +36,8 @@ export function createPatchView(host,renderer,control,activate,close) {
 
   const materials = Object.fromEntries(Object.entries({
     body:0x2c475c, face:0x678393, shell:0x283c4a, opening:0x12202a, metal:0xb8c8cc,
-    contact:0xc79358, plug:stack ? 0x9bb0bd : fiber ? 0x517da7 : analog ? 0xbfc6c9 : 0xe3a34e,
-    cable:stack ? 0x68869a : fiber ? 0x42a4e5 : analog ? 0xd7dadb : 0xe9b562,
+    contact:0xc79358, plug:stack ? 0x9bb0bd : fiber ? 0x517da7 : analog ? 0xbfc6c9 : hdmi ? 0x889cac : 0xe3a34e,
+    cable:stack ? 0x68869a : fiber ? 0x42a4e5 : analog ? 0xd7dadb : hdmi ? 0x788b98 : 0xe9b562,
   }).map(([name,color]) => [name,new T.MeshStandardMaterial({color,roughness:.67,metalness:.14})]));
   function block(material,size,position) {
     const mesh = new T.Mesh(new T.BoxGeometry(...size),materials[material]);
@@ -47,6 +48,22 @@ export function createPatchView(host,renderer,control,activate,close) {
   function fastener(material,radius,depth,x,y,z) {
     const mesh = new T.Mesh(new T.CylinderGeometry(radius,radius,depth,12),materials[material]);
     mesh.rotation.x = Math.PI/2;
+    mesh.position.set(x,y,z);
+    scene.add(mesh);
+    return mesh;
+  }
+  function hdmiConnector(material,width,height,depth,x,y,z) {
+    const outline = new T.Shape();
+    outline.moveTo(-width/2,height/2);
+    outline.lineTo(width/2,height/2);
+    outline.lineTo(width/2,-height*.06);
+    outline.lineTo(width*.36,-height/2);
+    outline.lineTo(-width*.36,-height/2);
+    outline.lineTo(-width/2,-height*.06);
+    outline.closePath();
+    const geometry = new T.ExtrudeGeometry(outline,{depth,bevelEnabled:false});
+    geometry.translate(0,0,-depth/2);
+    const mesh = new T.Mesh(geometry,materials[material]);
     mesh.position.set(x,y,z);
     scene.add(mesh);
     return mesh;
@@ -62,11 +79,15 @@ export function createPatchView(host,renderer,control,activate,close) {
   for (const [index,port] of ports.entries()) {
     const x = (index-(ports.length-1)/2)*1.42;
     block('shell',[analog ? .67 : .82,.59,.11],[x,.28,.087]);
-    const jack = block('opening',[analog ? .50 : .65,.44,.16],[x,.28,.12]);
+    const jack = hdmi ? hdmiConnector('metal',.68,.28,.10,x,.28,.15)
+      : block('opening',[analog ? .50 : .65,.44,.16],[x,.28,.12]);
     jack.userData.port = port.value;
     if (fiber) {
       block('metal',[simplex ? .31 : .56,.28,.035],[x,.28,.191]);
       for (const offset of simplex ? [0] : [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
+    } else if (hdmi) {
+      hdmiConnector('opening',.57,.19,.024,x,.28,.202);
+      block('contact',[.34,.023,.012],[x,.28,.222]);
     } else if (stack) {
       block('metal',[.59,.28,.047],[x,.28,.20]);
       block('opening',[.49,.19,.021],[x,.28,.229]);
@@ -87,7 +108,8 @@ export function createPatchView(host,renderer,control,activate,close) {
     overlay.append(button);
     sockets.push({port,x,button,jack});
   }
-  const plug = block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack ? .22 : .29,.46],[0,0,0]);
+  const plug = hdmi ? hdmiConnector('plug',.53,.18,.46,0,0,0)
+    : block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack ? .22 : .29,.46],[0,0,0]);
   const boot = block('shell',[simplex ? .17 : .29,.22,.24],[0,0,0]);
   const pullTab = control.medium==='stack' ? block('plug',[.20,.04,.32],[0,0,0]) : null;
   const stackScrews = stackwise ? [-.35,.35].map(offset => ({

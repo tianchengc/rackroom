@@ -8,7 +8,8 @@ export const useCases = [
       'asr9000-satellite-icl','nexus-fex-fabric-recovery','nexus-vdc-port-group-allocation','catalyst4500-poe-ap-move',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst3850-stack-member-replacement',
       'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
-      'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group'],
+      'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
+      'room-camera-signal-path','ata191-fax-relay'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -49,7 +50,7 @@ export const useCases = [
   {
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
-    areas:['Network services','Collaboration and voice','Voice edge and contact center'],
+    areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints'],
     labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation'],
   },
   {
@@ -58,7 +59,7 @@ export const useCases = [
     areas:['Network operations','Network visibility and assurance','Service observability','Physical monitoring'],
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
-      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul'],
+      'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
