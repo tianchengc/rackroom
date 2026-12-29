@@ -17,6 +17,9 @@ byId.set('series-wireless-wireless-9177-series-access-points',byId.get('cw9177')
 byId.set('support-wireless-wireless-9179-series-access-points',byId.get('cw9179'));
 const productPractice = {
   c1000:'poe-budget',
+  c1200:'small-office-managed-uplink',
+  c1300:'small-office-managed-uplink',
+  c1300x:'small-office-managed-uplink',
   c9300:'campus-switch-replacement',
   c9400:'chassis-uplink-failover',
   c9600:'chassis-uplink-failover',
@@ -37,6 +40,11 @@ const productPractice = {
   ie3300:'industrial-mrp-ring',
   ie3400:'industrial-mrp-ring',
   ncs540:'provider-evc-handoff',
+  ncs1000:'optical-wavelength-handoff',
+  ncs1010:'optical-wavelength-handoff',
+  'optical-passive':'optical-wavelength-handoff',
+  ms130:'meraki-cloud-management-path',
+  dashboard:'meraki-cloud-management-path',
   c8500:'sdwan-sla',
 };
 const modelFamilies = new Map();

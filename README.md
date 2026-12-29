@@ -24,6 +24,8 @@ The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants.
 
 The industrial guides cover 27 Catalyst IE3100, IE3200, IE3300, and IE3400 variants. The provider guides cover all four Catalyst 8500/8500L base routers and 13 NCS 540 models from the Small Density and 400 GbE Large Density tables. Compare DIN-rail and wall-mounted enclosures, copper and optical ports, and separate timing and management connections.
 
+The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Cisco's current data sheets. Compare desktop and rack models, uplink media, PoE capabilities, and stacking ports. The optical guides cover seven NCS 1000 Series chassis variants from Cisco's hardware guides. Inspect fixed optical ports, empty line-card bays, common fiber ports, and the separate timing and management connections.
+
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
 Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.

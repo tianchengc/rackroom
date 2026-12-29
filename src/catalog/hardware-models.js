@@ -4,8 +4,10 @@ import { industrialHardwareModels } from './hardware-industrial.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { modularHardwareModels } from './hardware-modular.js';
 import { nexusHardwareModels } from './hardware-nexus.js';
+import { opticalHardwareModels } from './hardware-optical.js';
 import { providerHardwareModels } from './hardware-provider.js';
 import { secureFirewallModels } from './hardware-secure-firewall.js';
+import { smbHardwareModels } from './hardware-smb.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { wirelessControllerHardwareModels } from './hardware-wireless-controllers.js';
 import { wifi6HardwareModels } from './hardware-wifi6.js';
@@ -318,4 +320,6 @@ export const hardwareModels = [
   ...ucsHardwareModels,
   ...industrialHardwareModels,
   ...providerHardwareModels,
+  ...smbHardwareModels,
+  ...opticalHardwareModels,
 ];

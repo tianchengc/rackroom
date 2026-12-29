@@ -257,7 +257,7 @@ export const domains = [
       ['Line side','DWDM span','Carry multiple wavelengths over fiber. Check channel plan, optical loss, and any amplifier or ROADM stages before commissioning.'],
       management,power,
     ],['Client router','Optical line system','Fiber span','Remote line system','Receiving router'],'https://www.cisco.com/c/en/us/support/optical-networking/category.html',[
-      ['ncs1010','NCS 1010','Use a modular optical line system in a routed optical design. Follow the wavelength through the line equipment separately from IP forwarding.'],
+      ['ncs1010','NCS 1010 and 1020','Use modular optical line systems in a routed optical design. Follow the wavelength through the line equipment separately from IP forwarding.'],
       ['ncs2000','NCS 2000 Series','Recognize a DWDM transport family with modular line equipment. Check how the configured nodes add, drop, or pass each wavelength.','chassis'],
       ['ncs4000','NCS 4000 Series','Recognize a converged optical and packet transport platform. Trace which layer handles the affected service before troubleshooting.','coreChassis'],
       ['ons15454','ONS 15454 Series','Recognize a long-deployed multiservice optical transport platform. Verify the installed card types and support milestones for the specific configuration.','chassis'],

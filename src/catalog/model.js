@@ -196,14 +196,15 @@ function faceplateDevice(device,faceplate) {
       const pitch = span/columns;
       const drive = bank.role === 'drive';
       const module = drive || bank.role === 'expansion' || bank.role === 'power';
-      const rowSpacing = drive ? height*(side==='front' ? .82 : .48)/rows : Math.min(module ? .30 : .19,height*.70/rows);
+      const defaultRowSpacing = drive ? height*(side==='front' ? .82 : .48)/rows : Math.min(module ? .30 : .19,height*.70/rows);
+      const rowSpacing = bank.rowSpacing === undefined ? defaultRowSpacing : height*bank.rowSpacing;
       for (let port=0;port<bank.count;port++) {
         const column = Math.floor(port/rows);
         const row = port%rows;
         const x = (center + (column-(columns-1)/2)*pitch)*direction;
         const portY = y + ((rows-1)/2-row)*rowSpacing;
         const connector = bank.connectors?.[port] ?? bank.connector ?? '';
-        if (/^(M12|Mini-Change|SMB|SMA|BNC)/i.test(connector)) {
+        if (/^(M12|Mini-Change|SMB|SMA|BNC|Coax)/i.test(connector)) {
           const radius = Math.min(.122,pitch*.42,rowSpacing*.42);
           piece(device,[radius,.052],[x,portY,z+.062*direction],colors.metal,16).rotation.x = Math.PI/2;
           piece(device,[radius*.63,.018],[x,portY,z+.096*direction],colors.dark,16).rotation.x = Math.PI/2;
@@ -216,7 +217,8 @@ function faceplateDevice(device,faceplate) {
         } else if (bank.role === 'power' && connector === 'DC') {
           piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
         } else if (module) {
-          const moduleHeight = drive || rows>1 ? rowSpacing*.82 : Math.min(.32,height*.60);
+          const defaultModuleHeight = drive || rows>1 ? rowSpacing*.82 : Math.min(.32,height*.60);
+          const moduleHeight = bank.moduleHeight === undefined ? defaultModuleHeight : height*bank.moduleHeight;
           piece(device,[pitch*.90,moduleHeight,.064],[x,portY,z+.055*direction],colors.tray);
           if (drive) {
             piece(device,[pitch*.69,moduleHeight*.22,.025],[x,portY-moduleHeight*.24,z+.096*direction],colors.dark);
