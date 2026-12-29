@@ -356,9 +356,9 @@ export const learningPaths = [
       ['Check far-end optics, span loss, and fiber polarity','Optical interfaces','sfp','fiber-link-budget'],
       ['Commission a wavelength over shared metro fiber','Cisco NCS 1000','ncs1000','optical-wavelength-handoff'],
       ['Localize excess loss with traces from both ends','Cisco NCS 1010','ncs1010-sa','ncs-optical-span-reflectometry'],
-      ['Restore one local wavelength while the express channel stays live','Cisco NCS 2000','ncs2000','ncs2000-roadm-selective-drop'],
-      ['Match coherent line framing and verify FEC and Ethernet service','Cisco coherent optics','acacia','coherent-zrp-line-mode'],
-      ['Patch the coherent and span sides of a pluggable line system','Cisco pluggable Open Line System','qdd-ols','pluggable-ols-com-line'],
+      ['Restore one local wavelength while the express channel stays live','Cisco NCS 2006','ncs2006-sa','ncs2000-roadm-selective-drop'],
+      ['Match coherent line framing and verify FEC and Ethernet service','Cisco QDD-400G-ZRP-S','qdd-400g-zrp-s','coherent-zrp-line-mode'],
+      ['Patch the coherent and span sides of a pluggable line system','Cisco ONS-QDD-OLS','ons-qdd-ols','pluggable-ols-com-line'],
     ],
   },
   {

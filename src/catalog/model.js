@@ -371,6 +371,19 @@ function faceplateDevice(device,faceplate,layerParts) {
           for (const offset of [-.12,.12]) {
             piece(device,[jackWidth*.085,.028,.014],[x+offset*jackWidth,portY+.019,z+.102*direction],colors.metal);
           }
+        } else if (/^MPO(?:-|$)/.test(connector)) {
+          const socketWidth = Math.min(pitch*.82,.25);
+          piece(device,[socketWidth,.10,.045],[x,portY,z+.056*direction],colors.metal);
+          piece(device,[socketWidth*.81,.061,.028],[x,portY,z+.083*direction],colors.dark);
+          piece(device,[socketWidth*.60,.025,.016],[x,portY,z+.102*direction],colors.tray);
+        } else if (/^LC(?: |$)/.test(connector)) {
+          const duplex = connector==='LC duplex';
+          const socketWidth = Math.min(pitch*.82,duplex ? .21 : .12);
+          piece(device,[socketWidth,.11,.045],[x,portY,z+.056*direction],colors.metal);
+          for (const offset of duplex ? [-.22,.22] : [0]) {
+            piece(device,[socketWidth*(duplex ? .16 : .24),.031],
+              [x+offset*socketWidth,portY,z+.085*direction],colors.dark,16).rotation.x = Math.PI/2;
+          }
         } else if (/^IEC C(13|14|16|20)$/.test(connector)) {
           iecConnector(device,connector,x,portY,z,pitch,direction);
         } else if (bank.role === 'power' && connector === 'DC') {
@@ -772,6 +785,29 @@ function deskPhoneDevice(device,phone) {
   });
 }
 
+function opticalModuleDevice(device,{ports}) {
+  piece(device,[.70,.32,2.45],[0,0,0],colors.metal);
+  piece(device,[.67,.06,.97],[0,.19,-.24],colors.frame);
+  for (const x of [-.24,-.12,0,.12,.24]) {
+    piece(device,[.045,.042,.86],[x,.233,-.24],colors.metal);
+  }
+  piece(device,[.67,.29,.14],[0,0,1.24],colors.frame);
+  piece(device,[.51,.043,.41],[0,-.04,-1.31],0x365c50);
+  for (const x of [-.19,-.126,-.063,0,.063,.126,.19]) {
+    piece(device,[.027,.014,.15],[x,-.008,-1.44],0xb68b54);
+  }
+  const centers = ports===2 ? [-.16,.16] : [0];
+  const socketWidth = ports===2 ? .27 : .43;
+  for (const x of centers) {
+    piece(device,[socketWidth,.19,.075],[x,0,1.35],colors.metal);
+    piece(device,[socketWidth*.82,.138,.041],[x,0,1.399],colors.dark);
+    for (const offset of [-.23,.23]) {
+      piece(device,[socketWidth*.102,.048],[x+socketWidth*offset,0,1.42],colors.tray,16).rotation.x = Math.PI/2;
+    }
+  }
+  return [...centers.map(x=>[x,0,1.56]),[0,.04,-1.59]];
+}
+
 function appliance(device, form) {
   if (form === 'embedded') return embeddedModule(device);
   if (form === 'headset') {
@@ -915,6 +951,7 @@ export function createDeviceModel(container, onInspect, onView) {
   let chassis;
   let faceplate;
   let accessPoint;
+  let opticalModule;
   let deskPhone;
   let cable;
   let face = 'front';
@@ -939,6 +976,7 @@ export function createDeviceModel(container, onInspect, onView) {
     const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
       : phoneSize ? Math.max(.69,phoneSize[0]/3.85,phoneSize[2]/3.85)
       : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
+      : opticalModule ? .82
       : sensor ? Math.max(.36,plateSize[0]/3.15,plateSize[1]/2.7,plateSize[2]/2.75)
       : faceplate?.mounting ? Math.max(.52,plateSize[0]/3.6,plateSize[1]/2.6,plateSize[2]/3)
       : plateSize ? Math.max(.72,plateSize[0]/4.2,plateSize[1]/2.35,plateSize[2]/3.65) : 1;
@@ -974,15 +1012,17 @@ export function createDeviceModel(container, onInspect, onView) {
     chassis=entry.panel?.chassis;
     faceplate=entry.panel?.faceplate;
     accessPoint=entry.panel?.accessPoint;
+    opticalModule=entry.panel?.opticalModule;
     deskPhone=entry.panel?.deskPhone;
     const bottomPorts = faceplate?.banks.some(bank=>bank.side==='bottom');
     const underside = accessPoint || deskPhone || bottomPorts;
     undersideLight.visible = Boolean(underside);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
-      : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : -1.23;
+      : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : opticalModule ? -.28 : -1.23;
     controls.maxPolarAngle = underside ? 2.88 : 2.1;
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
       : deskPhone ? deskPhoneDevice(model,deskPhone)
+      : opticalModule ? opticalModuleDevice(model,opticalModule)
       : faceplate ? faceplateDevice(model,faceplate,layerParts)
       : rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
@@ -993,7 +1033,7 @@ export function createDeviceModel(container, onInspect, onView) {
         marker.scale.setScalar(bank?.markerScale ?? Math.min(.86,(faceplate.widthInches ?? 17.5)/14));
         marker.visible = !bank?.layer;
       }
-      if (accessPoint || deskPhone) marker.scale.setScalar(.67);
+      if (accessPoint || deskPhone || opticalModule) marker.scale.setScalar(.67);
       marker.userData.index = index;
       markers.push(marker);
       markerLayer.add(marker);
@@ -1019,7 +1059,8 @@ export function createDeviceModel(container, onInspect, onView) {
     const endpoint = ['phone','room','camera','ap','outdoorAp'].includes(layout);
     const feature = (accessPoint ?? deskPhone)?.features[index];
     const bank = faceplate?.banks[index];
-    const canPatch = feature ? !['radio','mount','display','nfc'].includes(feature.kind)
+    const canPatch = opticalModule ? index<opticalModule.ports
+      : feature ? !['radio','mount','display','nfc'].includes(feature.kind)
       : !chassis && !['accessory','drive','expansion','storage','camera','microphone','speaker','display','indicator','button','antenna','sim','vent','radio','mount','gland','disabled'].includes(bank?.role) &&
       !passiveForms.has(layout) && (bank || !endpoint || index===0);
     if (canPatch) {

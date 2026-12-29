@@ -335,20 +335,52 @@ export const domains = [
       ]],
       ['crosswork-sensors','Crosswork Assurance Sensors','Measure behavior at selected network locations so an operator can distinguish a local access failure from wider degradation.'],
     ]),
-    family('optical','Optics & transport','Physical-layer connectivity','optical','optical',['Client router','Optic or transport system','Fiber span','Remote receiver'],'/networking/index.html',[
+    family('optical','Ethernet fiber interfaces','Client optics and physical-layer connectivity','optical','optical',['Client router','Ethernet optic','Fiber span','Remote Ethernet optic'],'/networking/index.html',[
       ['sfp','SFP and SFP+ modules','Convert a compatible small-form-factor port to the appropriate physical interface. Check the device compatibility and optical type before connecting.','transceiver'],
       ['qsfp','QSFP-family modules','Connect higher-speed interfaces or supported breakout paths. The module form factor alone does not tell you which rates or modes are supported.','transceiver'],
-      ['acacia','Acacia coherent pluggables','Carry data over an optical wavelength using coherent transport. Validate host support and optical design across the entire span.','transceiver'],
-      ['qdd-ols','QSFP-DD Pluggable Open Line System','Add optical line-system functions in a supported pluggable form factor. Confirm placement and link design with the host and line-system documentation.','transceiver'],
-      ['ncs1000','NCS 1000 Series','Transport traffic over an optical line system. Trace client optics and line wavelengths separately when isolating a problem.'],
     ]),
-    family('optical-line','Cisco line systems & transport','Optical wavelength routing and transport','optical',[
+    family('coherent-optics','Coherent optics and pluggable line systems','Router-hosted wavelengths and optical amplification','transceiver',[
+      ['Host interface','Supported router cage','Identify the module and confirm host and release support for the intended optical application.'],
+      ['Optical side','Duplex fiber interface','Follow each port to the coherent optic, multiplexer, or fiber span shown in the engineered optical design.'],
+    ],['Router','Coherent wavelength','Optical line system','Remote coherent receiver'],
+    'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-744377.html',[
+      {id:'acacia',name:'Acacia coherent pluggables',variant:'transceiver',
+        purpose:'Generate or receive a tunable dense wavelength division multiplexing (DWDM) channel directly from a compatible router cage. Choose a line application supported by the optics, both routers, and the optical design.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-744377.html',
+        path:['Host Ethernet interface','Coherent QSFP-DD module','Assigned DWDM channel','Far-end coherent receiver'],interfaces:[
+          ['Host-side interface','QSFP-DD electrical edge','Check potential differences between the host Ethernet application and the optical line application. Validate the part number against the router’s compatibility documentation.'],
+          ['Optical line connector','Duplex single-mode fiber','Match the engineered carrier, line mode, and error correction at both endpoints. Receiver power and decoder lock provide different evidence.'],
+        ]},
+      {id:'qdd-ols',name:'QSFP-DD Pluggable Open Line System',variant:'transceiver',
+        purpose:'Use a supported router to host the booster and preamplifier for a small optical line system. A separate coherent module supplies the optical signal.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/qsfp-dd-plug-open-line-system-ds.html',
+        path:['Coherent optic or mux','OLS COM side','OLS LINE side and fiber span','Far-end OLS and coherent optic'],interfaces:[
+          ['Host interface','Router cage and management','Confirm router and release support for the amplifier module. The module uses the host for management and power.'],
+          ['COM and LINE','Two duplex CS/UPC ports','Trace COM toward the local coherent optic or multiplexer, and LINE toward the span. Use the cable types in the approved optical design.'],
+        ]},
+    ]),
+    family('optical-line','Optical shelves and wavelength switching','Transponders, amplification, and optical add/drop','optical',[
       ['Client handoff','Client Ethernet or transponder','Connect a client signal or router optic to the optical deployment. Identify where the client ends and the line system begins.'],
       ['Line side','DWDM span','Carry multiple wavelengths over fiber. Check channel plan, optical loss, and any amplifier or ROADM stages before commissioning.'],
       management,power,
     ],['Client router','Optical line system','Fiber span','Remote line system','Receiving router'],'https://www.cisco.com/c/en/us/support/optical-networking/category.html',[
-      ['ncs1010','NCS 1010 and 1020','Use modular optical line systems in a routed optical design. Follow the wavelength through the line equipment separately from IP forwarding.'],
-      ['ncs2000','NCS 2000 Series','Recognize a DWDM transport family with modular line equipment. Check how the configured nodes add, drop, or pass each wavelength.','chassis'],
+      ['ncs1000','NCS 1000 Series','Transport client traffic over optical wavelengths. Trace Ethernet activity and line wavelengths separately when isolating an optical circuit.'],
+      {id:'ncs1010',name:'NCS 1010 and 1020',variant:'optical',
+        purpose:'Build a physical line for routed optical services. Use shelf measurements to trace optical power, gain, and span loss before changing a router’s coherent application.',
+        source:'https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/26xx/optical-apps/guide/optical-apps-config-guide-26xx/otdr/c-otdr-overview.html',
+        path:['Local coherent source','Local line system','Fiber span','Remote line system and coherent receiver'],interfaces:[
+          ['Add/drop and common paths','Shelf-specific optical interfaces','Identify the optical channel or composite signal you are measuring. Check the far-end direction in the engineered design.'],
+          ['Span diagnostics','Optical time-domain reflectometry (OTDR)','Use saved traces and route records to locate a new loss feature. Identify which physical strand each trace describes.'],
+          ['Receiver and service verification','Power, line status, and Ethernet traffic','Compare approved reference readings with current power, then verify bidirectional traffic separately.'],
+        ]},
+      {id:'ncs2000',name:'NCS 2000 Series',variant:'chassis',
+        purpose:'Build a modular DWDM shelf that can add or drop selected wavelengths at a site and carry others onward through an express path.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/optical-networking/network-convergence-system-2000-series/data_sheet_c78-729221.html',
+        path:['Incoming fiber span','Line card and wavelength switch','Local add/drop or express path','Transponder or next line span'],interfaces:[
+          ['Shelf and controller','Service slots, controller bays, and management','Compare the installed shelf and card types before drawing conclusions from a card alarm or optical reading.'],
+          ['Line and express','ROADM degree and EXP paths','Use the per-channel monitor and circuit plan to identify the assigned path. An express channel can stay live when a locally dropped service has a patch fault.'],
+          ['Local add/drop','Fan-out and duplex circuit jumper','Trace the specific local pair from the wavelength-switch stage to the transponder. Verify the client service after restoring its optical path.'],
+        ]},
       ['ncs4000','NCS 4000 Series','Recognize a converged optical and packet transport platform. Trace which layer handles the affected service before troubleshooting.','coreChassis'],
       ['ons15454','ONS 15454 Series','Recognize a long-deployed multiservice optical transport platform. Verify the installed card types and support milestones for the specific configuration.','chassis'],
       ['optical-passive','Optical passive components','Recognize passive filters and multiplexing components along a fiber path. They require no management interface, so inspect physical connections and optical measurements.','transceiver'],

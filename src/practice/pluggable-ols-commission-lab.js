@@ -20,12 +20,13 @@ export const pluggableOlsCommissionLab = lab({
   minutes: 11,
   constraints: [
     'This simulated link uses one coherent channel. The approved optic mode, frequency, span design, and amplifier profiles are already loaded.',
+    'Both Cisco 8201-32FH hosts run a supported IOS XR release. Cisco lists ONS-QDD-OLS support on this router beginning with IOS XR 24.1.1.',
     'The two ONS-CAB-CS-LC-5 hybrid cords have their CS ends attached to the corresponding COM and LINE receptacles. Move only their duplex LC ends through the approved WEST connections.',
     'Use the service record to distinguish PENINSULA-18 from the dark spare pair. The reference service uses a separate fiber pair and dedicated ports.',
   ],
   nodes: [
     node('west', 'WEST COHERENT', 'Cisco 8201-32FH with the assigned 400G coherent optic', '8201-32fh'),
-    node('ols', 'WEST OLS', 'ONS-QDD-OLS hosted separately in the same Cisco 8201-32FH', 'qdd-ols'),
+    node('ols', 'WEST OLS', 'ONS-QDD-OLS hosted separately in the same Cisco 8201-32FH', 'ons-qdd-ols'),
     node('frame', 'WEST FIBER FRAME', 'Labeled LC handoffs for the engineered pair and a dark spare', 'optical-passive'),
     node('east', 'EAST ENDPOINT', 'Coherent optic and pluggable OLS with both sides already patched', '8201-32fh'),
     node('test', 'SERVICE TEST', 'Far-end coherent receive and independent framed traffic tests'),

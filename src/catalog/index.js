@@ -124,7 +124,10 @@ const productPractice = {
   sea:'sea-vendor-maintenance-window',
   ncs540:'provider-evc-handoff',
   ncs1000:'optical-wavelength-handoff',
-  ncs1010:'optical-wavelength-handoff',
+  ncs1010:'ncs-optical-span-reflectometry',
+  ncs2000:'ncs2000-roadm-selective-drop',
+  acacia:'coherent-zrp-line-mode',
+  'qdd-ols':'pluggable-ols-com-line',
   cisco8100xr:'provider-400g-fr4-turnup',
   cisco8200xr:'provider-l3vpn-return-target',
   cisco8800:'ios-xr-confirmed-drain',
@@ -164,6 +167,12 @@ const relatedProducts = [
   {secure8200:'8200 Secure · Enterprise edge',c8200:'Catalyst 8200 · Branch edge',cisco8200xr:'Cisco 8200 · Provider IOS XR'},
   {secure8300:'8300 Secure · Enterprise edge',c8300:'Catalyst 8300 · Branch edge'},
   {secure8500:'8500 Secure · Secure hub',c8500:'Catalyst 8500 · WAN aggregation'},
+  {
+    ncs1000:'NCS 1000 · Transponder and line systems',
+    ncs1010:'NCS 1010 and 1020 · Modular line systems',
+    ncs2000:'NCS 2000 · Wavelength switching',
+    'qdd-ols':'Pluggable open line system · Router-hosted amplification',
+  },
   {
     'series-unified-communications-vg-series-gateways':'VG Series overview',
     vg400:'VG400 · Individual station jacks',
@@ -476,6 +485,7 @@ export function mountCatalog(root) {
     ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
+      : current.panel?.opticalModule ? 'Host and optical connections · Drag to rotate'
       : current.layout==='sensor' && current.panel?.faceplate ? 'Sensor and connections · Drag to rotate'
       : current.layout==='outdoorAp' && current.panel?.faceplate ? 'Radio enclosure and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'

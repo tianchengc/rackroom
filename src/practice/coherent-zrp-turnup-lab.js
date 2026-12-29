@@ -39,7 +39,7 @@ export const coherentZrpTurnupLab = lab({
     node('west-line','WEST OLS','Cisco NCS 1010 line terminal with fixed-grid add/drop filter','ncs1010-sa'),
     node('east-line','EAST OLS','Cisco NCS 1010 line terminal with fixed-grid add/drop filter','ncs1010-sa'),
     node('east','EAST-DCI','Cisco 8101-32FH and the approved OpenZR+ reference','8101-32fh'),
-    node('test','PILOT TEST','Coherent DSP and isolated pilot interface traffic test','acacia'),
+    node('test','PILOT TEST','Coherent DSP and isolated pilot interface traffic test','qdd-400g-zrp-s'),
     node('neighbor','NEIGHBOR SERVICE',`Live ${neighborCarrier} comparison wavelength`),
   ],
   links:[

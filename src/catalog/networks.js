@@ -1321,6 +1321,61 @@ const environments = [
     lab:'optical-wavelength-handoff',
   },
   {
+    name:'Optical transport operations',
+    track:['optical-operations','Optical transport operations learning path'],
+    flows:[
+      {
+        name:'Locate excess loss on a span',
+        story:'Compare saved traces from both ends of the same fiber and line them up with the route record before interpreting the loss.',
+        nodes:[
+          ['West line shelf','Archived OTDR trace','Look for a new loss event at its distance from the west measurement point. Note which strand the trace covers.','ncs1010-sa'],
+          ['Passive fiber route','Junction distances from both ends','Compare the two viewing distances with the route record. A similar distance from the opposite direction can refer to a different panel.','optical-passive'],
+          ['East line shelf','Reverse OTDR and received power','Check the same strand from the far end. Compare post-repair loss and receive power with the approved reference.','ncs1010-sa'],
+          ['Training service','Frame and comparison checks','Run traffic on the repaired training circuit in both directions. Compare the independent reference service before reporting recovery.'],
+        ],
+        lab:'ncs-optical-span-reflectometry',
+        reference:'https://www.cisco.com/c/en/us/td/docs/optical/ncs1010/26xx/optical-apps/guide/optical-apps-config-guide-26xx/otdr/c-otdr-overview.html',
+      },
+      {
+        name:'Local ROADM drop and express service',
+        story:'Follow an incoming DWDM signal through a node that terminates one wavelength locally and passes another one onward.',
+        nodes:[
+          ['West line fiber','Composite DWDM signal','The shared span brings both the Midtown pilot and the eastbound reference channel to the same node.'],
+          ['NCS 2000 ROADM line card','LINE input and EXP paths','Read the per-channel spectrum and circuit record. Trace which EXP path leads to the local transponder and which path carries the through service.','ncs2k-20-smrfs'],
+          ['Midtown local fan-out','MPO-16 to distinct LC pairs','Keep the shared fiber in place. Move only the pilot’s jumper to the assigned pair and check the line receiver.','ncs2k-mf-mpo-16lc'],
+          ['Local transponder and east terminal','Client Ethernet and through-channel tests','Restore the pilot client port on the approved drop. Test both pilot directions and independently verify the channel continuing east.','ncs2006-sa'],
+        ],
+        lab:'ncs2000-roadm-selective-drop',
+        reference:'https://www.cisco.com/c/en/us/td/docs/optical/ncs2000/123/b-svo-config-guide-r12-3/provision-reconfigurable-optical-add-drop-cards.html',
+      },
+      {
+        name:'Coherent wavelength and framing',
+        story:'Follow a router’s coherent channel across an approved slot and compare optical power, frame lock, and traffic.',
+        nodes:[
+          ['West router','Hosted coherent QSFP-DD','Check the intended optical application and the actual forward error correction (FEC) mode separately from the 400 GbE client setting.','qdd-400g-zrp-s'],
+          ['NCS 1010 line terminals','Assigned slot on shared fiber','Confirm the carrier and that both receivers get light. Optical power alone tells little about how the receivers decode that carrier.','ncs1010-sa'],
+          ['East router','Reference profile and coherent DSP','Compare line framing on both ends, then read the coherent processor’s error counters after the west profile matches.','8101-32fh'],
+          ['Verification interface','Bidirectional traffic and comparison wavelength','Send a fresh Ethernet test on the pilot interface. Recheck the neighboring wavelength on its own established service.'],
+        ],
+        lab:'coherent-zrp-line-mode',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/optics-hardware/optics-and-hardware-configuration-guide-cisco8000/configuring-400g-optics-overview/traffic-configuration.html',
+      },
+      {
+        name:'Pluggable line system COM and LINE',
+        story:'Distinguish two modules in a router. One creates the coherent wavelength and the other amplifies the two directions of the span.',
+        nodes:[
+          ['Hosted coherent optic','Duplex LC','The coherent optic sends and receives the wavelength. In a single-channel design its local fiber pair connects to OLS COM.','qdd-400g-zr-s'],
+          ['Pluggable OLS','COM and LINE connections','Trace COM toward the local optic and LINE toward the engineered span. Identify the hybrid CS-to-LC cord for each connection.','ons-qdd-ols'],
+          ['Engineered span','Designated fiber pair','Check the intended termination in the fiber record. A dark spare pair does not continue to the commissioned endpoint.'],
+          ['Far-end router','Coherent receive and Ethernet verification','Verify line lock and traffic in both directions after both cords are installed. Compare a reference service on a physically separate pair.','8201-32fh'],
+        ],
+        lab:'pluggable-ols-com-line',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/qsfp-dd-plug-open-line-system-ds.html',
+      },
+    ],
+    supporting:['NCS 2000 shelves','Compare controller and service card bays before following line, service-channel, and express connections on the installed cards.','ncs2000'],
+  },
+  {
     name:'UCS X-Series',
     track:['data-center','Data-center fabrics learning path'],
     flows:[

@@ -24,8 +24,8 @@ export const ncs2000RoadmDropLab = lab({
   ],
   nodes:[
     node('west','WEST TERMINAL','West transponder with active pilot and through channels','ncs2000'),
-    node('roadm','MIDTOWN ROADM','Cisco NCS 2000 shelf with west and east line degrees','ncs2000'),
-    node('fanout','MIDTOWN OPTICAL FAN-OUT','LC duplex circuit pairs on the local add/drop branch'),
+    node('roadm','MIDTOWN ROADM','Cisco NCS 2006 shelf with west and east line degrees','ncs2006-sa'),
+    node('fanout','MIDTOWN OPTICAL FAN-OUT','LC duplex circuit pairs on the local add/drop branch','ncs2k-mf-mpo-16lc'),
     node('local','PILOT TRANSPONDER','Midtown pilot line jumper and Ethernet client handoff','ncs2000'),
     node('east','EAST TERMINAL','Independent through service on the same west span','ncs2000'),
     node('client','MIDTOWN CLIENT','Service endpoint for the West ↔ Midtown pilot'),
