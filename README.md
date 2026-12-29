@@ -202,6 +202,8 @@ The [installed Aironet operations track](outputs/labs.html#learning-paths/instal
 
 The [cloud-managed campus switching track](outputs/labs.html#learning-paths/cloud-campus-switching) covers closing a physical MS150 stack ring, resolving named data and voice VLANs on one MS350 switch, and changing two Catalyst access ports through their actual configuration sources. Compare Dashboard device visibility with the controls available to an operator, and verify new client service after each change.
 
+The [installed Meraki switching track](outputs/labs.html#learning-paths/installed-meraki-switching) covers replacing an MS225 beside a live MS210, converting MS425 front QSFP+ ports to flexible stacking, and moving a powered wireless AP from a gigabit to an approved multigigabit MS355 port. Each ticket includes a current service check outside the requested change.
+
 The [multicast video and campus delivery track](outputs/labs.html#learning-paths/multicast-delivery) covers IGMP membership aging, a PIM shared tree, source-specific subscriptions, multicast reverse-path forwarding, and local display output. Use the simulated switch console and packet observations to locate the failure, then test fresh playback and any path that should remain outside the change.
 
 The [camera and sensor operations track](outputs/labs.html#learning-paths/physical-monitoring) covers verifying an after-hours rack leak alert, restoring direct LAN viewing while retaining authorized remote access, comparing edge and cloud recordings after a WAN outage, and delivering aggregate camera counts to an application through MQTT.

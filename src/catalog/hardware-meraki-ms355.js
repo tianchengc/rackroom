@@ -13,9 +13,9 @@ const front = [
   part('Power and cloud status','Front status light','Steady white indicates a working Dashboard connection. A switch with a working local data link can still lack cloud reachability.',
     'Status LED',{role:'indicator',x:-.92,y:.16,span:.027}),
   part('10 GbE uplinks','4 × SFP+ · 1 or 10 GbE','Connect an appropriate optical or direct-attach circuit to the upstream switch. Check the permitted uplink grouping on both peers.',
-    'SFP+',{role:'uplink',count:4,rows:2,x:.55,y:-.05,span:.123,rowSpacing:.25}),
+    'SFP+',{role:'uplink',count:4,rows:2,x:.63,y:-.05,span:.10,rowSpacing:.34}),
   part('40 GbE uplinks','2 × QSFP+','Connect to a 40 GbE aggregation switch using a supported optic or assembly. Dedicated stack cables attach at the back.',
-    'QSFP+',{role:'uplink',count:2,x:.793,y:-.05,span:.172}),
+    'QSFP+',{role:'uplink',count:2,rows:2,x:.835,y:-.05,span:.081,rowSpacing:.34}),
 ];
 
 const rear = [
@@ -33,22 +33,31 @@ const rear = [
 ];
 
 function model(suffix,gigabit,multigig) {
-  const wide = gigabit+multigig===48;
-  const start = wide ? -.843 : -.42;
-  const step = wide ? .052 : .064;
-  const banks = [];
-  if (gigabit) banks.push(part('Gigabit access ports',`${gigabit} × RJ-45 · up to 1 GbE`,
-    'Use the gigabit bank for phones, cameras, and wired clients with the assigned access VLAN. '+powerNote,
-    'RJ-45',{role:'data',count:gigabit,rows:2,x:start+step*gigabit/4,span:step*gigabit/2}));
-  banks.push(part('Multigigabit access ports',`${multigig} × RJ-45 · up to 10 GbE`,
-    'Use this bank for endpoints such as multigigabit APs. Match the cabling category and PoE requirement to the endpoint. '+powerNote,
-    'RJ-45',{role:'data',count:multigig,rows:2,x:start+step*(gigabit/2+multigig/4),span:step*multigig/2}));
+  const count = gigabit+multigig;
+  const wide = count===48;
+  let left = wide ? .065 : .33;
+  let first = 1;
+  const groups = suffix==='48x2' ? [16,8,8,16] : [gigabit,multigig].filter(Boolean);
+  const banks = groups.map(size=>{
+    const isMultigig = first>gigabit;
+    const span = size/2*(wide ? .026 : .028);
+    const end = first+size-1;
+    const name = isMultigig ? 'Multigigabit access ports' : 'Gigabit access ports';
+    const note = isMultigig
+      ? 'Use this bank for endpoints such as multigigabit APs. Match the cable category and PoE requirement to the endpoint.'
+      : 'Use this bank for phones, cameras, and wired clients with the assigned access VLAN.';
+    const label = part(`${name} ${first}–${end}`,`${size} × RJ-45 · up to ${isMultigig ? 10 : 1} GbE`,
+      note+' '+powerNote,'RJ-45',{role:'data',count:size,rows:2,x:(left+span/2-.5)/.47,span});
+    first = end+1;
+    left += span+.012;
+    return label;
+  });
   const parts = [...banks,...front,...rear];
   const id = 'ms355-'+suffix;
   return {
     parentId:'ms355',
     product:{id,name:'Meraki '+id.toUpperCase(),source:install,
-      purpose:`Connect ${gigabit+multigig} wired endpoints in an installed campus closet, including ${multigig} at multigigabit speeds. Use the front optical uplinks toward aggregation and the rear stack ports between MS355 members.`},
+      purpose:`Connect ${count} wired endpoints in an installed campus closet, including ${multigig} at multigigabit speeds. Use the front optical uplinks toward aggregation and the rear stack ports between MS355 members.`},
     interfaces:parts.map(({details})=>details),
     panel:{faceplate:{rackUnits:1,widthInches:19.1,heightInches:1.72,depthInches:20.34,banks:parts.map(({bank})=>bank)}},
   };

@@ -2898,6 +2898,49 @@ const environments = [
     supporting:['Enclosure cooling','Compare the bare ESR6300 board with the factory cooling plate version. Both use the same J1 carrier connector. The thermal implementation depends on the installed board and enclosure.','esr-6300-ncp-k9'],
   },
   {
+    name:'Installed Meraki switches',
+    track:['installed-meraki-switching','Installed Meraki switching learning path'],
+    flows:[
+      {
+        name:'Replace a member of an MS210 and MS225 stack',
+        story:'Trace the failed member and its cart, then follow the restored service over the two rear leads and the original front uplink.',
+        nodes:[
+          ['Warehouse cart','Front access port on member B','Record the original copper port and confirm why the cart lost its upstream service.'],
+          ['MS225 replacement','Approved spare and retained access configuration','Use Dashboard to replace the failed member with the matching switch. Transfer its rear stack cables and front copper lead.','ms225-48lp'],
+          ['MS210 survivor','Two dedicated rear links and a front SFP uplink','The MS210 and MS225 can share a physical stack. Verify the stack path beside the original Ethernet handoff.','ms210-48lp'],
+          ['Distribution and inventory service','Live traffic during adjacent-link loss','Run new requests from the cart, a local device on the surviving member, and an outside reference.'],
+        ],
+        lab:'meraki-mixed-access-stack-repair',
+        reference:'https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Switch_Stacks',
+      },
+      {
+        name:'Turn up an MS425 flexible distribution stack',
+        story:'Follow a pilot collector from the second switch across front QSFP+ ports to the first switch’s permanent SFP+ handoff.',
+        nodes:[
+          ['Meraki Dashboard','Downloaded stack port assignments','Configure both members while their standalone Ethernet uplinks are available.','dashboard'],
+          ['MS425 pilot pair','Front QSFP+ roles and two 40 Gb/s links','Patch the two configured port pairs. Remove the temporary uplink on the second switch and provision the detected stack.','ms425-32'],
+          ['Permanent upstream','Separate SFP+ Ethernet link','Confirm that the pilot collector’s VLAN exits through the first switch and that both internal stack links are active.','ms425-32'],
+          ['Production comparison','Independent distribution path','Confirm that the existing client still reaches its application through its original switch.','ms410-32'],
+        ],
+        lab:'meraki-ms425-flexible-stack',
+        reference:'https://documentation.meraki.com/Switching/MS_-_Switches/Install_and_Get_Started/Installation_Guides/MS425_Series_Installation_Guide',
+      },
+      {
+        name:'Move a wireless AP to the correct multigigabit bank',
+        story:'Follow the AP’s powered copper link from its original gigabit port to the assigned multigigabit port, then test the client across the uplink.',
+        nodes:[
+          ['Wireless client','Authorized 6 GHz WLAN','Check that the client joins the expected wireless network and can start a fresh transfer.'],
+          ['CW9166I access point','Powered copper uplink','Read the radio, power, and Ethernet link rate independently. A powered AP can still have a constrained or misconfigured data link.','cw9166i'],
+          ['MS355 access switch','Gigabit and multigigabit access banks','Match the cable and port capabilities to the approved AP handoff, including the allowed management and client VLANs.','ms355-48x2'],
+          ['Application and camera','Separate verification paths','Verify the new client transfer and compare the existing camera’s wired service outside the change.'],
+        ],
+        lab:'meraki-ms355-mgig-ap',
+        reference:'https://documentation.meraki.com/Wireless/Product_Information/Overviews_and_Datasheets/CW9166_Datasheet',
+      },
+    ],
+    supporting:['Dedicated physical stack ports','Compare the rear 100 Gb/s ports on the MS450 with the front stacking roles used on the MS425.','ms450-12'],
+  },
+  {
     name:'Cloud-managed campus switching',
     track:['cloud-campus-switching','Cloud-managed campus switching track'],
     flows:[

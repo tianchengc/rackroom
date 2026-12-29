@@ -16,7 +16,7 @@ export const useCases = [
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
-    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed access stack operations','Compact campus and building edge'],
+    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed Meraki switching','Installed access stack operations','Compact campus and building edge'],
     labs:['isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
   },
   {
@@ -37,7 +37,7 @@ export const useCases = [
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
     description:'Configure APs and controllers, validate client VLANs and guest access, and troubleshoot roaming, mesh, or service discovery.',
     areas:['Wireless','Wireless site operations','Installed Aironet operations','Catalyst 9800 wireless operations'],
-    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move','wireless-phone-downstream-qos'],
+    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move','wireless-phone-downstream-qos','meraki-ms355-mgig-ap'],
   },
   {
     id:'secure-access', title:'Control and verify access',
@@ -90,7 +90,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy','meraki-mixed-access-stack-repair'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -108,7 +108,7 @@ export const useCases = [
       'ucsm-san-profile-move','meraki-ms-port-profile-staging','mds-director-maintenance-drain','nexus-dashboard-aci-prechange','ncs5508-gen2-card-staging',
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
       'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
-      'catalyst9800-ap-service-pack'],
+      'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack'],
   },
 ];
 

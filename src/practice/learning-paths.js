@@ -354,6 +354,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-meraki-switching',
+    title:'Installed Meraki switching',
+    objective:'Replace a member of a mixed access stack, provision a flexible distribution stack, and verify a multigigabit AP handoff.',
+    steps:[
+      ['Replace a failed member and prove forwarding during a rear stack-link loss','Meraki MS225-48LP','ms225-48lp','meraki-mixed-access-stack-repair'],
+      ['Convert front QSFP+ cages and stage a flexible stack with a single uplink','Meraki MS425-32','ms425-32','meraki-ms425-flexible-stack'],
+      ['Move a powered access point to the approved multigigabit port and test its WLAN','Meraki MS355-48X2','ms355-48x2','meraki-ms355-mgig-ap'],
+    ],
+  },
+  {
     id:'meraki',
     title:'Meraki branches',
     objective:'Trace management, Internet access, and Auto VPN, then verify a branch design under failure and load.',

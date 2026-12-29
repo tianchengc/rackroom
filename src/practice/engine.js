@@ -171,6 +171,9 @@ import { ncs5500LdpRecoveryLab } from './ncs5500-ldp-recovery-lab.js';
 import { ncs57d2PortGroupLab } from './ncs57d2-port-group-lab.js';
 import { ncs5508LineCardLab } from './ncs5508-line-card-lab.js';
 import { merakiMs150StackLab } from './meraki-ms150-stack-lab.js';
+import { merakiMixedAccessStackLab } from './meraki-mixed-access-stack-lab.js';
+import { merakiMs425FlexStackLab } from './meraki-ms425-flex-stack-lab.js';
+import { merakiMs355MgigApLab } from './meraki-ms355-mgig-ap-lab.js';
 import { merakiVlanProfileLab } from './meraki-vlan-profile-lab.js';
 import { catalystCloudConfigSourceLab } from './catalyst-cloud-config-source-lab.js';
 import { asr9000EvcLab } from './asr9000-evc-lab.js';
@@ -376,6 +379,9 @@ export const scenarios = [
   ncs57d2PortGroupLab,
   ncs5508LineCardLab,
   merakiMs150StackLab,
+  merakiMixedAccessStackLab,
+  merakiMs425FlexStackLab,
+  merakiMs355MgigApLab,
   merakiVlanProfileLab,
   catalystCloudConfigSourceLab,
   asr9000EvcLab,
