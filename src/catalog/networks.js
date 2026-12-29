@@ -265,6 +265,60 @@ const environments = [
     supporting:['Fabric policy controller','APIC publishes endpoint classification and contracts to an ACI fabric. Verify the resulting state at the leaf that handles the endpoint.','apic'],
   },
   {
+    name:'Network visibility and assurance',
+    track:['network-assurance','Network visibility and assurance learning path'],
+    flows:[
+      {
+        name:'Synthetic SaaS test',
+        story:'Follow a branch test to a public service, then compare it with the same target seen from an independent Cloud Agent.',
+        nodes:[
+          ['Enterprise Agent','Branch staff VLAN','A supported Catalyst 9300 can host the agent. Give it connectivity representative of the affected clients.','c9300'],
+          ['Branch WAN edge','Scoped egress policy','Observe which WAN link the branch test uses. Confirm the endpoint’s loss rate before treating a missing trace reply as a fault location.','c8300'],
+          ['SaaS readiness endpoint','TCP and HTTPS tests','The independent agent measures the same target from another path. Distinguish connection setup from server response time.'],
+          ['ThousandEyes','Compare by vantage point','Compare time-aligned HTTP and network data. Confirm recovery and measure an unrelated flow to check the scope of a path change.','thousandeyes'],
+        ],
+        lab:'thousandeyes-saas-path-incident',
+        reference:'https://docs.thousandeyes.com/product-documentation/tests/network-tests/network-tests-explained',
+      },
+      {
+        name:'Switch flow export',
+        story:'Follow summarized NetFlow records from two monitored ingress points. The client’s HTTPS session uses the existing production path.',
+        nodes:[
+          ['Catalyst switch','Flexible NetFlow ingress monitors','Record request ingress at the client port and reply ingress at the server handoff. The monitor scope controls which conversations appear.','c9300'],
+          ['Flow Collector 4400','Routed NetFlow export','The prepared listener receives approved UDP exports and interprets records using the corresponding template.','st-fc4400-k9'],
+          ['Data Node 6400','Collector-to-store link','In a Data Store deployment, receives flow data from the collectors. A separate private network supports communication between data nodes.','st-dn6400-k9'],
+          ['Manager 2400','Flow search','Search the approved endpoints and interval. Compare tuples and ingress interfaces, then check the out-of-scope probe separately.','st-smc2400-k9'],
+        ],
+        lab:'secure-network-analytics-flow-visibility',
+        reference:'https://www.cisco.com/c/en/us/support/docs/security/secure-network-analytics-flow-collector-4300/222009-troubleshoot-netflow-ipfix-telemetry-ing.html',
+      },
+      {
+        name:'Flow Sensor on a mirrored link',
+        story:'Follow a packet copy from a switch mirror or network tap into a sensor and the resulting flow records to a collector.',
+        nodes:[
+          ['Switch or tap','Authorized packet copy','Select the interfaces or directions the investigation is allowed to capture. Original application traffic follows its established forwarding path.','c9300'],
+          ['Flow Sensor 4400','Dedicated capture interface','Receives the packet copy and creates flow records. Check the source feed, the negotiated rate, and the documented capture capacity.','st-fs4400-k9'],
+          ['Flow Collector 4400','Routed export from sensor eth0','Receives the sensor’s records over its collection network. Verify the telemetry path independently of the mirror connection.','st-fc4400-k9'],
+        ],
+        lab:'secure-network-analytics-flow-visibility',
+        reference:'https://www.cisco.com/c/dam/en/us/td/docs/security/stealthwatch/M8/FS_4400_Spec-Sheet_DV_1_0.pdf',
+      },
+      {
+        name:'ACI snapshot and pre-change analysis',
+        story:'Follow the current ACI model into a pre-change job, then trace how the reviewed policy and the live checks reach the fabric.',
+        nodes:[
+          ['ACI APIC','Current fabric snapshot','Provides the current logical configuration and endpoint group definitions for analysis. Check that the snapshot includes recent changes.','apic'],
+          ['Nexus Dashboard cluster','Pre-Change Analysis','Models the prospective policy against that snapshot. Review results for the expected clients and the group that must remain denied.','nd-node-g5s'],
+          ['ACI APIC','Separate deployment','The operator applies the reviewed policy in the maintenance window after examining compliance.','apic'],
+          ['ACI leaf and applications','Live enforcement and probes','The leaf enforces the deployed policy. Open fresh connections from every relevant endpoint group to verify the result.','nexus9300'],
+        ],
+        lab:'nexus-dashboard-aci-prechange',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/analyzing-and-troubleshooting-your-network.html',
+      },
+    ],
+    supporting:['Endpoint experience','A ThousandEyes Endpoint Agent observes the user’s actual access network and device. It complements a controlled branch or Internet synthetic probe.','series-cloud-systems-management-thousandeyes-end-user-monitoring'],
+  },
+  {
     name:'Industrial',
     story:'Trace approved telemetry from a production cell to a historian in the industrial DMZ.',
     nodes:[

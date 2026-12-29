@@ -23,7 +23,9 @@ import { merakiMvModels } from './hardware-meraki-mv.js';
 import { mobilePacketCoreModels } from './hardware-mobile-packet-core.js';
 import { mobileTransportModels } from './hardware-mobile-transport.js';
 import { modularHardwareModels } from './hardware-modular.js';
+import { networkAnalyticsHardwareModels } from './hardware-network-analytics.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
+import { nexusDashboardHardwareModels } from './hardware-nexus-dashboard.js';
 import { nexusLowLatencyModels } from './hardware-nexus-low-latency.js';
 import { nexusSmartModels } from './hardware-nexus-smart.js';
 import { nexusHardwareModels } from './hardware-nexus.js';
@@ -344,10 +346,12 @@ export const hardwareModels = [
   ...mdsHardwareModels,
   ...mdsDirectorHardwareModels,
   ...secureFirewallModels,
+  ...networkAnalyticsHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,
   ...nexusHardwareModels,
   ...nexusChassisHardwareModels,
+  ...nexusDashboardHardwareModels,
   ...nexusLowLatencyModels,
   ...nexusSmartModels,
   ...ucsHardwareModels,

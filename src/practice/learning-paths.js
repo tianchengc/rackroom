@@ -121,8 +121,8 @@ export const learningPaths = [
     objective:'Localize a SaaS failure, restore flow collection, and validate a fabric policy with the right baseline and live evidence.',
     steps:[
       ['Compare branch and cloud views of a SaaS incident','ThousandEyes','thousandeyes','thousandeyes-saas-path-incident'],
-      ['Recover application flow visibility','Secure Network Analytics','secure-network-analytics','secure-network-analytics-flow-visibility'],
-      ['Analyze a proposed policy against the current ACI snapshot','Nexus Dashboard','nexus-dashboard','nexus-dashboard-aci-prechange'],
+      ['Recover application flow visibility','Secure Network Analytics Flow Collector 4400','st-fc4400-k9','secure-network-analytics-flow-visibility'],
+      ['Analyze a proposed policy against the current ACI snapshot','Nexus Dashboard ND-NODE-G5S','nd-node-g5s','nexus-dashboard-aci-prechange'],
     ],
   },
   {

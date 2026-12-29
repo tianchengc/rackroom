@@ -26,6 +26,8 @@ The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants.
 
 The advanced data-center guides add 19 hardware exhibits across Nexus switching and SmartNICs. Compare N9300 Smart Switch internal DPU paths, 800G SG2 fabric cages, Nexus 3550 timing and capture connections, the 24-port and 48-port Nexus 3500 licenses, and host-side PCIe on K3P adapters. The advanced fabric map shows which devices classify ACI endpoints, inspect routed traffic, act on RoCEv2 congestion, and copy a feed for analysis.
 
+The assurance guides cover four Nexus Dashboard appliance models and six Secure Network Analytics appliances. Inspect hardware management, Dashboard data and management links, NetFlow collection, private Data Store links, and Flow Sensor capture inputs. The network map also shows where a ThousandEyes agent can run and how its vantage point changes the evidence it sees.
+
 The modular data-center guides cover six Nexus 9400, 9500, and 9800 chassis and the three MDS 9700 directors. Select a rear fabric bay to reveal the modules behind one fan tray on supported models. The UCS fabric guides compare the X9508 chassis bays, 25G and 100G IFM builds, and X-Series Direct. Inspect the UCS 6536 to follow a server port to the correct Ethernet or Fibre Channel uplink.
 
 The industrial guides cover 27 Catalyst IE3100, IE3200, IE3300, and IE3400 variants. The provider guides cover all four Catalyst 8500/8500L base routers and 13 NCS 540 models from the Small Density and 400 GbE Large Density tables. Compare DIN-rail and wall-mounted enclosures, copper and optical ports, and separate timing and management connections.

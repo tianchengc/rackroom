@@ -17,6 +17,7 @@ export const dataCenterProfiles = {
   'nexus-insights': {
     purpose: 'Analyze fabric telemetry and correlate anomalies in Nexus Dashboard. Insights helps an operator investigate traffic drops, changes, and unhealthy paths without sitting inline with workload traffic.',
     layout: 'service',
+    lab: 'nexus-dashboard-aci-prechange',
     interfaces: [
       ['Fabric telemetry','On-box telemetry and supported collector paths','Fabric devices publish operating signals for analysis. Collection depends on the supported platform, release, and configuration.'],
       ['Operator investigation','Dashboard and alerts','Start with a time window and affected endpoints. Correlate fabric events and path evidence before changing configuration.'],

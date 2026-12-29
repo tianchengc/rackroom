@@ -36,7 +36,7 @@ export const nexusPrechangeLab = lab({
     'In this exercise the simulation saves no changes to the fabric. Deploy the reviewed policy using the separate APIC control and retain the interim policy as a rollback option.',
   ],
   nodes:[
-    node('dashboard','NEXUS DASHBOARD','Fabric snapshot, proposed changes, and compliance results','nexus-dashboard'),
+    node('dashboard','NEXUS DASHBOARD','Fabric snapshot, proposed changes, and compliance results','nd-node-g5s'),
     node('apic','APIC','Live fabric policy and retained rollback policy','apic'),
     node('leaf','ACI LEAF','The switch applies policy to application traffic','nexus9300'),
     node('portal','PORTAL','Interactive reporting client'),

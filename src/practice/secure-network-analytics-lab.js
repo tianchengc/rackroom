@@ -38,8 +38,8 @@ export const secureNetworkAnalyticsLab = lab({
     node('server','PILOT SERVER','HTTPS application on the routed server-facing handoff'),
     node('guest','GUEST SEGMENT','Ordinary traffic on Gi1/0/24 outside the pilot'),
     node('gate','TELEMETRY ACL','Approved source and UDP listener path'),
-    node('collector','FLOW COLLECTOR','NetFlow intake, template validation, and storage','secure-network-analytics'),
-    node('manager','ANALYTICS MANAGER','Flow search by application endpoints and time window','secure-network-analytics'),
+    node('collector','FLOW COLLECTOR','NetFlow intake, template validation, and storage','st-fc4400-k9'),
+    node('manager','ANALYTICS MANAGER','Flow search by application endpoints and time window','st-smc2400-k9'),
   ],
   links:[
     link('client','switch','Gi1/0/12 · request ingress'),
