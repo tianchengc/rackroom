@@ -11,7 +11,7 @@ export const useCases = [
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
-      'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration'],
+      'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -24,7 +24,8 @@ export const useCases = [
     description:'Trace next hops, routing protocol state, WAN policies, and the return path to the end user.',
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return'],
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return',
+      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -43,12 +44,13 @@ export const useCases = [
     description:'Work with identity, segmentation, firewall rules, remote access, and scoped incident response.',
     areas:['Security and identity','Identity and network access','Firewall operations','Cloud and web security','Security operations','Secure Firewall perimeter and VPN operations'],
     labs:['ccna-port-security-move','desk-phone-pass-through','industrial-cell-segmentation','sea-vendor-maintenance-window',
-      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing'],
+      'microseg-east-west','nexus-smart-dpu-policy-pilot','aci-epg-contract-turnup','sdwan-service-vpn-sharing','aci-l3out-external-epg','aci-shared-l3out-dns'],
   },
   {
     id:'compute-and-storage', title:'Connect workloads and storage',
     description:'Trace server connections through a leaf, chassis, or fabric interconnect, then prove that the host can reach its data.',
-    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations','Installed UCS rack operations'],
+    areas:['Data center','Compute and fabric operations','Advanced data-center fabrics','Controller-managed fabrics','UCS blade and fabric operations','Installed Nexus operations','Installed UCS rack operations',
+      'Cisco ACI external routing'],
   },
   {
     id:'network-services', title:'Restore shared services',

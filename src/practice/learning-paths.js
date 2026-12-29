@@ -358,6 +358,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'aci-external-routing',
+    title:'Cisco ACI external routing',
+    objective:'Commission a routed handoff, trace tenant exports and return traffic, enforce the intended external policy, and share one service between VRFs.',
+    steps:[
+      ['Patch and commission an eBGP routed-port L3Out','Nexus 93180YC-FX3 border leaf','n9k-c93180yc-fx3','aci-l3out-bgp-bringup'],
+      ['Restore one bridge-domain return advertisement without resetting BGP','Cisco APIC L4','apic-server-l4','aci-l3out-return-route'],
+      ['Classify one external client and verify its HTTPS contract','Cisco ACI external EPGs and contracts','aci-external-epg','aci-l3out-external-epg'],
+      ['Share a DNS host route and its security identity between VRFs','Cisco ACI shared L3Out','aci-shared-l3out','aci-shared-l3out-dns'],
+    ],
+  },
+  {
     id:'controller-fabrics',
     title:'Controller-managed fabrics',
     objective:'Verify an endpoint’s fabric registration, connect an isolated campus network to a shared service, and deploy a scoped VXLAN attachment.',

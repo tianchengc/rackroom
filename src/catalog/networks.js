@@ -1180,6 +1180,61 @@ const environments = [
     lab:'vxlan-vni',
   },
   {
+    name:'Cisco ACI external routing',
+    track:['aci-external-routing','Cisco ACI external routing learning path'],
+    flows:[
+      {
+        name:'Commission a routed-port eBGP L3Out',
+        story:'Follow the approved routed interface from APIC’s node and port profiles to the physical border leaf and its ASR peer.',
+        nodes:[
+          ['Cisco APIC','Tenant VRF, node profile, and routed port','Bind the reserved leaf, untagged interface, and eBGP peer. Review the external EPG and its consumed contract.','apic-server-m4'],
+          ['Nexus border leaf','Eth1/47 and optical patch point','Move the parked duplex lead to the assigned port. Verify carrier, the peer state, and the learned route.','n9k-c93180yc-fx3'],
+          ['ASR partner router','Routed handoff and external BGP','Compare adjacency and the learned tenant application prefix at the far end.','asr1001-x'],
+          ['Application and reference','HTTPS permit, TCP/22 denial, and monitoring','Test fresh traffic under the intended contract and confirm that the existing monitoring handoff still works.'],
+        ],
+        lab:'aci-l3out-bgp-bringup',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/l3-configuration/cisco-apic-layer-3-networking-configuration-guide-63x/routed-connectivity-to-external-nets-layer3-config-63x.html',
+      },
+      {
+        name:'Recover a missing tenant return route',
+        story:'Trace a bridge-domain subnet from APIC to the border leaf export list and the external router’s installed return route.',
+        nodes:[
+          ['Cisco APIC','Advertised Externally scope and BD association','Verify the bridge domain already references the correct L3Out. Change the approved subnet’s scope and preserve the private subnet.','apic-server-l4'],
+          ['Nexus border leaf','Local route and advertised prefix','Read the tenant routing table and what this leaf actually sends to the external BGP peer.','n9k-c93180yc-fx3'],
+          ['ASR external peer','Established adjacency and installed return path','Look for the client prefix in received routes and the forwarding table. Confirm that the existing export remains and the private subnet stays absent.','asr1001-x'],
+          ['Tenant client and partner service','Fresh round trip','Start a new application request and use the partner capture to verify the response returns through the L3Out.'],
+        ],
+        lab:'aci-l3out-return-route',
+        reference:'https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/guide-c07-743150.html',
+      },
+      {
+        name:'Classify one external client and permit HTTPS',
+        story:'Follow two clients that arrive through the same routed connection but should have different application access.',
+        nodes:[
+          ['External router','One announced network has two test clients','Verify the shared BGP route and return prefix. The classification will be more specific than the route.','asr1001-x'],
+          ['APIC external EPG','Longest matching subnet in the tenant VRF','Classify the approved host in the intended external EPG. Set the existing HTTPS contract’s consumer relationship.','aci-external-epg'],
+          ['ACI border leaf','Installed zoning rule','Compare the source and destination EPG class IDs with the installed filter and its VRF scope.','n9k-c93180yc-fx3'],
+          ['WEB application','Fresh approved and denied sessions','Run the same HTTPS request from both external clients and compare the policy outcomes.'],
+        ],
+        lab:'aci-l3out-external-epg',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/networking/cloud-networking/application-centric-infrastructure/contract-guide.html',
+      },
+      {
+        name:'Share an external DNS service across VRFs',
+        story:'Follow one resolver host route from the Services VRF into Apps and trace the return route back to the app client.',
+        nodes:[
+          ['Services L3Out','Learned external resolver route','Confirm the resolver is already reachable in its own VRF. Check that an adjacent admin endpoint stays out of the Apps route table.','n9k-c93180yc-fx3'],
+          ['Shared L3Out policy','Route import and shared security classification','Use the exact resolver host’s scopes and the existing tenant DNS contract to link the two approved EPGs.','aci-shared-l3out'],
+          ['External service router','Return advertisement for the client bridge domain','Verify the App subnet is shared and advertised through the L3Out so that the external resolver’s reply can return.','asr1001-x'],
+          ['Apps and Guest VRFs','Authorized response and excluded paths','Run a new DNS query from Apps and Guest. Check that the adjacent admin endpoint stays in Services.'],
+        ],
+        lab:'aci-shared-l3out-dns',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/l3-configuration/cisco-apic-layer-3-networking-configuration-guide-62x/g_shared_l3out/inter-vrf-route-leaking-between-layer-3-Outs.html',
+      },
+    ],
+    supporting:['Controller connection paths','Inspect APIC’s leaf-facing links, controller administration connections, and independent Cisco IMC management.','apic-server-g5'],
+  },
+  {
     name:'Advanced data-center fabrics',
     track:['advanced-fabric','Advanced data-center fabrics learning path'],
     flows:[

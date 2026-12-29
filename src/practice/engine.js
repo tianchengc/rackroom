@@ -53,6 +53,10 @@ import { mobileFronthaulLab } from './mobile-fronthaul-lab.js';
 import { merakiCameraLabs } from './meraki-camera-labs.js';
 import { merakiSensorLab } from './meraki-sensor-lab.js';
 import { advancedFabricLabs } from './advanced-fabric-labs.js';
+import { aciL3OutBgpBringupLab } from './aci-l3out-bgp-bringup-lab.js';
+import { aciL3OutReturnRouteLab } from './aci-l3out-return-route-lab.js';
+import { aciL3OutExternalEpgLab } from './aci-l3out-external-epg-lab.js';
+import { aciSharedL3OutDnsLab } from './aci-shared-l3out-dns-lab.js';
 import { roceCongestionLab } from './roce-congestion-lab.js';
 import { nexusPrechangeLab } from './nexus-prechange-lab.js';
 import { secureNetworkAnalyticsLab } from './secure-network-analytics-lab.js';
@@ -235,6 +239,10 @@ export const scenarios = [
   merakiSensorLab,
   ...merakiCameraLabs,
   ...advancedFabricLabs,
+  aciL3OutBgpBringupLab,
+  aciL3OutReturnRouteLab,
+  aciL3OutExternalEpgLab,
+  aciSharedL3OutDnsLab,
   roceCongestionLab,
   thousandEyesIncidentLab,
   secureNetworkAnalyticsLab,
