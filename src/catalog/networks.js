@@ -14,6 +14,49 @@ const environments = [
     lab:'inter-vlan',
   },
   {
+    name:'Campus commissioning and maintenance',
+    track:['campus-commissioning','Campus commissioning and maintenance learning path'],
+    flows:[
+      {
+        name:'Commission two diverse routed uplinks',
+        story:'Follow the building gateway through two physical conduits to separate distribution peers. Test the measured load after removing each conduit.',
+        nodes:[
+          ['Science client network','Local VLAN and gateway','The building switch routes external traffic while keeping client broadcasts in the building.','iosxe-routed-campus-access'],
+          ['Catalyst 9300X uplink module','Two 25 GbE links across separate conduits','Trace both fiber paths. A spare pair can reach the expected peer through the same conduit as the first link.','c9300x-nm-8y'],
+          ['Catalyst 9500 distribution','Two independent routed peer switches','Confirm OSPF and routing in both directions. Verify the remaining link carries the full offered load in each rehearsal.','c9500-48y4c'],
+          ['Campus services and the Library','Affected flow and independent reference','Test the new building and a neighboring building on its existing path.'],
+        ],
+        lab:'campus-routed-building',
+        reference:'https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/routed-ex.html',
+      },
+      {
+        name:'Stage and activate one switch image',
+        story:'Follow the approved image from the repository to switch flash, then check when it becomes the active release.',
+        nodes:[
+          ['Catalyst Center inventory','Golden image and exact device selection','Verify the desired release and the individual device selected for the pilot.','catalyst-center-swim'],
+          ['East Catalyst 9300','Readiness and image distribution','Check management reachability and flash space. Copy the image and read the version that is still running.','c9300-48p'],
+          ['Scheduled activation','Reload, controller postchecks, and version read','Once the window opens, verify that the switch boots the target image and that the controller reports it.','catalyst-center-swim'],
+          ['East and West workstations','Affected service and excluded closet','Start a new request through each closet. West keeps its installed release.'],
+        ],
+        lab:'catalyst-center-swim-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-1-x/user_guide/b_cisco_catalyst_center_user_guide_3_1_x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html',
+      },
+      {
+        name:'Restore address capacity for new clients',
+        story:'Trace the failed new address request and the healthy renewal, then load a safe scope expansion and repeat the client tests.',
+        nodes:[
+          ['New workstation','DHCP Discover','A client without a lease must complete the full exchange before it can use the normal gateway and DNS settings.'],
+          ['Campus gateway','DHCP relay and client subnet','Confirm that the request reaches the intended local DHCP server with the expected gateway address.','c9500'],
+          ['Prime Network Registrar','Loaded scope and staged addition','Compare free addresses with the authorized range. Load only the approved addition and keep existing assignments.','prime-network-registrar-dhcp-scopes'],
+          ['Existing and new clients','New leases, renewal, and comparison VLAN','Verify new addresses and a fresh application request while preserving a live kiosk lease and a neighboring scope.'],
+        ],
+        lab:'prime-dhcp-pool-exhaustion',
+        reference:'https://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/network_registrar/11-4/dhcp/guide/DHCP_Guide/DHCP_Guide_chapter_0100.html',
+      },
+    ],
+    supporting:['Where management runs','Compare the Catalyst Center appliance interfaces with its ESXi and AWS deployments.','catalyst-center'],
+  },
+  {
     name:'CCNA practice',
     track:['ccna','CCNA practice track'],
     flows:[

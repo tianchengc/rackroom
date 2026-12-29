@@ -63,6 +63,10 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'iosxe-routed-campus-access':'campus-routed-building',
+  'c9300x-nm-8y':'campus-routed-building',
+  'catalyst-center-swim':'catalyst-center-swim-pilot',
+  'prime-network-registrar-dhcp-scopes':'prime-dhcp-pool-exhaustion',
   nexus3200:'nexus-3264c-breakout-template',
   'n3k-c3264c-e':'nexus-3264c-breakout-template',
   nexus3500:'nexus-3548-warp-mode-pilot',

@@ -97,6 +97,9 @@ import { secureAccessPrivateAppLab } from './secure-access-private-app-lab.js';
 import { secureWebProxyLab } from './secure-web-proxy-lab.js';
 import { umbrellaDnsSecurityLab } from './umbrella-dns-security-lab.js';
 import { catalystCenterPnpLab } from './catalyst-center-pnp-lab.js';
+import { campusRoutedBuildingLab } from './campus-routed-building-lab.js';
+import { catalystCenterSwimPilotLab } from './catalyst-center-swim-pilot-lab.js';
+import { primeDhcpPoolExhaustionLab } from './prime-dhcp-pool-exhaustion-lab.js';
 import { cmlReplayLab } from './cml-replay-lab.js';
 import { iosxeNetconfChangeLab } from './iosxe-netconf-change-lab.js';
 import { nsoServiceChangeLab } from './nso-service-change-lab.js';
@@ -318,6 +321,9 @@ export const scenarios = [
   secureWebProxyLab,
   cmlReplayLab,
   catalystCenterPnpLab,
+  campusRoutedBuildingLab,
+  catalystCenterSwimPilotLab,
+  primeDhcpPoolExhaustionLab,
   iosxeNetconfChangeLab,
   nsoServiceChangeLab,
   sdaEdgeLab,

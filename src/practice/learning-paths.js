@@ -134,6 +134,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'campus-commissioning',
+    title:'Campus commissioning and maintenance',
+    objective:'Build and test independent uplinks, stage one switch upgrade, and recover address capacity for new clients.',
+    steps:[
+      ['Commission and load-test two independent 25 GbE building uplinks','Catalyst 9300X uplink module','c9300x-nm-8y','campus-routed-building'],
+      ['Distribute and activate a golden image on one switch','Catalyst Center Software Image Management','catalyst-center-swim','catalyst-center-swim-pilot'],
+      ['Restore new leases while preserving existing assignments','Prime Network Registrar DHCPv4 scopes','prime-network-registrar-dhcp-scopes','prime-dhcp-pool-exhaustion'],
+    ],
+  },
+  {
     id:'wireless',
     title:'Wireless access',
     objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',

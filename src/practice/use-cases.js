@@ -12,13 +12,13 @@ export const useCases = [
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
       'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup','nexus-9800-linecard-admission',
-      'nexus-3264c-breakout-template','nexus-3548-warp-span'],
+      'nexus-3264c-breakout-template','nexus-3548-warp-span','campus-routed-building'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
     areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching','Installed Meraki switching','Installed access stack operations','Compact campus and building edge'],
-    labs:['isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation'],
+    labs:['isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation','campus-routed-building'],
   },
   {
     id:'route-and-forward', title:'Route traffic between networks',
@@ -26,7 +26,7 @@ export const useCases = [
     areas:['Routing and resilience','Routing','WAN and cloud','Secure branches','Service provider','Provider routing operations','IOS XE enterprise routing'],
     labs:['inter-vlan','ccna-routed-etherchannel','meraki-auto-vpn-subnets','sda-campus-l3-handoff','evpn-type5-export','isr1100-dsl-pppoe-mtu',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','sdwan-service-vpn-sharing','multicast-ssm-subscription','multicast-rpf-recovery','secure-firewall-vti-return',
-      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns','meraki-vmx-aws-return-route'],
+      'aci-l3out-bgp-bringup','aci-l3out-return-route','aci-shared-l3out-dns','meraki-vmx-aws-return-route','campus-routed-building'],
   },
   {
     id:'carrier-services', title:'Activate and assure carrier Ethernet',
@@ -58,7 +58,7 @@ export const useCases = [
     id:'network-services', title:'Restore shared services',
     description:'Recover addressing, DNS, application access, calling, and meeting traffic using tests from the affected endpoints.',
     areas:['Network services','Collaboration and voice','Voice edge and contact center','Installed collaboration endpoints','Mobile voice access'],
-    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation','meraki-z4-teleworker-voice','meraki-vmx-aws-return-route'],
+    labs:['remote-access-payroll','secure-access-private-app-connector','five-g-private-pdu-session','volte-dedicated-voice-bearer','isrg2-ehwic-poe-negotiation','meraki-z4-teleworker-voice','meraki-vmx-aws-return-route','prime-dhcp-pool-exhaustion'],
   },
   {
     id:'video-delivery', title:'Deliver live video to displays',
@@ -91,7 +91,7 @@ export const useCases = [
       'ise-radius-psn-resilience','cucm-branch-srst-rehearsal','asr1000-rp-switchover','meraki-mv-archive-outage',
       'catalyst4500x-vsl-member-recovery','catalyst-stackpower-reserve','catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair',
       'ucs-vic-1467-uplink-pair','industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','sdwan-tloc-bfd-recovery',
-      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy','meraki-mixed-access-stack-repair','meraki-one-arm-warm-spare'],
+      'secure-firewall-state-link','secure-firewall-asa-migration','iosxe-pbr-tracking','ie3505-hsr-ring-recovery','dect-multicell-sync','nexus-9800-fabric-redundancy','meraki-mixed-access-stack-repair','meraki-one-arm-warm-spare','campus-routed-building'],
   },
   {
     id:'design-a-network', title:'Design or size a network',
@@ -110,7 +110,8 @@ export const useCases = [
       'nexus-vdc-port-group-allocation','catalyst3850-stack-member-replacement','catalyst3650-stack-image-recovery','catalyst9400-bt-power-mode',
       'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
       'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack','meraki-one-arm-warm-spare',
-      'hyperfabric-secondary-100g','hyperfabric-access-port-group','nexus-n9100-fan-recovery','nexus-3264c-breakout-template','nexus-3548-warp-mode-pilot'],
+      'hyperfabric-secondary-100g','hyperfabric-access-port-group','nexus-n9100-fan-recovery','nexus-3264c-breakout-template','nexus-3548-warp-mode-pilot',
+      'catalyst-center-swim-pilot','prime-dhcp-pool-exhaustion'],
   },
 ];
 
