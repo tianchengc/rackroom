@@ -59,6 +59,11 @@ import { nsoServiceChangeLab } from './nso-service-change-lab.js';
 import { sdaBorderHandoffLab } from './sda-border-handoff-lab.js';
 import { sdaEdgeLab } from './sda-edge-lab.js';
 import { ndfcVxlanAttachmentLab } from './ndfc-vxlan-attachment-lab.js';
+import { ccnaRouteSelectionLab } from './ccna-route-selection-lab.js';
+import { ccnaSshManagementLab } from './ccna-ssh-management-lab.js';
+import { ccnaOspfv3Lab } from './ccna-ospfv3-lab.js';
+import { ccnaDynamicArpInspectionLab } from './ccna-dynamic-arp-inspection-lab.js';
+import { ccnaIpv4AclLab } from './ccna-ipv4-acl-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -127,6 +132,11 @@ export const scenarios = [
   sdaEdgeLab,
   sdaBorderHandoffLab,
   ndfcVxlanAttachmentLab,
+  ccnaRouteSelectionLab,
+  ccnaSshManagementLab,
+  ccnaOspfv3Lab,
+  ccnaIpv4AclLab,
+  ccnaDynamicArpInspectionLab,
 ];
 
 function diagnosticResult(definition, state, history) {

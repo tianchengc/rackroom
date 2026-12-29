@@ -31,17 +31,29 @@ function filterMarkup(key,label) {
   return '<label>' + label + '<select name="' + key + '"><option value="">All</option>' + options + '</select></label>';
 }
 
-function renderLearningPath() {
-  main.querySelector('.learning-objective').textContent = activeLearningPath.objective;
-  main.querySelector('.learning-steps').innerHTML = activeLearningPath.steps.map(([topic,device,productId,labId]) => {
+function learningStepsMarkup(steps,headingLevel = 'h3') {
+  return `<ol class="learning-steps">${steps.map(([topic,device,productId,labId]) => {
     const href = labId==='rackroom' ? './rackroom.html' : hashFor(labId);
     const title = labId==='rackroom' ? 'Move a workstation to VLAN 20' : scenarioById.get(labId)?.title;
     return `<li>
-      <h3>${escape(topic)}</h3>
+      <${headingLevel} class="learning-topic">${escape(topic)}</${headingLevel}>
       <a href="./device-guide.html#${encodeURIComponent(productId)}">Inspect ${escape(device)} ↗</a>
       <a href="${href}">${escape(title)} →</a>
     </li>`;
-  }).join('');
+  }).join('')}</ol>`;
+}
+
+function renderLearningPath() {
+  const {objective,sections,steps,references} = activeLearningPath;
+  main.querySelector('.learning-objective').textContent = objective;
+  main.querySelector('.learning-plan').innerHTML = sections
+    ? sections.map(({title,steps},index) => `<details class="learning-section"${index===0 ? ' open' : ''}>
+      <summary><h3>${escape(title)}</h3></summary>
+      ${learningStepsMarkup(steps,'h4')}
+    </details>`).join('')
+    : learningStepsMarkup(steps);
+  main.querySelector('.learning-references').innerHTML = (references ?? []).map(([label,href]) =>
+    `<a href="${escape(href)}" target="_blank" rel="noopener">${escape(label)} ↗</a>`).join('');
 }
 
 function showLibrary() {
@@ -67,7 +79,8 @@ function showLibrary() {
         </select></label>
       </div>
       <p class="learning-objective"></p>
-      <ol class="learning-steps"></ol>
+      <div class="learning-plan"></div>
+      <div class="learning-references"></div>
     </section>
     <div class="filterbar" role="search" aria-label="Filter practice labs">
       <label>Search labs<input type="search" name="query" placeholder="OSPF, fiber, failover…"></label>

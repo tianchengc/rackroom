@@ -10,6 +10,49 @@ export const learningPaths = [
     ],
   },
   {
+    id:'ccna',
+    title:'CCNA practice',
+    objective:'Start with the physical link, then work through switching, routing, network services, and operations. Each exercise pairs a device guide with a playable ticket.',
+    references:[
+      ['Cisco CCNA v1.1 topics · through February 2, 2027','https://learningnetwork.cisco.com/s/ccna-exam-topics'],
+      ['Cisco CCNA v2.0 topics · from February 3, 2027','https://learningnetwork.cisco.com/s/ccna-v2-exam-topics'],
+    ],
+    sections:[
+      {title:'Infrastructure and connectivity',steps:[
+        ['Isolate a bad Ethernet patch lead','Catalyst 9300 access switch','c9300','bad-patch'],
+        ['Size and summarize IPv4 subnets','Catalyst 8200 branch router','c8200','ip-plan'],
+        ['Verify IPv6 router advertisements','Cisco IOS XE','iosxe','ipv6-router-advertisements'],
+        ['Connect and discover a wireless access point','Catalyst 9800 wireless controller','c9800','ap-join'],
+      ]},
+      {title:'Switching and network access',steps:[
+        ['Patch a host and configure an access VLAN','Catalyst 9300 access switch','c9300','rackroom'],
+        ['Carry a tagged VLAN between switches','Catalyst 9500 distribution switch','c9500','trunk-allow-list'],
+        ['Recover a Layer 2 LACP bundle','Catalyst 9300 access switch','c9300','lacp-bundle'],
+        ['Protect a workstation port with BPDU Guard','Catalyst 9300 access switch','c9300','bpdu-guard-recovery'],
+        ['Route traffic between VLANs','Catalyst 9500 distribution switch','c9500','inter-vlan'],
+      ]},
+      {title:'Routing',steps:[
+        ['Compare a route’s prefix length and administrative distance','Catalyst 8200 branch router','c8200-1n-4t','ccna-route-selection-backup'],
+        ['Recover an OSPFv2 neighbor','Cisco IOS XE','iosxe','ospf-neighbor'],
+        ['Bring up OSPFv3 for IPv6','Catalyst 8300 router','c8300-1n1s-4t2x','ccna-ospfv3-branch'],
+        ['Verify gateway redundancy','Catalyst 9500 distribution switch','c9500','first-hop-redundancy'],
+      ]},
+      {title:'Network services and security',steps:[
+        ['Deliver IPv4 leases with a DHCP relay','Catalyst 9500 distribution switch','c9500','dhcp-relay'],
+        ['Share an Internet address with PAT','Catalyst 8200 branch router','c8200','nat-pat'],
+        ['Secure remote switch administration with SSH','Catalyst 9300 access switch','c9300-24t','ccna-ssh-switch-management'],
+        ['Apply a named IPv4 extended ACL','Catalyst 9300 Layer 3 switch','c9300-48p','ccna-ipv4-extended-acl'],
+        ['Inspect ARP with DHCP snooping bindings','Catalyst 9300 access switch','c9300','ccna-dynamic-arp-inspection'],
+      ]},
+      {title:'Network operations and automation',steps:[
+        ['Recover interface monitoring with SNMP','Cisco IOS XE','iosxe','snmp-telemetry'],
+        ['Correlate syslog events with synchronized time','Cisco IOS XE','iosxe','ntp-syslog'],
+        ['Provision a switch with a controller','Cisco Catalyst Center','catalyst-center','catalyst-center-pnp-branch-switch'],
+        ['Review and verify a model-driven change','Cisco IOS XE','iosxe','iosxe-netconf-candidate-change'],
+      ]},
+    ],
+  },
+  {
     id:'wireless',
     title:'Wireless access',
     objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',

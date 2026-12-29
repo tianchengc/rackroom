@@ -53,12 +53,18 @@ main { max-width: 1500px; margin: auto; padding: clamp(22px, 4.5vw, 64px) clamp(
 .learning-head label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; color: var(--muted); font-size: 13px; }
 .learning-head select { max-width: 100%; }
 .learning-objective { margin: 10px 0 12px; color: var(--muted); font-size: 14px; }
+.learning-section { border-top: 1px solid var(--line); }
+.learning-section summary { padding: 11px 0; cursor: pointer; }
+.learning-section summary h3 { display: inline; margin-left: 5px; font-size: 15px; }
+.learning-section .learning-steps { margin: 0 0 12px; }
 .learning-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; }
 .learning-steps li { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: #142331; }
-.learning-steps h3 { font-size: 15px; letter-spacing: -.01em; }
+.learning-topic { font-size: 15px; letter-spacing: -.01em; }
 .learning-steps a { width: fit-content; max-width: 100%; color: var(--sky); font-size: 13px; }
 .learning-steps a:last-child { color: var(--amber); }
 .learning-steps a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.learning-references { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--sky); font-size: 13px; }
+.learning-references:empty { display: none; }
 .filterbar { display: grid; grid-template-columns: minmax(205px, 1.2fr) minmax(130px,.65fr) minmax(115px,.5fr) minmax(115px,.5fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .filterbar label, .control-field label { color: var(--muted); font-size: 12px; display: grid; gap: 5px; }
 input, select { min-width: 0; min-height: 40px; color: var(--ink); border: 1px solid #486076; background: var(--bg); border-radius: 5px; padding: 6px 8px; }
