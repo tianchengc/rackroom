@@ -35,6 +35,8 @@ import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
 import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
 import { merakiMrHardwareModels } from './hardware-meraki-mr.js';
 import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
+import { merakiCampusSwitchModels } from './hardware-meraki-campus-switches.js';
+import { merakiCatalystHardwareModels } from './hardware-meraki-catalyst.js';
 import { merakiMtModels } from './hardware-meraki-mt.js';
 import { merakiMvModels } from './hardware-meraki-mv.js';
 import { mobilePacketCoreModels } from './hardware-mobile-packet-core.js';
@@ -440,6 +442,8 @@ export const hardwareModels = [
   ...analogVoiceGatewayModels,
   ...roomVideoHardwareModels,
   ...merakiSwitchHardwareModels,
+  ...merakiCampusSwitchModels,
+  ...merakiCatalystHardwareModels,
   ...merakiEdgeHardwareModels,
   ...merakiCellularHardwareModels,
   ...merakiMvModels,

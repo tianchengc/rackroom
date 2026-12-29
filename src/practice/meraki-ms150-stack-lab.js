@@ -24,9 +24,9 @@ export const merakiMs150StackLab = lab({
   ],
   nodes:[
     node('dashboard','MERAKI DASHBOARD','Switch stacks inventory and physical adjacency view','dashboard'),
-    node('a','MS150 MEMBER A','Top switch, active in Dashboard, with the separate SFP+ uplink','ms150'),
-    node('b','MS150 MEMBER B','Middle switch with both stack links already in place','ms150'),
-    node('c','MS150 MEMBER C','Bottom switch and access port for the shipping cart','ms150'),
+    node('a','MS150 MEMBER A','Top switch, active in Dashboard, with the separate SFP+ uplink','ms150-24p-4x'),
+    node('b','MS150 MEMBER B','Middle switch with both stack links already in place','ms150-24p-4x'),
+    node('c','MS150 MEMBER C','Bottom switch and access port for the shipping cart','ms150-24p-4x'),
     node('cart','SHIPPING CART','Pilot workstation on member C'),
     node('distribution','DISTRIBUTION','Upstream Ethernet connection to the inventory service'),
     node('reference','REFERENCE AISLE','Independent workstation on a separate access switch','ms130'),

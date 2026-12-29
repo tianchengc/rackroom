@@ -23,6 +23,12 @@ byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 byId.set('support-compute-ucs5100',byId.get('ucs-5108'));
 byId.set('support-compute-ucs-b-series',byId.get('ucs-b-series'));
 const productPractice = {
+  ms150:'meraki-ms150-stack-ring',
+  ms350:'meraki-named-vlan-profile',
+  'meraki-catalyst-9300':'catalyst-cloud-config-source',
+  'meraki-catalyst-9300l':'catalyst-cloud-config-source',
+  'meraki-catalyst-9300x':'catalyst-cloud-config-source',
+  'meraki-ms390':'catalyst-cloud-config-source',
   ncs5500:'ncs5500-ldp-recovery',
   ncs5700:'ncs57d2-independent-400g',
   'ncs-57d2-18dd-sys':'ncs57d2-independent-400g',
@@ -202,6 +208,14 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {ms130:'MS130 · Cloud-managed site access',ms150:'MS150 · Access and physical stacking',ms350:'MS350 · Installed stackable access'},
+  {
+    c9300:'Catalyst 9300 · Base hardware exhibits',
+    'meraki-catalyst-9300':'Catalyst 9300-M · Modular uplinks',
+    'meraki-catalyst-9300l':'Catalyst 9300L-M · Fixed uplinks',
+    'meraki-catalyst-9300x':'Catalyst 9300X-M · Higher-speed access',
+    'meraki-ms390':'MS390 · Installed cloud-managed access',
+  },
   {
     ncs5500:'NCS 5500 · Fixed and modular routers',
     ncs5700:'NCS 5700 · Fixed routers',

@@ -48,7 +48,7 @@ export const catalystCloudConfigSourceLab = lab({
   ],
   nodes:[
     node('dashboard','MERAKI DASHBOARD','Observes both switches and writes cloud-owned switchport configuration','dashboard'),
-    node('cloud','CLOUD-ACCESS','Catalyst 9300 with cloud configuration and read-only Cloud CLI','c9300'),
+    node('cloud','CLOUD-ACCESS','Catalyst 9300 with cloud configuration and read-only Cloud CLI','c9300-48p-m'),
     node('device','DEVICE-ACCESS','Catalyst 9300 with device configuration and an IOS XE console','c9300-48p'),
     node('cloud-client','CLOUD CLOSET CLIENT','Tests the VLAN 43 lease and service reachability'),
     node('device-client','DEVICE CLOSET CLIENT','Tests the VLAN 25 lease and service reachability'),

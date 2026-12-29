@@ -20,8 +20,8 @@ export const merakiVlanProfileLab = lab({
   ],
   nodes:[
     node('dashboard','MERAKI DASHBOARD','Shows profile definitions and individual switch assignment','dashboard'),
-    node('floor2','FLOOR 2 MS350','Replacement switch with a directly configured named access and voice port','ms350'),
-    node('floor1','FLOOR 1 MS350','Reference switch using the unchanged Default profile','ms350'),
+    node('floor2','FLOOR 2 MS350','Replacement switch with a directly configured named access and voice port','ms350-24p'),
+    node('floor1','FLOOR 1 MS350','Reference switch using the unchanged Default profile','ms350-24p'),
     node('phone','FLOOR 2 PHONE','Uses the tagged voice VLAN and bridges the attached workstation','phone8800'),
     node('workstation','FLOOR 2 WORKSTATION','Uses the untagged data VLAN through the phone’s pass-through Ethernet'),
     node('services','STAFF AND VOICE SERVICES','Verifies application registration and client network scope'),

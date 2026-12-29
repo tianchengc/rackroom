@@ -1870,6 +1870,49 @@ const environments = [
     supporting:['Enclosure cooling','Compare the bare ESR6300 board with the factory cooling plate version. Both use the same J1 carrier connector. The thermal implementation depends on the installed board and enclosure.','esr-6300-ncp-k9'],
   },
   {
+    name:'Cloud-managed campus switching',
+    track:['cloud-campus-switching','Cloud-managed campus switching track'],
+    flows:[
+      {
+        name:'Trace the links in an MS150 stack',
+        story:'Follow a client request through a multi-member stack and check the physical ring separately from cloud membership.',
+        nodes:[
+          ['Shipping cart','Branch access port','The shipping client learns its address and forwards toward the uplink through the stack member it is physically attached to.'],
+          ['MS150 member C','Rear stack ports','Trace the dedicated stack cable from member C to the assigned rear port on member A. The other links maintain a path before the ring is repaired.','ms150-24p-4x'],
+          ['MS150 member A','Front SFP+ Ethernet uplink','Follow application traffic over the separate Ethernet uplink. Verify the three-member ring and the actual client request after the patch.','ms150-24p-4x'],
+          ['Meraki Dashboard','Configured members and live stack links','Refresh the inventory and confirm all three physical stack adjacencies alongside each member’s Dashboard status.','dashboard'],
+        ],
+        lab:'meraki-ms150-stack-ring',
+        reference:'https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Switch_Stacks',
+      },
+      {
+        name:'Resolve data and voice names on one switch',
+        story:'Follow a desk phone and workstation to a named access port and see how the assigned switch profile resolves two VLAN numbers.',
+        nodes:[
+          ['Phone and attached workstation','Tagged voice and untagged data','The phone sends voice with its configured tag. The workstation sends untagged traffic through the phone pass-through.','phone8800'],
+          ['Floor 2 MS350','Named switchport and effective VLAN IDs','Read the assigned profile and both effective VLAN numbers. Matching names at two sites can map to different numeric VLANs.','ms350-24p'],
+          ['Meraki Dashboard','Assignment for one switch','Assign the approved Floor 2 profile to the affected switch. Leave shared name definitions, Floor 1, and management untouched.','dashboard'],
+          ['Staff and voice services','New lease and new call','Verify that the workstation renews on its intended VLAN and places an application request. Verify phone registration and a new call, then check the separate reference floor.'],
+        ],
+        lab:'meraki-named-vlan-profile',
+        reference:'https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Configuration_Guides/Routing_and_Firewall/VLAN_Profiles',
+      },
+      {
+        name:'Find the authoritative Catalyst configuration source',
+        story:'Start with two online switches in Dashboard and follow each port change through the interface that owns its configuration.',
+        nodes:[
+          ['Meraki Dashboard','Configuration-source field','Identify Cloud configuration or Device configuration for each connected switch before editing anything. The Dashboard still provides visibility for both sources.','dashboard'],
+          ['Cloud-configured Catalyst 9300','Dashboard-owned port configuration','Use the Dashboard editor for the cloud-owned access port. The Cloud CLI provides read-only operational evidence in this mode.','c9300-48p-m'],
+          ['Device-configured Catalyst 9300','Local IOS XE configuration','Make and save the approved switchport change through the supported local IOS XE console. Check the running and saved settings.','c9300-48p'],
+          ['Two campus clients','Leases, application traffic, and reference path','Renew both clients and check the inventory application from their assigned networks. Confirm that the independent client and both management connections remain healthy.'],
+        ],
+        lab:'catalyst-cloud-config-source',
+        reference:'https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Product_Information/Overviews_and_Datasheets/Cloud_Management_with_IOS_XE_Overview',
+      },
+    ],
+    supporting:['Fixed or modular uplinks','Compare a fixed-uplink 9300L-M with the corresponding modular 9300-M and the 9300X-M models. Check configuration ownership separately from the chassis design.','meraki-catalyst-9300l'],
+  },
+  {
     name:'Wireless site operations',
     track:['wireless-site-operations','Wireless site operations track'],
     flows:[
