@@ -12,7 +12,7 @@ export const useCases = [
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
       'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
       'vedge-transport-fiber','vision-display-output','secure-firewall-state-link','secure-firewall-asa-migration','aci-l3out-bgp-bringup','nexus-9800-linecard-admission',
-      'nexus-3264c-breakout-template','nexus-3548-warp-span','campus-routed-building'],
+      'nexus-3264c-breakout-template','nexus-3548-warp-span','campus-routed-building','catalyst-center-brownfield-discovery'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -38,7 +38,8 @@ export const useCases = [
     id:'wireless-service', title:'Deploy and repair Wi-Fi',
     description:'Configure APs and controllers, validate client VLANs and guest access, and troubleshoot roaming, mesh, or service discovery.',
     areas:['Wireless','Wireless site operations','Installed Aironet operations','Catalyst 9800 wireless operations'],
-    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move','wireless-phone-downstream-qos','meraki-ms355-mgig-ap'],
+    labs:['poe-budget','industrial-urwb-vehicle-handoff','catalyst4500-poe-ap-move','wireless-phone-downstream-qos','meraki-ms355-mgig-ap',
+      'catalyst-center-compliance-drift'],
   },
   {
     id:'secure-access', title:'Control and verify access',
@@ -74,7 +75,8 @@ export const useCases = [
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
       'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber','multicast-snooping-querier','multicast-rpf-recovery','ons15454-osc-recovery',
-      'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery','nexus-3548-warp-span'],
+      'iosxe-bgp-max-prefix','ie9300-ptp-access-port','wireless-phone-downstream-qos','c9550-management-recovery','nexus-3548-warp-span',
+      'catalyst-center-brownfield-discovery','catalyst-center-compliance-drift'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
@@ -111,7 +113,7 @@ export const useCases = [
       'catalyst9600-400g-port-group','ucs-cimc-virtual-media-recovery','industrial-l2nat-overlap','sdwan-config-group-pilot','secure-firewall-asa-migration',
       'catalyst9800-ap-service-pack','meraki-ms425-flexible-stack','meraki-one-arm-warm-spare',
       'hyperfabric-secondary-100g','hyperfabric-access-port-group','nexus-n9100-fan-recovery','nexus-3264c-breakout-template','nexus-3548-warp-mode-pilot',
-      'catalyst-center-swim-pilot','prime-dhcp-pool-exhaustion'],
+      'catalyst-center-swim-pilot','prime-dhcp-pool-exhaustion','prime-infrastructure-pdmt-pilot','catalyst-center-compliance-drift'],
   },
 ];
 

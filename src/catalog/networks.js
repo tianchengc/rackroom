@@ -57,6 +57,47 @@ const environments = [
     supporting:['Where management runs','Compare the Catalyst Center appliance interfaces with its ESXi and AWS deployments.','catalyst-center'],
   },
   {
+    name:'Brownfield campus operations',
+    track:['brownfield-campus','Brownfield campus operations learning path'],
+    flows:[
+      {
+        name:'Recover discovery for an existing switch',
+        story:'Follow the dedicated management jump lead into the campus operations network and verify each stage of discovery.',
+        nodes:[
+          ['Installed Catalyst 9300','Dedicated management Ethernet','Ethernet carrier can stay up on an isolated bench jack. Trace the active port to the authorized management network.','c9300-48p'],
+          ['Catalyst Center discovery','Single-device job, SSH, and SNMPv3','Check management reachability, collection credentials, and whether the job includes the existing inventory row.','catalyst-center-device-discovery'],
+          ['Managed inventory','Fresh collection and device identity','Match the switch’s address and serial. Run a new application request and verify the neighboring switch’s independent management path.'],
+        ],
+        lab:'catalyst-center-brownfield-discovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-1-x/user_guide/b_cisco_catalyst_center_user_guide_3_1_x/b_cisco_catalyst_center_ug_3_1_x_chapter_010.html',
+      },
+      {
+        name:'Migrate one Prime Infrastructure floor',
+        story:'Follow one floor’s map and inventory from Prime to Catalyst Center, then test live collection after reconciling the records.',
+        nodes:[
+          ['Prime Infrastructure appliance','Source floor, map, and wireless inventory','Verify the migration tool version and the source controller’s CLI reachability before reviewing the selected floor.','pi-ucsm5-apl-k9'],
+          ['Prime Data Migration Tool','One-time floor and device transfer','Review the pilot scope and its dependencies, then inspect the completed history.','prime-infrastructure-migration'],
+          ['Catalyst Center inventory','Reconciled site assignment and device collection','Identify the new switch and the existing controller by address, verify the AP location, then resynchronize only the pilot devices.','catalyst-center-device-discovery'],
+          ['East and West clients','Post-transfer service at the affected and reference floors','Verify a new application request from each floor.'],
+        ],
+        lab:'prime-infrastructure-pdmt-pilot',
+        reference:'https://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-9/migration/guide/bk_Cisco_Prime_Infrastructure_to_DNAC_Co-existence_guide/m-migrate-cisco-prime-infrastructure-data-to-cisco-dna-center-using-prime-data-migration-tool-update-08-01.html',
+      },
+      {
+        name:'Resolve an AP trunk compliance violation',
+        story:'Compare the controller’s saved report with a fresh audit and follow the guest VLAN from the AP to the campus switch.',
+        nodes:[
+          ['Catalyst Center','Deployed profile and per-device audit','Read the intended VLANs and compare the profile audit with the separate startup and running check.','catalyst-center-configuration-compliance'],
+          ['Hall switch','Live AP trunk and approved phone port label','Restore the exact AP allow-list. Save the approved phone description along with the corrected trunk.','c9300-48p'],
+          ['Staff, guest, and voice endpoints','Application requests and VLAN scope','Check that the guest gets a lease, staff and voice services pass, and the Facilities VLAN stays excluded.','catalyst-center-client-assurance'],
+        ],
+        lab:'catalyst-center-compliance-drift',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html',
+      },
+    ],
+    supporting:['Prime appliance administration','Identify the application management interface and separate chassis management jack on both installed generations.','support-management-prime-infrastructure'],
+  },
+  {
     name:'CCNA practice',
     track:['ccna','CCNA practice track'],
     flows:[

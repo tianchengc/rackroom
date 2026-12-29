@@ -97,6 +97,9 @@ import { secureAccessPrivateAppLab } from './secure-access-private-app-lab.js';
 import { secureWebProxyLab } from './secure-web-proxy-lab.js';
 import { umbrellaDnsSecurityLab } from './umbrella-dns-security-lab.js';
 import { catalystCenterPnpLab } from './catalyst-center-pnp-lab.js';
+import { catalystCenterBrownfieldDiscoveryLab } from './catalyst-center-brownfield-discovery-lab.js';
+import { catalystCenterComplianceDriftLab } from './catalyst-center-compliance-drift-lab.js';
+import { primeInfrastructurePdmtLab } from './prime-infrastructure-pdmt-lab.js';
 import { campusRoutedBuildingLab } from './campus-routed-building-lab.js';
 import { catalystCenterSwimPilotLab } from './catalyst-center-swim-pilot-lab.js';
 import { primeDhcpPoolExhaustionLab } from './prime-dhcp-pool-exhaustion-lab.js';
@@ -321,6 +324,9 @@ export const scenarios = [
   secureWebProxyLab,
   cmlReplayLab,
   catalystCenterPnpLab,
+  catalystCenterBrownfieldDiscoveryLab,
+  primeInfrastructurePdmtLab,
+  catalystCenterComplianceDriftLab,
   campusRoutedBuildingLab,
   catalystCenterSwimPilotLab,
   primeDhcpPoolExhaustionLab,

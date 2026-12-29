@@ -63,6 +63,10 @@ const aironetSupportExhibits = {
   'aironet-1570-series':'air-ap1572eac',
 };
 const productPractice = {
+  'catalyst-center-device-discovery':'catalyst-center-brownfield-discovery',
+  'catalyst-center-configuration-compliance':'catalyst-center-compliance-drift',
+  'prime-infrastructure-migration':'prime-infrastructure-pdmt-pilot',
+  'support-management-prime-infrastructure':'prime-infrastructure-pdmt-pilot',
   'iosxe-routed-campus-access':'campus-routed-building',
   'c9300x-nm-8y':'campus-routed-building',
   'catalyst-center-swim':'catalyst-center-swim-pilot',

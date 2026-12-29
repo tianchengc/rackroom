@@ -144,6 +144,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'brownfield-campus',
+    title:'Brownfield campus operations',
+    objective:'Restore management on a live switch, migrate one Prime Infrastructure floor, and verify approved intent against the running network.',
+    steps:[
+      ['Restore out-of-band discovery and collection on a live switch','Catalyst Center discovery and device inventory','catalyst-center-device-discovery','catalyst-center-brownfield-discovery'],
+      ['Migrate a floor with its map and managed device records','Cisco Prime Infrastructure migration','prime-infrastructure-migration','prime-infrastructure-pdmt-pilot'],
+      ['Correct an AP trunk and verify the resulting configuration compliance','Catalyst Center configuration compliance','catalyst-center-configuration-compliance','catalyst-center-compliance-drift'],
+    ],
+  },
+  {
     id:'wireless',
     title:'Wireless access',
     objective:'Connect, provision, and verify a wireless deployment from the room jack to the controller.',
