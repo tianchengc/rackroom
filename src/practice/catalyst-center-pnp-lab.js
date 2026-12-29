@@ -50,7 +50,7 @@ export const catalystCenterPnpLab = lab({
     node('switch','FACTORY-NEW C9300','BR07-ASW2 · expected serial LABBR070002','c9300'),
     node('staging','STAGING SWITCH','Isolated onboarding uplink and approved DHCP path','c9300'),
     node('dhcp','STAGING DHCP','Option 43 profile for secure PnP discovery'),
-    node('controller','CATALYST CENTER','PnP enterprise interface, inventory, and site templates','catalyst-center'),
+    node('controller','CATALYST CENTER','PnP enterprise interface, inventory, and site templates','dn4-hw-apl'),
     node('desk','PILOT DESK','VLAN 20 client application probe on the new switch'),
     node('service','BRANCH SERVICE','Approved application used to validate the supplied configuration'),
   ],

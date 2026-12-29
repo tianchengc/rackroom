@@ -1,6 +1,7 @@
 import { asr9000CompactModels } from './hardware-asr9000-compact.js';
 import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
+import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
 import { cbrHardwareModels } from './hardware-cbr.js';
 import { cbrCardModels } from './hardware-cbr-cards.js';
@@ -357,6 +358,7 @@ export const hardwareModels = [
   ...secureWebHardwareModels,
   ...iseHardwareModels,
   ...networkAnalyticsHardwareModels,
+  ...catalystCenterHardwareModels,
   ...wifi6HardwareModels,
   ...wifi7Models,
   ...nexusHardwareModels,

@@ -145,6 +145,61 @@ const environments = [
     supporting:['Cisco Secure Client modules','The VPN, Zero Trust Access, and Umbrella Roaming Security modules send different traffic to their configured network or service. Inspect which module is handling the tested request.','secure-client'],
   },
   {
+    name:'Network automation and change control',
+    track:['network-automation','Network automation and change control learning path'],
+    flows:[
+      {
+        name:'CML rehearsal export and replay',
+        story:'Follow a verified virtual switch change from its running configuration into an export and through a fresh isolated import.',
+        nodes:[
+          ['Original lab switch','Running and startup configuration','First prove the working VLAN and save the approved revision to startup. Verify the source before extraction.','iosxe'],
+          ['CML Workbench','Stored node configuration','Extract the supported node’s configuration. Confirm the stored bootstrap contains the intended revision.','cml'],
+          ['Downloaded topology','YAML and stored bootstrap','Download after extracting the wanted configuration. The topology file carries the virtual nodes and their stored configurations.','cml'],
+          ['Fresh test lab','Isolated import','Start a new instance using only internal links. Confirm what it boots with and verify the client-to-server path.','cml'],
+        ],
+        lab:'cml-reproducible-lab-export',
+        reference:'https://developer.cisco.com/docs/modeling-labs/extracting-configurations/',
+      },
+      {
+        name:'Catalyst Center Plug and Play',
+        story:'Follow a factory-new switch through the staging network to Catalyst Center, then verify its claim and pilot access port.',
+        nodes:[
+          ['New Catalyst switch','Provisioning uplink','A supported switch with no startup configuration runs its embedded PnP agent when it can reach the onboarding network.','c9300'],
+          ['Staging DHCP and DNS','Option 43 discovery','Provide an approved controller address or name and resolve the intended identity. The HTTPS name must match the server certificate.'],
+          ['Catalyst Center appliance','PnP enterprise address','Accepts the device connection. The operator compares the unclaimed serial, reviews site and template variables, then submits the claim.','dn4-hw-apl'],
+          ['Provisioned switch','Inventory and user traffic','After the job, compare the inventory entry with the physical device and test a client on the intended access VLAN.','c9300'],
+        ],
+        lab:'catalyst-center-pnp-branch-switch',
+        reference:'https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/catalyst-center/225887-understand-switch-onboarding-through.html',
+      },
+      {
+        name:'IOS XE NETCONF candidate change',
+        story:'Follow one automated access-port change from capability discovery through a confirmed trial and a client test.',
+        nodes:[
+          ['Automation client','NETCONF session','Reads the server’s capabilities and inspects the shared candidate before changing it. Coordinate the lock handoff with the prior session.','iosxe'],
+          ['IOS XE candidate datastore','Staged edit and validation','Locks the target configuration and stages the approved edit. Compare the candidate with active running configuration.','iosxe'],
+          ['Catalyst switch','Confirmed commit to running','Temporarily applies the change with rollback pending. Test the application before confirming and releasing the locks.','c9300'],
+          ['Workstation and service','Independent data-path test','Renew the address and request the approved service. A valid model payload by itself does not prove the service is reachable.'],
+        ],
+        lab:'iosxe-netconf-candidate-change',
+        reference:'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html',
+      },
+      {
+        name:'NSO service change and drift',
+        story:'Follow one service request from its intended parameters to reviewed commands and the resulting traffic on two managed trunks.',
+        nodes:[
+          ['Operator','Service model input','Specify the approved service change at the model level and identify any live device changes outside its scope.'],
+          ['Crosswork NSO','Service model and configuration database','Compare the live device with its CDB copy before accepting drift. Review both the cached and live service checks.','crosswork-nso'],
+          ['Managed switches','Native device changes','Review the output from the device adapter before committing. Verify the expected VLAN lists on both actual trunks.','c9300'],
+          ['Monitoring and facilities clients','Independent service tests','Confirm the monitoring VLANs work on both switches and the separate facilities handoff stays reachable.'],
+        ],
+        lab:'nso-service-drift-change',
+        reference:'https://nso-docs.cisco.com/guides/operation-and-usage/operations/lifecycle-operations',
+      },
+    ],
+    supporting:['Appliance hardware access','Catalyst Center appliances have a separate CIMC connection for chassis service and remote console. Inspect it independently of the Enterprise connection used to manage network devices.','dn4-hw-apl'],
+  },
+  {
     name:'Wireless',
     story:'Follow a laptop on a centrally switched WLAN. The AP tunnels client traffic to a controller in this example.',
     nodes:[

@@ -26,6 +26,8 @@ The identity guides cover nine Cisco Secure Network Server appliances across the
 
 The Secure Web Appliance guide covers 12 x95, x96, and x98 appliances. Compare dedicated M1 administration, P1 and P2 proxy data, and passive monitoring interfaces. The cloud and web security map also traces Secure Client DNS forwarding, Duo trust at sign-in, and the two sides of a Secure Access Resource Connector. [Cisco x95 lifecycle notice](https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x95-hardware-app-eol.html) · [Cisco x96 lifecycle notice](https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x96-hardware-app-eol.html)
 
+The Catalyst Center guide covers nine DN2, DN3, and DN4 physical appliances. Compare device-facing Enterprise ports, Intracluster links, optional application management, dedicated CIMC, and model-specific storage. The automation map connects those roles to Plug and Play and traces how CML, IOS XE NETCONF, and NSO handle configuration changes at different stages.
+
 The wireless guide covers 32 access-point models, including 13 CW917x base variants in Cisco's wireless ordering guide and 19 Catalyst Wi-Fi 6 and 6E models. Rotate the enclosure to inspect the cover, mounting side, uplinks, and antenna connectors. Model geometry illustrates the documented connections and form factors.
 
 The Nexus 9300 guide covers 15 documented FX3, FX3H, FX3S, GX, and GX2 variants. The UCS C220 and C240 guides cover nine M7 and M8 base rack-server configurations. Open **Compare hardware models** within a series to inspect two chassis and their documented connections side by side.

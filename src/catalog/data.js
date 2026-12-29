@@ -262,7 +262,15 @@ export const domains = [
       ['Network integration','Device adapters and telemetry','Read operational data and push approved changes using the protocol or adapter supported by each target.'],
     ],['Network operator','Crosswork platform','Provider network','Service outcome'],cisco+'/c/en/us/products/collateral/cloud-systems-management/crosswork-network-automation/solution-overview-c22-739633.html',[
       ['crosswork-automation','Crosswork Network Automation','Coordinate provider network visibility and automation. Relate the control, configuration, and telemetry paths before changing a service.'],
-      ['crosswork-nso','Crosswork Network Services Orchestrator','Translate service models into coordinated device configuration. Compare intended service parameters to the actual state on multiple devices.'],
+      {id:'crosswork-nso',name:'Crosswork Network Services Orchestrator',variant:'service',
+        purpose:'Translate service model inputs into coordinated device configuration. Review the intended service, the configuration database (CDB), and the live devices before deploying a change.',
+        source:'https://nso-docs.cisco.com/guides/operation-and-usage/operations/lifecycle-operations',
+        path:['Operator or API client','NSO service model and CDB','Network Element Drivers','Managed devices and service probes'],interfaces:[
+          ['Service input','Model-based service parameters','Describe the intended service once. Inspect the device-level change it produces before committing it.'],
+          ['Device configuration database','Compare, check-sync, and sync-from','Compare the cached device configuration with the device before accepting out-of-band changes into CDB.'],
+          ['Device sessions','Network Element Drivers','Translate configuration operations to the supported interface of each managed device. A native dry run shows which commands are planned.'],
+          ['Service verification','Live service check and workload probes','Check service-managed configuration on the actual devices and confirm that the service and adjacent traffic work.'],
+        ]},
       ['crosswork-workflow','Crosswork Workflow Manager','Coordinate multi-step operations such as provisioning and validation. Plan for error handling when one system in the workflow fails.'],
       ['crosswork-cloud','Crosswork Cloud','Use cloud-delivered visibility for supported provider network data. Establish the monitoring scope before interpreting a routing or service anomaly.'],
       ['crosswork-assurance','Crosswork Assurance','Measure service performance and narrow down degradation with service and network telemetry.','service',[
@@ -576,10 +584,36 @@ export const domains = [
       service('Device telemetry','Management network','Managed infrastructure provides status, statistics, and event data on a separate operational path.'),
     ],['Network engineer','Management platform','Campus device'],'/software/index.html',[
       ['cloud-control','Cisco Cloud Control','Relate operations data across supported Cisco management tools. Confirm the native controller and the central platform agree before applying a change.'],
-      ['catalyst-center','Catalyst Center','Plan, provision, and monitor supported campus devices. Use assurance data to narrow down where a client experience failed.'],
-      ['iosxe','IOS XE','Recognize the operating system used across many Catalyst platforms. Use CLI or supported APIs to inspect and configure device state.'],
+      {id:'catalyst-center',name:'Cisco Catalyst Center',variant:'service',
+        purpose:'Plan, provision, and monitor supported campus devices. Trace the separate provisioning, inventory, and operations paths when diagnosing onboarding or device reachability.',
+        source:'https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/catalyst-center/225887-understand-switch-onboarding-through.html',
+        path:['Factory-new Catalyst switch','Staging DHCP and secure discovery','Catalyst Center enterprise interface','Claim, site, and managed device inventory'],interfaces:[
+          ['Enterprise interface','Management network for devices and tools','Confirm which controller address the managed switch can reach. Use the documented enterprise interface when planning the PnP discovery path.'],
+          ['Cluster interface','Separate control path for supported cluster designs','Use the appliance installation guide to plan the intracluster connections for the hardware and release.'],
+          ['Operator and hardware access','Catalyst Center UI or appliance CIMC','Manage sites, templates, jobs, and inventory from Catalyst Center. The dedicated CIMC interface on supported appliances handles chassis management.'],
+        ]},
+    ]),
+    family('network-programmability','Network operating systems & simulation','Programmatic configuration and rehearsal','service',[
+      service('Control interface','CLI or model-driven API','Inspect configuration and operational data through a supported interface on the selected platform.'),
+      service('Validation','Isolated rehearsal or device probes','Verify behavior on the target release and capture evidence from the resulting forwarding path.'),
+    ],['Operator or automation client','Network operating system','Configuration and forwarding state'],'/software/index.html',[
+      {id:'iosxe',name:'Cisco IOS XE',variant:'service',
+        purpose:'Run routing and switching on supported Cisco devices. IOS XE exposes CLI and model-driven configuration and operational state alongside the forwarding plane.',
+        source:'https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1718/b-1718-programmability-cg/netconf_protocol.html',
+        path:['Authorized client','IOS XE management interface','Configuration datastore','Switch or router forwarding'],interfaces:[
+          ['NETCONF session','RPCs and advertised capabilities','Read the server’s supported capabilities before using a candidate datastore, locks, or a confirmed commit.'],
+          ['Candidate and running','Proposed and active configuration','A supported candidate workflow allows a staged edit. Review the pending changes and verify the real forwarding outcome after applying them.'],
+          ['Device operation','Operational state and application probes','Read device state separately from the configuration and test that the intended traffic uses the changed path.'],
+        ]},
       ['iosxr','IOS XR','Recognize the network operating system used by many Cisco service-provider platforms. Learn how its commit model differs from IOS XE.'],
-      ['cml','Cisco Modeling Labs','Use virtual network topologies to practice supported routing, switching, and automation tasks.'],
+      {id:'cml',name:'Cisco Modeling Labs',variant:'service',
+        purpose:'Use virtual network devices and links to rehearse operations and share reproducible test cases. Verify exported topology and node configuration by importing a fresh copy.',
+        source:'https://developer.cisco.com/docs/modeling-labs/extracting-configurations/',
+        path:['CML Workbench','Virtual nodes and interfaces','Saved lab topology and bootstraps','Fresh isolated rehearsal'],interfaces:[
+          ['Workbench and virtual topology','Simulated nodes and links','Instantiate supported virtual images and connect the test endpoints. Check whether each link stays within the lab.'],
+          ['Node configuration','Running, startup, and stored bootstrap','Save intended device changes and extract the node configuration for reproducible imports. Examine the exported content before handing it off.'],
+          ['External connectivity','Internal links or configured external connectors','A System Bridge can reach outside the virtual environment. Select the intended boundaries before starting a rehearsal.'],
+        ]},
     ]),
     family('observability','Digital experience & telemetry','Network, application, and event visibility','service',[
       service('Signal source','Probes, agents, or logs','Collect information from managed devices, instrumentation, or tests run from selected vantage points.'),

@@ -164,7 +164,7 @@ export const learningPaths = [
     objective:'Reproduce a lab from an export, onboard a new switch, and verify device and service changes with live evidence.',
     steps:[
       ['Export and retest a reproducible virtual topology','Cisco Modeling Labs','cml','cml-reproducible-lab-export'],
-      ['Claim a factory-new Catalyst switch','Cisco Catalyst Center','catalyst-center','catalyst-center-pnp-branch-switch'],
+      ['Claim a factory-new Catalyst switch','Cisco Catalyst Center DN4 appliance','dn4-hw-apl','catalyst-center-pnp-branch-switch'],
       ['Stage and confirm a device-level configuration change','Cisco IOS XE','iosxe','iosxe-netconf-candidate-change'],
       ['Reconcile drift and deploy a multi-device service change','Cisco Crosswork NSO','crosswork-nso','nso-service-drift-change'],
     ],
