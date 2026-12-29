@@ -18,6 +18,8 @@ import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
 import { merakiCellularHardwareModels } from './hardware-meraki-mg.js';
 import { merakiSwitchHardwareModels } from './hardware-meraki-ms.js';
+import { merakiMtModels } from './hardware-meraki-mt.js';
+import { merakiMvModels } from './hardware-meraki-mv.js';
 import { mobilePacketCoreModels } from './hardware-mobile-packet-core.js';
 import { mobileTransportModels } from './hardware-mobile-transport.js';
 import { modularHardwareModels } from './hardware-modular.js';
@@ -366,4 +368,6 @@ export const hardwareModels = [
   ...merakiSwitchHardwareModels,
   ...merakiEdgeHardwareModels,
   ...merakiCellularHardwareModels,
+  ...merakiMvModels,
+  ...merakiMtModels,
 ];

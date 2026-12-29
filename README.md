@@ -42,6 +42,8 @@ The collaboration guides cover five Cisco Desk Phone 9800 base models and four N
 
 The Meraki guides cover 12 MS130 and MS130R switches, 12 MX appliance variants, and four MG41 and MG51 gateways. Compare PoE budgets, optical and copper WAN ports, SIM slots, antenna connectors, and rugged switch power inputs. In the Meraki branch map, switch between Auto VPN, local guest Internet, and Dashboard management to see which devices each path uses.
 
+The physical monitoring guides cover 18 Meraki MV cameras and eight MT sensors. Compare camera mounts, lens arrangements, PoE, onboard recording, sensor probe connections, and Bluetooth Low Energy gateway placement. The network map links direct and proxy video, archive recovery, sensor alerts, and MQTT telemetry to their practice tickets.
+
 The [practice library](outputs/labs.html) lists the available engineering and architecture use cases by network area, difficulty, and ticket type. Each scenario includes a ticket, an interactive topology, configurable devices, diagnostic output, and acceptance criteria. In the core uplink ticket, unplug a fiber lead, reconnect it to another line card, and capture what happens during two maintenance events. The switch replacement and controller migration tickets practice staging and rollback. The original VLAN 20 lab has a rack close-up and command interpreter.
 
 Try the branch edge refresh to select a chassis that fits the rack, then move the pilot fiber and rehearse a power feed failure. In the wireless high-availability ticket, connect the controller redundancy lead, confirm the standby is hot, and verify the pilot client stays connected during a simulated restart.

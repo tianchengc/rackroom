@@ -30,7 +30,7 @@ const streamingPath = lab({
     node('guard','ON-SITE VIEWER','Authorized browser on the operations network'),
     node('resolver','SITE DNS','Resolves the camera’s generated hostname'),
     node('edge','SITE POLICY','Routes between operations, cameras, and guest networks','mx'),
-    node('cam','RECEIVING DOCK CAMERA','Online Meraki MV on the camera VLAN','mv'),
+    node('cam','RECEIVING DOCK CAMERA','Online Meraki MV on the camera VLAN','mv13-hw'),
     node('cloud','MERAKI CLOUD','Dashboard authorization and cloud video proxy','dashboard'),
     node('remote','REMOTE VIEWER','Authorized operator with Internet access only'),
     node('guest','GUEST TEST CLIENT','Verification host on the guest network'),
@@ -112,10 +112,10 @@ const outageRecording = lab({
     'After recovery compare 13:05 and 13:35 from the outage that runs 13:00–13:45. The test harness can identify on-camera video and archive backlog separately.',
   ],
   nodes:[
-    node('cam','STAGING MV63','Edge storage and licensed Cloud Archive','mv'),
-    node('poe','CAMERA POE PATCH','WAN-rack and independent UPS-backed camera ports','ms130'),
+    node('cam','STAGING MV63','Edge storage and licensed Cloud Archive','mv63-hw'),
+    node('poe','CAMERA POE PATCH','WAN-rack and independent UPS-backed camera ports','ms130-24p'),
     node('wan','WAN RACK','Synthetic 45-minute common-feed outage','mx'),
-    node('cloud','MERAKI CLOUD','Dashboard status and cloud video archive','dashboard'),
+    node('cloud','MERAKI CLOUD','Dashboard status and cloud video archive','mv-cloud-archive'),
     node('review','RECORDING REVIEW','Authorized playback and archive source verifier'),
   ],
   links:[
@@ -183,7 +183,7 @@ const telemetry = lab({
     'Run a fresh synthetic sample and verify a disallowed subscription while the broker is reachable.',
   ],
   nodes:[
-    node('cam','STAGING MV','Camera generating synthetic MV Sense counts','mv'),
+    node('cam','STAGING MV','Camera generating synthetic MV Sense counts','mv33-hw'),
     node('edge','CAMERA EGRESS','Routed policy toward the private broker','mx'),
     node('broker','MQTT BROKER','Receives published camera telemetry'),
     node('app','OCCUPANCY DISPLAY','Independent application subscription'),

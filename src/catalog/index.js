@@ -85,6 +85,10 @@ const productPractice = {
   mx95:'meraki-wan2-turnup',
   mx250:'meraki-auto-vpn-subnets',
   dashboard:'meraki-cloud-management-path',
+  mv:'meraki-mv-direct-stream',
+  mt:'meraki-mt12-leak-alert',
+  'mv-cloud-archive':'meraki-mv-archive-outage',
+  'mv-sense':'meraki-mv-sense-counts',
   phone9800:'desk-phone-pass-through',
   'room-bar':'room-navigator-turnup',
   'room-navigator':'room-navigator-turnup',
@@ -392,6 +396,8 @@ export function mountCatalog(root) {
     ui.leftView.hidden = !ports.some(port=>port.side==='left');
     ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'
       : deskPhone ? 'Display and connections · Drag to rotate'
+      : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
+      : current.layout==='sensor' && current.panel?.faceplate ? 'Sensor and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
       : current.panel?.faceplate?.mounting ? 'Cabinet hardware · Drag to rotate'
       : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'

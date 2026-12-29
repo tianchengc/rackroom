@@ -130,6 +130,73 @@ const environments = [
     lab:'meraki-branch-sizing',
   },
   {
+    name:'Camera and sensor operations',
+    track:['physical-monitoring','Camera and sensor operations learning path'],
+    flows:[
+      {
+        name:'Direct LAN video',
+        story:'Follow the media path for an authorized on-site browser. The camera and Dashboard keep their own management connection.',
+        nodes:[
+          ['Operations browser','Direct-stream hostname','Resolves the generated camera hostname to a private address after authenticating in Dashboard.'],
+          ['Site security gateway','Inter-VLAN HTTPS policy','Allows the approved browser to reach the camera on TCP 443. The guest segment has no camera path.','mx'],
+          ['Meraki MV camera','Powered Ethernet','Sends the video to the authorized browser over the LAN. Check the stream indicator to confirm the path.','mv13-hw'],
+        ],
+        lab:'meraki-mv-direct-stream',
+        reference:'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Operate_and_Maintain/Viewing_Video/Video_Streaming',
+      },
+      {
+        name:'Remote proxy video',
+        story:'Follow an authorized browser that has no route to the private camera network.',
+        nodes:[
+          ['Remote browser','Authorized Dashboard session','Requests the camera through its cloud access role. The browser has no direct route to the camera address.'],
+          ['Meraki cloud','Cloud proxy stream','Relays the video between the camera and the remote browser. The site WAN carries that media.','dashboard'],
+          ['Meraki MV camera','Existing outbound cloud path','Serves the video over its approved cloud connection. Verify outbound reachability and camera permission independently.','mv13-hw'],
+        ],
+        lab:'meraki-mv-direct-stream',
+        reference:'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Operate_and_Maintain/Viewing_Video/Video_Streaming',
+      },
+      {
+        name:'Edge recording and cloud backfill',
+        story:'Compare two recording sources after a 45-minute WAN outage while the camera keeps its independent power.',
+        nodes:[
+          ['Camera access switch','Independent PoE+','Supplies camera power even when the WAN rack is down. A common feed could cut both services.','ms130'],
+          ['Meraki MV63','On-camera storage','Continues continuous recording during WAN isolation when it remains powered. Early and late samples can both remain on the camera.','mv63-hw'],
+          ['Restored WAN','Archive upload resumes','Carries the buffered archive video after reconnection. For the cloud backup, the camera caches only the final 30 minutes of the outage.','mx'],
+          ['Cloud Archive','Separately licensed recording copy','Contains the backfilled late sample. Compare it with the earlier sample kept on the camera.','mv-cloud-archive'],
+        ],
+        lab:'meraki-mv-archive-outage',
+        reference:'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Design_and_Configure/Initial_Configuration/MV_Cloud_Archive',
+      },
+      {
+        name:'Leak detection and notification',
+        story:'Follow a wet reading from its wired cable through a BLE gateway to an after-hours facilities alert.',
+        nodes:[
+          ['Detection cable','Wired accessory','Detects water contact. One compatible detection cable or spot cradle is connected to the MT12.'],
+          ['Meraki MT12','Battery power and BLE','Reads the cable and reports wet or dry by Bluetooth Low Energy.','mt12-hw'],
+          ['Meraki MR gateway','BLE to cloud network','Receives the reading and sends it to Dashboard. It continues providing the existing Wi-Fi service.','meraki-mr'],
+          ['Meraki Dashboard','Sensor events and scheduled alert','Records the wet reading. The configured alert profile separately determines who receives a notification and when.','dashboard'],
+        ],
+        lab:'meraki-mt12-leak-alert',
+        reference:'https://documentation.meraki.com/IoT/MT_-_Sensors/Design_and_Configure/Sensor_Alert_Profiles',
+      },
+      {
+        name:'MQTT count telemetry',
+        story:'Follow aggregate camera counts from the device to a subscribed application through a private MQTT broker.',
+        nodes:[
+          ['Meraki MV33','Analytics source','Counts objects in the test view. It can have working analytics before any data has reached a broker.','mv33-hw'],
+          ['MV Sense publisher','Outbound TLS session','Publishes supported camera topics to the configured broker. Verify the certificate and hostname and scope the connection.','mv-sense'],
+          ['Private broker','Topic authorization','Accepts the camera feed and grants the application only the approved aggregate count topic.'],
+          ['Occupancy display','Authorized subscription','Receives a fresh count message. Confirm the same app identity is denied raw detections and other camera topics.'],
+        ],
+        lab:'meraki-mv-sense-counts',
+        reference:'https://developer.cisco.com/meraki/mv-sense/mqtt/',
+      },
+    ],
+    supporting:['Separate management path','Meraki Dashboard reports camera and gateway health and applies user and alert policy. Verify the media, sensor, or MQTT path used by the workflow itself.','dashboard'],
+    reference:'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras',
+    lab:'meraki-mv-direct-stream',
+  },
+  {
     name:'Data center',
     story:'Follow traffic between workloads on different leaves of a VXLAN fabric.',
     nodes:[

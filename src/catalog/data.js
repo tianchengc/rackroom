@@ -374,12 +374,32 @@ export const domains = [
       ['isa3000','Cisco ISA3000','Place a rugged firewall between industrial zones. Validate accepted operational flows with the plant team before enforcing policy.','rugged',rackProfiles.firewall],
       ['iot-fnd','Cisco IoT Field Network Director','Manage supported field network devices and inspect their connectivity and operational state.'],
     ]),
-    family('physical','Meraki smart cameras & sensors','Physical security and environment telemetry','camera',[
-      service('Uplink','Network connection','Supported cameras connect by Ethernet or Wi-Fi based on model and deployment. Sensors usually need a compatible gateway.'),
-      service('Cloud management','Meraki Dashboard','View device health, events, and configuration through the management plane.'),
-    ],['Camera or sensor','Meraki network or gateway','Meraki Dashboard','Operator'],meraki+'/',[
-      ['mv','Meraki MV','Deploy network cameras, then check power, network reachability, and event visibility.'],
-      ['mt','Meraki MT','Monitor physical conditions such as temperature, leaks, or door state through compatible gateways.','sensor'],
+  ]),
+  domain('physical-monitoring','Physical monitoring','Connect cameras and sensors, then trace video, alerts, and telemetry to the right destination.',[
+    family('meraki-cameras','Meraki MV smart cameras','Edge recording, authenticated viewing, and camera analytics','camera',[
+      service('Network and power','Ethernet and PoE or model-specific adapter','The mounting point needs the supported network and power arrangement for the installed camera.'),
+      service('Video delivery','Direct HTTPS or cloud proxy','Check the browser path independently of the camera’s connection to Meraki Dashboard.'),
+      service('Storage','On-camera storage or Cloud Archive','Review which sources store the selected video and what is retained during WAN loss.'),
+    ],['Scene','Meraki camera','LAN or cloud proxy','Authorized viewer'],'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras',[
+      ['mv','Meraki MV','Deploy network cameras and verify power, network attachment, and the selected live or recorded video path.'],
+      {id:'mv-cloud-archive',name:'MV Cloud Archive',variant:'service',
+        source:'https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Design_and_Configure/Initial_Configuration/MV_Cloud_Archive',
+        purpose:'Store a separately licensed copy of continuous video off-site. The WAN-outage backfill window and the camera’s own storage have different retention behavior.',
+        path:['Licensed camera','WAN upload','Cloud Archive','Authorized retrieval'],
+        interfaces:[service('Archive upload','Camera to cloud storage','Confirm uplink and license for the specific camera.'),
+          service('WAN outage cache','Final 30 minutes pending upload','Compare the recovered archive with available footage on a camera that remained powered.')]},
+      {id:'mv-sense',name:'MV Sense',variant:'service',source:'https://developer.cisco.com/meraki/mv-sense/mqtt/',
+        purpose:'Deliver camera analytics to an application. Verify the camera’s broker connection and the topic the application is authorized to read.',
+        path:['Camera analytics','MQTT publisher','Private broker','Approved subscriber'],
+        interfaces:[service('Telemetry publishing','MQTT transport','The camera publishes supported analytics topics through its configured broker connection.'),
+          service('Application subscription','Scoped broker topic','Authorize the precise telemetry the application needs. Aggregate counts and raw detections use different topics.')]},
+    ]),
+    family('meraki-sensors','Meraki MT environmental sensors','Probe inputs, BLE gateway reachability, and alert delivery','sensor',[
+      service('Measurement','Integrated sensor or wired accessory','Identify what the model measures and which probe, contact, or power input is required.'),
+      service('Wireless reporting','Bluetooth Low Energy','A compatible Meraki AP or camera in the assigned network forwards sensor readings.'),
+      service('Cloud notification','Dashboard alert profile','Verify the condition, schedule, and recipient separately from the sensor’s latest reading.'),
+    ],['Physical condition','Meraki sensor','Compatible BLE gateway','Meraki Dashboard','Alert recipient'],'https://documentation.meraki.com/IoT/MT_-_Sensors',[
+      ['mt','Meraki MT','Monitor temperature, water, door state, air quality, or electrical use according to the installed model. Trace Bluetooth reporting through a compatible gateway.'],
     ]),
   ]),
   domain('security','Security','Control access and protect traffic across trust boundaries.', [
