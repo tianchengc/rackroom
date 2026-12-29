@@ -7,6 +7,8 @@ import { c1000Models } from './hardware-c1000.js';
 import { catalystCellularModels } from './hardware-catalyst-cellular.js';
 import { catalystCenterHardwareModels } from './hardware-catalyst-center.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
+import { catalyst9400ExpansionModels } from './hardware-catalyst9400.js';
+import { catalyst9600ExpansionModels } from './hardware-catalyst9600.js';
 import { installedCatalyst4500Models } from './hardware-catalyst-4500.js';
 import { installedCatalystCoreModels } from './hardware-catalyst-6500-6800.js';
 import { installedCatalystClassicStackModels } from './hardware-catalyst-3750.js';
@@ -387,6 +389,8 @@ export const hardwareModels = [
   ...modelsFor('c9300',catalog9300,installation9300),
   ...modelsFor('c9500',catalog9500,installation9500),
   ...modularHardwareModels,
+  ...catalyst9400ExpansionModels,
+  ...catalyst9600ExpansionModels,
   ...catalystEdgeModels,
   ...installedCatalyst4500Models,
   ...installedCatalystCoreModels,

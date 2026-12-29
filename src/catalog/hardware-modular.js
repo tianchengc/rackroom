@@ -5,14 +5,14 @@ const campusAccess = {
   parentId:'c9400',
   powerPosition:'top',
   lineCards:'Connect desks, phones and APs to a compatible copper PoE card such as the C9400-LC-48P. Use a card such as the C9400-LC-24XS for SFP or SFP+ links.',
-  supervisors:'Use matching supervisor engines for active and standby operation. The supervisor hosts management and console connections and can provide data uplinks, subject to its model and redundancy mode.',
+  supervisors:'Use matching supervisor engines for active and standby operation. Inspect management and console connections separately from the data uplinks. Check which uplink groups remain available with two supervisors.',
   power:'Choose supported AC- or DC-input modules. Size the feeds for the chassis, installed cards and PoE load after a feed fails.',
 };
 
 const campusCore = {
   parentId:'c9600',
   powerPosition:'bottom',
-  lineCards:'Connect distribution switches or core peers to the installed line cards. With Supervisor 2, the C9600X-LC-32CD adds 30 ports for 40/100G and two additional ports capable of 400G.',
+  lineCards:'Connect distribution switches or core peers to the installed line cards. With Supervisor 2, the C9600X-LC-32CD offers 32 ports at 40/100G by default. Enabling 400G on port 27 or 31 disables three other ports in its group.',
   supervisors:'Install compatible matching supervisors for active and standby operation. Reserve console and out-of-band management ports for operating the switch and terminate production links on line cards.',
   power:'Choose supported AC- or DC-input modules. Check the actual input voltage and reserve enough remaining supply capacity for a feed or module failure.',
 };

@@ -274,6 +274,8 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {c9400:'Catalyst 9400 · Access chassis','c9400-modules':'Catalyst 9400 · Supervisors and line cards',
+    c9500:'Catalyst 9500 · Fixed campus aggregation',c9600:'Catalyst 9600 · Core chassis','c9600-modules':'Catalyst 9600 · Supervisors and line cards'},
   {
     c3750:'Catalyst 3750 · Classic access stacks',
     c3750x:'Catalyst 3750-X · StackWise Plus and StackPower',

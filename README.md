@@ -14,6 +14,8 @@ The series directory has 364 A–Z links and 635 product listings across the 17 
 
 Use the hardware model selector in the Catalyst 1000, 9200, 9200CX, 9300, 9400, 9500, and 9600 guides to compare 118 hardware models. Fixed switches show port counts and media. Modular chassis show line-card and supervisor slots, power supply bays, and the fan tray. The Catalyst 1000 guide covers 29 base hardware PIDs listed in Cisco’s end-of-sale notice. The 9300 guide covers the 40 models in the four switch-model tables of its hardware installation guide.
 
+The modular campus guides show [Catalyst 9400 supervisors and line cards](outputs/device-guide.html#c9400-modules) and [Catalyst 9600 supervisors and line cards](outputs/device-guide.html#c9600-modules). Compare supervisor uplink groups, copper speed and power options, optical connector banks, and the port groups that share 400 GbE capacity.
+
 The Catalyst 8200 and 8300 guides cover six base branch router models. The Catalyst 9800 guide covers eight physical controllers. Inspect the front and rear connections to distinguish native data ports, local console, expansion bays, power, and controller redundancy and management ports.
 
 The Cisco enterprise Secure Router guide covers 27 Cisco 8100 through 8600 IOS XE models and two Meraki OS variants. Inspect DSL and embedded 5G branches, modular expansion bays, the UCS XE9305 router node, and hub optical port groups. The Catalyst Cellular Gateway guide covers the CG418-E LTE and CG522-E 5G models. The secure branch WAN map links the cellular backup, SD-WAN onboarding, and inspected Internet paths to their practice tickets. Guides with similar series names link to nearby Catalyst, Secure Router, and provider IOS XR families.
