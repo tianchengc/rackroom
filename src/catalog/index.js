@@ -53,6 +53,12 @@ const productPractice = {
   'ucs-fi':'ucs-x9508-fabric-b',
   ie3300:'industrial-mrp-ring',
   ie3400:'industrial-mrp-ring',
+  ir1000:'ir1101-serial-telemetry',
+  ir1101:'ir1101-serial-telemetry',
+  ir1800:'ir1800-fleet-ignition',
+  ir8100:'ir8340-combo-wan-backup',
+  ir8300:'ir8340-combo-wan-backup',
+  sea:'sea-vendor-maintenance-window',
   ncs540:'provider-evc-handoff',
   ncs1000:'optical-wavelength-handoff',
   ncs1010:'optical-wavelength-handoff',
@@ -362,10 +368,11 @@ export function mountCatalog(root) {
     ui.routerNames.hidden = !ui.routerNames.childElementCount;
     const accessPoint = current.panel?.accessPoint;
     const deskPhone = current.panel?.deskPhone;
-    ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
-    ui.mountView.textContent = deskPhone ? 'Underside' : 'Mounting side';
-    ui.mountView.hidden = !accessPoint && !deskPhone;
     const ports = deskPhone?.features ?? current.panel?.faceplate?.banks ?? [];
+    const bottomPorts = ports.some(port=>port.side==='bottom');
+    ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
+    ui.mountView.textContent = deskPhone || bottomPorts ? 'Underside' : 'Mounting side';
+    ui.mountView.hidden = !accessPoint && !deskPhone && !bottomPorts;
     ui.sideView.hidden = !ports.some(port=>port.side==='right');
     ui.leftView.hidden = !ports.some(port=>port.side==='left');
     ui.modelLabel.dataset.defaultLabel=accessPoint || current.panel?.faceplate?.touchPanel ? 'Ports and mounting · Drag to rotate'

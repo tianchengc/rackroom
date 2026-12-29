@@ -157,6 +157,63 @@ const environments = [
     lab:'industrial-cell-segmentation',
   },
   {
+    name:'Industrial field edge',
+    track:['industrial-edge','Industrial edge and field routing learning path'],
+    flows:[
+      {
+        name:'Serial cabinet telemetry',
+        story:'Follow a cabinet temperature report from an RS-232 device into the plant’s IP collector.',
+        nodes:[
+          ['Cabinet logger','RS-232 signal','Sends a report using the serial framing expected by the installed adapter and router.'],
+          ['Cabinet router','Async input and Raw Socket','Receives the characters on its dedicated serial port. The configured Raw Socket TCP client carries them to the relay.','ir1101-k9'],
+          ['Protected OT WAN','Private routing instance','Keeps the relay path in the intended routing domain. A healthy async input can coexist with a WAN fault.'],
+          ['Telemetry relay','Raw Socket TCP collector','Receives a new report when the TCP session and source serial format both work.'],
+        ],
+        lab:'ir1101-serial-telemetry',
+        reference:'https://www.cisco.com/c/en/us/td/docs/IIOT/routers/IR1101/software/configuration/guide/b-cisco-ir1101-scg/m-raw-socket-transport.html',
+      },
+      {
+        name:'Vehicle position and cellular upload',
+        story:'Trace GNSS position from the vehicle to dispatch while the application can also store an event locally.',
+        nodes:[
+          ['GNSS antenna','Satellite reception','Feeds the position receiver. The cellular carrier is a separate connection.'],
+          ['Vehicle router','Accessory signal and vehicle LAN','Provides positioning to the local application and routes network traffic toward dispatch. Ignition settings govern when the router stays powered.','ir1835-k9'],
+          ['Vehicle collector','Local storage','Records the event on persistent storage when cellular data is unavailable. Keeps the original reading through a router restart.'],
+          ['Dispatch','Cellular WAN','Acknowledges delivery after the routed cellular path recovers. Check the event ID against the stored sample.'],
+        ],
+        lab:'ir1800-fleet-ignition',
+        reference:'https://www.cisco.com/c/en/us/td/docs/IIOT/routers/IR1800/software/b-cisco-ir1800-scg/m-ignition-power-management.html',
+      },
+      {
+        name:'Outdoor fiber backup',
+        story:'Trace the alternate routed path between a field enclosure and the operations center after a copper failure.',
+        nodes:[
+          ['Outdoor router','Sealed SFP connection','Uses its optical interface for the proven backup path. Keep the weather seal around the installed handoff.','ir8140h-k9'],
+          ['Optical span','Qualified fiber path','Carries the backup independently of the existing copper circuit.'],
+          ['Operations router','WAN 1 optical','Terminates fiber on a logical interface separate from WAN 0. The two sockets of one combo port share an interface.','ir8340-k9'],
+          ['Telemetry service','Operations network','Replies through the restored or backup route. Verify return traffic during the failure drill.'],
+        ],
+        lab:'ir8340-combo-wan-backup',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/ir8340/hardware/installation/b-ir8340-hig/m_Internal_Modules.html',
+      },
+      {
+        name:'Scheduled vendor access',
+        story:'Follow a vendor’s browser session to one approved equipment page. The gateway reaches the broker through an outbound connection.',
+        nodes:[
+          ['Vendor','Browser sign-in','Signs in with the assigned identity. The scope and maintenance window determine the assets offered.'],
+          ['Access broker','Identity, asset, and schedule','Authorizes the requested connection and brokers it through the site gateway.','sea'],
+          ['Industrial switch','Site gateway','Hosts the Secure Equipment Access agent and connects outbound to the broker.','ie3400'],
+          ['Packaging monitor','HTTPS status page','Serves the approved local web session. The monitor’s own account governs what the vendor can change.'],
+        ],
+        lab:'sea-vendor-maintenance-window',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/security/industrial-security/secure-equipment-access/sec-equipment-access-ds.html',
+      },
+    ],
+    supporting:['Compact field router','The IR1000 family offers a compact cabinet footprint and configurable serial and Ethernet connections. Inspect the installed model when choosing an edge router.','ir1000'],
+    reference:'https://www.cisco.com/c/en/us/products/collateral/networking/industrial-routers-gateways/industrial-router-portfolio-aag.html',
+    lab:'ir1101-serial-telemetry',
+  },
+  {
     name:'Service provider',
     track:['provider-core','Provider core operations learning path'],
     flows:[

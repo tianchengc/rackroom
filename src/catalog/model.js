@@ -180,13 +180,8 @@ function faceplateDevice(device,faceplate,layerParts) {
   } else {
     piece(device,[width,height,depth],[0,0,0],colors.body);
   }
-  for (const [side,direction] of [['front',1],['rear',-1]]) {
-    const z = direction*depth/2;
-    if (!faceplate.videoBar || side==='rear') {
-      piece(device,[width*.98,height*.92,.08],[0,0,z],side === 'front' ? colors.face : colors.frame);
-    }
-    const banks = faceplate.banks.map((bank,index) => ({...bank,index}))
-      .filter(bank => bank.side === side);
+  const indexedBanks = faceplate.banks.map((bank,index) => ({...bank,index}));
+  function buildFace(device, banks, side, direction, height, z, depthDirection = 1) {
     const positioned = banks.every(bank => Number.isFinite(bank.x));
     const slotWidth = bank => bank.role === 'expansion' ? .62 : bank.role === 'power' ? .50 : bank.role === 'drive' ? .42 : .26;
     const groupWidth = bank => slotWidth(bank) * Math.ceil(bank.count/(bank.rows ?? 1));
@@ -200,8 +195,8 @@ function faceplateDevice(device,faceplate,layerParts) {
         ? Math.min(bank.span === undefined ? groupWidth(bank) : width*bank.span,width*.96)
         : groupWidth(bank)*ratio;
       const center = positioned ? width*.47*bank.x : cursor + span/2;
-      const y = positioned ? (bank.y ?? 0)*height*.39 : 0;
-      if (bank.role==='antenna') {
+      const y = positioned ? (bank.y ?? 0)*height*.39*depthDirection : 0;
+      if (bank.role==='antenna' && bank.connector!=='GNSS puck') {
         const spacing = width*(bank.antennaSpread ?? .84)/Math.max(1,bank.count-1);
         const firstX = center-(bank.count-1)/2*spacing;
         const antennaZ = z+.15*direction;
@@ -250,7 +245,9 @@ function faceplateDevice(device,faceplate,layerParts) {
           piece(device,[pitch*.87,.025,.021],[x,portY,z+.061],colors.sky);
         } else if (bank.role==='button') {
           piece(device,[.022,.025],[x,portY,z+.063*direction],colors.dark,12).rotation.x = Math.PI/2;
-        } else if (/^(M12|Mini-Change|Mini coax|SMB|SMA|BNC|Coax|3\.5 mm)/i.test(connector)) {
+        } else if (connector==='GNSS puck') {
+          piece(device,[Math.min(.24,pitch*.44),.09],[x,portY,z+.050*direction],colors.frame,24).rotation.x = Math.PI/2;
+        } else if (/^(M12|Mini-Change|Mini coax|SMB|SMA|BNC|Coax|Circular AC|3\.5 mm)/i.test(connector)) {
           const radius = Math.min(.122,pitch*.42,rowSpacing*.42);
           piece(device,[radius,.052],[x,portY,z+.062*direction],colors.metal,16).rotation.x = Math.PI/2;
           piece(device,[radius*.63,.018],[x,portY,z+.096*direction],colors.dark,16).rotation.x = Math.PI/2;
@@ -304,6 +301,27 @@ function faceplateDevice(device,faceplate,layerParts) {
       const markerColumn = bank.covers ? Math.floor((bank.coverIndex ?? 0)/rows) : (columns-1)/2;
       points[bank.index] = [(center+(markerColumn-(columns-1)/2)*spacing)*direction,y,z+.16*direction];
       cursor += span + .13*ratio;
+    }
+  }
+  for (const [side,direction] of [['front',1],['rear',-1]]) {
+    const z = direction*depth/2;
+    if (!faceplate.videoBar || side==='rear') {
+      piece(device,[width*.98,height*.92,.08],[0,0,z],side === 'front' ? colors.face : colors.frame);
+    }
+    buildFace(device,indexedBanks.filter(bank=>bank.side===side),side,direction,height,z);
+  }
+  for (const [side,direction] of [['top',1],['bottom',-1]]) {
+    const banks = indexedBanks.filter(bank=>bank.side===side);
+    if (!banks.length) continue;
+    const surface = new T.Group();
+    surface.rotation.x = -direction*Math.PI/2;
+    surface.position.y = direction*height/2;
+    surface.updateMatrix();
+    device.add(surface);
+    piece(surface,[width*.98,depth*.96,.066],[0,0,0],colors.face);
+    buildFace(surface,banks,side,1,depth,0,direction);
+    for (const {index} of banks) {
+      points[index] = new T.Vector3(...points[index]).applyMatrix4(surface.matrix).toArray();
     }
   }
   for (const [index,bank] of faceplate.banks.entries()) {
@@ -820,10 +838,12 @@ export function createDeviceModel(container, onInspect, onView) {
     faceplate=entry.panel?.faceplate;
     accessPoint=entry.panel?.accessPoint;
     deskPhone=entry.panel?.deskPhone;
-    undersideLight.visible = Boolean(accessPoint || deskPhone);
+    const bottomPorts = faceplate?.banks.some(bank=>bank.side==='bottom');
+    const underside = accessPoint || deskPhone || bottomPorts;
+    undersideLight.visible = Boolean(underside);
     grid.position.y = chassis ? -chassis.rackUnits*rackUnit/2-.12
       : faceplate ? -faceplateSize(faceplate)[1]/2-.12 : -1.23;
-    controls.maxPolarAngle = accessPoint || deskPhone ? 2.88 : 2.1;
+    controls.maxPolarAngle = underside ? 2.88 : 2.1;
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
       : deskPhone ? deskPhoneDevice(model,deskPhone)
       : faceplate ? faceplateDevice(model,faceplate,layerParts)
@@ -840,8 +860,8 @@ export function createDeviceModel(container, onInspect, onView) {
       markers.push(marker);
       markerLayer.add(marker);
     });
-    grid.visible = !accessPoint && !deskPhone && !logicalForms.has(layout);
-    pose(accessPoint ? 'profile' : 'front');
+    grid.visible = !underside && !logicalForms.has(layout);
+    pose(accessPoint ? 'profile' : faceplate?.banks[0]?.side==='bottom' ? 'bottom' : 'front');
   }
   function select(index, reframe = false) {
     const activeLayer = faceplate?.banks[index]?.layer;
@@ -878,10 +898,9 @@ export function createDeviceModel(container, onInspect, onView) {
       scene.add(cable);
     }
     if (reframe) {
-      const side = feature ? (feature.side==='top' ? 'profile' : feature.side) :
-        bank?.side ?? (layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'profile'
-          : marker.position.z < -.2 ? 'rear' : 'front');
-      pose(side);
+      const side = feature?.side ?? bank?.side ?? (layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'top'
+        : marker.position.z < -.2 ? 'rear' : 'front');
+      pose(side==='top' ? 'profile' : side);
     }
     else render();
   }

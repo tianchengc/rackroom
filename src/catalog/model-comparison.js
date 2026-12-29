@@ -102,8 +102,9 @@ export function mountModelComparison(details) {
     }
     views.hidden = !cards.some(card=>card.hasView());
     const panels = selected.map(id=>variants.get(id)?.panel);
-    mountSide.hidden = !panels.every(panel=>panel?.accessPoint || panel?.deskPhone);
-    mountSide.textContent = panels.every(panel=>panel?.deskPhone) ? 'Underside' : 'Mounting side';
+    const showsUnderside = panel => panel?.deskPhone || panel?.faceplate?.banks.some(bank=>bank.side==='bottom');
+    mountSide.hidden = !panels.every(panel=>panel?.accessPoint || showsUnderside(panel));
+    mountSide.textContent = panels.every(showsUnderside) ? 'Underside' : 'Mounting side';
   }
 
   details.addEventListener('toggle',render);

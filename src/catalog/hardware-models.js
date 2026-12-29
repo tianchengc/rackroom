@@ -6,7 +6,10 @@ import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
 import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
+import { industrialAggregationModels } from './hardware-industrial-aggregation.js';
+import { industrialEdgeModels } from './hardware-industrial-edge.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
+import { ir1000Models } from './hardware-ir1000.js';
 import { mdsHardwareModels } from './hardware-mds.js';
 import { mdsDirectorHardwareModels } from './hardware-mds-directors.js';
 import { merakiEdgeHardwareModels } from './hardware-meraki-edge.js';
@@ -338,6 +341,9 @@ export const hardwareModels = [
   ...ucsHardwareModels,
   ...ucsFabricHardwareModels,
   ...industrialHardwareModels,
+  ...ir1000Models,
+  ...industrialEdgeModels,
+  ...industrialAggregationModels,
   ...providerHardwareModels,
   ...cisco8000FixedHardwareModels,
   ...cisco8800ChassisHardwareModels,
