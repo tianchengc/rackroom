@@ -166,8 +166,8 @@ function modularChassis(device, chassis) {
   ];
 }
 
-function faceplateSize({widthInches=17.5,depthInches=16,rackUnits=1}) {
-  return [widthInches*.24,rackUnits*.53,depthInches*.24];
+function faceplateSize({widthInches=17.5,depthInches=16,heightInches,rackUnits=1}) {
+  return [widthInches*.24,heightInches ? heightInches*.24 : rackUnits*.53,depthInches*.24];
 }
 
 function faceplateDevice(device,faceplate) {
@@ -202,7 +202,18 @@ function faceplateDevice(device,faceplate) {
         const row = port%rows;
         const x = (center + (column-(columns-1)/2)*pitch)*direction;
         const portY = y + ((rows-1)/2-row)*rowSpacing;
-        if (bank.role === 'power' && bank.connector === 'DC') {
+        const connector = bank.connectors?.[port] ?? bank.connector ?? '';
+        if (/^(M12|Mini-Change|SMB|SMA|BNC)/i.test(connector)) {
+          const radius = Math.min(.122,pitch*.42,rowSpacing*.42);
+          piece(device,[radius,.052],[x,portY,z+.062*direction],colors.metal,16).rotation.x = Math.PI/2;
+          piece(device,[radius*.63,.018],[x,portY,z+.096*direction],colors.dark,16).rotation.x = Math.PI/2;
+        } else if (/terminal block/i.test(connector)) {
+          const blockWidth = Math.min(pitch*.91,.48);
+          piece(device,[blockWidth,.17,.075],[x,portY,z+.06*direction],0x356b5a);
+          for (const offset of [-.24,.24]) {
+            piece(device,[blockWidth*.23,.065,.022],[x+blockWidth*offset,portY,z+.105*direction],colors.dark);
+          }
+        } else if (bank.role === 'power' && connector === 'DC') {
           piece(device,[.083,.045],[x,portY,z+.064*direction],colors.dark,16).rotation.x = Math.PI/2;
         } else if (module) {
           const moduleHeight = drive || rows>1 ? rowSpacing*.82 : Math.min(.32,height*.60);
@@ -216,7 +227,6 @@ function faceplateDevice(device,faceplate) {
             piece(device,[pitch*.58,moduleHeight*.45,.025],[x,portY,z+.096*direction],colors.dark);
           }
         } else {
-          const connector = bank.connectors?.[port] ?? bank.connector;
           const optic = connector.startsWith('SFP') || connector.startsWith('QSFP');
           const usb = /usb/i.test(connector);
           const portWidth = Math.min(pitch*.82,optic ? .23 : usb ? .13 : .19);
@@ -228,13 +238,29 @@ function faceplateDevice(device,faceplate) {
       cursor += span + .13*ratio;
     }
   }
+  for (const [index,bank] of faceplate.banks.entries()) {
+    if (bank.side!=='right') continue;
+    const y = (bank.y ?? 0)*height*.39;
+    const z = -(bank.x ?? 0)*depth*.47;
+    piece(device,[.069,height*.40,depth*(bank.span ?? .42)],[width/2+.047,y,z],colors.tray);
+    piece(device,[.026,height*.26,depth*(bank.span ?? .42)*.73],[width/2+.091,y,z],colors.dark);
+    points[index] = [width/2+.15,y,z];
+  }
+  if (faceplate.mounting==='DIN rail') {
+    piece(device,[width*.74,height*.23,.08],[0,0,-depth/2-.055],colors.metal);
+    piece(device,[width*.62,height*.10,.042],[0,0,-depth/2-.11],colors.frame);
+    for (const side of [-1,1]) piece(device,[width*.57,.055,.048],[0,side*height*.13,-depth/2-.10],colors.metal);
+  } else if (faceplate.mounting==='Wall mount') {
+    for (const y of [-height*.33,height*.33]) {
+      piece(device,[width*.82,.105,.071],[0,y,-depth/2-.052],colors.frame);
+    }
+  }
   piece(device,[width*.19,.036,.025],[-width*.35,-height*.36,depth/2+.053],colors.metal);
   return points;
 }
 
 function rackDevice(device, form, panel) {
   if (panel?.chassis) return modularChassis(device,panel.chassis);
-  if (panel?.faceplate) return faceplateDevice(device,panel.faceplate);
   const tall = ['chassis','coreChassis','serverChassis'].includes(form);
   const isServer = ['server','serverChassis'].includes(form);
   const dense = ['switch','aggregation','coreChassis','chassis'].includes(form);
@@ -565,12 +591,14 @@ export function createDeviceModel(container, onInspect, onView) {
     face=side;
     onView(side);
     const apSize = accessPoint && accessPointSize(accessPoint);
+    const plateSize = faceplate && faceplateSize(faceplate);
     const fit = apSize ? Math.max(.78,apSize[0]/3.40,apSize[2]/3)
       : chassis ? Math.max(1,chassis.rackUnits*rackUnit/3.1)
-      : faceplate ? Math.max(.72,faceplateSize(faceplate)[0]/4.2,faceplateSize(faceplate)[2]/3.65) : 1;
+      : faceplate?.mounting ? Math.max(.52,plateSize[0]/3.6,plateSize[1]/2.6,plateSize[2]/3)
+      : plateSize ? Math.max(.72,plateSize[0]/4.2,plateSize[1]/2.35,plateSize[2]/3.65) : 1;
     const distance=Math.max(1,1.32/camera.aspect) * fit * (side==='bottom' ? 1.08 : 1);
     const lowProfile = rackForms.has(layout) && !['chassis','coreChassis','serverChassis'].includes(layout);
-    const front = [3,lowProfile?2.4:2.45,5.8];
+    const front = faceplate?.mounting ? [1.7,1.5,5.8] : [3,lowProfile?2.4:2.45,5.8];
     const rear = [-2.7,1.35,-5.9];
     const profile = accessPoint ? [1.2,5.4,2.9] : [1.85,4.75,4.65];
     const bottom = [1.25,-5.25,2.5];
@@ -597,6 +625,7 @@ export function createDeviceModel(container, onInspect, onView) {
     controls.maxDistance = chassis || faceplate ? 21 : 13;
     controls.maxPolarAngle = accessPoint ? 2.88 : 2.1;
     const positions = accessPoint ? accessPointDevice(model,accessPoint)
+      : faceplate ? faceplateDevice(model,faceplate)
       : rackForms.has(layout) ? rackDevice(model,layout,entry.panel) : appliance(model,layout);
     positions.slice(0,entry.interfaces.length).forEach((position,index) => {
       const marker = new T.Mesh(markerGeometry,normal);
@@ -637,6 +666,7 @@ export function createDeviceModel(container, onInspect, onView) {
     }
     if (reframe) {
       const side = feature ? (feature.side==='top' ? 'profile' : feature.side)
+        : faceplate?.banks[index]?.side === 'right' ? 'right'
         : layout === 'embedded' || (layout === 'ap' && marker.position.y > .18) ? 'profile'
         : marker.position.z < -.2 ? 'rear' : 'front';
       pose(side);

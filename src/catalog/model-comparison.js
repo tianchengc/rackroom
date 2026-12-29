@@ -5,10 +5,13 @@ function sizeFor({panel}) {
   if (ap) return [ap.widthInches,ap.depthInches,ap.heightInches].join(' × ') + ' in (W × D × H)';
   const faceplate = panel?.faceplate;
   if (faceplate) {
-    const {rackUnits,widthInches,depthInches} = faceplate;
+    const {rackUnits,widthInches,depthInches,heightInches,mounting} = faceplate;
     const values = [];
     if (Number.isInteger(rackUnits)) values.push(rackUnits + ' RU');
-    if (widthInches && depthInches) values.push(widthInches + ' × ' + depthInches + ' in (W × D)');
+    if (mounting) values.push(mounting);
+    if (widthInches && depthInches) values.push(heightInches
+      ? [widthInches,depthInches,heightInches].join(' × ') + ' in (W × D × H)'
+      : widthInches + ' × ' + depthInches + ' in (W × D)');
     return values.join(' · ');
   }
   return panel?.chassis ? panel.chassis.rackUnits + ' RU' : '';

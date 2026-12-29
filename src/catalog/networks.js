@@ -83,6 +83,32 @@ const environments = [
     lab:'bgp-import-policy',
   },
   {
+    name:'Industrial ring failover',
+    story:'Trace the alternate path to a machine endpoint after a single fiber span fails.',
+    nodes:[
+      ['Cell monitor','Source','Sends a service probe from the production cell.'],
+      ['Ring manager','Machine Ethernet','Keeps a loop-free path while the ring is healthy. When a span fails, it opens the alternate forwarding path.','ie3400'],
+      ['Replacement ring client','Return fiber','Forwards the probe over the surviving span. Its ring ports and domain must match the ring design.','ie3300'],
+      ['Remote I/O','Machine Ethernet','Receives the probe. Test reachability during the fault and again after the span is restored.'],
+    ],
+    supporting:['Normally blocked segment','The ring manager blocks data on one ring port while the physical ring is healthy. The same port can forward after a single break.'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_redundancy_17-4_iot_switch_cg/m_mrp_iosxe_iotswitch_17_4.html',
+    lab:'industrial-mrp-ring',
+  },
+  {
+    name:'Provider Ethernet handoff',
+    story:'Follow a frame from customer VLAN 110 to VLAN 230 through a local provider Ethernet service.',
+    nodes:[
+      ['West customer edge','Source · VLAN 110','Transmits a tagged Ethernet frame at the assigned handoff.'],
+      ['Provider ingress','Attachment circuit','Matches VLAN 110 and removes its local tag before bridging.','ncs540'],
+      ['Provider egress','Same bridge domain','Forwards toward the east attachment circuit, which applies its local VLAN 230 tag.','ncs540'],
+      ['East customer edge','Destination · VLAN 230','Receives the Ethernet frame with its configured tag. Send a reverse probe to verify the west handoff as well.'],
+    ],
+    supporting:['Separate customer','An unrelated attachment stays in its own bridge domain even when the two intended customer handoffs can communicate.'],
+    reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5xx/l2vpn/25xx/b-l2vpn-cg-25xx-ncs540/config-virtual-lans-for-layer2-vpns.html',
+    lab:'provider-evc-handoff',
+  },
+  {
     name:'Small office',
     story:'Follow web traffic from a wired small-office device through its Internet gateway.',
     nodes:[

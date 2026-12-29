@@ -34,6 +34,10 @@ const productPractice = {
   nexus9300:'vpc-peer-link-drill',
   'ucs-c220':'ucs-imc-dedicated',
   'ucs-c240':'ucs-imc-dedicated',
+  ie3300:'industrial-mrp-ring',
+  ie3400:'industrial-mrp-ring',
+  ncs540:'provider-evc-handoff',
+  c8500:'sdwan-sla',
 };
 const modelFamilies = new Map();
 for (const entry of catalog) {
@@ -114,6 +118,7 @@ export function mountCatalog(root) {
               <button type="button" data-side="rear" aria-pressed="false">Rear</button>
               <button type="button" data-side="profile" data-ui="profileView" aria-pressed="false">Top</button>
               <button type="button" data-side="bottom" data-ui="mountView" aria-pressed="false" hidden>Mounting side</button>
+              <button type="button" data-side="right" data-ui="sideView" aria-pressed="false" hidden>Side</button>
             </div>
             <div class="model-label" data-ui="modelLabel">Training model · Drag to rotate</div>
             <div class="model-fallback" data-ui="fallback">Open this page in a WebGL-capable browser to rotate the illustration. The interface guide and traffic path are available below.</div>
@@ -304,8 +309,10 @@ export function mountCatalog(root) {
     const accessPoint = current.panel?.accessPoint;
     ui.profileView.textContent = accessPoint ? 'Cover' : 'Top';
     ui.mountView.hidden = !accessPoint;
+    ui.sideView.hidden = !current.panel?.faceplate?.banks.some(bank=>bank.side==='right');
     ui.modelLabel.textContent=accessPoint ? 'Ports and mounting · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'
+      : current.panel?.faceplate?.mounting ? 'Cabinet hardware · Drag to rotate'
       : current.panel?.faceplate ? 'Hardware ports and bays · Drag to rotate'
       : current.panel ? 'Port counts by SKU · Illustrative chassis' : ['virtualRouter','service'].includes(current.layout)
       ? 'Logical illustration · Drag to rotate'
