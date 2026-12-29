@@ -14,6 +14,20 @@ const environments = [
     lab:'inter-vlan',
   },
   {
+    name:'Campus smart switches',
+    story:'Follow campus traffic across fixed access and aggregation switches into a modular core. Compare connector and failure boundaries at each layer.',
+    nodes:[
+      ['Endpoint or AP','Access and power','Select the correct copper speed and confirm the required PoE power at the access switch. Check model support if the endpoint needs multigigabit connectivity.','cw9176i'],
+      ['C9350 access switch','Downlinks and modular uplink','Connect the endpoint to the appropriate downlink bank. Select a supported uplink module and connect it to the aggregation switch at a mutually supported speed.','c9350-48hxn'],
+      ['C9550 aggregation switch','Fixed optical interfaces','Aggregate independent building uplinks. Check the supported breakout or port-group modes before budgeting core bandwidth.','c9550-48l4cd'],
+      ['C9610 campus core','Modular line cards','Route between building and service networks. Place redundant uplinks on separate line cards and verify the surviving capacity during maintenance.','c9610r'],
+    ],
+    supporting:['Separate switch management','An out-of-band management port gives operators another way to reach the switch during service-path changes. Confirm where that port lives on the model you selected.','c9550-96l4d'],
+    reference:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-aag.html',
+    lab:'campus-failure-domain',
+    track:['campus','Campus networking learning path'],
+  },
+  {
     name:'Identity and network access',
     track:['identity-access','Identity and network access learning path'],
     flows:[
@@ -198,6 +212,49 @@ const environments = [
       },
     ],
     supporting:['Appliance hardware access','Catalyst Center appliances have a separate CIMC connection for chassis service and remote console. Inspect it independently of the Enterprise connection used to manage network devices.','dn4-hw-apl'],
+  },
+  {
+    name:'Controller-managed fabrics',
+    track:['controller-fabrics','Controller-managed fabrics learning path'],
+    flows:[
+      {
+        name:'SD-Access endpoint registration',
+        story:'Trace a managed endpoint from its fabric edge port into the approved virtual network.',
+        nodes:[
+          ['Catalyst Center','Fabric port assignment','Review the intended data VLAN, IP pool, and authentication template before deploying the port assignment.','catalyst-center'],
+          ['Catalyst fabric edge','802.1X, DHCP, and VXLAN','Authorize the session and obtain a lease from the approved pool. Read the virtual network that actually contains the endpoint.','c9300'],
+          ['Fabric control plane','LISP EID-to-RLOC mapping','Verify that the endpoint identifier is registered to the correct edge locator in its approved virtual network.','sd-access'],
+          ['Remote application','Independent same-VN connection','Test application traffic from the managed endpoint. Confirm an unknown endpoint cannot use that port to obtain the same access.'],
+        ],
+        lab:'sda-edge-endpoint-registration',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01110.html',
+      },
+      {
+        name:'SD-Access Layer 3 handoff',
+        story:'Trace a campus application request across a VRF-aware Layer 3 handoff to an external services network.',
+        nodes:[
+          ['Fabric edge','Source virtual network','The endpoint’s fabric virtual network determines which routing table carries its request to the border.','sd-access'],
+          ['Fabric border','Tagged SVI and eBGP','Catalyst Center provisions the handoff for the approved virtual network. Verify the peering in the corresponding VRF.','c9500-48y4c'],
+          ['Services peer','Peer subinterface and routing policy','Align the physical-side VLAN tag. Verify the exact service prefix advertised toward the border and the approved client return route in the services table.','c8300-1n1s-4t2x'],
+          ['Reporting service','Bidirectional application test','Confirm the reply arrives at the campus client and that neighboring services are excluded from the route policy.'],
+        ],
+        lab:'sda-campus-l3-handoff',
+        reference:'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated-profile-sda-deployment.html',
+      },
+      {
+        name:'Nexus Dashboard network attachment',
+        story:'Follow one VXLAN network from the controller’s intended attachments to a live transfer between two Nexus leaves.',
+        nodes:[
+          ['Nexus Dashboard','Network attachment and preview','Review the pending interface and VNI commands on both intended leaves. Use the deployment scope approved for this network.','ndfc'],
+          ['Source leaf','Local access VLAN','Maps the source interface’s Ethernet frames to the shared Layer 2 VNI. Verify the applied port configuration.','nexus9300'],
+          ['Destination leaf','Matching VNI and local VLAN','Receives encapsulated traffic and forwards it on the attached interface. The local VLAN can differ from the source leaf’s VLAN.','nexus9300'],
+          ['Test workstation','Independent data-path test','Verify the remote endpoint and test the preexisting service after deployment.'],
+        ],
+        lab:'ndfc-staged-vxlan-attachment',
+        reference:'https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/working-with-fabric-segmentation-and-security-vxlan.html',
+      },
+    ],
+    supporting:['Fabric underlay','A routed underlay provides connectivity between fabric nodes. Validate endpoint placement, overlay forwarding, and management independently.','c9500'],
   },
   {
     name:'Wireless',

@@ -41,6 +41,7 @@ import { secureFirewallModels } from './hardware-secure-firewall.js';
 import { secureFirewallNewModels } from './hardware-secure-firewall-new.js';
 import { secureWebHardwareModels } from './hardware-secure-web.js';
 import { smbHardwareModels } from './hardware-smb.js';
+import { smartCampusHardwareModels } from './hardware-smart-campus.js';
 import { ucsHardwareModels } from './hardware-ucs.js';
 import { ucsFabricHardwareModels } from './hardware-ucs-fabric.js';
 import { ucsXComputeHardwareModels } from './hardware-ucs-x-compute.js';
@@ -386,6 +387,7 @@ export const hardwareModels = [
   ...cisco8000FixedHardwareModels,
   ...cisco8800ChassisHardwareModels,
   ...smbHardwareModels,
+  ...smartCampusHardwareModels,
   ...opticalHardwareModels,
   ...deskPhoneHardwareModels,
   ...roomVideoHardwareModels,

@@ -77,9 +77,9 @@ export const domains = [
       ['c9600','Catalyst 9600 Series','Aggregate large campus networks in a modular core chassis. This is where many distribution or building uplinks converge.','coreChassis'],
     ]),
     family('c9000-smart','Cisco C9000 Smart Switches','Unified campus access, aggregation, and core','switch','access',access,cisco+'/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-faq.html',[
-      ['c9350','C9350 Series Smart Switches','Use a stackable campus access switch for demanding wired and PoE deployments. Check which copper speeds, PoE budget, and modular uplinks the selected model offers.'],
-      ['c9550','C9550 Series Smart Switches','Consolidate building uplinks into a fixed aggregation or core switch. Size high-speed uplinks for normal traffic and failure conditions.','aggregation'],
-      ['c9610','C9610 Series Smart Switches','Build a campus core from a modular chassis. Distribute uplinks across line cards and design around supervisor and power redundancy.','coreChassis'],
+      {id:'c9350',name:'C9350 Series Smart Switches',purpose:'Use a stackable campus access switch for wired users, high-power APs, and fiber-fed endpoints. Check the downlink media, PoE budget, and installed uplink module on the selected model.',source:'https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9350-series-smart-switches/c9350-series-smart-switches-ds.html',path:['Endpoint or access point','C9350 downlink','Modular uplink','Campus distribution']},
+      {id:'c9550',name:'C9550 Series Smart Switches',variant:'aggregation',purpose:'Consolidate building uplinks in a fixed aggregation, campus core, or fabric border role. Compare port-group speed options when sizing the switch for normal traffic and path loss.',source:'https://www.cisco.com/site/us/en/products/collateral/networking/switches/c9550-series-smart-switches/index.html',path:['Building access switch','C9550 aggregation port','Core uplink or fabric handoff','Campus core or external network']},
+      {id:'c9610',name:'C9610 Series Smart Switches',variant:'coreChassis',purpose:'Build a modular campus core. Place diverse links on separate line cards and account for supervisor, power, and cooling redundancy.',source:'https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000-switches/c9000-smart-switches-aag.html',path:['Campus distribution','C9610 line card','Chassis switching fabric','Other building or service network']},
     ]),
     family('meraki-switching','Meraki switching','Cloud-managed LAN access','switch','access',access,meraki+'/switches/',[
       ['ms130','Meraki MS130','Use cloud-managed access switching for small sites and branches. Policy and monitoring are administered through Meraki Dashboard.'],
@@ -214,7 +214,14 @@ export const domains = [
       service('Fabric devices','Management network','Switches receive configuration and report telemetry. Workload packets traverse the switch fabric.'),
     ],['Network engineer','Fabric platform','Nexus leaf or spine'],'/software/index.html',[
       ['apic','ACI APIC','Apply policy to an ACI fabric. An endpoint group represents a set of endpoints with common policy. APIC manages the fabric.'],
-      ['ndfc','Nexus Dashboard Fabric Controller','Build and operate supported data-center fabrics, including NX-OS VXLAN EVPN deployments.'],
+      {id:'ndfc',name:'Nexus Dashboard Fabric Controller',variant:'service',
+        purpose:'Define and deploy network intent for supported NX-OS fabrics. Verify the actual leaf interfaces and overlay after attaching a network in Nexus Dashboard.',
+        source:'https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/working-with-fabric-segmentation-and-security-vxlan.html',
+        path:['Network intent','Nexus Dashboard attachment preview','Nexus leaf interfaces','VXLAN segment and hosts'],interfaces:[
+          ['Network intent','VLAN and Layer 2 VNI','A VXLAN Network defines the segment. A leaf attachment specifies which switch and local interfaces need that segment.'],
+          ['Preview and deployment','Pending device configuration','Inspect the generated commands for each leaf. Select the reviewed network deployment scope before applying the pending commands.'],
+          ['Leaf forwarding','Local VLAN and remote VTEP','Read the running attachment and EVPN/VXLAN state. Prove that hosts on different leaves can exchange traffic.'],
+        ]},
       ['nexus-hyperfabric','Nexus Hyperfabric','Use a managed fabric workflow to design, deploy, and operate supported distributed Nexus fabrics.'],
       ['nexus-nd-insights','Nexus Dashboard Insights','Use network telemetry to identify operational anomalies and fabric issues in supported deployments.'],
       ['nexus-data-broker','Nexus Dashboard Data Broker','Direct mirrored network traffic to appropriate monitoring tools. Verify the copy path without assuming it follows the application’s live path.'],
@@ -615,6 +622,14 @@ export const domains = [
           ['Enterprise interface','Management network for devices and tools','Confirm which controller address the managed switch can reach. Use the documented enterprise interface when planning the PnP discovery path.'],
           ['Cluster interface','Separate control path for supported cluster designs','Use the appliance installation guide to plan the intracluster connections for the hardware and release.'],
           ['Operator and hardware access','Catalyst Center UI or appliance CIMC','Manage sites, templates, jobs, and inventory from Catalyst Center. The dedicated CIMC interface on supported appliances handles chassis management.'],
+        ]},
+      {id:'sd-access',name:'Cisco Software-Defined Access',variant:'service',
+        purpose:'Provision a campus fabric and place endpoints into isolated virtual networks. Trace a client through access authorization, fabric forwarding, and the border to an external service.',
+        source:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html',
+        path:['Endpoint','Fabric edge switch','Fabric control plane and overlay','Fabric border and external peer'],interfaces:[
+          ['Fabric edge','Access session, IP pool, and virtual network','Apply the endpoint’s approved access policy and verify that it receives an address and a fabric mapping in its assigned network.'],
+          ['Control plane','LISP endpoint mapping','In a LISP control-plane deployment, associate an endpoint identity with the fabric edge that currently serves it. VXLAN carries user traffic between fabric nodes.'],
+          ['Fabric border','Layer 3 handoff','For an IP-based transit, match the Catalyst Center-provisioned border settings on the upstream VRF-aware peer. Use routes and application probes to verify the return path.'],
         ]},
     ]),
     family('network-programmability','Network operating systems & simulation','Programmatic configuration and rehearsal','service',[
