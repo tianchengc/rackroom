@@ -17,6 +17,8 @@ import { embeddedRoutingModels } from './hardware-embedded-routing.js';
 import { embeddedSwitchingModels } from './hardware-embedded-switching.js';
 import { enterpriseSecureEdgeModels } from './hardware-enterprise-secure-edge.js';
 import { enterpriseSecureHighModels } from './hardware-enterprise-secure-high.js';
+import { ethernetQsfpModels } from './hardware-ethernet-qsfp.js';
+import { ethernetSfpModels } from './hardware-ethernet-sfp.js';
 import { firepower9300HardwareModels } from './hardware-firepower9300.js';
 import { firewallManagerHardwareModels } from './hardware-firewall-manager.js';
 import { industrialAggregationModels } from './hardware-industrial-aggregation.js';
@@ -359,6 +361,8 @@ function modelsFor(parentId,models,source) {
 }
 
 export const hardwareModels = [
+  ...ethernetSfpModels,
+  ...ethernetQsfpModels,
   ...c1000Models,
   ...modelsFor('c9200',catalog9200,installation9200),
   ...modelsFor('c9200cx',catalog9200cx,installation9200cx),

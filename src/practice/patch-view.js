@@ -2,7 +2,8 @@ import * as T from 'three';
 
 export function createPatchView(host,renderer,control,activate,close) {
   const ports = control.options.filter(option => option.value !== null);
-  const fiber = control.medium === 'fiber';
+  const simplex = control.medium === 'fiber-simplex';
+  const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
   const width = Math.max(3.6,ports.length*1.5+.55);
   const scene = new T.Scene();
@@ -55,8 +56,8 @@ export function createPatchView(host,renderer,control,activate,close) {
     const jack = block('opening',[analog ? .50 : .65,.44,.16],[x,.28,.12]);
     jack.userData.port = port.value;
     if (fiber) {
-      block('metal',[.56,.28,.035],[x,.28,.191]);
-      for (const offset of [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
+      block('metal',[simplex ? .31 : .56,.28,.035],[x,.28,.191]);
+      for (const offset of simplex ? [0] : [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
     } else {
       block('metal',[analog ? .45 : .60,.06,.035],[x,.50,.186]);
       const pins = analog ? [-.045,.045] : [-.135,-.045,.045,.135];
@@ -70,8 +71,8 @@ export function createPatchView(host,renderer,control,activate,close) {
     overlay.append(button);
     sockets.push({port,x,button,jack});
   }
-  const plug = block('plug',[fiber ? .52 : analog ? .34 : .42,fiber ? .22 : .29,.46],[0,0,0]);
-  const boot = block('shell',[.29,.22,.24],[0,0,0]);
+  const plug = block('plug',[simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber ? .22 : .29,.46],[0,0,0]);
+  const boot = block('shell',[simplex ? .17 : .29,.22,.24],[0,0,0]);
   const ray = new T.Raycaster();
   const projected = new T.Vector3();
   let cable;
@@ -90,7 +91,7 @@ export function createPatchView(host,renderer,control,activate,close) {
       ? [end,end.clone().add(new T.Vector3(.03,-.12,.40)),new T.Vector3(end.x*.5,-.77,.78)]
       : [end,end.clone().add(new T.Vector3(-.18,-.07,.35))];
     path.push(new T.Vector3(-width*.34,-1.21,.56));
-    cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),24,.066,9,false),materials.cable);
+    cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),24,simplex ? .043 : .066,9,false),materials.cable);
     scene.add(cable);
     connected = value;
     for (const {port,button} of sockets) button.setAttribute('aria-pressed',String(value===port.value));

@@ -21,7 +21,7 @@ export const ethernetBidiLinkLab = lab({
     node('meter','METER GATEWAY','Sends a fresh building meter reading over the affected uplink'),
     node('local','CLOSET SFP','Replaceable local transceiver in a supported 1 GbE host cage','sfp'),
     node('frame','CLOSET FIBER FRAME','Assigned service strand and isolated parking position'),
-    node('far','CENTRAL SFP','Fixed transceiver at the far side of the documented span','sfp'),
+    node('far','CENTRAL SFP','Fixed transceiver at the far side of the documented span','glc-bx-d'),
     node('collector','METER COLLECTOR','Records new meter sequence numbers'),
     node('control','REFERENCE BUILDING','Uses a separate fiber circuit and the same service'),
   ],
@@ -36,7 +36,7 @@ export const ethernetBidiLinkLab = lab({
   controls:[
     control('localOptic','local','Local 1 GbE optic','bx-d',
       option('bx-d','GLC-BX-D · 1490 nm transmit'),option('bx-u','GLC-BX-U · 1310 nm transmit'),option('lx','GLC-LH-SMD · duplex LX/LH')),
-    patchCable('strand','frame','Closet simplex LC jumper','parked','fiber',
+    patchCable('strand','frame','Closet simplex LC jumper','parked','fiber-simplex',
       option('parked','P01 · Maintenance park'),option('service','J07 · Building meter strand')),
   ],
   diagnostics:[

@@ -470,9 +470,29 @@ export const domains = [
         source:'https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/crosswork-cloud/crosswork-cloud-network-traffic-trust-insights-eol.html',
         path:['Provider routing and traffic data','Crosswork Cloud analysis','Operations and lifecycle planning']},
     ]),
-    family('optical','Ethernet fiber interfaces','Client optics and physical-layer connectivity','optical','optical',['Client router','Ethernet optic','Fiber span','Remote Ethernet optic'],'/networking/index.html',[
-      ['sfp','SFP and SFP+ modules','Convert a compatible small-form-factor port to the appropriate physical interface. Check the device compatibility and optical type before connecting.','transceiver'],
-      ['qsfp','QSFP-family modules','Connect higher-speed interfaces or supported breakout paths. The module form factor alone does not tell you which rates or modes are supported.','transceiver'],
+    family('optical','Ethernet optics and cabling','Client Ethernet media, pluggable ports, and breakout','optical','optical',['Host Ethernet port','Pluggable module','Optical or copper cable','Compatible far-end module'],
+      'https://www.cisco.com/c/en/us/products/interfaces-modules/transceiver-modules/index.html',[
+      {id:'sfp',name:'SFP, SFP+, and SFP28 modules',variant:'transceiver',
+        purpose:'Connect a supported host port using copper Ethernet, a duplex fiber pair, or complementary single-fiber optics. Compare the optic’s Ethernet application, reach, fiber grade, and required port settings.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html',
+        interfaces:[
+          ['Cable-facing connector','RJ-45, duplex LC, or single LC','Match the connector, medium, optical wavelength, and approved length to the intended peer. Complementary BiDi optics exchange transmit and receive wavelengths over one strand.'],
+          ['Electrical host interface','SFP, SFP+, or SFP28 edge','Check the supported speeds and optics for the host port. Where required, match the host and peer forward error correction (FEC) as well.'],
+        ]},
+      {id:'qsfp',name:'QSFP+ and QSFP28 Ethernet modules',variant:'transceiver',
+        purpose:'Connect 40 or 100 GbE with duplex or parallel fiber. A shared connector can carry different optical applications. Use a qualified optical peer and a host mode that supports the intended service.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736282.html',
+        interfaces:[
+          ['Optical connector','Duplex LC or parallel MPO','Read the exact PID and its interface type. Check whether the module combines wavelengths internally or uses separate fibers for the lanes.'],
+          ['Electrical host interface','QSFP+ or QSFP28 edge','Verify the negotiated or configured rate. If using a fanout, confirm that this exact optical module, host port, and release support the breakout mode.'],
+        ]},
+      {id:'qsfp-dd-ethernet',name:'QSFP-DD Ethernet modules',variant:'transceiver',
+        purpose:'Use 400 GbE Ethernet on a qualified higher-density port. Compare duplex optics with parallel alternatives and identify which variants can serve independent lower-rate endpoints.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-743172.html',
+        path:['400 GbE host cage','QSFP-DD client Ethernet optic','Duplex link or approved parallel fanout','Compatible remote module or breakout peers'],interfaces:[
+          ['Optical connector','Duplex LC or parallel MPO','Check fiber type, connector polish, and lane mapping. DR4 uses parallel single-mode fiber, and FR4 multiplexes wavelengths over a duplex pair.'],
+          ['Electrical host interface','QSFP-DD edge','Check platform and release support for the selected Ethernet application. For breakout, verify the child interfaces independently of optical power.'],
+        ]},
     ]),
     family('coherent-optics','Coherent optics and pluggable line systems','Router-hosted wavelengths and optical amplification','transceiver',[
       ['Host interface','Supported router cage','Identify the module and confirm host and release support for the intended optical application.'],

@@ -1631,6 +1631,61 @@ const environments = [
     lab:'room-navigator-turnup',
   },
   {
+    name:'Ethernet optics and cabling',
+    track:['ethernet-optics','Ethernet optics and cabling track'],
+    flows:[
+      {
+        name:'Match a single-fiber BiDi pair',
+        story:'Follow both transmission directions over one strand from a building meter connection to a central switch.',
+        nodes:[
+          ['Closet GLC-BX-U','1310 nm transmit, 1490 nm receive','Match the local module to the far-end wavelength pair. The simplex LC socket carries both directions.','glc-bx-u'],
+          ['Building fiber frame','Assigned single-mode strand','Confirm the intended route and its measured insertion loss. The panel connects the same strand end to end.'],
+          ['Central GLC-BX-D','1490 nm transmit, 1310 nm receive','This optic sends on the wavelength the closet module receives, and listens for the closet’s transmission.','glc-bx-d'],
+          ['Meter collector','New reading over the restored link','Verify both switch ports regain link and check a fresh reading from the repaired and reference buildings.'],
+        ],
+        lab:'ethernet-bx10-strand',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html',
+      },
+      {
+        name:'Validate a duplex 10 GbE building link',
+        story:'Trace separate transmit and receive fibers through the distribution frames and compare measured loss with the endpoint application.',
+        nodes:[
+          ['Local 10GBASE-LR','Duplex LC on single-mode fiber','Confirm the far-end application and local optic before changing the fiber route. Read transmit and receive power as distinct observations.','sfp-10g-lr'],
+          ['Building distribution frames','Paired fibers and insertion loss','Trace local transmit to remote receive and the reverse path. Check loss against the approved budget on each direction.'],
+          ['Far-end 10GBASE-LR','Compatible 10 GbE optical interface','Confirm the remote device sees usable receive power and a working Ethernet link.','sfp-10g-lr'],
+          ['Building service','End-to-end reachability','Verify that a restored physical link carries the intended service.'],
+        ],
+        lab:'fiber-link-budget',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html',
+      },
+      {
+        name:'Check 25 GbE power and frame decoding',
+        story:'Trace a 25 GbE server connection and identify why optical receive power can be present while the Ethernet link stays down.',
+        nodes:[
+          ['Nexus host port','Operational Ethernet and FEC mode','Inspect the configured FEC against the optic and far end. A receive power reading establishes optical signal level but cannot establish matching FEC.','n9k-c93180yc-fx3'],
+          ['SFP-25G-SR-S pair','Duplex OM4 and RS-FEC requirement','Check that optics and fiber match. This transceiver’s supported application requires RS-FEC.','sfp-25g-sr-s'],
+          ['Server VIC','Peer FEC and application traffic','Verify both interfaces use the compatible mode. Check operational speed and error counters during a fresh transfer.'],
+          ['Reference server','Independent traffic control','Compare a healthy service request from a different link on the same setup.'],
+        ],
+        lab:'ethernet-25g-fec',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/unified-computing-system-adapters/ucs-vic-15000-series-ether-fabric-wp.html',
+      },
+      {
+        name:'Trace one DR4 fanout lane',
+        story:'Follow four independent 100 GbE links from a configured leaf port through the parallel fiber harness to their assigned remote optics.',
+        nodes:[
+          ['Nexus leaf','4 × 100 GbE breakout policy','Reserve a supported parent and verify all four child interfaces exist. Check the separate production port independently.','n9k-c9332d-gx2b'],
+          ['QDD-400G-DR4-S','MPO-12 APC and four parallel pairs','The approved single-mode harness carries a separate transmit and receive pair for each child. Trace the numbered LC tails at the test rack.','qdd-400g-dr4-s'],
+          ['QSFP-100G-DR-S','One compatible 100 GbE optical lane','Use the assigned single-lambda DR endpoint. Both DR and LR4 can have LC sockets even though their optical signals differ.','qsfp-100g-dr-s'],
+          ['Storage test endpoint','Fresh traffic through child 3','Confirm the assigned child shows traffic in both directions. Check another child and the unaffected native link as controls.'],
+        ],
+        lab:'ethernet-dr4-breakout',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-743172.html',
+      },
+    ],
+    supporting:['Duplex 400G comparison','Compare the FR4 module’s duplex LC connection and internally multiplexed wavelengths with the DR4 module’s parallel MPO and independent breakout lanes.','qdd-400g-fr4-s'],
+  },
+  {
     name:'Installed WAN edge operations',
     track:['installed-wan-edge','Installed WAN edge operations track'],
     flows:[

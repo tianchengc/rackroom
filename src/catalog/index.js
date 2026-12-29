@@ -21,6 +21,13 @@ byId.set('support-security-defense-center',byId.get('fmc'));
 byId.set('series-unified-communications-unified-border-element',byId.get('cube'));
 byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 const productPractice = {
+  'glc-bx-d':'ethernet-bx10-strand',
+  'glc-bx-u':'ethernet-bx10-strand',
+  'sfp-25g-sr-s':'ethernet-25g-fec',
+  'sfp-10g-lr':'fiber-link-budget',
+  'qsfp-100g-dr-s':'ethernet-dr4-breakout',
+  'qsfp-dd-ethernet':'ethernet-dr4-breakout',
+  'qdd-400g-dr4-s':'ethernet-dr4-breakout',
   isr4000:'isr4000-throughput-recovery',
   isr4351:'isr4000-staged-install',
   isr4461:'branch-edge-refresh',
@@ -183,6 +190,13 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    'series-interfaces-modules-transceiver-modules':'Transceiver Modules · Cisco series overview',
+    sfp:'SFP, SFP+, and SFP28 · Ethernet',
+    qsfp:'QSFP+ and QSFP28 · Ethernet',
+    'qsfp-dd-ethernet':'QSFP-DD · Client Ethernet optics',
+    acacia:'Acacia · Coherent DWDM optics',
+  },
   {isr4000:'ISR 4000 · Installed branch edge',asr1000:'ASR 1000 · Installed WAN aggregation','asr1000-modules':'ASR 1000 · Processors and interface modules'},
   {ess3300:'ESS3300 · Embedded switching and expansion',ess9300:'ESS9300 · Custom-carrier optical switching',ess9300xmc:'ESS9300 XMC+ · VPX carrier switching',esr6300:'ESR6300 · Embedded routing'},
   {'meraki-mr':'Meraki MR · Indoor access points','meraki-mr-outdoor':'Meraki MR · Outdoor access points',dashboard:'Meraki Dashboard · Cloud management'},
@@ -511,7 +525,7 @@ export function mountCatalog(root) {
       : embedded ? (embedded.expansion ? 'Exploded board view · Drag to rotate' : 'Board and carrier connections · Drag to rotate')
       : deskPhone ? 'Display and connections · Drag to rotate'
       : current.panel?.faceplate?.cameraShape ? 'Camera and mount · Drag to rotate'
-      : current.panel?.opticalModule ? 'Host and optical connections · Drag to rotate'
+      : current.panel?.opticalModule ? 'Host edge and cable connector · Drag to rotate'
       : current.layout==='sensor' && current.panel?.faceplate ? 'Sensor and connections · Drag to rotate'
       : current.layout==='outdoorAp' && current.panel?.faceplate ? 'Radio enclosure and connections · Drag to rotate'
       : current.panel?.chassis ? 'Chassis slots by model · Drag to rotate'

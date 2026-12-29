@@ -397,10 +397,10 @@ export const learningPaths = [
     title:'Ethernet optics and cabling',
     objective:'Choose complementary optical media, trace the fiber, and verify the configured host interface and end-to-end application.',
     steps:[
-      ['Match transmit and receive wavelengths over an assigned single strand','SFP-family optic','sfp','ethernet-bx10-strand'],
-      ['Check far-end optics, loss, and polarity on a duplex link','SFP+ optic','sfp','fiber-link-budget'],
-      ['Match 25 GbE forward error correction with healthy optical power','Nexus 93180YC-FX3','n9k-c93180yc-fx3','ethernet-25g-fec'],
-      ['Turn up four 100 GbE children on an approved parent and fanout','Nexus 9332D-GX2B','n9k-c9332d-gx2b','ethernet-dr4-breakout'],
+      ['Match transmit and receive wavelengths over an assigned single strand','Cisco GLC-BX-U','glc-bx-u','ethernet-bx10-strand'],
+      ['Check far-end optics, loss, and polarity on a duplex link','Cisco SFP-10G-LR','sfp-10g-lr','fiber-link-budget'],
+      ['Match 25 GbE forward error correction with healthy optical power','Cisco SFP-25G-SR-S','sfp-25g-sr-s','ethernet-25g-fec'],
+      ['Turn up four 100 GbE children on an approved parent and fanout','Cisco QDD-400G-DR4-S','qdd-400g-dr4-s','ethernet-dr4-breakout'],
     ],
   },
   {

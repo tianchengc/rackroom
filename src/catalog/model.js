@@ -873,27 +873,47 @@ function deskPhoneDevice(device,phone) {
   });
 }
 
-function opticalModuleDevice(device,{ports}) {
-  piece(device,[.70,.32,2.45],[0,0,0],colors.metal);
-  piece(device,[.67,.06,.97],[0,.19,-.24],colors.frame);
-  for (const x of [-.24,-.12,0,.12,.24]) {
-    piece(device,[.045,.042,.86],[x,.233,-.24],colors.metal);
+function opticalModuleDevice(device,{ports,form='qsfp-dd',connector='lc-duplex'}) {
+  const sfp = form==='sfp';
+  const width = sfp ? .47 : form==='qsfp' ? .63 : .70;
+  const depth = sfp ? 1.93 : 2.45;
+  const front = depth/2;
+  piece(device,[width,.32,depth],[0,0,0],colors.metal);
+  piece(device,[width*.95,.055,.97],[0,.187,-.24],colors.frame);
+  for (const offset of [-.33,-.16,0,.16,.33]) {
+    piece(device,[width*.064,.041,.86],[offset*width,.23,-.24],colors.metal);
   }
-  piece(device,[.67,.29,.14],[0,0,1.24],colors.frame);
-  piece(device,[.51,.043,.41],[0,-.04,-1.31],0x365c50);
-  for (const x of [-.19,-.126,-.063,0,.063,.126,.19]) {
-    piece(device,[.027,.014,.15],[x,-.008,-1.44],0xb68b54);
+  piece(device,[width*.96,.29,.14],[0,0,front+.015],colors.frame);
+  piece(device,[width*.72,.043,.41],[0,-.04,-front-.085],0x365c50);
+  for (const offset of [-.28,-.19,-.094,0,.094,.19,.28]) {
+    piece(device,[width*.039,.014,.15],[offset*width,-.008,-front-.215],0xb68b54);
   }
-  const centers = ports===2 ? [-.16,.16] : [0];
-  const socketWidth = ports===2 ? .27 : .43;
+  const centers = ports===2 ? [-width*.23,width*.23] : [0];
+  const socketWidth = width*(ports===2 ? .38 : connector==='lc-simplex' ? .43 : .78);
   for (const x of centers) {
-    piece(device,[socketWidth,.19,.075],[x,0,1.35],colors.metal);
-    piece(device,[socketWidth*.82,.138,.041],[x,0,1.399],colors.dark);
-    for (const offset of [-.23,.23]) {
-      piece(device,[socketWidth*.102,.048],[x+socketWidth*offset,0,1.42],colors.tray,16).rotation.x = Math.PI/2;
+    const mouth = front+.125;
+    piece(device,[socketWidth,.19,.075],[x,0,mouth],colors.metal);
+    piece(device,[socketWidth*.82,.138,.041],[x,0,mouth+.049],colors.dark);
+    if (connector.startsWith('mpo')) {
+      const count = connector==='mpo-16' ? 16 : 12;
+      piece(device,[socketWidth*.68,.054,.024],[x,0,mouth+.072],colors.tray);
+      for (let index=0;index<count;index++) {
+        const offset = index/(count-1)-.5;
+        piece(device,[socketWidth*.017,.014],[x+socketWidth*.59*offset,0,mouth+.086],colors.metal,8).rotation.x = Math.PI/2;
+      }
+    } else if (connector==='rj45') {
+      for (let contact=0;contact<8;contact++) {
+        piece(device,[socketWidth*.046,.028,.017],[x+socketWidth*.091*(contact-3.5),.038,mouth+.075],0xb68b54);
+      }
+      piece(device,[socketWidth*.26,.027,.031],[x,-.064,mouth+.069],colors.dark);
+    } else {
+      const offsets = connector==='lc-simplex' ? [0] : [-.23,.23];
+      for (const offset of offsets) {
+        piece(device,[socketWidth*.102,.048],[x+socketWidth*offset,0,mouth+.070],colors.tray,16).rotation.x = Math.PI/2;
+      }
     }
   }
-  return [...centers.map(x=>[x,0,1.56]),[0,.04,-1.59]];
+  return [...centers.map(x=>[x,0,front+.335]),[0,.04,-front-.365]];
 }
 
 function appliance(device, form) {

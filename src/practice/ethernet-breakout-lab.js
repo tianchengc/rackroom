@@ -24,8 +24,8 @@ export const ethernetBreakoutLab = lab({
   nodes:[
     node('apic','APIC','Leaf access interface selector for the reserved port','apic'),
     node('leaf','LEAF 101','Nexus 9332D-GX2B · Eth1/17 access cage and Eth1/25 production path','n9k-c9332d-gx2b'),
-    node('harness','DR4 FANOUT','MPO-12 APC at the DR4 module, four labeled duplex LC tails at the rack','qsfp'),
-    node('peer','TEST RACK SWITCH','100 GbE QSFP28 cages with locally labeled transceivers','qsfp'),
+    node('harness','DR4 FANOUT','MPO-12 APC at the DR4 module, four labeled duplex LC tails at the rack','qdd-400g-dr4-s'),
+    node('peer','TEST RACK SWITCH','100 GbE QSFP28 cages · assigned QSFP-100G-DR-S endpoint','qsfp-100g-dr-s'),
     node('test','STORAGE TEST ENDPOINT','Sends a fresh storage read/write test through child 3'),
     node('control','CONTROL ENDPOINT','Runs an independent test across child 1 and a trace across the separate production path'),
   ],

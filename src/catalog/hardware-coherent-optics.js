@@ -35,6 +35,6 @@ export const coherentOpticalModels = [
       ['Host-side electrical edge','QSFP-DD · Power and management',
         'Fit the module in a compatible router cage. The module provides optical amplification between COM and LINE. The coherent optic handles Ethernet traffic and wavelength framing.'],
     ],
-    panel:{opticalModule:{ports:2}},
+    panel:{opticalModule:{ports:2,connector:'cs-duplex'}},
   },
 ];

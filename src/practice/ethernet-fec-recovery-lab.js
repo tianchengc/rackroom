@@ -35,7 +35,7 @@ export const ethernetFecRecoveryLab = lab({
   ],
   nodes:[
     node('leaf','NEXUS LEAF','Nexus 93180YC-FX3, affected host Ethernet1/17','n9k-c93180yc-fx3'),
-    node('optic','25G SR OPTICS','Qualified SFP-25G-SR-S pair on existing duplex multimode fiber','sfp'),
+    node('optic','25G SR OPTICS','Qualified SFP-25G-SR-S pair on existing duplex multimode fiber','sfp-25g-sr-s'),
     node('server','SERVER VIC','UCS VIC 15425 with independent configuration'),
     node('sink','TRANSFER SERVICE','Verifies a new data transfer through the affected link'),
     node('reference','REFERENCE SERVER','Separate server and port carrying its own health request'),

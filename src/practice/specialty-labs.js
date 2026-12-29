@@ -12,9 +12,9 @@ const fiber = lab({
   ticket: 'Bring up the 10 Gb/s uplink over the approved 1.8 km single-mode span. The far end is fixed to 10GBASE-LR. Keep the approved route through the building distribution frames.',
   constraints: ['Keep the approved fiber route.', 'The far-end transceiver is fixed.', 'Use the 6.2 dB insertion-loss limit for these optics.'],
   nodes: [
-    node('access', 'Building A switch', 'Access switch'),
+    node('access', 'Building A switch', 'Access switch with a selectable local SFP+', 'sfp'),
     node('odf', 'Building fiber span', 'Patch panels and OS2 fiber'),
-    node('core', 'Building B core', 'Fixed 10GBASE-LR port'),
+    node('core', 'Building B core', 'Fixed 10GBASE-LR port', 'sfp-10g-lr'),
   ],
   links: [
     link('access','odf','Duplex LC',healthyIf(state => state.polarity === 'paired')),
@@ -31,6 +31,9 @@ const fiber = lab({
       : 'Far end: 10GBASE-LR, 1310 nm\nRx: ' + (-8.2 - fiberLoss[state.span]).toFixed(1) + ' dBm at modeled minimum Tx power'),
     diagnostic('loss','odf','Read measured insertion loss',state =>
       'Fiber: OS2 duplex\nMeasured loss: ' + fiberLoss[state.span].toFixed(1) + ' dB\nBudget: 6.2 dB\nMargin: ' + (6.2 - fiberLoss[state.span]).toFixed(1) + ' dB'),
+    diagnostic('service','core','Run a fresh remote building service probe',state => opticalUp(state)
+      ? 'The new building status request succeeds in both directions across the 10 GbE link.'
+      : 'The building status request receives no reply. The fiber link is down.'),
   ],
   checks: [
     check('carrier','10 Gb/s carrier is present at both ends',opticalUp,'Both ports show 10 Gb/s, link up.','Carrier is down. Check optic type, polarity, and measured loss.'),
