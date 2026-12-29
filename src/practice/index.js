@@ -333,7 +333,7 @@ function showScenario(scenario) {
         ? patchMarkup(control,state[control.id],use3d)
         : `<form class="control-field" data-control="${escape(control.id)}">
           <label>${escape(control.label)}<select name="setting">${control.options.map(option =>
-            '<option value="' + escape(option.value) + '"' + (option.value === state[control.id] ? ' selected' : '') +
+            '<option value="' + escape(String(option.value)) + '"' + (option.value === state[control.id] ? ' selected' : '') +
             '>' + escape(option.label) + '</option>').join('')}</select></label><button class="button" type="submit">Apply</button></form>`
       ).join('') + '</div>' : consoleControls.length
         ? '<p class="section-note">Open Console to configure this device.</p>'

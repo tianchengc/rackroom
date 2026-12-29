@@ -468,6 +468,7 @@ export const learningPaths = [
     steps:[
       ['Restore a missing app prefix while control and tunnels stay up','Catalyst SD-WAN Controller','sdwan-controller','sdwan-omp-prefix-recovery'],
       ['Recover a secondary BFD session and prove backup forwarding','Catalyst C8300-1N1S-4T2X branch edge','c8300-1n1s-4t2x','sdwan-tloc-bfd-recovery'],
+      ['Replace a failed carrier optic while preserving an independent transport','Classic Cisco vEdge 1000','vedge-1000-ac-k9','vedge-transport-fiber'],
       ['Import only the requested service and return routes','Cisco IOS XE Catalyst SD-WAN WAN Edge','support-router-iosxe-sdwan','sdwan-service-vpn-sharing'],
       ['Preview, deploy, verify, and reverse a pilot-only device value','Catalyst SD-WAN Manager','sdwan-manager','sdwan-config-group-pilot'],
     ],

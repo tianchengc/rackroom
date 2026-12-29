@@ -864,6 +864,18 @@ const environments = [
         reference:'https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html',
       },
       {
+        name:'Replace an optical module on a classic vEdge',
+        story:'Follow a carrier fiber into the vEdge SFP cage. Compare the transmitter and receiver readings, then check how the recovered optical path affects control and data traffic.',
+        nodes:[
+          ['Classic vEdge 1000','Fixed 1 GbE SFP cage ge0/5','Confirm the port’s admin state, read the optic inventory and transmitter alarm, and keep the active Internet transport connected.','vedge-1000-ac-k9'],
+          ['Carrier patch','Duplex LC single-mode fiber and matched LX spare','Unplug the optical lead before removing the module. Match the spare to the carrier wavelength and media before reconnecting.'],
+          ['SD-WAN Controller and hub','Separate control and BFD over each transport','Use native vEdge diagnostics to verify the carrier’s control and data sessions alongside the Internet path.','sdwan-controller'],
+          ['Warehouse test client','New carrier request and Internet reference','Submit a new request over each authorized path after the swap. Repeat the independent Internet test with the old module removed.'],
+        ],
+        lab:'vedge-transport-fiber',
+        reference:'https://www.cisco.com/c/en/us/td/docs/routers/sdwan/vedge/hardware/vEdge-routers-hardware-installation-guide/vEdge-routers-hardware-installation-guide_chapter_0100.html',
+      },
+      {
         name:'Share a local service between two VPNs',
         story:'Follow the request and response in separate service routing tables. The hub imports only the approved portal and staff return routes.',
         nodes:[

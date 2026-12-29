@@ -10,7 +10,8 @@ export const useCases = [
       'aironet-active-sensor-backhaul','aironet-mesh-ethernet-bridge','isr1100-flex-lan-handoff','isrg2-ehwic-poe-negotiation',
       'catalyst9400-sso-uplink-recovery','catalyst9600-direct-dad-repair','catalyst9600-400g-port-group',
       'room-camera-signal-path','ata191-fax-relay','ucs-c240-m6-raid-drive-rebuild','ucs-vic-1467-uplink-pair',
-      'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting'],
+      'industrial-rep-secondary-edge','industrial-prp-redbox-lan-b','catalyst3560cx-uplink-power','catalyst-micro-walljack','catalyst-building-lighting',
+      'vedge-transport-fiber'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
@@ -62,7 +63,7 @@ export const useCases = [
     labs:['provider-ptp-phase','crosswork-service-health-probe','crosswork-data-gateway-telemetry','ncs-optical-span-reflectometry',
       'nexus3550-hpt-monitor-copy','isr4000-throughput-recovery','cyber-vision-embedded-sensor','asr9000-cfm-crosscheck','asr9000-carrier-egress-qos',
       'catalyst6500-rspan-destination','aironet-active-sensor-backhaul','room-camera-signal-path','ata191-fax-relay','industrial-ptp-boundary-domain',
-      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery'],
+      'sdwan-omp-prefix-recovery','sdwan-tloc-bfd-recovery','vedge-transport-fiber'],
   },
   {
     id:'field-and-subscriber', title:'Connect field and subscriber networks',
