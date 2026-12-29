@@ -84,6 +84,8 @@ The field tickets cover Industrial Ethernet MRP ring recovery, provider Ethernet
 
 The [industrial edge track](outputs/labs.html#learning-paths/industrial-edge) covers forwarding serial cabinet reports over a routed WAN, preserving a vehicle’s locally buffered telemetry through shutdown, putting copper and fiber backup on independent routed interfaces, and granting a vendor scheduled access to one equipment status page.
 
+The [industrial operations and security track](outputs/labs.html#learning-paths/industrial-operations) covers Cyber Vision passive capture and collection, an ISA 3000 power-loss rehearsal with an independent boundary policy, and vehicle backhaul handoff with application-level telemetry checks.
+
 The [provider core track](outputs/labs.html#learning-paths/provider-core) covers a 400G FR4 turn-up, an IS-IS drain using the IOS XR candidate configuration and confirmed commit, and a customer VPN return route with separate tenant isolation checks.
 
 The [broadband subscriber access track](outputs/labs.html#learning-paths/broadband) covers Remote PHY phase lock and modem registration, circuit authorization and DHCP for a new IPoE subscriber, IPv6 prefix delegation and return routing for a PPPoE home LAN, and control-path recovery on a Cloud Native BNG user plane with live traffic.

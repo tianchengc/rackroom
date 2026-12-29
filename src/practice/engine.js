@@ -79,6 +79,9 @@ import { ccnaRootGuardLab } from './ccna-root-guard-lab.js';
 import { ccnaLoopGuardLab } from './ccna-loop-guard-lab.js';
 import { ccnaOspfElectionLab } from './ccna-ospf-election-lab.js';
 import { ccnaVrrpLab } from './ccna-vrrp-lab.js';
+import { cyberVisionSensorLab } from './cyber-vision-sensor-lab.js';
+import { isa3000BypassRehearsalLab } from './isa3000-bypass-rehearsal-lab.js';
+import { industrialUrwbHandoffLab } from './industrial-urwb-handoff-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -167,6 +170,9 @@ export const scenarios = [
   ccnaLoopGuardLab,
   ccnaOspfElectionLab,
   ccnaVrrpLab,
+  cyberVisionSensorLab,
+  isa3000BypassRehearsalLab,
+  industrialUrwbHandoffLab,
 ];
 
 function diagnosticResult(definition, state, history) {

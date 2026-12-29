@@ -135,6 +135,17 @@ export const learningPaths = [
     ],
   },
   {
+    id:'industrial-operations',
+    title:'Industrial operations and security',
+    objective:'Recover passive visibility, verify a reporting path during cabinet maintenance, and keep telemetry working as a vehicle moves between radios.',
+    steps:[
+      ['Separate passive capture from sensor collection','Cisco Cyber Vision','cyber-vision','cyber-vision-embedded-sensor'],
+      ['Verify an isolated power-loss rehearsal and return to inspection','Cisco ISA 3000','isa3000','isa3000-hardware-bypass-rehearsal'],
+      ['Verify a moving vehicle’s wireless backhaul','Cisco Catalyst IW9165E','series-wireless-catalyst-iw9165-rugged-series','industrial-urwb-vehicle-handoff'],
+      ['Authorize one scheduled remote session path','Cisco Secure Equipment Access','sea','sea-vendor-maintenance-window'],
+    ],
+  },
+  {
     id:'industrial-edge',
     title:'Industrial edge and field routing',
     objective:'Commission legacy telemetry, verify a mobile gateway, recover a field uplink, and grant a vendor limited maintenance access.',
