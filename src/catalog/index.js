@@ -386,6 +386,16 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {'catalyst-center':'Catalyst Center · Appliance and inventory',
+    'catalyst-center-swim':'Software Image Management · Readiness, distribution, activation',
+    'catalyst-center-esxi':'Catalyst Center on ESXi · Enterprise and management vNICs',
+    'catalyst-center-aws':'Catalyst Center on AWS · Private routing',
+    'support-management-catalyst-center-global-manager':'Catalyst Center Global Manager · Cross-controller operations',
+    'prime-infrastructure-migration':'Prime Infrastructure migration · Inventory and site data',
+    'support-management-prime-infrastructure':'Prime Infrastructure · Installed management'},
+  {'series-cloud-systems-management-prime-network-registrar':'Prime Network Registrar · DHCP and DNS',
+    'prime-network-registrar-dhcp-scopes':'DHCPv4 scopes · Lease capacity and relay',
+    'prime-network-registrar-dhcp-failover':'DHCP failover · Server and partner'},
   {nexus3000:'Nexus 3000 · Fixed 1, 10, and 40 GbE platforms',
     nexus3100:'Nexus 3100 · Higher-density installed platforms',
     nexus3100v:'Nexus 3100-V · 10 GbE access and 100 GbE uplinks',

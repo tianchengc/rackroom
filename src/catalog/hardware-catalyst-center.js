@@ -1,6 +1,7 @@
 const dn4Guide = 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/install-guide/4thgen/cisco-catalyst-center-33x-4thgen-install-guide/review-appliance-features-33x-4thgen/front-and-rear-panels-4thgen.html';
 const dn3Guide = 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/install-guide/3rdgen/cisco-catalyst-center-33x-3rdgen-install-guide/g_review_appliance_features_2_x_x_3rdgen/c_front_and_rear_panels_3rdgen.html';
 const dn2Guide = 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/install_guide/b_cisco_catalyst_center_install_guide_237x_2ndGen/m_review_appliance_features_2_3_7_2ndgen.html';
+const dn1Guide = 'https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/2-3-2/install_guide/1stgen/b_cisco_dna_center_install_guide_2_3_2_1stGen/m_review_appliance_features_2_3_2_1stgen.html';
 
 function part(label,medium,note,placement) {
   return {details:[label,medium,note],bank:{side:'rear',count:1,...placement}};
@@ -155,6 +156,67 @@ function appliance(pid,platform,{cores,ram,shared,analytics}) {
   };
 }
 
+const dn1Parts = [
+  part('Upper storage bays 1–3','3 × 2.5-inch SSD',
+    'Cisco documents RAID 1 in bays 1–4. Use the drive activity and fault LEDs to identify an affected drive before servicing it.',
+    {side:'front',connector:'Drive tray',role:'drive',count:3,x:-.42,y:.41,span:.59,moduleHeight:.34}),
+  part('Lower storage bays 4–8','5 × 2.5-inch SSD',
+    'Cisco documents RAID 10 in bays 5–8. Across all eight bays, the appliance has two 480 GB and six 1.9 TB SSDs.',
+    {side:'front',connector:'Drive tray',role:'drive',count:5,x:0,y:-.51,span:.98,moduleHeight:.34}),
+  port('Front power','Power button and status LED',
+    'Read the power indicator to distinguish AC off, standby, and normal operating power.',
+    'Power button','button',.54,.72,{side:'front',span:.025}),
+  port('Front locator','Unit identification button and blue LED',
+    'Use the locator to identify the chassis within the rack.',
+    'Locate','button',.60,.72,{side:'front',span:.025}),
+  port('Front health indicators','System, fan, temperature, power, and network',
+    'Check the row of indicators to determine which appliance subsystem needs attention.',
+    'Status LED','indicator',.70,.72,{side:'front',count:5,span:.118}),
+  {...frontKvm,bank:{...frontKvm.bank,x:.89,y:.72}},
+  port('Enterprise','SFP+ · 10 GbE · VIC 1227 port 1',
+    'The Maglev configuration wizard identifies this jack as enp9s0 or Network Adapter 4. Connect it at 10 GbE to a network that reaches the switches, routers, and wireless infrastructure this appliance manages.',
+    'SFP+','data',-.79,-.49,{span:.054}),
+  port('Intracluster','SFP+ · 10 GbE · VIC 1227 port 2',
+    'The Maglev configuration wizard identifies this jack as enp10s0 or Network Adapter 1. Connect it at 10 GbE to the switch that reaches the other appliance nodes.',
+    'SFP+','ha',-.90,-.49,{span:.054}),
+  port('Rear USB','2 × USB 3.0 Type-A',
+    'Connect supported local peripherals, such as the keyboard used with the rear VGA display during setup.',
+    'USB Type-A','console',-.49,-.49,{count:2,rows:2,rowSpacing:.18,span:.046}),
+  port('Dedicated CIMC','RJ-45 · 1 GbE · marked M',
+    'Use the hardware management network to reach Cisco Integrated Management Controller for chassis health, power control, and remote console access. The DNA Center GUI has its own application interface.',
+    'RJ-45','management',-.38,-.49,{span:.046}),
+  port('Rear serial','RJ-45 · RS-232',
+    'Use the serial console during appliance setup or service.',
+    'RJ-45','console',-.28,-.49,{span:.046}),
+  port('DNA Center GUI','RJ-45 · 1 GbE · LOM 1',
+    'The wizard identifies this jack as enp1s0f0 or Network Adapter 2. Connect it to the dedicated enterprise administration network to access the DNA Center application.',
+    'RJ-45','management',-.17,-.49,{span:.046}),
+  port('Cloud or Internet','RJ-45 · 1 GbE · LOM 2',
+    'The wizard identifies this jack as enp1s0f1 or Network Adapter 3. Use it for Internet access when the 10 GbE Enterprise connection cannot provide that reachability.',
+    'RJ-45','data',-.07,-.49,{span:.046}),
+  port('Rear VGA','DB-15 · local monitor',
+    'Connect a supported local display and attach a keyboard to a rear USB port.',
+    'VGA','console',.07,-.49,{span:.082}),
+  port('Rear locator','Unit identification button and blue LED',
+    'Identify the appliance from behind the rack by checking its locator LED.',
+    'Locate','button',.19,-.49,{span:.024}),
+  port('Rear PCIe riser positions','2 × PCIe riser slots',
+    'Identify the two riser positions above the motherboard connectors. The factory Enterprise and Intracluster interfaces sit in the separate VIC mLOM slot below.',
+    'PCIe riser','expansion',-.15,.58,{count:2,span:.41,moduleHeight:.25}),
+  port('Power supply bays','2 × 770 W AC · IEC C14 · 1+1',
+    'Connect both installed supplies for the supported redundant power configuration. Use their individual status LEDs to check the supplies and feeds.',
+    'IEC C14','power',.57,0,{count:2,span:.36,moduleHeight:.70}),
+];
+
+const dn1 = {
+  parentId:'catalyst-center',layout:'server',
+  product:{id:'dn1-hw-apl',name:'DN1-HW-APL',source:dn1Guide,
+    purpose:'Identify the original Cisco DNA Center appliance in an installed campus. This 44-core UCS C220 M4 has 256 GB RAM. Cisco also sold this chassis under the promotional PID DN1-HW-APL-U.'},
+  interfaces:dn1Parts.map(({details})=>details),
+  panel:{faceplate:{rackUnits:1,heightInches:1.7,widthInches:16.89,depthInches:29.8,banks:dn1Parts.map(({bank})=>bank)}},
+  path:['Network operator','Cisco DNA Center GUI','Enterprise 10 GbE interface','Managed network device'],
+};
+
 export const catalystCenterHardwareModels = [
   appliance('DN4-HW-APL',dn4,{cores:32,ram:256,shared:'1.9 TB',analytics:'1.9 TB'}),
   appliance('DN4-HW-APL-L',dn4,{cores:48,ram:384,shared:'3.8 TB',analytics:'3.8 TB'}),
@@ -165,4 +227,5 @@ export const catalystCenterHardwareModels = [
   appliance('DN2-HW-APL',dn2,{cores:44,ram:256,shared:'1.9 TB',analytics:'1.9 TB'}),
   appliance('DN2-HW-APL-L',dn2,{cores:56,ram:384,shared:'1.9 TB',analytics:'1.9 TB'}),
   appliance('DN2-HW-APL-XL',dn2Xl,{cores:112,ram:768,shared:'3.8 TB',analytics:'1.9 TB'}),
+  dn1,
 ];
