@@ -395,7 +395,6 @@ export const domains = [
   domain('provider','Provider & optical','Move traffic between sites, carriers, and optical spans.', [
     family('provider-routing','IOS XR routing platforms','Provider access, aggregation, and core','router','wan',core,'/networking/sdwan-routers/8000-series/index.html',[
       ['ncs540','NCS 540 Series','Aggregate service-provider access links near customer or mobile sites.'],
-      ['ncs5500','NCS 5500 Series','Build high-density packet aggregation or backbone roles according to the platform and service design.','aggregation'],
       {id:'ncs560',name:'Cisco NCS 560 Series',variant:'chassis',
         purpose:'Aggregate metro Ethernet and mobile transport services with a modular IOS XR access router. Compare the service-facing interface modules with the route processors, management ports, timing connections, and power feeds.',
         source:'https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-560-series-routers/datasheet-c78-740297.html',
@@ -404,11 +403,36 @@ export const domains = [
           ['Route processor management','Management Ethernet and local console','Operate the router through its dedicated management network. Verify telemetry access separately from customer forwarding.'],
           ['Timing interfaces','Clock reference and synchronization','Identify the timing input on the installed route processor. Verify timing independently of packet transport.'],
         ]},
-      ['ncs5700','NCS 5700 Series','Recognize a high-capacity IOS XR family for aggregation and core designs. Validate line-card and optics compatibility at the target speeds.','aggregation'],
       ['cisco8100xr','Cisco 8100 Series Routers','Use a fixed IOS XR platform in provider or large-scale IP networks. This Cisco 8000 family is distinct from the similarly numbered enterprise secure routers.','aggregation'],
       ['cisco8200xr','Cisco 8200 Series Routers','Use a fixed Cisco 8000 IOS XR router for high-capacity provider edge or aggregation. Plan the handoff around the port media and speeds supported on the selected platform.','aggregation'],
       ['cisco8800','Cisco 8800 Series Routers','Use a modular Cisco 8000 chassis for high-capacity core, aggregation, or edge roles.','coreChassis'],
       ['asr9000','ASR 9000 Series','Recognize an IOS XR routing family for high-capacity provider edge and aggregation deployments.','coreChassis'],
+    ]),
+    family('ncs-packet-routing','NCS 5500 and 5700 packet routing','Fixed and modular IOS XR platforms for metro, provider edge, and core','router','wan',core,
+      'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/hardware-install/b-ncs5500-hardware-installation-guide/b-ncs5500-hardware-install-guide_chapter_01.html',[
+      {id:'ncs5500',name:'NCS 5500 Series routers',variant:'aggregation',
+        purpose:'Aggregate service and backbone interfaces on a fixed or modular IOS XR router. Compare front network ports, route processor access, timing connections, and the modular fabric behind the rear fan trays.',
+        interfaces:[
+          ['Service ports and adapter bays','Built-in Ethernet cages or installed interface modules','Match the port group, optic, and hardware-specific mode to the routed or transported service.'],
+          ['Modular fabric','Line cards, route processors, fabric cards, and fans','Inspect the slot and fabric generation before planning a card change. A supported modular chassis can use common NCS 5700 cards under the documented hardware and software conditions.'],
+          ['Management and timing','Local console, out-of-band Ethernet, and model-specific references','Verify the management and synchronization paths independently of customer-facing interfaces.'],
+        ]},
+      {id:'ncs5700',name:'NCS 5700 Series fixed routers',variant:'aggregation',
+        purpose:'Provide higher-speed IOS XR aggregation through model-specific client cages, port groups, or adapter bays. Compare 25, 100, and 400 GbE attachments and the supported port modes.',
+        source:'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/hardware-install/b-ncs5700-hardware-installation-guide-fixed-port/m-ncs-5700-router-overview.html',
+        interfaces:[
+          ['Port groups','Native Ethernet speeds and breakout','Check the supported configuration for the exact router and groups of ports. A change on one cage can change available rates or disable neighboring cages in its group.'],
+          ['Modular fixed designs','Replaceable adapter or route processor on selected models','Check where the selected router accepts a port adapter or replaceable route processor before reserving customer circuits.'],
+          ['Management and timing','Out-of-band and local service connections','Identify the management interface and the timing references supported on the actual hardware.'],
+        ]},
+      {id:'ncs5500-line-cards',name:'NCS 5500 and 5700 chassis modules',variant:'embedded',
+        purpose:'Choose compatible line cards, modular port adapters, fabric cards, and route processors for a documented chassis and software combination. Distinguish external Ethernet handoffs from internal switching fabric connections.',
+        source:'https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-5500-series/datasheet-c78-742016.html',
+        path:['Provider circuit','Port adapter or line card','Internal fabric','Egress line card or adapter','Remote customer or core router'],interfaces:[
+          ['Line card and modular port adapter','Ethernet interfaces and replaceable media banks','Check chassis compatibility, slot, release, and port mode. Verify usable capacity and neighboring-port constraints.'],
+          ['Fabric card','Chassis-specific internal switching connection','Identify the required fabric generation and its matched fans. Check the precise chassis and card combination before staging a module.'],
+          ['Route processor','Control and management','Identify the control processor and its dedicated service connections. Compare route state and forwarding evidence independently.'],
+        ]},
     ]),
     family('crosswork','Crosswork network control and telemetry','Topology, path computation, and collection jobs','service',[
       ['Topology and intent','Network model and policy constraints','Identify the devices, links, and service paths that participate in a proposed change.'],

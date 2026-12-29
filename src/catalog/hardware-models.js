@@ -43,6 +43,8 @@ import { modularHardwareModels } from './hardware-modular.js';
 import { networkAnalyticsHardwareModels } from './hardware-network-analytics.js';
 import { ncs2000HardwareModels } from './hardware-ncs2000.js';
 import { ncs560HardwareModels } from './hardware-ncs560.js';
+import { ncsFixedHardwareModels } from './hardware-ncs-fixed.js';
+import { ncsModularHardwareModels } from './hardware-ncs-modular.js';
 import { nexusChassisHardwareModels } from './hardware-nexus-chassis.js';
 import { nexusDashboardHardwareModels } from './hardware-nexus-dashboard.js';
 import { nexusLowLatencyModels } from './hardware-nexus-low-latency.js';
@@ -430,6 +432,8 @@ export const hardwareModels = [
   ...opticalHardwareModels,
   ...ncs2000HardwareModels,
   ...ncs560HardwareModels,
+  ...ncsFixedHardwareModels,
+  ...ncsModularHardwareModels,
   ...coherentOpticalModels,
   ...crossworkAssuranceHardwareModels,
   ...deskPhoneHardwareModels,

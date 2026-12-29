@@ -14,7 +14,7 @@ export const ncs57d2PortGroupLab = lab({
     'Use the existing assignment and jumper controls in this rehearsal. Verify fresh traffic on the untouched 100 GbE clients as well as the new 400 GbE pilot.',
   ],
   nodes:[
-    node('edge','METRO NCS 5700','NCS-57D2-18DD-SYS · live 12–15 quad and independent ports 64 and 65','ncs5700'),
+    node('edge','METRO NCS 5700','NCS-57D2-18DD-SYS · live 12–15 quad and independent ports 64 and 65','ncs-57d2-18dd-sys'),
     node('frame','PILOT PATCH PANEL','One designated duplex pilot fiber at the NCS end'),
     node('remote','REMOTE 400ZR','Prevalidated peer, wavelength, and line profile','qdd-400g-zr-s'),
     node('pilot','PILOT SERVICE','Sends a fresh bidirectional Ethernet test through the commissioned path'),

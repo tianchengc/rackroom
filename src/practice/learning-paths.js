@@ -395,9 +395,9 @@ export const learningPaths = [
     title:'Provider routing operations',
     objective:'Trace provider forwarding from the port and line card to the underlay and service. Verify that an NCS change preserves independent customer traffic.',
     steps:[
-      ['Recover MPLS label transport independently of the IP underlay','NCS 5500 fixed router','ncs5500','ncs5500-ldp-recovery'],
-      ['Commission a native 400 GbE handoff while preserving the neighboring 100 GbE quad','NCS 5700 fixed router','ncs5700','ncs57d2-independent-400g'],
-      ['Qualify a supported line-card, fabric, and fan combination','NCS 5500 modular router','ncs5500','ncs5508-gen2-card-staging'],
+      ['Recover MPLS label transport independently of the IP underlay','Cisco NCS-55A1-36H-S','ncs-55a1-36h-s','ncs5500-ldp-recovery'],
+      ['Commission a native 400 GbE handoff while preserving the neighboring 100 GbE quad','Cisco NCS-57D2-18DD-SYS','ncs-57d2-18dd-sys','ncs57d2-independent-400g'],
+      ['Qualify a supported line-card, fabric, and fan combination','Cisco NC57-18DD-SE line card','nc57-18dd-se','ncs5508-gen2-card-staging'],
     ],
   },
   {

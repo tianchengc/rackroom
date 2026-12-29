@@ -23,6 +23,11 @@ byId.set('series-contact-center-webex-contact-center',byId.get('webex-cc'));
 byId.set('support-compute-ucs5100',byId.get('ucs-5108'));
 byId.set('support-compute-ucs-b-series',byId.get('ucs-b-series'));
 const productPractice = {
+  ncs5500:'ncs5500-ldp-recovery',
+  ncs5700:'ncs57d2-independent-400g',
+  'ncs-57d2-18dd-sys':'ncs57d2-independent-400g',
+  'ncs-5508-sys':'ncs5508-gen2-card-staging',
+  'ncs5500-line-cards':'ncs5508-gen2-card-staging',
   'ucs-5108':'ucs5108-uplink-recovery',
   'ucs-5108-iom':'ucs5108-uplink-recovery',
   'ucs-b-series':'ucsm-san-profile-move',
@@ -197,6 +202,11 @@ const productPractice = {
   c8500:'sdwan-sla',
 };
 const relatedProducts = [
+  {
+    ncs5500:'NCS 5500 · Fixed and modular routers',
+    ncs5700:'NCS 5700 · Fixed routers',
+    'ncs5500-line-cards':'NCS 5500 and 5700 · Line cards and chassis modules',
+  },
   {
     'ucs-5108':'UCS 5108 · Chassis',
     'ucs-5108-iom':'UCS 5108 · I/O modules',

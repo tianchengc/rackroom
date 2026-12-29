@@ -99,7 +99,7 @@ export const ncs5500LdpRecoveryLab = lab({
   nodes:[
     node('client','WEST WORKSTATION','METRO client · 10.42.10.10'),
     node('west','PE-WEST','Local METRO service and MPLS ingress · Loopback0 192.0.2.11','ncs5500'),
-    node('transit','P-TRANSIT','Provider core and IOS XR change console · Loopback0 192.0.2.22','ncs5500'),
+    node('transit','P-TRANSIT','Provider core and IOS XR change console · Loopback0 192.0.2.22','ncs-55a1-36h-s'),
     node('east','PE-EAST','Remote METRO service and MPLS egress · Loopback0 '+eastLoopback,'ncs5500'),
     node('server','EAST APPLICATION','METRO server · 10.42.20.20'),
     node('facility','FACILITY CONTROL','Separate VRF and prefix visibility checks'),

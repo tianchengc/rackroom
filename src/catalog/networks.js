@@ -1224,6 +1224,49 @@ const environments = [
     lab:'five-g-private-pdu-session',
   },
   {
+    name:'Provider routing operations',
+    track:['provider-routing-ops','Provider routing operations track'],
+    flows:[
+      {
+        name:'Restore transport labels to an MPLS VPN egress',
+        story:'Follow a customer packet across a healthy IP underlay, then verify how MPLS carries it to the correct customer site.',
+        nodes:[
+          ['Ingress provider edge','Customer VRF and two-label stack','The provider edge learns the customer service label in VPNv4. It also needs an outer transport label to reach the remote provider edge.','ncs-55a1-36h-s'],
+          ['NCS 5500 transit router','100 GbE link and LDP discovery','Compare the working IS-IS adjacency with discovery and neighbor state on the assigned interface. When the remote edge advertises implicit null, the transit router removes only the outer label.','ncs-55a1-36h-s'],
+          ['Egress provider edge','VPN label and return path','The remaining service label selects the destination context. Verify labeled forwarding back toward the ingress edge and confirm tenant prefixes stay separate.','ncs5500'],
+          ['Customer application','Fresh request and return traffic','Verify the application exchange in both directions and independently test the reference circuit.'],
+        ],
+        lab:'ncs5500-ldp-recovery',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/mpls/26xx/configuration/guide/b-mpls-cg-ncs5500-26xx/implementing-mpls-ldp.html',
+      },
+      {
+        name:'Preserve a 100 GbE quad during a 400 GbE turn-up',
+        story:'Compare ports that share a physical allocation with a non-quad port that can handle the pilot independently.',
+        nodes:[
+          ['Live customer links','100 GbE ports 13–15','The customer links share a quad with port 12. Enabling native 400 GbE at that quad’s P0 would disable the other three positions.','ncs-57d2-18dd-sys'],
+          ['NCS independent port','Native 400 GbE on port 64','Check the allocation and use a non-quad port where the pilot leaves the existing group working.','ncs-57d2-18dd-sys'],
+          ['Metro 400ZR peer','Qualified optic and line path','Follow the pilot jumper to its assigned cage. Verify that the supported line configuration and Ethernet port reached operational state.','qdd-400g-zr-s'],
+          ['Application and reference clients','Pilot and all existing links','Run fresh bidirectional traffic through port 64 and repeat the three independent 100 GbE customer checks.'],
+        ],
+        lab:'ncs57d2-independent-400g',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/hardware-install/b-ncs5700-hardware-installation-guide-fixed-port/m-ncs-5700-router-overview.html',
+      },
+      {
+        name:'Qualify an NC57 line card on Gen 2 fabric',
+        story:'Trace the selected 400 GbE port through its line card and internal fabric before accepting a staged chassis configuration.',
+        nodes:[
+          ['Staged NCS 5508','Front slot and rear hardware inventory','Verify the card fits the exact chassis and supports its current release. Read both installed fabric and fan generations before bringing the card online.','ncs-5508-sys'],
+          ['Gen 2 fabric card','Internal connection behind the fan tray','The fabric carries packets between line cards. Inspect the center fabric positions behind the center fan tray and check for the matching fan generation.','nc55-5508-fc2'],
+          ['NC57-18DD-SE','External 400 GbE handoff','Use a supported cage and qualified optic. Check line-card state, operational port rate, and the pilot patch independently.','nc57-18dd-se'],
+          ['Pilot and production endpoints','Independent forwarding samples','Run a new qualification flow and a fresh reference request. Existing service stays on its original chassis.'],
+        ],
+        lab:'ncs5508-gen2-card-staging',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-5500-series/datasheet-c78-742016.html',
+      },
+    ],
+    supporting:['Route processor role','Inspect dedicated management, console, and timing connections separately from the line-card traffic and the internal fabric.','nc55-rp2-e'],
+  },
+  {
     name:'Provider automation',
     track:['provider-automation','Provider automation learning path'],
     flows:[

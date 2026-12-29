@@ -14,11 +14,11 @@ export const ncs5508LineCardLab = lab({
     'The production NCS 5508 has first-generation fabrics and serves existing links. Do not convert those fabrics or move the production service in this qualification ticket.',
   ],
   nodes:[
-    node('inventory','CHASSIS INVENTORY','Recorded fabric and fan generations and empty qualification slots','ncs5500'),
-    node('card','NC57-18DD-SE','Staged 400 GbE line card awaiting a qualified chassis slot','ncs5700'),
+    node('inventory','CHASSIS INVENTORY','Recorded fabric and fan generations and empty qualification slots','ncs-5508-sys'),
+    node('card','NC57-18DD-SE','Staged 400 GbE line card awaiting a qualified chassis slot','nc57-18dd-se'),
     node('staging','LAB PATCH PANEL','Isolated staged shelf with the designated 400 GbE pilot handoff'),
     node('pilot','PILOT ENDPOINT','Runs new bidirectional forwarding and counter checks'),
-    node('live','PRODUCTION REFERENCE','Existing service uses an unrelated line card on the live NCS 5508','ncs5500'),
+    node('live','PRODUCTION REFERENCE','Existing service uses an unrelated line card on the live NCS 5508','ncs-5508-sys'),
     node('customer','EXISTING CUSTOMER','Runs a reference request on the established production circuit'),
   ],
   links:[
