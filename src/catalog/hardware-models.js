@@ -1,5 +1,7 @@
 import { c1000Models } from './hardware-c1000.js';
 import { catalystEdgeModels } from './hardware-catalyst-edge.js';
+import { cisco8000FixedHardwareModels } from './hardware-cisco8000-fixed.js';
+import { cisco8800ChassisHardwareModels } from './hardware-cisco8800.js';
 import { deskPhoneHardwareModels } from './hardware-desk-phones.js';
 import { industrialHardwareModels } from './hardware-industrial.js';
 import { mdsHardwareModels } from './hardware-mds.js';
@@ -331,6 +333,8 @@ export const hardwareModels = [
   ...ucsFabricHardwareModels,
   ...industrialHardwareModels,
   ...providerHardwareModels,
+  ...cisco8000FixedHardwareModels,
+  ...cisco8800ChassisHardwareModels,
   ...smbHardwareModels,
   ...opticalHardwareModels,
   ...deskPhoneHardwareModels,

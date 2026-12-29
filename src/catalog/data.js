@@ -228,6 +228,7 @@ export const domains = [
       ['ncs560','NCS 560 Series','Aggregate provider access circuits from metro or mobile networks into the routed backbone.'],
       ['ncs5700','NCS 5700 Series','Recognize a high-capacity IOS XR family for aggregation and core designs. Validate line-card and optics compatibility at the target speeds.','aggregation'],
       ['cisco8100xr','Cisco 8100 Series Routers','Use a fixed IOS XR platform in provider or large-scale IP networks. This Cisco 8000 family is distinct from the similarly numbered enterprise secure routers.','aggregation'],
+      ['cisco8200xr','Cisco 8200 Series Routers','Use a fixed Cisco 8000 IOS XR router for high-capacity provider edge or aggregation. Plan the handoff around the port media and speeds supported on the selected platform.','aggregation'],
       ['cisco8800','Cisco 8800 Series Routers','Use a modular Cisco 8000 chassis for high-capacity core, aggregation, or edge roles.','coreChassis'],
       ['asr9000','ASR 9000 Series','Recognize an IOS XR routing family for high-capacity provider edge and aggregation deployments.','coreChassis'],
     ]),

@@ -250,7 +250,7 @@ function faceplateDevice(device,faceplate,layerParts) {
           piece(device,[pitch*.87,.025,.021],[x,portY,z+.061],colors.sky);
         } else if (bank.role==='button') {
           piece(device,[.022,.025],[x,portY,z+.063*direction],colors.dark,12).rotation.x = Math.PI/2;
-        } else if (/^(M12|Mini-Change|SMB|SMA|BNC|Coax|3\.5 mm)/i.test(connector)) {
+        } else if (/^(M12|Mini-Change|Mini coax|SMB|SMA|BNC|Coax|3\.5 mm)/i.test(connector)) {
           const radius = Math.min(.122,pitch*.42,rowSpacing*.42);
           piece(device,[radius,.052],[x,portY,z+.062*direction],colors.metal,16).rotation.x = Math.PI/2;
           piece(device,[radius*.63,.018],[x,portY,z+.096*direction],colors.dark,16).rotation.x = Math.PI/2;
@@ -286,10 +286,11 @@ function faceplateDevice(device,faceplate,layerParts) {
           piece(device,[portWidth,portHeight,.043],[x,portY,z+.060*direction],colors.metal);
           piece(device,[portWidth*.81,portHeight*.65,.026],[x,portY,z+.085*direction],colors.dark);
         } else {
-          const optic = connector.startsWith('SFP') || connector.startsWith('QSFP');
+          const wideOptic = /^(OSFP|CFP)/.test(connector);
+          const optic = wideOptic || /^(QSFP|SFP)/.test(connector);
           const usb = /usb/i.test(connector);
-          const portWidth = Math.min(pitch*.82,optic ? .23 : usb ? .13 : .19);
-          const portHeight = Math.min(rows > 1 ? rowSpacing*.70 : .14,optic ? .085 : usb ? .065 : .12);
+          const portWidth = Math.min(pitch*.82,wideOptic ? .27 : optic ? .23 : usb ? .13 : .19);
+          const portHeight = Math.min(rows > 1 ? rowSpacing*.70 : .14,wideOptic ? .105 : optic ? .085 : usb ? .065 : .12);
           frontPort(device,x,portY,z+.064*direction,portWidth,portHeight,direction);
         }
         if (bank.layer || covers) {

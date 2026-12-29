@@ -26,6 +26,8 @@ The modular data-center guides cover six Nexus 9400, 9500, and 9800 chassis and 
 
 The industrial guides cover 27 Catalyst IE3100, IE3200, IE3300, and IE3400 variants. The provider guides cover all four Catalyst 8500/8500L base routers and 13 NCS 540 models from the Small Density and 400 GbE Large Density tables. Compare DIN-rail and wall-mounted enclosures, copper and optical ports, and separate timing and management connections.
 
+The Cisco 8000 provider guides cover 12 fixed IOS XR 8100 and 8200 routers and four modular 8800 chassis. Inspect the fixed routers’ optical, management, and timing connections. On an 8800, select the rear fabric bays to see the two positions behind one fan tray. The service-provider map links the 400G optical path, IS-IS maintenance path, and MPLS Layer 3 VPN path to their practice tickets.
+
 The small-office guides cover 52 Catalyst 1200, 1300, and 1300X switches from Cisco's current data sheets. Compare desktop and rack models, uplink media, PoE capabilities, and stacking ports. The optical guides cover seven NCS 1000 Series chassis variants from Cisco's hardware guides. Inspect fixed optical ports, empty line-card bays, common fiber ports, and the separate timing and management connections.
 
 The collaboration guides cover five Cisco Desk Phone 9800 base models and four NR variants, plus eight Cisco room endpoints and controllers. Inspect the underside LAN and PC connections on a desk phone, then trace separate LAN, control, and AV connections on room hardware. In the Webex meeting-room map, switch between HTTPS setup and the UDP media path.

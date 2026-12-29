@@ -115,13 +115,43 @@ const environments = [
   },
   {
     name:'Service provider',
-    story:'Follow an example customer packet across an MPLS Layer 3 VPN.',
-    nodes:[
-      ['Customer edge','Source site','Sends packets to the carrier handoff and exchanges customer routing information with the provider edge.','c8300'],
-      ['Ingress provider edge','Access circuit','Looks up the destination in the customer VRF and adds labels for transport and VPN forwarding.','cisco8100xr'],
-      ['Provider core','MPLS backbone','Forwards based on the transport label. It need not carry the customer VPN’s routing table for this role.','cisco8800'],
-      ['Egress provider edge','MPLS backbone','Uses VPN forwarding information to deliver traffic toward the correct customer site.','cisco8100xr'],
-      ['Remote customer edge','Access circuit','Receives the customer packet and routes toward the remote LAN.','c8300'],
+    track:['provider-core','Provider core operations learning path'],
+    flows:[
+      {
+        name:'400G optical handoff',
+        story:'Trace a native 400GbE routed link over a duplex single-mode fiber pair.',
+        nodes:[
+          ['West router','400GbE port','Set the intended native port mode and verify the hardware supports the optic and mode.','8101-32fh'],
+          ['Patch frame','Duplex single-mode fiber','Trace the lead to the expected remote router. Light from a local loop does not verify the intended far end.'],
+          ['East router','400GbE far end','Match the optic and approved MTU. Use a traffic sample to verify link health and forward error correction.','8808-sys'],
+        ],
+        lab:'provider-400g-fr4-turnup',
+        reference:'https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-743172.html',
+      },
+      {
+        name:'IS-IS maintenance drain',
+        story:'Follow the installed west-to-east path after a metric change moves traffic onto the alternate core router.',
+        nodes:[
+          ['PE-WEST','IS-IS path selection','Stage the new north-facing link metric, then apply it for a short confirmation window. The running route changes only after commit.','8101-32h'],
+          ['P-SOUTH','Alternate core path','Becomes the selected next hop when the north path has a higher total metric. The north link stays available to IS-IS.','8808-sys'],
+          ['PE-EAST','Loopback destination','Replies to the test traffic. Examine the west-to-east route and use a probe before you confirm the change.','cisco8200xr'],
+        ],
+        lab:'ios-xr-confirmed-drain',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-conf-mgmt-commands.html',
+      },
+      {
+        name:'MPLS Layer 3 VPN',
+        story:'Follow a customer packet across the provider core, then account for the separate return route.',
+        nodes:[
+          ['Customer edge','Source site','Sends packets to the carrier handoff and exchanges customer routing information with the provider edge.','c8300'],
+          ['Ingress provider edge','Customer VRF','Looks up the destination in the customer routing table and adds labels for transport and VPN forwarding.','cisco8100xr'],
+          ['Provider core','MPLS backbone','Forwards based on the transport label. Customer routes live on the provider edges in this design.','8808-sys'],
+          ['Egress provider edge','VPN route import','Uses the VPN label and routing information for delivery. Check that this edge imports the permitted customer-prefix route for return traffic.','ncs5500'],
+          ['Remote customer edge','Access circuit','Receives the packet and routes toward the remote LAN. Probe the service in both directions.','c8300'],
+        ],
+        lab:'provider-l3vpn-return-target',
+        reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html',
+      },
     ],
     supporting:['Optical transport','A packet router’s port may hand off to an optical transport system. The wavelength moves bits between sites and does not participate in the customer’s VRF.','ncs1000'],
     reference:'https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/l3vpn/l3vpn-config-cisco8000/mpls-l3vpn-fundamentals-and-core-deployment-w/mpls-layer-3-vpn-services.html',
