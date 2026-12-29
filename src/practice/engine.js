@@ -108,6 +108,9 @@ import { cbwPrimaryRehearsalLab } from './cbw-primary-rehearsal-lab.js';
 import { ess3300ExpansionLab } from './ess3300-expansion-lab.js';
 import { ess9300CarrierManagementLab } from './ess9300-carrier-management-lab.js';
 import { esr6300CarrierWanLab } from './esr6300-carrier-wan-lab.js';
+import { isr4000ThroughputLab } from './isr4000-throughput-lab.js';
+import { isr4000SoftwareInstallLab } from './isr4000-software-install-lab.js';
+import { asr1000RpSwitchoverLab } from './asr1000-rp-switchover-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -225,6 +228,9 @@ export const scenarios = [
   ess3300ExpansionLab,
   esr6300CarrierWanLab,
   ess9300CarrierManagementLab,
+  isr4000ThroughputLab,
+  isr4000SoftwareInstallLab,
+  asr1000RpSwitchoverLab,
 ];
 
 function diagnosticResult(definition, state, history) {

@@ -328,6 +328,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'installed-wan-edge',
+    title:'Installed WAN edge operations',
+    objective:'Operate branch and aggregation routers already in service. Verify the active forwarding profile, prove an upgrade during a staged trial, and observe an in-chassis control-plane switchover.',
+    steps:[
+      ['Match platform forwarding to the configured and authorized throughput tier','ISR 4000 branch router','isr4000','isr4000-throughput-recovery'],
+      ['Verify an IOS XE install while the new release is active and uncommitted','ISR 4000 branch router','isr4000','isr4000-staged-install'],
+      ['Separate route processor takeover from ESP forwarding and BGP convergence','ASR 1000 aggregation router','asr1000','asr1000-rp-switchover'],
+    ],
+  },
+  {
     id:'secure-branch',
     title:'Secure branch WAN',
     objective:'Prove that an essential service survives a WAN fault, stage a pilot edge, and enforce the approved Internet path through an outage.',
