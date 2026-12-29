@@ -219,6 +219,16 @@ export const learningPaths = [
     ],
   },
   {
+    id:'cloud-campus-switching',
+    title:'Cloud-managed campus switching',
+    objective:'Verify physical stack links, trace effective VLAN membership, and identify which interface owns switch configuration before applying a change.',
+    steps:[
+      ['Repair a physical stack ring and verify traffic across its members','Meraki MS150 switch','ms150','meraki-ms150-stack-ring'],
+      ['Resolve named access and voice VLANs on the intended switch','Meraki MS350 switch','ms350','meraki-named-vlan-profile'],
+      ['Change two Catalyst access ports through their actual configuration sources','Cisco Catalyst 9300 switch','c9300','catalyst-cloud-config-source'],
+    ],
+  },
+  {
     id:'meraki',
     title:'Meraki branches',
     objective:'Trace management, Internet access, and Auto VPN, then verify a branch design under failure and load.',

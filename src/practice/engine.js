@@ -120,6 +120,9 @@ import { ucs6454UnifiedSanLab } from './ucs6454-unified-san-lab.js';
 import { ncs5500LdpRecoveryLab } from './ncs5500-ldp-recovery-lab.js';
 import { ncs57d2PortGroupLab } from './ncs57d2-port-group-lab.js';
 import { ncs5508LineCardLab } from './ncs5508-line-card-lab.js';
+import { merakiMs150StackLab } from './meraki-ms150-stack-lab.js';
+import { merakiVlanProfileLab } from './meraki-vlan-profile-lab.js';
+import { catalystCloudConfigSourceLab } from './catalyst-cloud-config-source-lab.js';
 
 export const scenarios = [
   ...accessLabs,
@@ -249,6 +252,9 @@ export const scenarios = [
   ncs5500LdpRecoveryLab,
   ncs57d2PortGroupLab,
   ncs5508LineCardLab,
+  merakiMs150StackLab,
+  merakiVlanProfileLab,
+  catalystCloudConfigSourceLab,
 ];
 
 function diagnosticResult(definition, state, history) {

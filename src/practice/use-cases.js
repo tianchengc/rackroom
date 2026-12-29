@@ -4,12 +4,12 @@ export const useCases = [
     description:'Follow copper, fiber, or an optical lane from its assigned connector to the working service.',
     areas:['Physical infrastructure','Ethernet optics and cabling','Optical transport','Optical transport operations'],
     labs:['bad-patch','provider-400g-fr4-turnup','ir8340-combo-wan-backup','ucs-gpu-backend-rail-repair','meraki-mesh-gateway-recovery',
-      'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g'],
+      'esr6300-carrier-wan','ess3300-expansion-handoff','ucs5108-uplink-recovery','ncs57d2-independent-400g','meraki-ms150-stack-ring'],
   },
   {
     id:'campus-connectivity', title:'Connect users and campus devices',
     description:'Turn up access ports and VLANs, restore trunk membership, and verify user access through the campus or branch LAN.',
-    areas:['Campus switching','Small office networks','Meraki branches'],
+    areas:['Campus switching','Small office networks','Meraki branches','Cloud-managed campus switching'],
   },
   {
     id:'route-and-forward', title:'Route traffic between networks',

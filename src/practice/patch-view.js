@@ -5,6 +5,7 @@ export function createPatchView(host,renderer,control,activate,close) {
   const simplex = control.medium === 'fiber-simplex';
   const fiber = simplex || control.medium === 'fiber';
   const analog = control.medium === 'analog';
+  const stack = control.medium === 'stack';
   const width = Math.max(3.6,ports.length*1.5+.55);
   const scene = new T.Scene();
   scene.background = new T.Color(0x142536);
@@ -33,8 +34,8 @@ export function createPatchView(host,renderer,control,activate,close) {
 
   const materials = Object.fromEntries(Object.entries({
     body:0x2c475c, face:0x678393, shell:0x283c4a, opening:0x12202a, metal:0xb8c8cc,
-    contact:0xc79358, plug:fiber ? 0x517da7 : analog ? 0xbfc6c9 : 0xe3a34e,
-    cable:fiber ? 0x42a4e5 : analog ? 0xd7dadb : 0xe9b562,
+    contact:0xc79358, plug:stack ? 0x9bb0bd : fiber ? 0x517da7 : analog ? 0xbfc6c9 : 0xe3a34e,
+    cable:stack ? 0x68869a : fiber ? 0x42a4e5 : analog ? 0xd7dadb : 0xe9b562,
   }).map(([name,color]) => [name,new T.MeshStandardMaterial({color,roughness:.67,metalness:.14})]));
   function block(material,size,position) {
     const mesh = new T.Mesh(new T.BoxGeometry(...size),materials[material]);
@@ -58,6 +59,10 @@ export function createPatchView(host,renderer,control,activate,close) {
     if (fiber) {
       block('metal',[simplex ? .31 : .56,.28,.035],[x,.28,.191]);
       for (const offset of simplex ? [0] : [-.14,.14]) block('opening',[.215,.16,.02],[x+offset,.28,.214]);
+    } else if (stack) {
+      block('metal',[.59,.28,.047],[x,.28,.20]);
+      block('opening',[.49,.19,.021],[x,.28,.229]);
+      block('shell',[.36,.036,.018],[x,.34,.243]);
     } else {
       block('metal',[analog ? .45 : .60,.06,.035],[x,.50,.186]);
       const pins = analog ? [-.045,.045] : [-.135,-.045,.045,.135];
@@ -71,8 +76,9 @@ export function createPatchView(host,renderer,control,activate,close) {
     overlay.append(button);
     sockets.push({port,x,button,jack});
   }
-  const plug = block('plug',[simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber ? .22 : .29,.46],[0,0,0]);
+  const plug = block('plug',[stack ? .56 : simplex ? .25 : fiber ? .52 : analog ? .34 : .42,fiber || stack ? .22 : .29,.46],[0,0,0]);
   const boot = block('shell',[simplex ? .17 : .29,.22,.24],[0,0,0]);
+  const pullTab = stack ? block('plug',[.20,.04,.32],[0,0,0]) : null;
   const ray = new T.Raycaster();
   const projected = new T.Vector3();
   let cable;
@@ -87,6 +93,7 @@ export function createPatchView(host,renderer,control,activate,close) {
     const end = socket ? new T.Vector3(socket.x,.28,.51) : new T.Vector3(0,-.88,.25);
     plug.position.copy(end).z -= .17;
     boot.position.copy(end).z += .12;
+    if (pullTab) pullTab.position.copy(end).add(new T.Vector3(0,-.07,.29));
     const path = socket
       ? [end,end.clone().add(new T.Vector3(.03,-.12,.40)),new T.Vector3(end.x*.5,-.77,.78)]
       : [end,end.clone().add(new T.Vector3(-.18,-.07,.35))];
@@ -122,8 +129,8 @@ export function createPatchView(host,renderer,control,activate,close) {
       ray.setFromCamera(new T.Vector2(
         (event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2,
       ),camera);
-      const target = ray.intersectObjects([plug,...sockets.map(({jack}) => jack)])[0]?.object;
-      return target === plug ? connected : target?.userData.port;
+      const target = ray.intersectObjects([plug,...(pullTab ? [pullTab] : []),...sockets.map(({jack}) => jack)])[0]?.object;
+      return target === plug || target===pullTab ? connected : target?.userData.port;
     },
     dispose() {
       for (const child of scene.children) child.geometry?.dispose();
